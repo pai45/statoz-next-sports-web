@@ -1,6 +1,7 @@
 import { typography } from "@statoz/design-system/web/tokens/typography";
-import type { SportMatch, SportTeam } from "@/domain/matches";
+import type { MotorsportSession, SportMatch, SportTeam } from "@/domain/matches";
 import { formatKickoffTime } from "@/shared/utils";
+import { motorsportSessionStatus } from "../motorsport-weekend";
 
 import styles from "./match-detail.module.css";
 import { TeamBadge } from "./team-badge";
@@ -12,9 +13,9 @@ import { TeamBadge } from "./team-badge";
  * Cricket reads differently and says so — an innings does not fit a score
  * slot, so it sits under each side's name and the middle carries only "vs".
  */
-export function MatchSummaryHeader({ match }: { match: SportMatch }) {
+export function MatchSummaryHeader({ match, motorsportSession }: { match: SportMatch; motorsportSession?: MotorsportSession }) {
   if (match.sport === "motorsport") {
-    return <GrandPrixSummary match={match} />;
+    return <GrandPrixSummary match={match} session={motorsportSession} />;
   }
 
   const cricket = match.sport === "cricket";
@@ -118,12 +119,12 @@ function splitCricketScore(value: string): { score: string; qualifier: string } 
   return index < 0 ? { score: value.trim(), qualifier: "" } : { score: value.slice(0, index).trim(), qualifier: value.slice(index).trim().replace(/^\(|\)$/g, "") };
 }
 
-function GrandPrixSummary({ match }: { match: SportMatch }) {
+function GrandPrixSummary({ match, session }: { match: SportMatch; session?: MotorsportSession }) {
   return (
     <section className={styles.summary} style={{ paddingTop: 12 }} aria-label="Race summary">
       <div className={styles.summaryBracket} style={{ paddingTop: 12 }}>
         <span className={styles.summaryStatus} style={{ color: statusColor(match), fontSize: typography.sizePx.p14 }}>
-          {match.status === "scheduled" ? "UPCOMING" : match.status === "live" ? "LIVE" : "FT"}
+          {session ? `${session.label} · ` : ""}{motorsportSessionStatus(session?.status ?? match.status)}
         </span>
         <div className="mt-2.5 line-clamp-2 text-center font-display text-xl font-bold leading-tight">
           {match.home.name.toUpperCase()}

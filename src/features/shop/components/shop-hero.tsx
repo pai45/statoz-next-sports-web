@@ -3,7 +3,8 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-import { ArrowRightIcon, Button, CheckIcon, FlagIcon, InventoryIcon, ProfileIcon, ShieldIcon } from "@statoz/design-system/games";
+import { ArrowRightIcon, CheckIcon, FlagIcon, InventoryIcon, ProfileIcon, ShieldIcon } from "@statoz/design-system/games";
+import { Button } from "@/design-system/components/actions/button/button";
 import type { EconomySnapshot } from "@/features/economy";
 import { shopFrames } from "@/mocks/shop";
 import { publicAsset } from "@/shared/config";
@@ -37,7 +38,7 @@ export function ShopSpotlight({
               <h2 id="shop-spotlight-title">{complete === 3 ? "Your look. Your rules." : "Finish your loadout."}</h2>
               <p>{product ? <><strong>{product.name}</strong><span> · {product.subtitle}</span></> : "Avatar, frame, banner. All three, all you."}</p>
               {product ? <ShopProductAction product={product} economy={economy} onBuy={() => onBuy(product)} onEquip={() => onEquip(product)} />
-                : <Button href="/profile" className={styles.primaryButton} trailingIcon={<ArrowRightIcon size={17} />}>View your profile</Button>}
+                : <Button href="/profile" className={styles.primaryButton}>View your profile</Button>}
             </div>
             <div className={styles.spotlightArt} style={{"--product-accent": product?.accent ?? "var(--ds-color-accent-cyan)"} as CSSProperties}>
               {product ? <ShopProductArt product={product} avatarSrc={avatarSrc} large />

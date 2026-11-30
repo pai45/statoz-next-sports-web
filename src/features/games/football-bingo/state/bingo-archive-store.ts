@@ -6,6 +6,7 @@ import { recordStreakActivity } from "@/features/streaks/activity";
 
 import { contentVersion, startingLifelines } from "../constants";
 import { hydrateArchive } from "../engine/archive";
+import { parseDayKey } from "../engine/day-keys";
 import type { BingoArchive, BingoProgress } from "../types";
 
 /**
@@ -180,6 +181,18 @@ export function openSeason(now: Date): BingoArchive {
   return next;
 }
 
+export function getBingoProgress(dayKey: string): BingoProgress | undefined {
+  return getSnapshot()?.progressByDay[dayKey];
+}
+
+/** A timer flush from a leaving screen only updates the latest day's elapsed time. */
+export function saveBingoElapsed(dayKey: string, elapsedSeconds: number): void {
+  const progress = getBingoProgress(dayKey);
+  if (progress && !progress.completed && elapsedSeconds > progress.elapsedSeconds) {
+    saveProgress(dayKey, { ...progress, elapsedSeconds });
+  }
+}
+
 /** Replaces one day's progress and persists the season. */
 export function saveProgress(dayKey: string, progress: BingoProgress): void {
   const current = storedArchive();
@@ -190,11 +203,7 @@ export function saveProgress(dayKey: string, progress: BingoProgress): void {
     contentVersion,
     progressByDay: { ...current.progressByDay, [dayKey]: progress },
   });
-  // A finished grid keeps the daily streak alive, once, on the day it belongs to.
-  if (progress.completed && !wasComplete) {
-    const [year, month, day] = dayKey.split("-").map(Number);
-    if (year && month && day) recordStreakActivity("bingo", new Date(year, month - 1, day, 12));
-  }
+  if (progress.completed && !wasComplete && parseDayKey(dayKey)) recordStreakActivity("bingo");
 }
 
 /** Clears the season. Used by the demo reset, not by the game. */

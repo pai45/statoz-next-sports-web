@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/design-system/components/actions/button/button";
 import type { Sport } from "@/domain/sports";
 import { modeLabels } from "@/mocks/games/quiz";
 import { entryCost, modeRewards, questionsPerSet } from "../constants";
@@ -14,7 +15,7 @@ export function QuizBriefing({ sport, mode, setNumber, coins, onCancel, onStart 
     <p className={styles.bodyCopy}>{questionsPerSet} questions. Beat your best to bank more XP and earn any missing stars.</p>
     <dl className={styles.briefStats}><div><dt>Replay entry</dt><dd>{entryCost} Oz</dd></div><div><dt>Your balance</dt><dd>{coins} Oz</dd></div><div><dt>Per additional correct answer</dt><dd>+{modeRewards[mode]} XP</dd></div></dl>
     {!canAfford && <p role="status" className={styles.warning}>You need {entryCost - coins} more Oz to replay this set. First plays of unlocked sets are free.</p>}
-    <button className={styles.primary} disabled={!canAfford} onClick={onStart}>Replay for {entryCost} Oz <span aria-hidden="true">&rarr;</span></button>
+    <Button size="lg" fullWidth accent="var(--arena-accent)" disabled={!canAfford} onClick={onStart}>Replay for {entryCost} Oz</Button>
     <button className={styles.secondary} onClick={onCancel}>Back to sets</button>
   </ArenaDialog>;
 }

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 
-import { Button, Monogram, SelectableTile } from "@statoz/design-system/web";
+import { Monogram, SelectableTile } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import type { Sport } from "@/domain/sports";
 import {
   followableLeagueById,

@@ -2,7 +2,7 @@ import type { SportMatch } from '@/domain/matches';
 import type { PickMarket } from '@/domain/predictions';
 import { matchDiscovery } from '@statoz/design-system/web/tokens/match-discovery.generated';
 /** Select IDs once after hydration; store updates refresh content without reshuffling it. */
-export function selectEditorialCycles(fixtures:SportMatch[],markets:PickMarket[],priority:(m:SportMatch)=>number=()=>0) {
+export function selectEditorialCycles(fixtures:SportMatch[],markets:PickMarket[],priority:(m:SportMatch)=>number=()=>0,cardKey:(m:SportMatch)=>string=m=>m.id) {
   const seen=new Set<string>();
   const excluded=new Set(selectFeaturedPicks(markets).map(m=>m.id));
   const priorities=new Map<string,number>();
@@ -10,8 +10,15 @@ export function selectEditorialCycles(fixtures:SportMatch[],markets:PickMarket[]
   return matchDiscovery.sports.flatMap(sport=>{
     const unique=new Set<string>();
     const sorted=fixtures.filter(m=>m.sport===sport&&!seen.has(m.id)&&!unique.has(m.id)&&Boolean(unique.add(m.id))).sort((a,b)=>priorities.get(b.id)!-priorities.get(a.id)!||Number(b.status==='live')-Number(a.status==='live')||a.kickoff.localeCompare(b.kickoff)||a.id.localeCompare(b.id));
-    const matches=sorted.slice(0,matchDiscovery.cycle.matches);matches.forEach(m=>seen.add(m.id));
-    const compact=sorted.find(m=>!seen.has(m.id));if(compact)seen.add(compact.id);
+    const cardKeys=new Set<string>();
+    const cards=sorted.filter(match=>{
+      const key=cardKey(match);
+      if(cardKeys.has(key))return false;
+      cardKeys.add(key);
+      return true;
+    });
+    const matches=cards.slice(0,matchDiscovery.cycle.matches);matches.forEach(m=>seen.add(m.id));
+    const compact=cards[matchDiscovery.cycle.matches];if(compact)seen.add(compact.id);
     const missions=sorted.filter(m=>m.status==='scheduled').slice(0,matchDiscovery.cycle.missions);
     const future=selectSportFuture(sport,markets,excluded);
     const events=markets.filter(m=>m.sport===sport&&m.type==='event'&&m.outcomes.length>0).slice(0,matchDiscovery.cycle.events);

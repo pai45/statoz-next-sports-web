@@ -9,6 +9,7 @@ import type { SportMatch, SportTeam } from "@/domain/matches";
 import type { PickMarket } from "@/domain/predictions";
 import { SportFixtureCard, TeamBadge } from "@/features/matches";
 import { PickMarketCard, selectPositionsForMarket, usePickTrading, usePicks } from "@/features/picks";
+import { groupMotorsportFixtures } from "@/mocks/matches/motorsport";
 
 import { DetailTopBar, SectionHeading } from "./league-hub-screen";
 import styles from "./league-hub.module.css";
@@ -48,7 +49,7 @@ export function TeamDetailScreen({ snapshot, competitor, fixtures, markets, play
 }
 
 function Matches({ fixtures }: { fixtures: SportMatch[] }) {
-  return <section><SectionHeading label="SEASON MATCHES" />{fixtures.length ? <ul className={styles.cardGrid}>{fixtures.map((match) => <li key={match.id}><SportFixtureCard match={match} /></li>)}</ul> : <NoDataState icon={EventBusyIcon} title="No fixtures" message="No fixtures for this competitor in the committed season snapshot." />}</section>;
+  return <section><SectionHeading label="SEASON MATCHES" />{fixtures.length ? <ul className={styles.cardGrid}>{groupMotorsportFixtures(fixtures).map((match) => <li key={match.id}><SportFixtureCard match={match} /></li>)}</ul> : <NoDataState icon={EventBusyIcon} title="No fixtures" message="No fixtures for this competitor in the committed season snapshot." />}</section>;
 }
 
 function Predictions({ markets, picks, trading }: { markets: PickMarket[]; picks: ReturnType<typeof usePicks>; trading: ReturnType<typeof usePickTrading> }) {

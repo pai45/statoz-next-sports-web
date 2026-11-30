@@ -1,34 +1,29 @@
 "use client";
-import { typography } from "@statoz/design-system/web/tokens/typography";
-
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   accentVar,
-  ArrowRightIcon,
-  Button,
-  CloseIcon,
   FlameIcon,
   QuizIcon,
   ShareIcon,
-  TimerIcon,
-  feedbackVar,
-  withAlpha,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import type { Sport } from "@/domain/sports";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
-import { usePrefersReducedMotion } from "@/shared/hooks";
+import { useFullScreenMoment, usePrefersReducedMotion } from "@/shared/hooks";
 
 import type { GameLauncherProps } from "../../components/game-launcher";
 import { dailyNumberFor, todayKey } from "../../daily/day";
-import { shareResult, shareTextFor, sportEmojiFor, sportNames, type ShareOutcome } from "../../daily/share";
+import { shareResult, shareTextFor, sportNames, type ShareOutcome } from "../../daily/share";
 import { useDailyCountdown } from "../../daily/use-countdown";
 import { ensureLoaded, labelFor, poolFor } from "../../quiz/state/question-bank";
 import type { TriviaQuestion } from "../../quiz/types";
-import { QuizOption } from "../../quiz/components/quiz-option";
-import quizStyles from "../../quiz/components/quiz.module.css";
+import { ArenaDialog } from "../../quiz/components/arena-shell";
+import { RoundFrame, RoundMetric, RoundScore, RoundStage, RoundTimer, RoundVerdict } from "../../quiz/components/quiz-round";
+import arena from "../../quiz/components/arena.module.css";
+import styles from "../../quiz/components/quiz-round.module.css";
 import { sportForGame } from "@/mocks/games";
 import { dailyQuizLength, dailyQuizMix, secondsPerQuestion, speedBonusWindowSeconds } from "../constants";
 import { answerXp, dailyQuizQuestions } from "../engine/pick";
@@ -51,7 +46,6 @@ import {
  */
 
 const cyan = accentVar("cyan");
-const gold = accentVar("gold");
 const verdictHoldMs = 1100;
 
 type Loaded = { dayKey: string; questions: TriviaQuestion[] };
@@ -76,7 +70,7 @@ export function DailyQuiz({ game }: GameLauncherProps) {
       const questions = dailyQuizQuestions(sport, dayKey, pools);
       if (questions.length < dailyQuizLength) setFailed(true);
       else setLoaded({ dayKey, questions });
-    });
+    }).catch(() => { if (!cancelled) setFailed(true); });
     return () => {
       cancelled = true;
     };
@@ -94,7 +88,7 @@ export function DailyQuiz({ game }: GameLauncherProps) {
   }, [loaded, day, sport]);
 
   if (failed) return <Unavailable sport={sport} />;
-  if (!loaded) return <Frame sport={sport} dayKey={null}><Centered>LOADING TODAY&apos;S QUIZ…</Centered></Frame>;
+  if (!loaded) return <Frame sport={sport} dayKey={null}><p className={styles.intro} role="status">Loading today’s quiz…</p></Frame>;
 
   const dayKey = loaded.dayKey;
   if (!playing && day?.completed) {
@@ -139,145 +133,42 @@ function useLeave(sport: Sport) {
   }, [router, sport]);
 }
 
-function Frame({
-  sport,
-  dayKey,
-  onClose,
-  children,
-}: {
+function Frame({ sport, dayKey, children }: {
   sport: Sport;
   dayKey: string | null;
-  onClose?: () => void;
   children: React.ReactNode;
 }) {
   const leave = useLeave(sport);
-  return (
-    <div className="relative flex min-h-dvh flex-col">
-      <header
-        className="flex shrink-0 items-center gap-2 px-2 py-2.5"
-        style={{ borderBottom: `1px solid ${withAlpha(cyan, 0.16)}` }}
-      >
-        <button
-          type="button"
-          onClick={onClose ?? leave}
-          aria-label="Leave the daily quiz"
-          className="grid size-11 shrink-0 cursor-pointer place-items-center text-subtle"
-        >
-          <CloseIcon size={20} />
-        </button>
-        <div className="min-w-0 flex-1">
-          <h1
-            className="truncate font-display font-black leading-none"
-            style={{ fontSize: typography.sizeRem.p15, letterSpacing: "var(--ds-tracking-ultra)" }}
-          >
-            DAILY QUIZ{dayKey ? ` #${dailyNumberFor(dayKey)}` : ""}
-          </h1>
-          <p
-            className="mt-1 truncate font-display font-black leading-none text-muted"
-            style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}
-          >
-            {sportEmojiFor(sport)} {sportNames[sport]}
-          </p>
-        </div>
-      </header>
-      {children}
-    </div>
-  );
-}
-
-function Centered({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="grid flex-1 place-items-center px-6 text-center">
-      <p
-        className="font-display font-black leading-snug text-muted"
-        style={{ fontSize: typography.sizeRem.p12, letterSpacing: "var(--ds-tracking-ultra)" }}
-      >
-        {children}
-      </p>
-    </div>
-  );
+  return <RoundFrame sport={sport} title="Daily Quiz" subtitle={dayKey ? `${sportNames[sport]} · #${dailyNumberFor(dayKey)}` : sportNames[sport]} onExit={leave}>
+    {children}
+  </RoundFrame>;
 }
 
 function Unavailable({ sport }: { sport: Sport }) {
-  return (
-    <Frame sport={sport} dayKey={null}>
-      <Centered>
-        TODAY&apos;S QUIZ COULD NOT LOAD.
-        <br />
-        <Link href={`/quiz/${sport}`} className="mt-4 inline-block underline">
-          BACK TO QUIZ
-        </Link>
-      </Centered>
-    </Frame>
-  );
+  return <Frame sport={sport} dayKey={null}><div className={styles.intro}>
+    <p role="status">Today’s quiz couldn’t load.</p>
+    <Link href={`/quiz/${sport}`} className={arena.secondary}>Back to quizzes</Link>
+  </div></Frame>;
 }
 
-/* ---- Intro ----------------------------------------------------------------- */
-
 function DailyIntro({ sport, dayKey, onStart }: { sport: Sport; dayKey: string; onStart: () => void }) {
-  const rules = [
-    { label: "QUESTIONS", value: `${dailyQuizLength}` },
-    { label: "SECONDS EACH", value: `${secondsPerQuestion}` },
-    { label: "ENTRY", value: "FREE" },
-  ];
-  return (
-    <Frame sport={sport} dayKey={dayKey}>
-      <div className="mx-auto flex w-full max-w-107.5 flex-1 flex-col justify-center px-5 py-8">
-        <div className={quizStyles.riseIn}>
-          <p
-            className="font-display font-black leading-none"
-            style={{ fontSize: typography.sizeRem.p12, letterSpacing: "var(--ds-tracking-ultra)", color: cyan }}
-          >
-            TODAY · SAME QUIZ FOR EVERYONE
-          </p>
-          <h2
-            className="mt-3 font-display font-black leading-tight"
-            style={{ fontSize: typography.sizeRem.p27, letterSpacing: "var(--ds-tracking-wide)" }}
-          >
-            {sportNames[sport]} DAILY #{dailyNumberFor(dayKey)}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            Two easy, two medium, one hard. Tap an answer to lock it in. Answer inside {speedBonusWindowSeconds} seconds for
-            bonus XP. Finishing keeps your daily streak alive.
-          </p>
-
-          <dl className="mt-6 grid grid-cols-3 gap-2">
-            {rules.map((rule) => (
-              <div
-                key={rule.label}
-                className="border px-2 py-3 text-center"
-                style={{ borderColor: withAlpha(cyan, 0.3), background: withAlpha(cyan, 0.06) }}
-              >
-                <dd
-                  className="ds-tabular font-display font-black leading-none"
-                  style={{ fontSize: typography.sizeRem.p22, color: cyan }}
-                >
-                  {rule.value}
-                </dd>
-                <dt
-                  className="mt-1.5 font-display font-black leading-none text-muted"
-                  style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}
-                >
-                  {rule.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-7">
-            <Button accent={cyan} glow fullWidth trailingIcon={<ArrowRightIcon size={18} />} onClick={onStart}>
-              START TODAY&apos;S QUIZ
-            </Button>
-          </div>
-        </div>
-      </div>
-    </Frame>
-  );
+  return <Frame sport={sport} dayKey={dayKey}>
+    <div className={styles.intro}>
+      <h2>Beat the clock</h2>
+      <p>Tap an answer to lock it in. Get it right within {speedBonusWindowSeconds} seconds for bonus XP.</p>
+      <dl className={styles.introStats}>
+        <RoundMetric label="Questions">{dailyQuizLength}</RoundMetric>
+        <RoundMetric label="Per question">{secondsPerQuestion}s</RoundMetric>
+        <RoundMetric label="Entry">Free</RoundMetric>
+      </dl>
+      <Button size="lg" fullWidth accent="var(--arena-accent)" onClick={onStart}>Start daily quiz</Button>
+    </div>
+  </Frame>;
 }
 
 /* ---- Play ------------------------------------------------------------------ */
 
-type Verdict = { picked: number | null; correct: boolean };
+type Verdict = { picked: number | null; correct: boolean; xp: number };
 
 function DailyPlay({
   sport,
@@ -297,6 +188,7 @@ function DailyPlay({
   onDone: () => void;
 }) {
   const reduced = usePrefersReducedMotion();
+  useFullScreenMoment();
   // Claim the window on mount, including when resuming a half-played day.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => onBegin(), []);
@@ -321,10 +213,13 @@ function DailyPlay({
       if (answeredRef.current || !question) return;
       answeredRef.current = true;
       if (clock.current !== null) window.clearInterval(clock.current);
-      const seconds = Math.min(secondsPerQuestion, Math.ceil((performance.now() - startedAt.current) / 1000));
+      const elapsed = performance.now() - startedAt.current;
+      const seconds = Math.min(secondsPerQuestion, Math.ceil(elapsed / 1000));
       const correct = picked !== null && picked === question.correctIndex;
-      recordDailyAnswer(sport, dayKey, { picked, correct, seconds, xp: answerXp(question, correct, seconds) });
-      setVerdict({ picked, correct });
+      const xp = answerXp(question, correct, seconds);
+      recordDailyAnswer(sport, dayKey, { picked, correct, seconds, xp });
+      setVerdict({ picked, correct, xp });
+      setRemainingMs(Math.max(0, secondsPerQuestion * 1000 - elapsed));
       setHistory((current) => [...current, correct]);
     },
     [question, sport, dayKey],
@@ -370,151 +265,26 @@ function DailyPlay({
   const secondsLeft = Math.ceil(remainingMs / 1000);
 
   return (
-    <Frame
-      sport={sport}
-      dayKey={dayKey}
-      onClose={() => {
-        if (verdict) leave();
-        else setConfirmLeave(true);
-      }}
+    <RoundFrame sport={sport} title="Daily Quiz" subtitle={`${sportNames[sport]} · #${dailyNumberFor(dayKey)}`} live
+      onExit={() => verdict ? leave() : setConfirmLeave(true)}
     >
-      <div className="mx-auto w-full max-w-107.5 shrink-0 px-4 pt-3">
-        <div className="flex gap-1.25" aria-label={`Question ${index + 1} of ${questions.length}`}>
-          {questions.map((item, position) => {
-            const done = history[position];
-            const background =
-              done === undefined
-                ? position === index
-                  ? "var(--ds-gradient-step-current)"
-                  : "var(--ds-color-border-default)"
-                : done
-                  ? "var(--ds-gradient-step-passed)"
-                  : "var(--ds-gradient-step-failed)";
-            return <span key={item.id} aria-hidden className="h-2 flex-1" style={{ background }} />;
-          })}
-        </div>
-
-        <div className="mt-3 flex items-center gap-2" role="timer" aria-live="off" aria-label={`${secondsLeft} seconds left`}>
-          <TimerIcon size={16} style={{ color: urgent ? feedbackVar("danger") : cyan }} />
-          <div className="h-1.5 flex-1 overflow-hidden" style={{ background: "var(--ds-color-border-default)" }}>
-            <div
-              className="h-full"
-              style={{
-                width: `${fraction * 100}%`,
-                background: urgent ? feedbackVar("danger") : cyan,
-                transition: "width 100ms linear",
-              }}
-            />
-          </div>
-          <span
-            className="ds-tabular w-7 text-right font-display font-black leading-none"
-            style={{ fontSize: typography.sizeRem.p13, color: urgent ? feedbackVar("danger") : cyan }}
-          >
-            {verdict ? "—" : secondsLeft}
-          </span>
-        </div>
-      </div>
-
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4">
-        <div key={question.id} className={`${quizStyles.questionIn} mx-auto w-full max-w-107.5`}>
-          <div
-            className="border px-4.5 pb-4.5 pt-5"
-            style={{ background: "var(--ds-gradient-fixture-card)", borderColor: withAlpha(cyan, 0.34) }}
-          >
-            <p
-              className="font-display font-black leading-none"
-              style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-ultra)", color: cyan }}
-            >
-              QUESTION {index + 1} OF {questions.length} · {question.mode.toUpperCase()}
-            </p>
-            <p className="mt-3 font-display text-lg font-black leading-snug">{question.prompt}</p>
-
-            <div className="mt-5 flex flex-col gap-2.5">
-              {question.options.map((option, position) => {
-                const pickedThis = verdict?.picked === position;
-                return (
-                  <QuizOption
-                    key={position}
-                    letter={String.fromCharCode(65 + position)}
-                    label={option}
-                    selected={pickedThis}
-                    accent={cyan}
-                    verdict={verdict && pickedThis ? verdict.correct : null}
-                    isAnswerKey={Boolean(verdict && !verdict.correct && position === question.correctIndex)}
-                    dimmed={Boolean(verdict && !pickedThis && position !== question.correctIndex)}
-                    streak={0}
-                    disabled={verdict !== null}
-                    onSelect={() => answer(position)}
-                  />
-                );
-              })}
-            </div>
-
-            {verdict ? (
-              <p
-                className="mt-4 font-display font-black leading-snug"
-                role="status"
-                style={{
-                  fontSize: typography.sizeRem.p12,
-                  letterSpacing: "var(--ds-tracking-wide)",
-                  color: verdict.correct ? feedbackVar("success") : feedbackVar("danger"),
-                }}
-              >
-                {verdict.correct
-                  ? "CORRECT"
-                  : verdict.picked === null
-                    ? `TIME'S UP · ANSWER: ${question.options[question.correctIndex]}`
-                    : `WRONG · ANSWER: ${question.options[question.correctIndex]}`}
-              </p>
-            ) : null}
-          </div>
-        </div>
-      </div>
-
-      {confirmLeave ? (
-        <LeaveDialog
-          onStay={() => setConfirmLeave(false)}
-          onLeave={() => {
-            answer(null);
-            leave();
-          }}
-        />
-      ) : null}
-    </Frame>
-  );
-}
-
-function LeaveDialog({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) {
-  return (
-    <div className="absolute inset-0 z-40 grid place-items-center px-6" style={{ background: "var(--ds-color-overlay-scrim)" }}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Leave the daily quiz"
-        className="w-full max-w-90 border p-5"
-        style={{ background: "var(--ds-color-background-elevated)", borderColor: "var(--ds-color-border-default)" }}
-      >
-        <h2 className="font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p17, letterSpacing: "var(--ds-tracking-ultra)" }}>
-          LEAVE THE QUIZ?
-        </h2>
-        <p className="mt-3 text-xs leading-snug text-muted">
-          This question counts as a miss. Your other answers are saved and you can finish the rest later today.
-        </p>
-        <div className="mt-5 flex justify-end gap-3">
-          <button type="button" onClick={onStay} className="cursor-pointer px-3 py-2 font-display text-xs font-black tracking-wide text-muted hover:text-foreground">
-            KEEP PLAYING
-          </button>
-          <button
-            type="button"
-            onClick={onLeave}
-            className="cursor-pointer px-4 py-2 font-display text-xs font-black tracking-wide text-inverse"
-            style={{ background: "var(--ds-color-danger)" }}
-          >
-            LEAVE
-          </button>
-        </div>
-      </div>
-    </div>
+      <RoundStage
+        sport={sport} question={question} index={index} total={questions.length} answers={history}
+        selected={verdict?.picked ?? null} phase={verdict ? "resolved" : "picking"}
+        onSelect={answer}
+        timer={<RoundTimer seconds={secondsLeft} fraction={fraction} urgent={urgent} stopped={verdict !== null} />}
+        status={verdict ? (
+          <RoundVerdict kind={verdict.correct ? "correct" : verdict.picked === null ? "timeout" : "incorrect"}>
+            {verdict.correct ? `+${verdict.xp} XP` : `Answer: ${question.options[question.correctIndex]}`}
+          </RoundVerdict>
+        ) : <p className={styles.hint}>Choose an answer before time runs out.</p>}
+      />
+      {confirmLeave && <ArenaDialog title="Leave the daily quiz?" onClose={() => setConfirmLeave(false)}>
+        <p className={arena.bodyCopy}>Leaving an unanswered question counts as a miss. Your other answers are saved for today.</p>
+        <Button size="lg" fullWidth accent="var(--arena-accent)" onClick={() => setConfirmLeave(false)}>Keep playing</Button>
+        <button type="button" className={arena.secondary} onClick={() => { answer(null); leave(); }}>Leave quiz</button>
+      </ArenaDialog>}
+    </RoundFrame>
   );
 }
 
@@ -551,106 +321,40 @@ function DailyResult({
 
   return (
     <Frame sport={sport} dayKey={dayKey}>
-      <div className="mx-auto w-full max-w-107.5 px-5 py-7">
-        <p
-          className={`${quizStyles.revealIn} text-center font-display font-black leading-none`}
-          style={{ fontSize: typography.sizeRem.p12, letterSpacing: "var(--ds-tracking-ultra)", color: perfect ? gold : cyan }}
-        >
-          {perfect ? "PERFECT DAY" : "TODAY'S QUIZ DONE"}
-        </p>
-        <p
-          className="ds-tabular mt-3 text-center font-display font-black leading-none"
-          style={{ fontSize: typography.sizeRem.p40, color: perfect ? gold : "var(--ds-color-text-default)" }}
-        >
-          {correct}/{day.answers.length}
-        </p>
-        <div className="mt-4 flex justify-center gap-1.5" aria-label={`${correct} of ${day.answers.length} correct`}>
-          {day.answers.map((answer, position) => (
-            <span
-              key={position}
-              aria-hidden
-              className="size-7"
-              style={{ background: answer.correct ? feedbackVar("success") : feedbackVar("danger"), clipPath: "var(--ds-clip-hud)" }}
-            />
-          ))}
-        </div>
-        <p
-          className="ds-tabular mt-4 text-center font-display font-black leading-none text-muted"
-          style={{ fontSize: typography.sizeRem.p12, letterSpacing: "var(--ds-tracking-wide)" }}
-        >
-          {seconds}s TOTAL · <span style={{ color: gold }}>+{xp} XP</span>
-        </p>
-
-        <div className="mt-6 flex flex-col gap-2.5">
-          <Button
-            accent={cyan}
-            glow
-            fullWidth
-            leadingIcon={<ShareIcon size={18} />}
-            onClick={async () => setShared(await shareResult(text))}
-          >
-            {shared === "copied" ? "COPIED TO CLIPBOARD" : shared === "shared" ? "SHARED" : "SHARE RESULT"}
+      <div className={styles.resultLayout}>
+        <RoundScore correct={correct} answers={day.answers.map(answer => answer.correct)}>
+          <dl className={styles.scoreStats}>
+            <RoundMetric label="Time used">{seconds}s</RoundMetric>
+            <RoundMetric label="XP earned" tone="gold">+{xp}</RoundMetric>
+          </dl>
+        </RoundScore>
+        <div className={styles.resultActions}>
+          <h2>{perfect ? "Perfect run" : "Daily quiz complete"}</h2>
+          {countdown && <p className={arena.bodyCopy}>Next quiz in {countdown}</p>}
+          <Button accent={cyan} fullWidth leadingIcon={<ShareIcon size={18} />} onClick={async () => setShared(await shareResult(text))}>
+            {shared === "copied" ? "Copied to clipboard" : shared === "shared" ? "Shared" : "Share result"}
           </Button>
-          <Link
-            href={`/play/quiz/${sport}`}
-            className="flex h-12 items-center justify-center gap-2 border font-display text-xs font-black tracking-wide"
-            style={{ color: cyan, borderColor: withAlpha(cyan, 0.5) }}
-          >
-            <QuizIcon size={16} /> KEEP GOING: QUIZ PATHS
-          </Link>
-          <Link
-            href={`/quiz/${sport}`}
-            className="flex h-12 items-center justify-center font-display text-xs font-black tracking-wide text-muted hover:text-foreground"
-          >
-            BACK TO TODAY&apos;S GAMES
-          </Link>
+          <Link href={`/play/quiz/${sport}`} className={arena.secondary}>Play quiz sets <QuizIcon size={16} aria-hidden /></Link>
+          <Link href={`/quiz/${sport}`} className={arena.secondary}>Back to today’s games</Link>
+          {session.status === "guest" && <div className={styles.login}>
+            <FlameIcon size={20} aria-hidden />
+            <p>Log in to keep your daily streak.</p>
+            <button type="button" onClick={() => requireAuth({ intent: "keep your streak", message: "Log in to keep your daily streak.", returnTo: `/quiz/${sport}` })}>Log in</button>
+          </div>}
+          <details className={arena.review}>
+            <summary>Review answers</summary>
+            <ol>{questions.map((question, index) => {
+              const answer = day.answers[index];
+              if (!answer) return null;
+              return <li key={question.id}>
+                <span className={arena.reviewState} data-correct={answer.correct}>{index + 1} · {answer.correct ? "Correct" : answer.picked === null ? "Time’s up" : "Incorrect"}</span>
+                <strong>{question.prompt}</strong>
+                <p>{answer.correct ? `${labelFor(question, answer.picked ?? undefined)} · ${answer.seconds}s` : `Answer: ${question.options[question.correctIndex]}`}</p>
+                {!answer.correct && answer.picked !== null && <p>Your answer: {labelFor(question, answer.picked)}</p>}
+              </li>;
+            })}</ol>
+          </details>
         </div>
-
-        {session.status === "guest" ? (
-          <div className="mt-5 flex items-center gap-3 border p-3.5" style={{ borderColor: withAlpha(gold, 0.45), background: withAlpha(gold, 0.06) }}>
-            <FlameIcon size={20} style={{ color: gold }} />
-            <p className="min-w-0 flex-1 text-xs leading-snug text-muted">Log in to keep your streak and climb the leaderboard.</p>
-            <button
-              type="button"
-              onClick={() => requireAuth({ intent: "keep your streak", message: "Log in to keep your daily streak.", returnTo: `/quiz/${sport}` })}
-              className="shrink-0 cursor-pointer px-3 py-2 font-display text-xs font-black tracking-wide text-inverse"
-              style={{ background: gold }}
-            >
-              LOG IN
-            </button>
-          </div>
-        ) : null}
-
-        {countdown ? (
-          <p
-            className="ds-tabular mt-5 text-center font-display font-black leading-none text-muted"
-            style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}
-          >
-            NEXT QUIZ IN {countdown}
-          </p>
-        ) : null}
-
-        <ul className="mt-6 flex flex-col gap-2">
-          {questions.map((question, position) => {
-            const answer = day.answers[position];
-            if (!answer) return null;
-            return (
-              <li key={question.id} className="border px-3.5 py-3" style={{ borderColor: "var(--ds-color-border-muted)" }}>
-                <p className="text-xs font-bold leading-snug">
-                  Q{position + 1} · {question.prompt}
-                </p>
-                <p
-                  className="mt-1.5 text-xs leading-snug"
-                  style={{ color: answer.correct ? feedbackVar("success") : feedbackVar("danger") }}
-                >
-                  {answer.correct
-                    ? `${labelFor(question, answer.picked ?? undefined)} · ${answer.seconds}s`
-                    : `${answer.picked === null ? "No answer" : labelFor(question, answer.picked)} · Answer: ${question.options[question.correctIndex]}`}
-                </p>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </Frame>
   );

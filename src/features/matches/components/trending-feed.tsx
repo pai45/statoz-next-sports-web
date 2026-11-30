@@ -12,14 +12,13 @@ import styles from './editorial-discovery.module.css';
 import tokens from '@statoz/design-system/web/tokens/match-discovery.module.css';
 import { SportQuiz } from './editorial-sport-quiz';
 import { useEditorialCycles } from './use-editorial-cycles';
-import { PersonalPredictions } from './personal-predictions';
 // Frozen ID order per mounted feed; actual prediction values stay subscribed.
 export function TrendingFeed() {
     const predictions = usePredictions(), profile = useProfileIdentity(), trading = usePickTrading();
     const singleColumn = useEditorialSingleColumn();
     const cycles = useEditorialCycles(profile, predictions);
     const featured = selectFeaturedPicks(pickMarkets);
-    return <div className={`${styles.feed} ${tokens.editorialTokens}`} data-testid="match-trending-feed"><FeaturedPicks markets={featured} onPick={trading.openTrade}/><PersonalPredictions showPlayed={false}/>{cycles.map(cycle => <section className={styles.cycle} key={cycle.sport} aria-label={cycle.sport + ' discovery'} data-sport={cycle.sport}>
+    return <div className={`${styles.feed} ${tokens.editorialTokens}`} data-testid="match-trending-feed"><FeaturedPicks markets={featured} onPick={trading.openTrade}/>{cycles.map(cycle => <section className={styles.cycle} key={cycle.sport} aria-label={cycle.sport + ' discovery'} data-sport={cycle.sport}>
     {cycle.matches.length > 0 && <div className={styles.matches}>{cycle.matches.map(id => { const match = matchById(id); return match ? <EditorialMatchCard key={id} match={match}/> : null; })}</div>}
     <EditorialEventsPanel markets={cycle.events.flatMap(id => { const m = pickMarketById(id); return m ? [m] : []; })} onPick={trading.openTrade} onClaim={trading.claim}/>
     <div className={styles.grid} data-single={singleColumn || undefined}><SportQuiz sport={cycle.sport}/>{cycle.compact && matchById(cycle.compact) && <EditorialMatchCard match={matchById(cycle.compact)!} compact/>}{cycle.missions.flatMap(id => { const match = matchById(id); if (!match)

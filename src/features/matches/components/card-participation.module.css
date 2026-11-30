@@ -1,6 +1,7 @@
 .strip { container-type: inline-size; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; min-height: 22px; border-top: 1px solid var(--ds-color-border-subtle); padding-top: 6px; color: var(--ds-color-text-muted); font-size: var(--ds-text-xs); line-height: 1.4; font-variant-numeric: tabular-nums; }
 .signals, .status, .verdict, .coins { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
 .signals { gap: 8px; overflow: hidden; }
+.session { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status, .verdict { flex-shrink: 0; white-space: nowrap; }
 .trace { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 1; overflow: hidden; }
 .trace i { width: 7px; height: 2px; flex-shrink: 0; background: var(--ds-color-border-strong); }

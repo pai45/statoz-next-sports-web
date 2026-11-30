@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from "react";
 
-import { accentVar, Button, withAlpha } from "@statoz/design-system/web";
+import { accentVar, withAlpha } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { activeLoadout, useDecks } from "@/features/cards-decks";
 import { settleCoinReward } from "@/features/economy";
 import {

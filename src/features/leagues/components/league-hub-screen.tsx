@@ -32,6 +32,7 @@ import type { SportMatch } from "@/domain/matches";
 import type { PickMarket } from "@/domain/predictions";
 import type { Sport } from "@/domain/sports";
 import { SportFixtureCard, TeamBadge } from "@/features/matches";
+import { groupMotorsportFixtures } from "@/mocks/matches/motorsport";
 import {
   PickMarketCard,
   selectPositionsForMarket,
@@ -291,7 +292,7 @@ function F1Progression({ snapshot }: { snapshot: Extract<LeagueHubSnapshot, { ki
 
 function GamesTab({ fixtures }: { fixtures: SportMatch[] }) {
   if (!fixtures.length) return <NoDataState icon={EventBusyIcon} title="No fixtures" message="No games are scheduled for this league right now." />;
-  return <section className={styles.cardTab}><SectionHeading label="PREDICTION CENTER" /><ul className={styles.cardGrid}>{fixtures.map((match) => <li key={match.id}><SportFixtureCard match={match} /></li>)}</ul></section>;
+  return <section className={styles.cardTab}><SectionHeading label="PREDICTION CENTER" /><ul className={styles.cardGrid}>{groupMotorsportFixtures(fixtures).map((match) => <li key={match.id}><SportFixtureCard match={match} /></li>)}</ul></section>;
 }
 
 function PicksTab({ markets, accent }: { markets: PickMarket[]; accent: string }) {

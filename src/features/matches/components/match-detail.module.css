@@ -21,6 +21,12 @@
   box-shadow: 0 0 40px rgb(0 0 0 / 34%);
 }
 
+.weekendHeader { flex: none; min-width: 0; }
+@media (max-width: 1023px) {
+  .frame[data-motorsport] { overflow-y: auto; }
+  .frame[data-motorsport] .tabsBody { min-height: 340px; }
+}
+
 .sectionEyebrow,
 .contextEyebrow,
 .statPanel > h2,
@@ -456,6 +462,7 @@
   .page { position: static; z-index: auto; display: block; overflow: visible; padding: 30px clamp(20px, 3vw, 52px) 44px; background: transparent; }
   .frame { display: grid; width: min(100%, 1440px); max-width: none; height: auto; min-height: 700px; margin: 0 auto; grid-template-columns: minmax(0, 1fr) clamp(320px, 25vw, 352px); grid-template-areas: "summary rail" "tabs rail"; align-items: start; column-gap: 24px; overflow: visible; background: transparent; box-shadow: none; }
   .summary { grid-area: summary; }
+  .weekendHeader { grid-area: summary; }
   .tabsBody { grid-area: tabs; min-height: 640px; margin-top: 12px; }
   .tabPanel { min-height: 590px; }
   .scrollPanel,

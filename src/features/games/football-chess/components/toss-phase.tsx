@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-import { accentVar, Button, feedbackVar, withAlpha } from "@statoz/design-system/web";
+import { accentVar, feedbackVar, withAlpha } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 import { usePrefersReducedMotion } from "../../shared/state/use-reduced-motion";
 import { tossHoldMs, tossHoldReducedMs, tossSpinMs } from "../constants";

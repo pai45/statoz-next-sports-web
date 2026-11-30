@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { renderToStaticMarkup } from "react-dom/server";
 import { pickCardResult, predictionCardVerdicts, type PickMarket, type PickPosition, type UserPrediction } from "../src/domain/predictions";
 import { matchSportOrder } from "../src/domain/sports";
-import { selectFeaturedPicks } from "../src/features/matches/editorial-cycle";
+import { selectEditorialCycles, selectFeaturedPicks } from "../src/features/matches/editorial-cycle";
 import { teamForMarketOutcome } from "../src/features/matches/market-team";
 import { MatchActivityStrip } from "../src/features/matches/components/card-participation";
 import { summarizeMatchActivity } from "../src/features/matches/card-activity";
@@ -11,16 +11,112 @@ import { MarketOutcomeRow } from "../src/features/matches/components/market-outc
 import { EditorialEventsPanel } from "../src/features/matches/components/editorial-events-panel";
 import { EditorialMarketCard } from "../src/features/matches/components/editorial-market-card";
 import { EditorialMission } from "../src/features/matches/components/editorial-mission";
+import { EditorialRevealCard } from "../src/features/matches/components/editorial-reveal-card";
 import { QuizHubCard } from "../src/features/predictions/components/quiz-hub-card";
 import { MatchPitchView } from "../src/features/matches/components/match-pitch-view";
 import { selectFilteredMarkets, type PicksSnapshot } from "../src/features/picks/state/picks-store";
 import { pickMarkets } from "../src/mocks/picks";
-import { sportFixtures, quizzesForMatch } from "../src/mocks/matches";
+import { fixtureCountsBySport, groupMotorsportFixtures, matchById, motorsportWeekendFor, quizzesForMatch, sportFixtures } from "../src/mocks/matches";
 import { matchDetailFor } from "../src/mocks/matches/details";
+import type { MotorsportSession, MotorsportWeekend } from "../src/domain/matches";
+import { MotorsportWeekendCard } from "../src/features/matches/components/motorsport-weekend-card";
+import { MotorsportWeekendSchedule } from "../src/features/matches/components/motorsport-weekend-schedule";
+import { selectWeekendUpdate, sessionStartLabel, weekendHasOpenPicks } from "../src/features/matches/motorsport-weekend";
 
 const cardFixture = sportFixtures.find(match => match.sport === "football" && match.status === "scheduled")!;
 const market: PickMarket = { id: "test", matchId: cardFixture.id, sport: "football", type: "event", leagueLabel: "EPL", question: "Who scores next?", status: "upcoming", outcomes: [{ id: "cfc", label: "Chelsea", probabilityPercent: 56 }, { id: "new", label: "Newcastle", probabilityPercent: 44 }], volumeOz: 0, resolved: false };
 const position: PickPosition = { id: "ticket", marketId: "test", marketQuestion: market.question, marketType: "event", leagueLabel: "EPL", outcomeId: "cfc", outcomeLabel: "Chelsea", stakeOz: 112, shareCount: 2, averageProbabilityPercent: 56, submittedAt: "2026-08-25T00:00:00Z", status: "pending", payoutOz: 0 };
+
+const dutchRace = matchById("f1_dutch_gp")!;
+const dutchWeekend = motorsportWeekendFor(dutchRace)!;
+const race = dutchWeekend.sessions[1];
+const sprint: MotorsportSession = { id: "sprint", label: "Sprint", status: "scheduled", startsAt: "2026-08-29T12:00Z" };
+const qualifying: MotorsportSession = { id: "qual", label: "Qualifying", status: "finished", result: { headline: "Pole · Driver A" } };
+
+function renderWeekend(overrides: Partial<MotorsportWeekend> = {}, compact = false) {
+  return renderToStaticMarkup(<MotorsportWeekendCard weekend={{ ...dutchWeekend, ...overrides }} match={dutchRace} compact={compact} />);
+}
+
+test("motorsport discovery counts and selects weekends once without merging their fixture IDs", () => {
+  const fixtures = sportFixtures.filter(match => match.sport === "motorsport");
+  const grouped = groupMotorsportFixtures(fixtures);
+  assert.equal(grouped.length, 4);
+  assert.deepEqual(fixtureCountsBySport().motorsport, { total: 4, live: 1 });
+  assert.ok(grouped.some(match => match.id === "indy_gateway_500"));
+  assert.equal(grouped.filter(match => match.id === dutchRace.id).length, 1);
+  const [cycle] = selectEditorialCycles(fixtures, [], undefined, match => motorsportWeekendFor(match)?.id ?? match.id);
+  const cards = [...cycle.matches, cycle.compact!].map(id => motorsportWeekendFor(matchById(id)!)?.id);
+  assert.equal(cards[0], dutchWeekend.id);
+  assert.equal(new Set(cards).size, cards.length);
+  assert.ok(cycle.missions.includes(dutchRace.id));
+});
+
+test("weekend cards link to the race schedule and keep the main update in compact layout", () => {
+  const html = renderWeekend();
+  assert.match(html, /href="\/matches\/f1_dutch_gp#weekend-schedule"/);
+  assert.match(html, /Formula 1/);
+  assert.match(html, /Dutch Grand Prix/);
+  assert.match(html, /Zandvoort/);
+  assert.match(html, /data-status="live">Live/);
+  assert.match(html, /<strong>Practice<\/strong>/);
+  assert.match(html, /30 Aug/);
+  assert.match(html, /aria-label="Schedule preview"/);
+  assert.doesNotMatch(html, /Picks open|Lap 38/);
+  const compact = renderWeekend({}, true);
+  assert.match(compact, /<strong>Practice<\/strong>/);
+  assert.doesNotMatch(compact, /Schedule preview/);
+  const schedule = renderToStaticMarkup(<MotorsportWeekendSchedule weekend={dutchWeekend} currentFixtureId={dutchRace.id} />);
+  assert.match(schedule, /id="weekend-schedule"/);
+  assert.match(schedule, /href="\/matches\/f1_dutch_practice"/);
+  assert.doesNotMatch(schedule, /href="\/matches\/f1_dutch_gp"/);
+});
+
+test("weekend cards show the next known session or live progress and the latest applicable result", () => {
+  const sessions = [qualifying, sprint, race];
+  const weekend = { ...dutchWeekend, sessions };
+  assert.equal(selectWeekendUpdate(weekend).focus?.id, sprint.id);
+  const upcoming = renderWeekend({ sessions });
+  assert.match(upcoming, /Next · Sprint/);
+  assert.match(upcoming, /Pole · Driver A/);
+  assert.match(renderWeekend({ sessions: [{ ...race, startsAt: undefined }] }), /Time TBA/);
+  const qualifyingLive = renderWeekend({ sessions: [{ ...qualifying, status: "live", live: { phase: "Q3", timeRemaining: "2:30", leader: "Driver A" } }, race] });
+  assert.match(qualifyingLive, /Q3 · 2:30 · Leader · Driver A/);
+  const raceLive = renderWeekend({ sessions: [{ ...race, status: "live", live: { laps: { current: 24, total: 72 }, control: "Safety car" } }] });
+  assert.match(raceLive, /Safety car · Lap 24\/72/);
+  assert.match(renderWeekend({ sessions: [{ ...race, status: "suspended", live: { control: "Red flag" } }] }), /Red flag/);
+});
+
+test("weekend cards distinguish disruptions, unclassified finishes and provisional results", () => {
+  assert.match(renderWeekend({ sessions: [{ ...race, status: "delayed", startsAt: undefined }] }), /New time TBA/);
+  assert.match(renderWeekend({ sessions: [{ ...sprint, status: "delayed", startsAt: undefined }, race] }), /<strong>Sprint<\/strong>.*New time TBA/);
+  assert.match(renderWeekend({ status: "postponed", sessions: [{ ...race, status: "postponed", startsAt: "2026-08-31T13:00Z" }] }), /31 Aug/);
+  assert.match(renderWeekend({ status: "cancelled" }), /data-status="cancelled">Cancelled/);
+  const cancelledSchedule = renderToStaticMarkup(<MotorsportWeekendSchedule weekend={{ ...dutchWeekend, status: "cancelled" }} currentFixtureId={dutchRace.id} />);
+  assert.doesNotMatch(cancelledSchedule, />Upcoming<|Time TBA/);
+  assert.match(renderWeekend({ sessions: [{ ...sprint, status: "cancelled" }, race] }), /Sprint.*Cancelled/);
+  assert.match(renderWeekend({ sessions: [{ ...race, status: "finished" }] }), /Results pending/);
+  assert.match(renderWeekend({ sessions: [{ ...race, status: "finished", result: { headline: "Winner · Driver A", provisional: true } }] }), /Winner · Driver A \(provisional\)/);
+  const italy = matchById("600057442")!;
+  const italyWeekend = motorsportWeekendFor(italy)!;
+  const html = renderToStaticMarkup(<MotorsportWeekendCard weekend={italyWeekend} match={italy} />);
+  assert.match(html, /Winner · Kimi Antonelli/);
+  assert.match(html, /aria-label="Podium"/);
+  assert.equal(italyWeekend.sessions.length, 5);
+});
+
+test("time zones and pick availability are independent of the scheduled badge", () => {
+  assert.match(sessionStartLabel("2026-08-30T19:00Z", "Asia/Kolkata"), /^Mon,? 31 Aug · 00:30 IST$/);
+  assert.equal(sessionStartLabel("2026-08-30T19:00Z", "Asia/Calcutta"), sessionStartLabel("2026-08-30T19:00Z", "Asia/Kolkata"));
+  assert.equal(sessionStartLabel("invalid", "UTC"), "");
+  const mainRaceOnly = { ...dutchWeekend, sessions: [race] };
+  const deadline = "2026-08-30T13:00Z";
+  const open = { ...market, matchId: dutchRace.id, closesAt: deadline };
+  const closeTime = Date.parse(deadline);
+  assert.equal(weekendHasOpenPicks(mainRaceOnly, [open], closeTime - 1), true);
+  assert.equal(weekendHasOpenPicks(mainRaceOnly, [open], closeTime), false);
+  assert.equal(weekendHasOpenPicks(mainRaceOnly, [{ ...open, status: "voided" }], closeTime - 1), false);
+  assert.equal(weekendHasOpenPicks({ ...mainRaceOnly, status: "cancelled" }, [open], closeTime - 1), false);
+});
 
 function renderActivity(sample: PickMarket, positions: PickPosition[] = [position]) {
   return renderToStaticMarkup(<MatchActivityStrip activity={summarizeMatchActivity({ match: cardFixture, markets: [sample], positions, quizzes: [], predictions: [] })}/>);
@@ -152,6 +248,25 @@ test("locked predictions use one unboxed strip exclusively on the fixture card",
     renderToStaticMarkup(<EditorialMission match={cardFixture} quiz={quiz} prediction={prediction}/>),
     renderToStaticMarkup(<QuizHubCard match={cardFixture} quiz={quiz} index={1} prediction={prediction} onOpen={() => {}} onBlocked={() => {}}/>),
   ]) assert.doesNotMatch(html, /data-match-activity|class="ticket"|class="prediction"/);
+});
+
+test("reveal cards keep matchup identity and expose a single reveal action", () => {
+  const match = matchById("fifa_fra_eng_result")!;
+  const quiz = quizzesForMatch(match)[0];
+  const prediction: UserPrediction = { matchId: match.id, quizId: quiz.id, answers: {}, multipliersByQuestion: {}, submittedAt: match.kickoff, status: "locked", rewardEarned: 0, contestPrizeOz: 0 };
+  const link = renderToStaticMarkup(<EditorialRevealCard match={match} quiz={quiz} />);
+  const button = renderToStaticMarkup(<QuizHubCard match={match} quiz={quiz} index={1} prediction={prediction} onOpen={() => {}} onBlocked={() => {}} />);
+  assert.match(link, /href="\/matches\/fifa_fra_eng_result\/predict\/main"/);
+  assert.match(button, /^<button type="button"[^>]*data-kind="reveal"/);
+  for (const html of [link, button]) {
+    assert.match(html, /aria-label="Reveal [^"]+ for France vs England"/);
+    const text = html.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, "");
+    assert.equal(text, "FranceVSEngland");
+  }
+
+  const race = matchById("600057442")!;
+  const raceHtml = renderToStaticMarkup(<EditorialRevealCard match={race} quiz={quizzesForMatch(race)[0]} />);
+  assert.equal(raceHtml.replace(/<[^>]*>/g, ""), race.home.name);
 });
 
 test("quiz launch cards omit the question, entry and prize tags while retaining their action and identity", () => {

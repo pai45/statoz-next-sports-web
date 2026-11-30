@@ -105,6 +105,7 @@ button.playerButton:hover .playerCopy > strong { color: var(--leaderboard-accent
 .emptyState > svg { margin: 0 auto var(--ds-space-16); color: var(--leaderboard-accent); }
 .emptyState h3 { color: var(--ds-color-text-default); font-size: var(--ds-text-lg); }
 .emptyState p { margin-top: var(--ds-space-12); font-size: var(--ds-text-sm); }
+.emptyAction { display: flex; justify-content: center; margin-top: var(--ds-space-20); }
 .loading { padding: var(--ds-space-24); color: var(--ds-color-text-muted); font-size: var(--ds-text-sm); }
 .skeleton { height: 56px; margin-top: var(--ds-space-12); border: 1px solid var(--ds-color-border-subtle); background: var(--ds-color-background-elevated); }
 

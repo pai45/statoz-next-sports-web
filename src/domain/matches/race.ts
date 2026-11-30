@@ -23,6 +23,7 @@ export type F1ClassificationRow = {
 export type F1SessionResult = {
   id: string;
   label: string;
+  startsAt?: string;
   classification: F1ClassificationRow[];
 };
 

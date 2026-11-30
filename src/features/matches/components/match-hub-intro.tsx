@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, QuizIcon, SearchIcon } from "@statoz/design-system/web";
+import { QuizIcon, SearchIcon } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { sportModuleFor, matchSportOrder, type Sport } from "@/domain/sports";
 import { fixtureCountsBySport } from "@/mocks/matches";
 import styles from "./match-hub-intro.module.css";

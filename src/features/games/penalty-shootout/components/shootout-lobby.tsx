@@ -1,6 +1,5 @@
 "use client";
 
-import { DailyDrop } from "@/features/packs";
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -201,7 +200,6 @@ export function ShootoutLobby({
             />
           </div>
           <div className="mt-3.5"><GameLeaderboardCta sport="football" gameId="penalty-shootout" /></div>
-        <DailyDrop sport="football" />
         </div>
       </div>
 

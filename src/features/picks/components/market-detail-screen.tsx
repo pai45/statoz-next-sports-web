@@ -4,6 +4,7 @@ import { teamForMarketOutcome } from "@/features/matches/market-team";
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { Button } from "@/design-system/components/actions/button/button";
 import { ArrowRightIcon, BrandIcon, FilterChips, InteractiveLineChart, QuizIcon, colors, liftForContrast } from "@statoz/design-system/web";
 import { latestDeltaFor, marketCanBuy, payoutForShares, type PickMarket, type PickOutcome, type PickPosition } from "@/domain/predictions";
 import { useAuthSession } from "@/features/auth";
@@ -38,48 +39,52 @@ export function MarketDetailScreen({ market }: { market: PickMarket }) {
       <div className={styles.body}>
         <div className={styles.analysis}>
           <OddsChart market={market} selected={selected} onSelect={setSelectedId} />
-          <section className={styles.panel} aria-labelledby="market-outcomes-title">
-            <div className={styles.sectionTop}><h2 id="market-outcomes-title">Outcomes</h2><span>100 Oz payout per winning share</span></div>
-            <div className={styles.tableHead} aria-hidden><span>Outcome</span><span>Chance</span><span>Pick</span></div>
+          <section className={styles.panel} data-tradable={canBuy} aria-labelledby="market-outcomes-title">
+            <div className={styles.sectionTop}><h2 id="market-outcomes-title">Outcomes</h2></div>
+            <div className={styles.tableHead} aria-hidden><span>Outcome</span><span>Chance</span></div>
             {market.outcomes.map((outcome) => <OutcomeRow key={outcome.id} market={market} outcome={outcome} selected={outcome.id === selected.id} held={held.has(outcome.id)} canBuy={canBuy} onSelect={() => setSelectedId(outcome.id)} onBuy={() => buy(outcome.id)} />)}
           </section>
-          <section className={styles.about} aria-labelledby="market-about-title">
-            <h2 id="market-about-title">How this pick works</h2>
-            <p>Back an outcome with Oz Coins. Each share costs its current probability in Oz and pays 100 Oz if that outcome wins.</p>
-            {market.voidReason || market.resultNote ? <p className={styles.resultNote}>{market.voidReason ?? market.resultNote}</p> : null}
-            <span>Market status <b style={{ color: pickMarketStatusColor(market.status) }}>{pickMarketStatusLabel(market.status)}</b></span>
-          </section>
+          {(market.voidReason || market.resultNote) && <p className={styles.resultNote}>
+            {[...new Set([market.voidReason, market.resultNote].filter(Boolean))].join(" · ")}
+          </p>}
         </div>
-        <aside className={styles.sidebar} aria-label="Your picks and order ticket">
-          <MarketOrder key={`${market.id}:${selected.id}`} market={market} outcome={selected} held={held.has(selected.id)} open={drawerOpen} onClose={() => setDrawerOpen(false)} onPlaced={(success) => { setDrawerOpen(false); trading.onPlaced(success); }} />
+        <aside className={styles.sidebar} aria-label="Your picks">
+          {canBuy && <MarketOrder key={`${market.id}:${selected.id}`} market={market} outcome={selected} open={drawerOpen} onClose={() => setDrawerOpen(false)} onPlaced={(success) => { setDrawerOpen(false); trading.onPlaced(success); }} />}
           <section className={styles.positions} aria-labelledby="market-positions-title">
-            <div className={styles.positionsTitle}><h2 id="market-positions-title">Your positions</h2><span>{positions.length}</span></div>
-            {positions.length ? positions.map((position) => <TicketPanel key={position.id} market={market} position={position} onClaim={() => trading.claim(position)} />) : <div className={styles.emptyPosition}><BrandIcon name="coin" size={24} /><p>{canBuy ? "Your first pick starts here." : "No position in this market."}</p><span>{canBuy ? "Choose an outcome to build your ticket." : "Buying is closed for this market."}</span></div>}
+            <div className={styles.positionsTitle}><h2 id="market-positions-title">Your positions</h2></div>
+            {positions.length ? positions.map((position) => <TicketPanel key={position.id} market={market} position={position} onClaim={() => trading.claim(position)} />) : <p className={styles.emptyPosition}>You have no picks in this market.</p>}
           </section>
-          {hasLinkedFixture(market) ? <Link href={`/matches/${market.matchId}`} className={styles.quizCta}><QuizIcon size={18} aria-hidden="true" /><span>Prediction Quiz<small>Put your match knowledge to the test</small></span><ArrowRightIcon size={18} aria-hidden="true" /></Link> : null}
+          {hasLinkedFixture(market) ? <Link href={`/matches/${market.matchId}`} className={styles.quizCta}><QuizIcon size={18} aria-hidden="true" /><span>Prediction Quiz</span><ArrowRightIcon size={18} aria-hidden="true" /></Link> : null}
         </aside>
       </div>
-      <div className={styles.mobileOrder}>
-        <span><small>Your pick</small><strong>{selected.label}</strong><span>{selected.probabilityPercent}% chance</span></span>
-        <button type="button" disabled={!canBuy} onClick={(event) => { event.currentTarget.focus(); buy(selected.id); }}>{canBuy ? `Buy · ${selected.probabilityPercent} Oz` : pickMarketStatusLabel(market.status)}<ArrowRightIcon size={16} aria-hidden="true" /></button>
-      </div>
+      {canBuy && <div className={styles.mobileOrder}>
+        <strong>{selected.label}</strong>
+        <Button className={styles.mobilePick} onClick={(event) => { event.currentTarget.focus(); buy(selected.id); }}>Make your pick</Button>
+      </div>}
       {trading.overlays}
     </div>
   );
 }
 
 function MarketHeader({ market }: { market: PickMarket }) {
+  const contextTitle = market.contextTitle?.trim();
+  const namesMatchup = market.type === "match" && /\s(?:vs\.?|versus)\s+.+\sresult$/i.test(market.question.trim());
+  const context = [
+    !namesMatchup && contextTitle && !market.question.toLowerCase().includes(contextTitle.toLowerCase()) ? contextTitle : undefined,
+    market.contextSubtitle,
+  ].filter(Boolean).join(" · ");
+  const closesAt = market.closesAt && Number.isFinite(Date.parse(market.closesAt)) ? market.closesAt : undefined;
   return (
     <header className={styles.header}>
-      <div className={styles.headerMain}>
-        <span className={styles.leagueMark} aria-hidden>{market.leagueLabel.slice(0, 3)}</span>
-        <div className={styles.identity}>
-          <div className={styles.eyebrow}><span>{market.leagueLabel}</span><span className={styles.separator}>/</span><span>{pickMarketTypeLabel(market.type)}</span><span className={styles.status} style={{ "--status-color": pickMarketStatusColor(market.status) } as CSSProperties}><i />{market.status === "live" ? market.liveLabel ?? "LIVE" : pickMarketStatusLabel(market.status)}</span></div>
-          <h1>{market.question}</h1>
-          {market.homeLabel && market.awayLabel ? <p className={styles.score}><span>{market.homeLabel} <b>{market.homeScore ?? "—"}</b></span><span className={styles.separator}>—</span><span>{market.awayLabel} <b>{market.awayScore ?? "—"}</b></span>{market.contextSubtitle ? <small>{market.contextSubtitle}</small> : null}</p> : market.contextTitle || market.contextSubtitle ? <p className={styles.context}>{[market.contextTitle, market.contextSubtitle].filter(Boolean).join(" · ")}</p> : null}
-        </div>
+      <div className={styles.identity}>
+        <div className={styles.eyebrow}><span>{market.leagueLabel}</span><span className={styles.separator}>/</span><span>{pickMarketTypeLabel(market.type)}</span><span className={styles.status} style={{ "--status-color": pickMarketStatusColor(market.status) } as CSSProperties}><i />{market.status === "live" ? market.liveLabel ?? "LIVE" : pickMarketStatusLabel(market.status)}</span></div>
+        <h1>{market.question}</h1>
+        {market.homeLabel && market.awayLabel ? <p className={styles.score}><span>{market.homeLabel} <b>{market.homeScore ?? "—"}</b></span><span className={styles.separator}>—</span><span>{market.awayLabel} <b>{market.awayScore ?? "—"}</b></span>{market.contextSubtitle ? <small>{market.contextSubtitle}</small> : null}</p> : context ? <p className={styles.context}>{context}</p> : null}
       </div>
-      <div className={styles.metadata}><span><i className={styles.volumeIcon} aria-hidden>↗</i><b>{formatOzCompact(market.volumeOz)} Oz</b> volume</span><span className={styles.closeTime}>Closes <time dateTime={market.closesAt}>{marketTimestamp(market.closesAt)}</time></span></div>
+      <div className={styles.metadata}>
+        <span><i className={styles.volumeIcon} aria-hidden>↗</i><b>{formatOzCompact(market.volumeOz)} Oz</b> volume</span>
+        {closesAt && <span>{marketCanBuy(market) ? "Closes" : "Closed"} <time dateTime={closesAt}>{marketTimestamp(closesAt)}</time></span>}
+      </div>
     </header>
   );
 }
@@ -92,10 +97,10 @@ function OutcomeRow({ market, outcome, selected, held, canBuy, onSelect, onBuy }
     <div className={styles.outcomeRow} data-selected={selected} style={{ "--outcome-color": outcomeChartColor(market, outcome.id), "--identity-color": identityColor } as CSSProperties}>
       <button type="button" className={styles.outcomeSelect} aria-pressed={selected} onClick={onSelect}>
         {teamForMarketOutcome(market, outcome) ? <MarketOutcomeMark market={market} outcome={outcome} size={36}/> : <span className={styles.outcomeMark} aria-hidden>{pickOutcomeCode(outcome.label)}</span>}
-        <span className={styles.outcomeName}><strong>{outcome.label}{held ? <small>Held</small> : null}</strong><span>{outcome.probabilityPercent} Oz / share</span></span>
+        <span className={styles.outcomeName}><strong>{outcome.label}{held ? <small>Held</small> : null}</strong></span>
       </button>
       <div className={styles.chance}><b>{outcome.probabilityPercent}<small>%</small></b><span aria-hidden><i style={{ width: `${outcome.probabilityPercent}%` }} /></span></div>
-      <button className={styles.buyButton} type="button" disabled={!canBuy} aria-label={canBuy ? `Buy ${outcome.label} at ${outcome.probabilityPercent} Oz per share` : `${outcome.label}: buying closed`} onClick={(event) => { event.currentTarget.focus(); onBuy(); }}>{canBuy ? "Buy" : "Closed"}<ArrowRightIcon size={14} aria-hidden="true" /></button>
+      {canBuy && <button className={styles.buyButton} type="button" aria-label={`Buy ${outcome.label} at ${outcome.probabilityPercent} Oz per share`} onClick={(event) => { event.currentTarget.focus(); onBuy(); }}>Buy<ArrowRightIcon size={14} aria-hidden="true" /></button>}
     </div>
   );
 }
@@ -105,8 +110,8 @@ function subscribeDesktop(change: () => void) { const query = window.matchMedia(
 function desktopSnapshot() { return window.matchMedia(desktopQuery).matches; }
 function serverDesktopSnapshot() { return false; }
 
-function MarketOrder({ market, outcome, held, open, onClose, onPlaced }: {
-  market: PickMarket; outcome: PickOutcome; held: boolean; open: boolean; onClose: () => void; onPlaced: (success: PickTradeSuccess) => void;
+function MarketOrder({ market, outcome, open, onClose, onPlaced }: {
+  market: PickMarket; outcome: PickOutcome; open: boolean; onClose: () => void; onPlaced: (success: PickTradeSuccess) => void;
 }) {
   const desktop = useSyncExternalStore(subscribeDesktop, desktopSnapshot, serverDesktopSnapshot);
   const order = usePickOrder(market, outcome, onPlaced, onClose);
@@ -114,9 +119,9 @@ function MarketOrder({ market, outcome, held, open, onClose, onPlaced }: {
   useEffect(() => { if (open && desktop) { ref.current?.querySelector("input")?.focus(); onClose(); } }, [open, desktop, onClose]);
   if (!desktop) return <PickOrderDrawer open={open} market={market} outcome={outcome} order={order} onClose={onClose} />;
   return (
-    <section ref={ref} className={`${styles.panel} ${styles.orderPanel}`} aria-labelledby="market-order-title">
-      <div className={styles.orderTitle}><h2 id="market-order-title">Make your pick</h2><span>BUY</span></div>
-      <div className={styles.selectedOutcome}><span className={styles.selectedDot} /><div><strong>{outcome.label}</strong><small>{held ? "You hold this outcome" : "Selected outcome"}</small></div><b>{outcome.probabilityPercent}<small>%</small></b></div>
+    <section ref={ref} className={styles.orderPanel} aria-labelledby="market-order-title">
+      <h2 id="market-order-title">Make your pick</h2>
+      <p className={styles.selectedOutcome}><i aria-hidden /><strong>{outcome.label}</strong></p>
       <PickOrderForm outcome={outcome} order={order} />
     </section>
   );
@@ -138,22 +143,29 @@ function OddsChart({ market, selected, onSelect }: { market: PickMarket; selecte
   const [scrub, setScrub] = useState<{ outcome: string; index: number } | null>(null);
   const plotted = useMemo(() => chartOutcomes(market, selected), [market, selected]);
   const history = useMemo(() => historyForRange(market.priceHistory ?? [], range).filter((point) => plotted.every((outcome) => Number.isFinite(point.percentsByOutcome[outcome.id]))), [market.priceHistory, range, plotted]);
-  const series = plotted.map((outcome, index) => ({ id: outcome.id, label: outcome.label, color: outcomeChartColor(market, outcome.id), fill: index === 0, values: history.map((point) => point.percentsByOutcome[outcome.id]) }));
+  const series = plotted.map((outcome) => ({ id: outcome.id, label: outcome.label, color: outcomeChartColor(market, outcome.id), values: history.map((point) => point.percentsByOutcome[outcome.id]) }));
   const selectedIndex = scrub?.outcome === selected.id ? Math.min(scrub.index, Math.max(0, history.length - 1)) : null;
-  const active = selectedIndex ?? history.length - 1;
+  const sample = selectedIndex == null ? undefined : history[selectedIndex];
   const delta = latestDeltaFor(market, selected.id);
 
   return (
-    <section className={`${styles.panel} ${styles.chartPanel}`} aria-labelledby="market-chart-title">
-      <div className={styles.chartTop}><h2 id="market-chart-title">Market probability</h2><span>{history.length} price {history.length === 1 ? "update" : "updates"}</span></div>
-      <div className={styles.chartHero}><div><span className={styles.heroLabel}><i />{selected.label}</span><div className={styles.heroValue}>{selected.probabilityPercent}<span>%</span><small>chance</small></div></div><div className={styles.change}>{delta != null ? <><b style={{ color: delta > 0 ? "var(--ds-color-success)" : delta < 0 ? "var(--ds-color-accent-orange)" : undefined }}>{delta > 0 ? "+" : ""}{delta} pp</b><small>since previous update</small></> : <small>No previous update</small>}</div></div>
-      <div className={styles.chartToolbar}><FilterChips options={["All", "Week", "Day"]} selected={range} onSelect={(value) => { setRange(value as HistoryRange); setScrub(null); }} label="Price history range" /><span>Probability · %</span></div>
+    <section aria-labelledby="market-chart-title">
+      <h2 id="market-chart-title">Market probability</h2>
+      <div className={styles.chartHero}>
+        <div><span className={styles.heroLabel}>{selected.label}</span><div className={styles.heroValue}>{selected.probabilityPercent}<span>%</span></div></div>
+        {delta != null && delta !== 0 && <div className={styles.change}><b style={{ color: delta > 0 ? "var(--ds-color-success)" : "var(--ds-color-accent-orange)" }}>{delta > 0 ? "+" : ""}{delta} pp</b><small>since previous update</small></div>}
+      </div>
+      <div className={styles.chartToolbar}><FilterChips options={["All", "Week", "Day"]} selected={range} onSelect={(value) => { setRange(value as HistoryRange); setScrub(null); }} label="Price history range" /></div>
       {history.length >= 2 ? <>
         <div className={styles.chartArea}><div className={styles.yAxis} aria-hidden><span>100%</span><span>50%</span><span>0%</span></div><InteractiveLineChart className={styles.plot} series={series} stepped scale={{ min: 0, max: 100 }} selectedIndex={selectedIndex} onSelectedIndexChange={(index) => setScrub({ outcome: selected.id, index })} label={`${market.question} price history`} valueText={(_, index) => `${marketTimestamp(history[index]?.at)}. ${series.map((line) => `${line.label} ${line.values[index]} percent`).join(", ")}`} height="20rem" /></div>
         <div className={styles.xAxis} aria-hidden>{[0, Math.floor((history.length - 1) / 2), history.length - 1].filter((index, i, indexes) => indexes.indexOf(index) === i).map((index) => <span key={index}>{marketTimestamp(history[index].at, true)}</span>)}</div>
-      </> : <div className={styles.sparseHistory}><span aria-hidden>↗</span><strong>{history.length ? "One price update in this range" : "No price history in this range"}</strong><p>{history.length ? "A trend will appear when more prices are available." : "Try another range. Current outcome prices are shown below."}</p></div>}
-      <div className={styles.legend} aria-label="Chart outcomes">{series.map((line) => <button key={line.id} type="button" aria-pressed={line.id === selected.id} style={{ "--line-color": line.color } as CSSProperties} onClick={() => onSelect(line.id)}><i aria-hidden /><span>{line.label}</span><b>{history[active]?.percentsByOutcome[line.id] ?? market.outcomes.find((outcome) => outcome.id === line.id)!.probabilityPercent}%</b></button>)}</div>
-      <div className={styles.chartFootnote}><span>{active >= 0 ? `Sample: ${marketTimestamp(history[active]?.at)}` : "Latest listed probabilities"}</span>{history.length >= 2 ? <span>Drag or use ← → to explore</span> : null}</div>
+        <div className={styles.legend} role="group" aria-label="Chart outcomes">
+          {series.map((line) => <button key={line.id} type="button" aria-pressed={line.id === selected.id} style={{ "--line-color": line.color } as CSSProperties} onClick={() => onSelect(line.id)}>
+            <i aria-hidden /><span>{line.label}</span>{sample && <b>{sample.percentsByOutcome[line.id]}%</b>}
+          </button>)}
+        </div>
+        {sample && <time className={styles.sampleTime} dateTime={sample.at}>{marketTimestamp(sample.at)}</time>}
+      </> : <p className={styles.sparseHistory}>{history.length ? "Only one update in this range." : "No probability history in this range."}</p>}
     </section>
   );
 }

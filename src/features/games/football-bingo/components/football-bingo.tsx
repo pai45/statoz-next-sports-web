@@ -1,162 +1,109 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-
-import { accentVar } from "@statoz/design-system/web";
+import { useEffect, useState } from "react";
 import type { GameEntry } from "@/mocks/games";
 
 import type { GameId } from "../../types";
 import { GameLandingAd } from "../../shared/components/game-landing-ad";
 import { useGameReturn } from "../../shared/hooks/use-game-return";
-import { completedCount } from "../engine/archive";
-import { dayKeyFor } from "../engine/day-keys";
-import {
-  openSeason,
-  saveProgress,
-  useBingoArchive,
-  useIsHydrated,
-} from "../state/bingo-archive-store";
 import { useClock } from "../../shared/state/use-clock";
-import type { BingoProgress } from "../types";
-
+import { dayKeyFor } from "../engine/day-keys";
+import { openSeason, useBingoArchive, useIsHydrated } from "../state/bingo-archive-store";
+import { BingoFrame } from "./bingo-chrome";
 import { BingoHome } from "./bingo-home";
 import { BingoLogs } from "./bingo-logs";
-import { BingoPlay } from "./bingo-play";
-
-/**
- * Football Bingo — the web port of `FootballBingoTabContent`.
- *
- * Three screens over one season: the landing page, the archive, and the grid
- * itself. The orchestrator owns which of them is showing and which day is open,
- * and nothing else — the season lives in storage, and every screen reads it.
- *
- * The season is opened in an effect rather than on read: it needs the browser's
- * clock and it writes, neither of which a render may do. It reopens when the
- * local date rolls over, so a tab left up overnight finds tomorrow's grid
- * waiting rather than yesterday's.
- */
+import { BingoPlay, BingoReview } from "./bingo-play";
+import { BingoResult } from "./bingo-result";
+import styles from "./football-bingo.module.css";
 
 export type FootballBingoProps = {
   game: GameId;
   entry: GameEntry;
 };
 
-type View = "home" | "logs" | "grid";
+type Origin = "home" | "archive";
+type DayView = { dayKey: string; origin: Origin };
+type View =
+  | { screen: Origin }
+  | (DayView & { screen: "play" })
+  | (DayView & { screen: "result"; celebrate: boolean })
+  | (DayView & { screen: "review"; fromResult?: boolean });
 
-export function FootballBingo({ game: _game }: FootballBingoProps) {
-  void _game;
+export function FootballBingo(_props: FootballBingoProps) {
   const hydrated = useIsHydrated();
   const archive = useBingoArchive();
   const now = useClock();
-
-  const [view, setView] = useState<View>("home");
-  const [openDayKey, setOpenDayKey] = useState<string | null>(null);
-
   const todayKey = now === null ? null : dayKeyFor(now);
-  const goBack = useGameReturn();
+  const leaveGame = useGameReturn();
+  const [view, setView] = useState<View>({ screen: "home" });
 
   useEffect(() => {
-    if (todayKey === null) return;
-    openSeason(new Date());
+    if (todayKey !== null) openSeason(new Date());
   }, [todayKey]);
 
-  const onSaveProgress = useCallback(
-    (progress: BingoProgress) => {
-      if (openDayKey === null) return;
-      saveProgress(openDayKey, progress);
-    },
-    [openDayKey],
-  );
+  if (!hydrated || !archive || !now || !todayKey) return <Opening />;
 
-  const backHome = useCallback(() => setView("home"), []);
+  const openDay = (dayKey: string, origin: Origin) => {
+    const progress = archive.progressByDay[dayKey];
+    if (!progress || dayKey > todayKey) return;
+    if (dayKey < todayKey) setView({ screen: "review", dayKey, origin });
+    else if (progress.completed) setView({ screen: "result", dayKey, origin, celebrate: false });
+    else setView({ screen: "play", dayKey, origin });
+  };
 
-  if (!hydrated || archive === null || now === null || todayKey === null) {
-    return <Opening />;
+  const backHome = () => setView({ screen: "home" });
+
+  if (view.screen === "archive") {
+    return <BingoLogs archive={archive} todayKey={todayKey} now={now} onOpenDay={dayKey => openDay(dayKey, "archive")} onBack={backHome} />;
   }
 
-  if (view === "logs") {
-    return (
-      <BingoLogs
-        archive={archive}
-        todayKey={todayKey}
-        now={now}
-        onOpenDay={(dayKey) => {
-          setOpenDayKey(dayKey);
-          setView("grid");
-        }}
-        onBack={backHome}
-      />
-    );
+  if ("dayKey" in view) {
+    const { dayKey, origin } = view;
+    const progress = archive.progressByDay[dayKey];
+    if (progress) {
+      const goBack = () => setView({ screen: origin });
+      const backLabel = origin === "archive" ? "Back to archive" : "Back to Football Bingo";
+
+      if (view.screen === "play" && dayKey === todayKey && !progress.completed) {
+        return (
+          <BingoPlay key={dayKey} dayKey={dayKey} progress={progress} now={now} onBack={goBack} backLabel={backLabel}
+            onComplete={() => setView({ screen: "result", dayKey, origin, celebrate: true })} />
+        );
+      }
+
+      if (view.screen === "result" || (view.screen === "play" && dayKey === todayKey && progress.completed)) {
+        return (
+          <BingoResult dayKey={dayKey} progress={progress} now={now} celebrate={view.screen === "result" && view.celebrate}
+            onBack={goBack} backLabel={backLabel} onDone={backHome}
+            onReview={() => setView({ screen: "review", dayKey, origin, fromResult: true })} />
+        );
+      }
+
+      const fromResult = view.screen === "review" && view.fromResult;
+      return (
+        <BingoReview key={dayKey} dayKey={dayKey} progress={progress}
+          onBack={fromResult ? () => setView({ screen: "result", dayKey, origin, celebrate: false }) : goBack}
+          backLabel={fromResult ? "Back to result" : backLabel} />
+      );
+    }
   }
 
-  const openProgress = openDayKey === null ? undefined : archive.progressByDay[openDayKey];
-  if (view === "grid" && openDayKey !== null && openProgress !== undefined) {
-    return (
-      <BingoPlay
-        dayKey={openDayKey}
-        progress={openProgress}
-        isToday={openDayKey === todayKey}
-        now={now}
-        onSaveProgress={onSaveProgress}
-        onBack={backHome}
-        onCompleted={backHome}
-      />
-    );
-  }
-
-  // Today is always in the season by the time the archive exists, but reading
-  // it defensively keeps a mid-rollover render from throwing.
-  const todayProgress = archive.progressByDay[todayKey];
-  if (todayProgress === undefined) return <Opening />;
+  const progress = archive.progressByDay[todayKey];
+  if (!progress) return <Opening />;
 
   return (
     <>
-      <BingoHome
-        todayProgress={todayProgress}
-        completedCount={completedCount(archive)}
-        // The app counts what the archive actually holds rather than re-deriving
-        // the range, so a day carried in from an older save still counts.
-        unlockedCount={Object.keys(archive.progressByDay).length}
-        now={now}
-        onPlay={() => {
-          setOpenDayKey(todayKey);
-          setView("grid");
-        }}
-        onOpenLogs={() => setView("logs")}
-        onBack={goBack}
-      />
+      <BingoHome dayKey={todayKey} progress={progress} now={now} onOpenToday={() => openDay(todayKey, "home")}
+        onOpenArchive={() => setView({ screen: "archive" })} onBack={leaveGame} />
       <GameLandingAd />
     </>
   );
 }
 
-/**
- * The frame before the season is read, and the whole of the prerendered HTML.
- * The app shows a spinner here; this says which game is opening, which is more
- * use to a crawler and to a slow connection.
- */
 function Opening() {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-6 text-center">
-      <h1
-        className="font-display font-black leading-tight"
-        style={{
-          color: accentVar("orange"),
-          fontSize: "var(--ds-text-2xl)",
-          letterSpacing: "var(--ds-tracking-display)",
-        }}
-      >
-        FOOTBALL BINGO
-      </h1>
-      <p
-        className="mt-3 font-bold leading-compact text-muted"
-        style={{
-          fontSize: "var(--ds-text-2xs)",
-          letterSpacing: "var(--ds-tracking-ultra)",
-        }}
-      >
-        OPENING...
-      </p>
-    </div>
+    <BingoFrame title="Football Bingo">
+      <p role="status" className={styles.loading}>Opening today’s grid…</p>
+    </BingoFrame>
   );
 }

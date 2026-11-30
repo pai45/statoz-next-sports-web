@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 
-import { Button, TrophyIcon } from "@statoz/design-system/web";
+import { TrophyIcon } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 import {
   introExitFlashMs,

@@ -1,18 +1,53 @@
 "use client";
-import Link from 'next/link';
-import type {SportMatch} from '@/domain/matches';
-import type {PredictionQuiz} from '@/domain/predictions';
-import {useEditorialEntrance} from '../editorial-entrance';
-import {TeamBadge} from './team-badge';
-import {LockIcon, PremiumIcon} from '@statoz/design-system/web';
-import styles from './editorial-discovery.module.css';
 
-/** Keep the sealed entry identifiable before its result is revealed. */
-export function EditorialRevealCard({match,quiz,onOpen}:{match:SportMatch;quiz:PredictionQuiz;onOpen?:()=>void}) {
-  const entrance=useEditorialEntrance('reveal:'+match.id+':'+quiz.id);
-  const identity=match.sport==='motorsport'?match.home.name:match.home.name+' vs '+match.away.name;
-  const content=<><span className={styles.revealIdentity}>{match.sport!=='motorsport'&&<span className={styles.revealTeams}><TeamBadge team={match.home} size={36}/><span>vs</span><TeamBadge team={match.away} size={36}/></span>}<strong>{identity}</strong><small>{quiz.title} · {quiz.questions.length} predictions sealed</small></span><span className={styles.revealAction}><LockIcon size={16} aria-hidden="true"/><span>Reveal result</span><PremiumIcon size={18} aria-hidden="true"/></span></>;
-  const label='Reveal '+quiz.title+' for '+identity;
-  return onOpen?<button ref={entrance} type="button" className={styles.reveal} onClick={onOpen} aria-label={label} data-kind="reveal">{content}</button>:
-    <Link ref={entrance} href={'/matches/'+match.id+'/predict/'+quiz.id} className={styles.reveal} aria-label={label} data-kind="reveal">{content}</Link>;
+import Link from "next/link";
+import type { CSSProperties } from "react";
+
+import type { SportMatch, SportTeam } from "@/domain/matches";
+import type { PredictionQuiz } from "@/domain/predictions";
+import { useEditorialEntrance } from "../editorial-entrance";
+import { TeamBadge } from "./team-badge";
+import styles from "./editorial-reveal-card.module.css";
+
+export function EditorialRevealCard({ match, quiz, onOpen }: {
+  match: SportMatch;
+  quiz: PredictionQuiz;
+  onOpen?: () => void;
+}) {
+  const entrance = useEditorialEntrance(`reveal:${match.id}:${quiz.id}`);
+  const isRace = match.sport === "motorsport";
+  const identity = isRace ? match.home.name : `${match.home.name} vs ${match.away.name}`;
+  const content = isRace ? <strong className={styles.raceName}>{identity}</strong> : (
+    <>
+      <RevealTeam team={match.home} />
+      <span className={styles.versus}><span>VS</span></span>
+      <RevealTeam team={match.away} />
+    </>
+  );
+  const cardProps = {
+    ref: entrance,
+    className: styles.card,
+    "aria-label": `Reveal ${quiz.title} for ${identity}`,
+    "data-kind": "reveal",
+    "data-race": isRace || undefined,
+    style: {
+      "--reveal-home": match.home.color,
+      "--reveal-away": isRace ? match.home.color : match.away.color,
+    } as CSSProperties,
+  };
+
+  return onOpen ? (
+    <button type="button" onClick={onOpen} {...cardProps}>{content}</button>
+  ) : (
+    <Link href={`/matches/${match.id}/predict/${quiz.id}`} {...cardProps}>{content}</Link>
+  );
+}
+
+function RevealTeam({ team }: { team: SportTeam }) {
+  return (
+    <span className={styles.team}>
+      <span className={styles.crest} aria-hidden="true"><TeamBadge team={team} size={44} /></span>
+      <strong>{team.name}</strong>
+    </span>
+  );
 }

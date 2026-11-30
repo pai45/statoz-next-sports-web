@@ -7,13 +7,13 @@ import { useCallback, useMemo, useState } from "react";
 
 import {
   accentVar,
-  Button,
   CloseIcon,
   FlameIcon,
   ShareIcon,
   feedbackVar,
   withAlpha,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
 
 import { dailyNumberFor, todayKey } from "../../daily/day";

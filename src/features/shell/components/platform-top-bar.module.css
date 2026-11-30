@@ -19,6 +19,7 @@
 .plus { color: var(--ds-color-accent-cyan); font-size: var(--ds-text-xl); }
 .profile { margin-left: var(--ds-space-4); }
 .profile[aria-current] { background: color-mix(in srgb, var(--ds-color-accent-violet) 15%, transparent); }
+.login { padding-inline: var(--ds-space-10); color: var(--ds-color-accent-cyan); font-family: var(--ds-font-display); font-weight: var(--ds-weight-bold); white-space: nowrap; }
 @media (max-width: 1199px) { .bar { grid-template-columns: auto 1fr auto; gap: var(--ds-space-12); } .command { padding-inline: var(--ds-space-12); } .utilities { gap: var(--ds-space-6); } .brand>span { font-size: var(--ds-text-lg); } }
 @media (max-width: 1023px), (orientation: landscape) and (max-height: 540px) { .command>span { display: none; } .command { width: 44px; padding: 0; } .command::after { inset-inline: var(--ds-space-12); } }
 @media (max-width: 760px) { .brand>span { display: none; } .bar { padding-inline: var(--ds-space-12); gap: var(--ds-space-8); } .wallet { padding-left: var(--ds-space-8); } .utilities { gap: var(--ds-space-2); } }

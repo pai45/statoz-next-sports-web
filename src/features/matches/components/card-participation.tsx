@@ -17,7 +17,7 @@ const exact = (value: number) => value.toLocaleString("en-GB");
 const statusLabels = { locked: "Locked", saved: "Saved", pending: "Pending", placed: "Placed", live: "In play", reveal: "Results ready" };
 
 /** A single quiet footer, kept exclusively on fixture cards. */
-export function MatchActivityStrip({ activity }: { activity: MatchActivity | null }) {
+export function MatchActivityStrip({ activity, sessionLabel }: { activity: MatchActivity | null; sessionLabel?: string }) {
   if (!activity) return null;
   const status = activity.status && statusLabels[activity.status];
   const Glyph = activity.status === "locked" ? LockIcon : activity.status === "saved" ? EditIcon : ScheduleIcon;
@@ -30,8 +30,9 @@ export function MatchActivityStrip({ activity }: { activity: MatchActivity | nul
     activity.pendingStakeOz > 0 && `${exact(activity.pendingStakeOz)} Oz placed or entry paid`,
   ].filter(Boolean).join(". ");
   const coins = activity.hasSettledCoins || activity.refundOz > 0 || activity.pendingReturnOz > 0 || activity.pendingStakeOz > 0;
-  return <span className={styles.strip} role="group" aria-label={`Your match activity: ${details}`} title={details} data-match-activity>
+  return <span className={styles.strip} role="group" aria-label={`Your ${sessionLabel ?? "match"} activity: ${details}`} title={details} data-match-activity>
     <span className={styles.signals} aria-hidden="true">
+      {sessionLabel && <span className={styles.session}>{sessionLabel}</span>}
       {status && <span className={styles.status}><Glyph size={11}/><span>{status}</span></span>}
       {activity.correct > 0 && <span className={styles.verdict} data-tone="correct"><CheckIcon size={11}/>{activity.correct}</span>}
       {activity.wrong > 0 && <span className={styles.verdict} data-tone="wrong"><CloseIcon size={11}/>{activity.wrong}</span>}
@@ -45,10 +46,15 @@ export function MatchActivityStrip({ activity }: { activity: MatchActivity | nul
   </span>;
 }
 
-export function MatchParticipation({ match }: { match: SportMatch }) {
+type ParticipationFixture = { match: SportMatch; label?: string };
+
+export function MatchParticipation({ match, sessions }: { match: SportMatch; sessions?: ParticipationFixture[] }) {
   const picks = usePicks(), predictions = usePredictions(), session = useAuthSession();
   if (!session.isAuthenticated) return null;
-  const entries = Object.values(predictions.predictions).filter(prediction => prediction.matchId === match.id);
-  const activity = summarizeMatchActivity({ match, markets: pickMarkets, positions: picks.positions, quizzes: entries.length ? quizzesForMatch(match) : [], predictions: entries });
-  return <MatchActivityStrip activity={activity}/>;
+  for (const { match: fixture, label } of sessions ?? [{ match }]) {
+    const entries = Object.values(predictions.predictions).filter(prediction => prediction.matchId === fixture.id);
+    const activity = summarizeMatchActivity({ match: fixture, markets: pickMarkets, positions: picks.positions, quizzes: entries.length ? quizzesForMatch(fixture) : [], predictions: entries });
+    if (activity) return <MatchActivityStrip activity={activity} sessionLabel={label}/>;
+  }
+  return null;
 }

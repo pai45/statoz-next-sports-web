@@ -1,0 +1,137 @@
+.button {
+  --action-height: var(--ds-size-p44);
+  --action-edge: color-mix(in srgb, var(--action-accent) 64%, var(--ds-color-border-strong));
+  --action-face: var(--ds-color-background-secondary);
+  --action-ink: var(--ds-color-text-default);
+  --action-light: var(--action-accent);
+  --action-ease: cubic-bezier(.22, .8, .22, 1);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--action-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--action-ink);
+  font: var(--ds-weight-bold) var(--ds-size-p14)/1.25 var(--ds-font-body);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button[data-size="lg"] { --action-height: 52px; font-size: var(--ds-size-p16); }
+.button[data-size="sm"] { --action-height: 36px; font-size: var(--ds-size-p12); }
+.button[data-wide] { width: 100%; }
+
+.plate {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  clip-path: var(--ds-clip-field);
+  background: linear-gradient(112deg, var(--action-edge) 4%, var(--action-light) 50%, var(--action-edge) 86%);
+  pointer-events: none;
+}
+
+.plate::before,
+.plate::after {
+  position: absolute;
+  content: "";
+}
+
+.plate::before {
+  inset: 1px;
+  clip-path: inherit;
+  background:
+    linear-gradient(110deg, var(--action-face) 26%, color-mix(in srgb, var(--action-light) 15%, var(--action-face))),
+    var(--action-face);
+}
+
+.plate::after {
+  inset: 1px;
+  opacity: 0;
+  background: linear-gradient(112deg, transparent 24%, color-mix(in srgb, var(--action-light) 33%, transparent) 50%, transparent 76%);
+  transform: translateX(-90%);
+}
+
+.label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-8);
+  padding: var(--ds-space-8) var(--ds-space-14);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.leading, .indicator { display: grid; flex: none; place-items: center; }
+.indicator { color: var(--action-light); }
+
+.button[data-glow] .plate {
+  background: linear-gradient(112deg, var(--action-light), var(--action-edge) 55%, var(--action-light));
+}
+
+.button:not(:disabled):focus-visible {
+  outline: 2px solid var(--action-accent);
+  outline-offset: 3px;
+}
+
+.button:not(:disabled):hover,
+.button:not(:disabled):focus-visible {
+  --action-edge: var(--action-accent);
+  --action-face: var(--ds-color-background-elevated);
+}
+
+.button:not(:disabled):active { --action-face: var(--ds-color-background-primary); }
+
+.button:disabled {
+  --action-edge: var(--ds-color-border-default);
+  --action-light: var(--ds-color-border-strong);
+  --action-ink: var(--ds-color-text-muted);
+  cursor: default;
+}
+
+.button:disabled .indicator { color: var(--ds-color-text-subtle); }
+.button[aria-busy] .indicator { color: var(--action-accent); }
+.button[data-complete] {
+  --action-edge: var(--ds-color-success);
+  --action-light: var(--ds-color-success);
+  --action-ink: var(--ds-color-text-default);
+}
+.button[data-complete] .indicator { color: var(--ds-color-success); }
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: transform 120ms var(--action-ease); }
+  .button:not(:disabled):active { transform: translateY(1px) scale(.986); }
+  .spinner { animation: action-spin 690ms linear infinite; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .button:not(:disabled):hover .plate::after { animation: action-sweep 300ms var(--action-ease); }
+}
+
+@keyframes action-sweep {
+  0% { opacity: 0; transform: translateX(-75%); }
+  27% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(80%); }
+}
+
+@keyframes action-spin { to { transform: rotate(1turn); } }
+
+@media (forced-colors: active) {
+  .button { border: 1px solid ButtonText; }
+  .button:not(:disabled):focus-visible { outline-color: Highlight; }
+  .button:disabled { border-color: GrayText; color: GrayText; }
+}

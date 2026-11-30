@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import { Avatar, BrandIcon, FlameIcon, LockIcon } from "@statoz/design-system/web";
-import { useAuthSession, useRequireAuth } from "@/features/auth";
+import { loginHref, useAuthSession } from "@/features/auth";
 import { useEconomy } from "@/features/economy";
 import { usePlayerStanding } from "@/features/profile";
 import { currentStreak, useIsStreakHydrated, useStreakSnapshot } from "@/features/streaks";
@@ -18,8 +18,8 @@ export type PlatformTopBarProps = { title?: string; coins?: number; accent?: str
 export function PlatformTopBar({ coins }: PlatformTopBarProps) {
   const pathname = usePathname();
   const player = usePlayerStanding();
+  const router = useRouter();
   const session = useAuthSession();
-  const requireAuth = useRequireAuth();
   const economy = useEconomy();
   const streakSnapshot = useStreakSnapshot();
   const streakReady = useIsStreakHydrated();
@@ -44,11 +44,14 @@ export function PlatformTopBar({ coins }: PlatformTopBarProps) {
             aria-current={pathname.startsWith("/profile") ? "page" : undefined}>
             <Avatar src={player.avatarSrc} alt="" size={32} ring={player.frameColor ?? "var(--ds-color-accent-violet)"} ringWidth={1} />
           </Link>
-        ) : (
-          <button type="button" className={styles.profile} aria-label="Log in to your profile" title="Log in"
-            onClick={() => requireAuth({ intent: "view your profile", message: "Log in to see your profile, history, achievements, and loadouts.", returnTo: "/profile" })}>
-            <LockIcon size={20} />
+        ) : session.status === "guest" ? (
+          // Straight to the login page, returning to wherever the guest was.
+          <button type="button" className={`${styles.profile} ${styles.login}`}
+            onClick={() => router.push(loginHref(`${window.location.pathname}${window.location.search}`))}>
+            <LockIcon size={18} aria-hidden="true" /><span>Log in</span>
           </button>
+        ) : (
+          <span className={styles.profile} aria-hidden="true"><LockIcon size={20} /></span>
         )}
       </div>
     </header>

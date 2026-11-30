@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-import { Button, Glyph, accentVar, feedbackVar, withAlpha } from "@statoz/design-system/web";
+import { Glyph, accentVar, feedbackVar, withAlpha } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 import { usePrefersReducedMotion } from "../../state/use-reduced-motion";
 

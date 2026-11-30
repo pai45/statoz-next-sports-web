@@ -6,8 +6,6 @@ export {
   addLocalCalendarDays,
   bestStreak,
   coerceStreakSnapshot,
-  consumeStreakCelebration,
-  createSeededStreakSnapshot,
   currentStreak,
   localDateFromKey,
   localDateKey,

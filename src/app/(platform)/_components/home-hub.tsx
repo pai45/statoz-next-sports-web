@@ -145,8 +145,8 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
               </div>
             ) : (
               <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-                <AdSlot placement="home-feed" />
                 <SportMatchFeed key={matchSport} sport={matchSport} />
+                <AdSlot placement="home-feed" />
               </div>
             )}
           </div>

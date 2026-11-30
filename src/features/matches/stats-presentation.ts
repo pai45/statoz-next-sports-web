@@ -19,8 +19,17 @@ export function tennisSetRows(match: Pick<SportMatch, "tennisSets">, scoreboard:
   return scoreboard.scoreRows.map(row => ({ label: row.label, home: statText(row.home), away: statText(row.away) }));
 }
 
-export function matchTabFromHash(hash: string): "stats" | "picks" | null {
-  return hash === "#stats" ? "stats" : hash === "#picks" ? "picks" : null;
+const matchTabs = ["predict", "picks", "tops", "stats"] as const;
+export type MatchTab = (typeof matchTabs)[number];
+
+export function matchTabFromHash(hash: string): MatchTab | null {
+  const tab = hash.replace(/^#/, "");
+  return (matchTabs as readonly string[]).includes(tab) ? (tab as MatchTab) : null;
+}
+
+/** A live fixture has nothing left to predict, so it opens on the scoreboard. */
+export function defaultMatchTab(status: SportMatch["status"]): MatchTab {
+  return status === "live" ? "stats" : "predict";
 }
 
 export function traceIndexForKey(key: string, index: number, points: number): number | null {

@@ -283,10 +283,15 @@
 /* Breaks out of the narrow feed column to the full width of the page scroll area
    (the nearest inline-size container). */
 .featured {
-  container: featured-picks / inline-size;
+  container: discovery-rail / inline-size;
   width: 100cqw;
   margin-inline: calc(50% - 50cqw);
   min-width: 0;
+}
+
+.railContent {
+  width: calc(100% - 2 * var(--ed-page,20px));
+  margin-inline: auto;
 }
 
 /* Phones: the rail runs to the screen edge with a peek of the next card. */
@@ -314,11 +319,14 @@
 }
 
 /* Wider screens: line the rail up with the sport tabs and fill it with whole cards only. */
-@container featured-picks (width >= 42rem) {
-  .carousel {
-    --cols: min(2, var(--count, 2));
+@container discovery-rail (width >= 42rem) {
+  .railContent, .carousel {
     width: min(100% - 2 * var(--ds-dashboard-gutter, 1rem), 80rem - 2 * var(--ds-dashboard-gutter, 1rem));
     margin-inline: auto;
+  }
+
+  .carousel {
+    --cols: min(2, var(--count, 2));
     padding-inline: 0;
     scroll-padding-inline: 0;
   }
@@ -328,7 +336,7 @@
   }
 }
 
-@container featured-picks (width >= 64rem) {
+@container discovery-rail (width >= 64rem) {
   .carousel {
     --cols: min(3, var(--count, 3));
   }
@@ -433,56 +441,10 @@
   font-size: var(--ed-name,.875rem);
 }
 
-.reveal {
-  --sport-accent: var(--ds-color-accent-gold);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  justify-content: space-between;
-  text-align: left;
-  min-height: 64px;
-  padding: 16px;
-  color: var(--ds-color-accent-gold);
-  background: none;
-  border: 0;
-  font: 600 var(--ed-name,.875rem)/1.5 var(--ds-font-body);
-}
-
-.reveal::before,.reveal::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  clip-path: polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
-}
-
-.reveal::before {
-  background: var(--ds-color-accent-gold);
-}
-
-.reveal::after {
-  inset: 1px;
-  background: var(--ds-color-fixture-base);
-}
-
-.reveal:focus-visible {
-  outline: none;
-}
-
-.reveal:focus-visible::after {
-  inset: 2px;
-}
-
 .pairedReveals {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: var(--ed-gridGap,16px);
-}
-
-.pairedReveals .reveal {
-  height: 100%;
 }
 
 .plate.matchPlate {
@@ -555,15 +517,12 @@
 .matchPlate[data-stack] .mirrored>.versus {grid-column:1/-1;grid-row:2;text-align:center;justify-self:center;}
 
 .personalHistory { display: flex; flex-direction: column; gap: var(--ed-gridGap,16px); min-width: 0; }
-.reveal { text-decoration: none; }
 .pairedReveals[data-single] { grid-template-columns: minmax(0,1fr); }
 
 .personalCarousel {
-  --personal-visible: var(--ed-personalCarouselVisible,2.2);
-  --personal-gaps: 2;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - var(--personal-gaps) * var(--ed-gridGap,16px)) / var(--personal-visible));
+  grid-auto-columns: min(100%, clamp(17.5rem, 47%, var(--ed-carouselMaxWidth,340px)));
   gap: var(--ed-gridGap,16px);
   align-items: stretch;
   overflow-x: auto;
@@ -572,19 +531,12 @@
   min-width: 0;
 }
 .personalCarousel[data-single] {
-  --personal-visible: var(--ed-personalCarouselAccessibleVisible,1.1);
-  --personal-gaps: 1;
+  grid-auto-columns: min(100%, var(--ed-carouselMaxWidth,340px));
 }
 .personalCarousel::-webkit-scrollbar { display: none; }
 .personalCarousel:focus-visible { outline: 1px solid var(--ds-color-accent-cyan); outline-offset: 2px; }
 .personalSlide { min-width: 0; scroll-snap-align: start; }
 .personalSlide>* { height: 100%; width: 100%; }
-.personalSlide .reveal>span:first-child {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
 
 .kickoff {
   flex-shrink: 0;
@@ -598,22 +550,11 @@
 }
 .matchPlate[data-stack] .mirrored>.kickoff { grid-column:1/-1;grid-row:2;justify-self:center; }
 
-/* The same identity used on match cards remains visible on sealed results. */
-.reveal { flex-direction: column; align-items: stretch; justify-content: flex-start; }
-.revealIdentity { display: grid; gap: 8px; color: var(--ds-color-text-default); }
-.revealIdentity small { color: var(--ds-color-text-muted); font-size: var(--ds-text-xs); }
-.revealTeams { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.revealTeams > span:not([role="img"]) { color: var(--ds-color-text-muted); }
-.revealAction { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--ds-color-border-default); margin-top: auto; }
-.revealAction > span { flex: 1; }
-.personalSlide .reveal > span:first-child { display: grid; overflow: visible; }
-.carouselHeading { display: flex; align-items: center; justify-content: space-between; padding-inline: var(--ed-page,20px); margin-bottom: 12px; gap: 12px; }
+.carouselHeading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px; }
 .carouselHeading h2 { margin: 0; font: 600 var(--ds-text-sm)/1.4 var(--ds-font-display); }
-.carouselTools { display: flex; align-items: center; gap: 8px; }
-.carouselTools span { font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); white-space: nowrap; }
-.carouselTools button { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--ds-color-border-default); background: var(--ds-color-fixture-strip); color: var(--ds-color-accent-cyan); cursor: pointer; }
-.carouselTools button:disabled { color: var(--ds-color-text-disabled); cursor: default; }
-.carouselTools button:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: 2px; }
+.allPicks { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding-inline-start: 6px; font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); color: var(--ds-color-accent-cyan); text-decoration: none; white-space: nowrap; }
+.allPicks:hover { text-decoration: underline; text-underline-offset: 3px; }
+.allPicks:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: 2px; }
 .indicators { gap: 0; flex-wrap: wrap; }
 .indicators button { width: 44px; height: 44px; cursor: pointer; }
 .indicators button::after { left: 18px; top: 20px; }

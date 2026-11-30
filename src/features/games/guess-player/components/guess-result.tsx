@@ -4,7 +4,8 @@ import { useState } from "react";
 
 import type { PlayerCard } from "@/domain/cards";
 import { levelProgress } from "@/domain/progression";
-import { accentVar, Button, Glyph, Progress, withAlpha } from "@statoz/design-system/web";
+import { accentVar, Glyph, Progress, withAlpha } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { RevealCardFace } from "@/features/packs";
 import { useCountUp } from "@/shared/hooks";
 

@@ -7,7 +7,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
   accentVar,
-  Button,
   CloseIcon,
   FlameIcon,
   ReplayIcon,
@@ -15,6 +14,7 @@ import {
   feedbackVar,
   withAlpha,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import type { PlayerCard } from "@/domain/cards";
 import type { Sport } from "@/domain/sports";
 import { useAuthSession, useRequireAuth } from "@/features/auth";

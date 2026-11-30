@@ -3,7 +3,8 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-import { BrandIcon, Button, ShieldIcon } from "@statoz/design-system/games";
+import { BrandIcon, ShieldIcon } from "@statoz/design-system/games";
+import { Button } from "@/design-system/components/actions/button/button";
 import { coinBundles, type CoinBundle } from "@/mocks/shop";
 import { publicAsset } from "@/shared/config";
 import { formatInt } from "@/shared/utils";

@@ -162,6 +162,10 @@ export function solvedSet(progress: BingoProgress): Set<string> {
   return new Set(progress.solvedCellIds);
 }
 
+export function hasStartedGrid(progress: BingoProgress): boolean {
+  return progress.solvedCellIds.length > 0 || progress.elapsedSeconds > 0 || progress.lifelines < startingLifelines;
+}
+
 /**
  * The cell the active player belongs in — the first unsolved one in the day's
  * order. Null once the grid is finished, and on an archived day, where the
@@ -184,11 +188,6 @@ export function currentCell(
     return cell;
   }
   return null;
-}
-
-/** How many days in the whole archive have been finished. */
-export function completedCount(archive: BingoArchive): number {
-  return Object.values(archive.progressByDay).filter((day) => day.completed).length;
 }
 
 /** Whether the day is stalled on an empty lifeline bar. */
@@ -251,19 +250,14 @@ export function grantLifeline(progress: BingoProgress): BingoProgress {
  * Whether solving this cell finished a row or a column — the beat the app plays
  * its line cue on.
  */
-export function completedLineAt(
+export function completedLinesAt(
   puzzle: BingoPuzzle,
   progress: BingoProgress,
-  cellId: string,
-): boolean {
-  const cell = puzzle.cells.find((candidate) => candidate.id === cellId);
-  if (cell === undefined) return false;
+  cell: BingoCell,
+) {
   const solved = solvedSet(progress);
-  const rowDone = puzzle.cells
-    .filter((candidate) => candidate.rowId === cell.rowId)
-    .every((candidate) => solved.has(candidate.id));
-  const columnDone = puzzle.cells
-    .filter((candidate) => candidate.columnId === cell.columnId)
-    .every((candidate) => solved.has(candidate.id));
-  return rowDone || columnDone;
+  return {
+    row: puzzle.cells.every(candidate => candidate.rowId !== cell.rowId || solved.has(candidate.id)),
+    column: puzzle.cells.every(candidate => candidate.columnId !== cell.columnId || solved.has(candidate.id)),
+  };
 }

@@ -300,8 +300,7 @@ export function settleDay(sport: GuessPlayerSport, dayKey: string): boolean {
   const id = settlementIdFor(sport, dayKey);
   if (current.settled.includes(id)) return false;
   write({ ...current, settled: [...current.settled, id] });
-  const [year, month, day] = dayKey.split("-").map(Number);
-  recordStreakActivity("guessPlayer", new Date(year, month - 1, day, 12));
+  recordStreakActivity("guessPlayer");
   return true;
 }
 

@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { TrophyIcon } from "@statoz/design-system/games";
+import { ArrowRightIcon, Button } from "@statoz/design-system/web";
 import { formatInt } from "@/shared/utils/format";
 import type { LeaderboardEntry, ScoreMeta, TournamentScope } from "../types";
 import { RivalAvatar } from "./rank-parts";
@@ -82,5 +83,11 @@ export function StandingsEmpty({ type }: { type: "matches" | "games" }) {
     <TrophyIcon size={32} aria-hidden="true" />
     <h3>The climb starts here</h3>
     <p>{type === "matches" ? "Make a match prediction to claim your first rank." : "Play this game to claim your first rank."}</p>
+    <div className={styles.emptyAction}>
+      <Button href={type === "matches" ? "/" : "/quiz"} variant="tonal" accent="var(--leaderboard-accent)"
+        trailingIcon={<ArrowRightIcon size={16} />}>
+        {type === "matches" ? "Find a match" : "Play today's games"}
+      </Button>
+    </div>
   </div>;
 }

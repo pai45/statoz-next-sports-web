@@ -4,12 +4,12 @@ import type { CSSProperties } from "react";
 
 import {
   accentVar,
-  Button,
   feedbackVar,
   Glyph,
   Progress,
   withAlpha,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 import { summarySequenceMs } from "../constants";
 import { interval } from "../../shared/engine/curves";

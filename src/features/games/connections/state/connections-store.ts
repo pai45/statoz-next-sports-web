@@ -123,10 +123,7 @@ export function submitConnectionsGuess(dayKey: string, picks: string[], clubId: 
   const settleId = `connections:${dayKey}`;
   const finished = isConnectionsDone(next) && !current.settled.includes(settleId);
   write({ days: { ...current.days, [dayKey]: next }, settled: finished ? [...current.settled, settleId].slice(-400) : current.settled });
-  if (finished) {
-    const date = parseDayKey(dayKey);
-    if (date) recordStreakActivity("connections", new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12));
-  }
+  if (finished && parseDayKey(dayKey)) recordStreakActivity("connections");
 }
 
 export function connectionsXp(day: ConnectionsDay): number {

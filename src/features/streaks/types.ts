@@ -28,19 +28,11 @@ export const streakCategories = [
 
 export type StreakCategory = (typeof streakCategories)[number];
 
-export type StreakCelebration =
-  | {
-      id: string;
-      kind: "daily";
-      date: string;
-      streak: number;
-      activity: StreakActivity;
-    }
-  | {
-      id: string;
-      kind: "milestone";
-      days: number;
-    };
+export type StreakCelebration = {
+  date: string;
+  streak: number;
+  milestone: StreakMilestone | undefined;
+};
 
 export type StreakSnapshot = {
   version: 1;
@@ -48,7 +40,6 @@ export type StreakSnapshot = {
   activities: Record<string, StreakActivity[]>;
   claimedMilestones: number[];
   announcedMilestones: number[];
-  celebrationQueue: StreakCelebration[];
 };
 
 export type StreakMilestoneReward =

@@ -48,6 +48,13 @@ export function parseDayKey(value: string): Date | null {
   return new Date(year, month - 1, day);
 }
 
+const bingoDateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+export function formatBingoDate(dayKey: string): string {
+  const date = parseDayKey(dayKey);
+  return date ? bingoDateFormat.format(date) : dayKey;
+}
+
 function elapsedDays(from: Date, to: Date): number {
   // `Duration.inDays` truncates; the clamp is the app's, and keeps a day key
   // from before the season opened out of the count.

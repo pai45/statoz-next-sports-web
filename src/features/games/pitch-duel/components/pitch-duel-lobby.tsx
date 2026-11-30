@@ -1,6 +1,5 @@
 "use client";
 
-import { DailyDrop } from "@/features/packs";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -90,8 +89,6 @@ export function PitchDuelLobby({
           <p className={styles.resetNotice} role="status">{tutorialReset ? "Walkthrough armed for the next match." : ""}</p>
           <GameLeaderboardCta sport="football" gameId="pitch-duel" />
         </div>
-
-        <DailyDrop sport="football" />
       </div>
 
       {historyOpen ? <PitchDuelHistory entries={progress.history} onClose={() => setHistoryOpen(false)} /> : null}

@@ -27,6 +27,7 @@ const playerStorageKeys = [
   "statoz.next.sports-web.hoopduel.v1",
   "statoz.next.sports-web.guessplayer.v1",
   "statoz.next.sports-web.streaks.v1",
+  "statoz.next.sports-web.streaks.v1:presented",
   "statoz.next.sports-web.retro-circuit:v1",
   "statoz.next.sports-web.retro-football:v1",
   "statoz.next.sports-web.retro-innings:v1",

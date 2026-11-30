@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import { accentVar, Button, SelectableTile } from "@statoz/design-system/web";
+import { accentVar, SelectableTile } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { useEconomy } from "@/features/economy";
 import { allPlayerCards, portraitForCard } from "@/features/packs";
 import { shopBanners } from "@/features/shop";

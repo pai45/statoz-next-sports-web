@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 
 import {
   accentVar,
-  Button,
   feedbackVar,
   Glyph,
   hudChamferPath,
   withAlpha,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 import { resultStageMs, xpCountUpMs } from "../constants";
 import { gradeFor, type FinalOverStats } from "../state/final-over-progress";

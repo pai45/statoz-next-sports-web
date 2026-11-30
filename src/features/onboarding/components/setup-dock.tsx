@@ -1,9 +1,8 @@
 import {
   ArrowLeftIcon,
-  ArrowRightIcon,
-  Button,
   StepMeter,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 export type SetupDockProps = {
   activeStep: number;
@@ -11,7 +10,6 @@ export type SetupDockProps = {
   /** The forward action's label — NEXT until the last step, then FINISH SETUP. */
   ctaLabel: string;
   /** Whether the forward action still advances, rather than completing setup. */
-  isNext: boolean;
   canGoPrevious: boolean;
   canAdvance?: boolean;
   helper: string;
@@ -27,7 +25,6 @@ export function SetupDock({
   activeStep,
   stepCount,
   ctaLabel,
-  isNext,
   canGoPrevious,
   canAdvance = true,
   helper,
@@ -63,7 +60,6 @@ export function SetupDock({
           glow
           onClick={onNext}
           disabled={!canAdvance}
-          trailingIcon={isNext ? <ArrowRightIcon size={20} /> : undefined}
           className="flex-1"
         >
           {ctaLabel}

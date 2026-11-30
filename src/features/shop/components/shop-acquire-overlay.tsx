@@ -2,7 +2,8 @@
 
 import type { CSSProperties, ReactNode } from "react";
 
-import { BrandIcon, Button, CheckIcon, CloseIcon, type RarityName } from "@statoz/design-system/games";
+import { BrandIcon, CheckIcon, CloseIcon, type RarityName } from "@statoz/design-system/games";
+import { Button } from "@/design-system/components/actions/button/button";
 import { useEconomy } from "@/features/economy";
 import { formatInt } from "@/shared/utils";
 

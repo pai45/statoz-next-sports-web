@@ -1,7 +1,6 @@
 "use client";
 import { typography } from "@statoz/design-system/web/tokens/typography";
 
-import { DailyDrop } from "@/features/packs";
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -387,7 +386,6 @@ export function GrandPrixLobby({
           <LobbyLink onClick={onBack}>ALL RACING GAMES</LobbyLink>
         </div>
         <div className="mt-4"><GameLeaderboardCta sport="motorsport" gameId="grand-prix-dash" /></div>
-        <DailyDrop sport="motorsport" />
       </div>
     </div>
   );

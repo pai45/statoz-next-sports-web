@@ -1,6 +1,7 @@
 "use client";
 
-import { accentVar, Button, feedbackVar, Glyph, withAlpha } from "@statoz/design-system/web";
+import { accentVar, feedbackVar, Glyph, withAlpha } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 import { matchSeconds } from "../constants";
 import type { ChessMatch } from "../engine/match";

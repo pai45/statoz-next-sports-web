@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Button, Glyph, MoreIcon } from "@statoz/design-system/web";
+import { Glyph, MoreIcon } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { FuseCta } from "@statoz/design-system/web/components/actions/fuse-cta/fuse-cta";
 import { FilterChips } from "@statoz/design-system/web/components/navigation/filter-chips";
-import { DailyDrop } from "@/features/packs";
 import { levelProgress } from "@/domain/progression";
 import { GameLeaderboardCta } from "@/features/games/components/game-leaderboard-cta";
 import { useIsHydrated, type FinalOverStats } from "../state/final-over-progress";
@@ -58,7 +58,6 @@ export function FinalOverLobby({ stats, tier, squadReady, onBack, onTierChange, 
           <Link href="/profile/history/games">Match History <Glyph name="chevron_right" size={18} /></Link>
           <GameLeaderboardCta sport="cricket" gameId="final-over" />
         </nav>
-        {panel === "utilities" && <DailyDrop sport="cricket" />}
       </LobbyPanel>
     </section>
   );

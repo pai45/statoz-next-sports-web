@@ -1,0 +1,142 @@
+.flame {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  flex: none;
+  vertical-align: top;
+  pointer-events: none;
+}
+
+.aura {
+  position: absolute;
+  inset: -16% -21% -13%;
+  /* Each gradient reaches transparency inside its box, even at peak scale. */
+  background:
+    radial-gradient(ellipse 24% 17% at 50% 60%, color-mix(in srgb, var(--ds-color-accent-gold) 35%, transparent), transparent),
+    radial-gradient(ellipse 31% 37% at 52% 43%, color-mix(in srgb, var(--ds-color-accent-orange) 23%, transparent), transparent),
+    radial-gradient(ellipse 29% 9% at 50% 77%, color-mix(in srgb, var(--ds-color-accent-cyan) 24%, transparent), transparent);
+  transform-origin: center 77%;
+}
+
+.base {
+  position: absolute;
+  inset: auto 15% 14%;
+  height: 17%;
+  background: color-mix(in srgb, var(--ds-color-accent-gold) 62%, transparent);
+  clip-path: var(--ds-clip-field);
+  transform: skewX(-14deg);
+}
+
+.base::before, .base::after {
+  position: absolute;
+  content: "";
+}
+
+.base::before {
+  inset: 1px;
+  background: color-mix(in srgb, var(--ds-color-background-primary) 90%, var(--ds-color-accent-gold));
+  clip-path: inherit;
+}
+
+.base::after {
+  inset: auto 31% 0 31%;
+  height: 2px;
+  background: var(--ds-color-accent-cyan);
+}
+
+.art {
+  position: absolute;
+  inset: 1% 8% auto;
+  aspect-ratio: 1;
+  filter: saturate(1.24) brightness(1.08)
+    drop-shadow(0 0 4px color-mix(in srgb, var(--ds-color-accent-orange) 58%, transparent));
+}
+
+.still { object-fit: contain; }
+.live {
+  display: block;
+  position: absolute;
+  inset: calc(-1 * var(--streak-flame-overflow));
+  width: calc(100% + 2 * var(--streak-flame-overflow));
+  height: calc(100% + 2 * var(--streak-flame-overflow));
+  opacity: 0;
+}
+[data-burning] .still { opacity: 0; }
+[data-burning] .live { opacity: 1; }
+
+.embers {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--ds-color-accent-orange) 77%, transparent));
+}
+.embers i {
+  position: absolute;
+  top: var(--ember-top);
+  left: var(--ember-left);
+  width: var(--ember-size, 2.7%);
+  aspect-ratio: 1;
+  opacity: 0;
+  background: var(--ember-ink, var(--ds-color-accent-gold));
+  clip-path: polygon(46% 0, 100% 44%, 54% 100%, 0 56%);
+}
+
+.embers i:nth-child(1) { --ember-top: 70%; --ember-left: 38%; --ember-rise: -38px; --ember-drift: -27px; --ember-delay: -240ms; --ember-cycle: 1520ms; }
+.embers i:nth-child(2) { --ember-top: 72%; --ember-left: 62%; --ember-rise: -65px; --ember-drift: 26px; --ember-delay: -960ms; --ember-cycle: 1880ms; --ember-ink: var(--ds-color-accent-orange); }
+.embers i:nth-child(3) { --ember-top: 53%; --ember-left: 46%; --ember-rise: -50px; --ember-drift: -15px; --ember-delay: -1300ms; --ember-cycle: 1740ms; --ember-size: 2%; }
+.embers i:nth-child(4) { --ember-top: 78%; --ember-left: 34%; --ember-rise: -46px; --ember-drift: -9px; --ember-delay: -580ms; --ember-cycle: 2180ms; --ember-ink: var(--ds-color-accent-cyan); --ember-size: 2%; }
+.embers i:nth-child(5) { --ember-top: 44%; --ember-left: 66%; --ember-rise: -58px; --ember-drift: 16px; --ember-delay: -1270ms; --ember-cycle: 2320ms; }
+.embers i:nth-child(6) { --ember-top: 64%; --ember-left: 57%; --ember-rise: -57px; --ember-drift: 12px; --ember-delay: -310ms; --ember-cycle: 2080ms; --ember-size: 3.6%; }
+.embers i:nth-child(7) { --ember-top: 71%; --ember-left: 30%; --ember-rise: -54px; --ember-drift: -12px; --ember-delay: -1780ms; --ember-cycle: 2160ms; --ember-ink: var(--ds-color-accent-orange); }
+.embers i:nth-child(8) { --ember-top: 61%; --ember-left: 68%; --ember-rise: -42px; --ember-drift: 24px; --ember-delay: -670ms; --ember-cycle: 1940ms; --ember-size: 2%; }
+
+.motionControl {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: -34px;
+  display: none;
+  width: var(--ds-size-p44);
+  height: var(--ds-size-p44);
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.motionControl:hover, .motionControl:focus-visible { color: var(--ds-color-accent-gold); }
+.pause { width: 9px; height: 12px; border-inline: 2px solid currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motionControl { display: grid; }
+  [data-burning] .aura { animation: heat 1900ms ease-in-out infinite; }
+  [data-burning] .embers i { animation: ember var(--ember-cycle) linear var(--ember-delay) infinite; }
+  [data-burning][data-flame-moment="daily"] .base::after,
+  [data-burning][data-flame-moment="milestone"] .base::after { animation: ignite 430ms ease-out both; }
+  [data-paused] :is(.aura, .embers i),
+  [data-paused] .base::after { animation-play-state: paused !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-burning] .still { opacity: 1; }
+  [data-burning] .live { opacity: 0; }
+}
+
+@keyframes heat {
+  0%, 100% { opacity: .85; transform: scale(.97, 1); }
+  42% { opacity: 1; transform: scale(1.09, 1.19); }
+  72% { opacity: .72; transform: scale(1.03, 1.07); }
+}
+
+@keyframes ember {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.46); }
+  15% { opacity: 1; }
+  62% { opacity: .55; }
+  92%, 100% { opacity: 0; transform: translate(var(--ember-drift), var(--ember-rise)) rotate(95deg) scale(.58); }
+}
+
+@keyframes ignite {
+  from { opacity: .4; transform: scaleX(.22); }
+  to { opacity: 1; transform: scaleX(1); }
+}

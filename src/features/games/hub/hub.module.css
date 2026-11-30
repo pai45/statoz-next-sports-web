@@ -116,7 +116,6 @@
 .heroMeta li[data-tone="sport"] { color: var(--spot); border-color: color-mix(in srgb, var(--spot) 50%, transparent); }
 .heroMeta li[data-tone="done"] { color: var(--ds-color-success); border-color: color-mix(in srgb, var(--ds-color-success) 50%, transparent); }
 .heroMeta li[data-tone="progress"] { color: var(--ds-color-accent-gold); border-color: color-mix(in srgb, var(--ds-color-accent-gold) 50%, transparent); }
-.heroHook { max-width: 30rem; margin: 14px 0 0; font: 500 var(--ds-text-md) / 1.6 var(--ds-font-body); color: var(--ds-color-text-subtle); }
 .heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
 
 /* The glass PLAY: chamfered, frosted, with a bright inner rim. */
@@ -433,7 +432,6 @@
   .hero { min-height: 25rem; padding-top: 12rem; }
   .heroCopy { width: 100%; }
   .heroTitle { font-size: clamp(2.2rem, 11vw, 3rem); }
-  .heroHook { font-size: var(--ds-text-sm); }
   .hud { left: var(--gutter); right: auto; top: 10px; }
   .hudLong { display: none; }
   .heroScene { top: 3.25rem; }

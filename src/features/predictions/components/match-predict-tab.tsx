@@ -2,7 +2,7 @@
 import { typography } from "@statoz/design-system/web/tokens/typography";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { SportMatch } from "@/domain/matches";
 import {
@@ -178,6 +178,8 @@ export function PredictionQuizScreen({
   const [lockOverlay, setLockOverlay] = useState<{ automatic: boolean } | null>(null);
   const [settlement, setSettlement] = useState<SettlementOutcome | null>(null);
   const [entryError, setEntryError] = useState<string | null>(null);
+  const reviewNoticeRef = useRef<HTMLParagraphElement>(null);
+  const settling = useRef(false);
 
   /*
    * Submitting a card ticks the daily streak, which has a celebration of its
@@ -200,9 +202,12 @@ export function PredictionQuizScreen({
     match.status === "finished" && isQuizSettleable(quiz) && prediction?.status === "locked";
 
   const reveal = useCallback(() => {
+    if (!canSettle || settling.current) return;
+    settling.current = true;
     const outcome = settlePrediction(match, quiz);
     if (outcome) setSettlement(outcome);
-  }, [match, quiz]);
+    else settling.current = false;
+  }, [canSettle, match, quiz]);
 
   const toggle = (questionId: string) =>
     setExpanded((previous) => {
@@ -233,18 +238,25 @@ export function PredictionQuizScreen({
           potentialXp={session.potentialXp}
           count={quiz.questions.length}
           automatic={lockOverlay.automatic}
+          restoreFocus={reviewNoticeRef}
           onDone={() => {
             setLockOverlay(null);
             if (canSettle) reveal();
           }}
         />
       ) : null}
-      {settlement ? (
+      {settlement && prediction ? (
         <SettlementRevealOverlay
           match={match}
+          quiz={quiz}
+          prediction={prediction}
           outcome={settlement}
           isContest={isContestQuiz(quiz)}
-          onDone={() => setSettlement(null)}
+          restoreFocus={reviewNoticeRef}
+          onDone={() => {
+            setSettlement(null);
+            settling.current = false;
+          }}
         />
       ) : null}
     </>
@@ -257,7 +269,10 @@ export function PredictionQuizScreen({
       <div className={`${styles.flow} relative`}>
         <div className={styles.flowScroll}>
           {chrome}
-          <ReviewNotice text={reviewNotice(match, prediction.status, editable, canSettle, session.justSubmitted)} />
+          <ReviewNotice
+            ref={reviewNoticeRef}
+            text={reviewNotice(match, prediction.status, editable, canSettle, session.justSubmitted)}
+          />
           {onOpenPicks && editable ? (
             <button type="button" className={styles.allQuizzes} onClick={onOpenPicks}>
               OPEN SAME-MATCH PICKS

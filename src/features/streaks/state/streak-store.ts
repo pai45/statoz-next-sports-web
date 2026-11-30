@@ -14,13 +14,15 @@ import {
 } from "../types";
 
 export const streakStorageKey = "statoz.next.sports-web.streaks.v1";
+const presentationKey = `${streakStorageKey}:presented`;
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const listeners = new Set<() => void>();
 let cachedRaw: string | null | undefined;
 let cachedValue: StreakSnapshot | null = null;
-let memoryValue: StreakSnapshot | null = null;
 let midnightTimer: ReturnType<typeof setTimeout> | null = null;
+let observedDay: string;
+let pendingCelebration: StreakCelebration | null = null;
 
 function emptyDays(): Record<StreakCategory, string[]> {
   return {
@@ -39,7 +41,6 @@ const serverSnapshot: StreakSnapshot = Object.freeze({
   activities: Object.freeze({}) as Record<string, StreakActivity[]>,
   claimedMilestones: Object.freeze([]) as unknown as number[],
   announcedMilestones: Object.freeze([]) as unknown as number[],
-  celebrationQueue: Object.freeze([]) as unknown as StreakCelebration[],
 });
 
 export function localDateKey(date = new Date()): string {
@@ -62,44 +63,6 @@ export function addLocalCalendarDays(date: Date, amount: number): Date {
   return next;
 }
 
-function keyDaysAgo(amount: number, now = new Date()): string {
-  return localDateKey(addLocalCalendarDays(now, -amount));
-}
-
-function addActivity(
-  map: Record<string, StreakActivity[]>,
-  key: string,
-  activity: StreakActivity,
-): void {
-  map[key] = [...new Set([...(map[key] ?? []), activity])];
-}
-
-export function createSeededStreakSnapshot(now = new Date()): StreakSnapshot {
-  const activeDays = emptyDays();
-  activeDays.overall = [6, 5, 4, 3, 2, 1].map((days) => keyDaysAgo(days, now));
-  activeDays.predict = [5, 4, 3, 2, 1].map((days) => keyDaysAgo(days, now));
-  activeDays.games = [3, 2, 1].map((days) => keyDaysAgo(days, now));
-  activeDays.pitchDuel = [2, 1].map((days) => keyDaysAgo(days, now));
-  activeDays.penaltyShootout = [3, 2, 1].map((days) => keyDaysAgo(days, now));
-  activeDays.pick = [keyDaysAgo(6, now)];
-
-  const activities: Record<string, StreakActivity[]> = {};
-  for (const key of activeDays.predict) addActivity(activities, key, "predict");
-  for (const key of activeDays.pick) addActivity(activities, key, "pick");
-  for (const key of activeDays.pitchDuel) addActivity(activities, key, "pitchDuel");
-  for (const key of activeDays.penaltyShootout)
-    addActivity(activities, key, "penaltyShootout");
-
-  return {
-    version: 1,
-    activeDays,
-    activities,
-    claimedMilestones: [],
-    announcedMilestones: [],
-    celebrationQueue: [],
-  };
-}
-
 function uniqueDateList(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return [...new Set(value.filter((item): item is string => typeof item === "string" && localDateFromKey(item) !== null))].sort();
@@ -114,21 +77,8 @@ function isActivity(value: unknown): value is StreakActivity {
   return typeof value === "string" && streakActivities.some((item) => item === value);
 }
 
-function coerceCelebration(value: unknown): StreakCelebration | null {
-  if (!value || typeof value !== "object") return null;
-  const record = value as Record<string, unknown>;
-  if (record.kind === "daily" && typeof record.id === "string" && typeof record.date === "string" && localDateFromKey(record.date) && typeof record.streak === "number" && isActivity(record.activity)) {
-    return { id: record.id, kind: "daily", date: record.date, streak: Math.max(1, Math.floor(record.streak)), activity: record.activity };
-  }
-  if (record.kind === "milestone" && typeof record.id === "string" && typeof record.days === "number" && streakMilestones.some((item) => item.days === record.days)) {
-    return { id: record.id, kind: "milestone", days: record.days };
-  }
-  return null;
-}
-
-export function coerceStreakSnapshot(value: unknown, now = new Date()): StreakSnapshot {
-  if (!value || typeof value !== "object") return createSeededStreakSnapshot(now);
-  const record = value as Record<string, unknown>;
+export function coerceStreakSnapshot(value: unknown): StreakSnapshot {
+  const record = value && typeof value === "object" ? value as Record<string, unknown> : {};
   const rawDays = record.activeDays && typeof record.activeDays === "object" ? record.activeDays as Record<string, unknown> : {};
   const activeDays = emptyDays();
   for (const category of streakCategories) activeDays[category] = uniqueDateList(rawDays[category]);
@@ -141,16 +91,12 @@ export function coerceStreakSnapshot(value: unknown, now = new Date()): StreakSn
       if (safe.length) activities[key] = safe;
     }
   }
-  const queue = Array.isArray(record.celebrationQueue)
-    ? record.celebrationQueue.map(coerceCelebration).filter((item): item is StreakCelebration => item !== null)
-    : [];
   return {
     version: 1,
     activeDays,
     activities,
     claimedMilestones: integerList(record.claimedMilestones),
     announcedMilestones: integerList(record.announcedMilestones),
-    celebrationQueue: [...new Map(queue.map((item) => [item.id, item])).values()],
   };
 }
 
@@ -167,28 +113,30 @@ function getSnapshot(): StreakSnapshot {
   if (raw === cachedRaw && cachedValue) return cachedValue;
   cachedRaw = raw;
   if (raw === null) {
-    cachedValue = memoryValue ?? createSeededStreakSnapshot();
-    memoryValue = cachedValue;
-    try {
-      window.localStorage.setItem(streakStorageKey, JSON.stringify(cachedValue));
-      cachedRaw = JSON.stringify(cachedValue);
-    } catch {
-      // The in-memory seed remains usable when storage is blocked.
-    }
+    cachedValue = coerceStreakSnapshot(null);
     return cachedValue;
   }
   try {
     cachedValue = coerceStreakSnapshot(JSON.parse(raw));
   } catch {
-    cachedValue = createSeededStreakSnapshot();
+    cachedValue = coerceStreakSnapshot(null);
   }
-  memoryValue = cachedValue;
   return cachedValue;
 }
 
 function notify(): void {
-  cachedRaw = undefined;
   for (const listener of listeners) listener();
+}
+
+function refreshDay(): void {
+  const day = localDateKey();
+  if (day !== observedDay) {
+    observedDay = day;
+    // The persisted history is unchanged, but date-based subscribers must recompute.
+    if (cachedValue) cachedValue = { ...cachedValue };
+    notify();
+  }
+  scheduleMidnight();
 }
 
 function scheduleMidnight(): void {
@@ -196,40 +144,44 @@ function scheduleMidnight(): void {
   if (!listeners.size) return;
   const now = new Date();
   const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 50);
-  midnightTimer = setTimeout(() => {
-    notify();
-    scheduleMidnight();
-  }, Math.max(50, next.getTime() - now.getTime()));
+  midnightTimer = setTimeout(refreshDay, Math.max(50, next.getTime() - now.getTime()));
+}
+
+function onStorage(event: StorageEvent): void {
+  if (event.key === null) pendingCelebration = null;
+  if (event.key === streakStorageKey || event.key === null) notify();
 }
 
 function subscribe(onChange: () => void): () => void {
   listeners.add(onChange);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === streakStorageKey || event.key === null) notify();
-  };
-  window.addEventListener("storage", onStorage);
-  if (listeners.size === 1) scheduleMidnight();
+  if (listeners.size === 1) {
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", refreshDay);
+    document.addEventListener("visibilitychange", refreshDay);
+    refreshDay();
+  }
   return () => {
     listeners.delete(onChange);
+    if (listeners.size) return;
     window.removeEventListener("storage", onStorage);
-    if (!listeners.size && midnightTimer) {
-      clearTimeout(midnightTimer);
-      midnightTimer = null;
-    }
+    window.removeEventListener("focus", refreshDay);
+    document.removeEventListener("visibilitychange", refreshDay);
+    if (midnightTimer) clearTimeout(midnightTimer);
+    midnightTimer = null;
   };
 }
 
 function write(snapshot: StreakSnapshot): StreakSnapshot {
-  const safe = coerceStreakSnapshot(snapshot);
-  memoryValue = safe;
+  const raw = JSON.stringify(snapshot);
   try {
-    window.localStorage.setItem(streakStorageKey, JSON.stringify(safe));
+    window.localStorage.setItem(streakStorageKey, raw);
+    cachedRaw = raw;
   } catch {
-    // Keep the session value when localStorage is unavailable.
+    cachedRaw = readRaw();
   }
-  cachedValue = safe;
+  cachedValue = snapshot;
   notify();
-  return safe;
+  return snapshot;
 }
 
 export function readStreakSnapshot(): StreakSnapshot {
@@ -280,42 +232,62 @@ function categoriesFor(activity: StreakActivity): StreakCategory[] {
   return ["overall", activity];
 }
 
-export function recordStreakActivity(activity: StreakActivity, date = new Date()): StreakRecordResult {
+export function recordStreakActivity(activity: StreakActivity, date?: Date): StreakRecordResult {
+  const now = new Date();
+  const completedAt = date ?? now;
+  const today = localDateKey(now);
   const current = readStreakSnapshot();
-  if (Number.isNaN(date.getTime())) return { ok: false, reason: "invalid-date", snapshot: current };
-  const dateKey = localDateKey(date);
-  if (dateKey > localDateKey()) return { ok: false, reason: "future", snapshot: current };
+  if (Number.isNaN(completedAt.getTime())) return { ok: false, reason: "invalid-date", snapshot: current };
+  const dateKey = localDateKey(completedAt);
+  if (dateKey > today) return { ok: false, reason: "future", snapshot: current };
   if ((current.activities[dateKey] ?? []).includes(activity)) return { ok: true, changed: false, snapshot: current };
 
-  const oldOverall = currentStreak(current, "overall");
-  const firstOverallToday = !current.activeDays.overall.includes(dateKey);
+  const firstToday = dateKey === today && !current.activeDays.overall.includes(today);
   const activeDays = { ...current.activeDays };
   for (const category of categoriesFor(activity)) {
     activeDays[category] = [...new Set([...activeDays[category], dateKey])].sort();
   }
   const activities = { ...current.activities, [dateKey]: [...new Set([...(current.activities[dateKey] ?? []), activity])] };
-  let announcedMilestones = current.announcedMilestones;
-  let celebrationQueue = current.celebrationQueue;
-  const draft: StreakSnapshot = { ...current, activeDays, activities, announcedMilestones, celebrationQueue };
+  const draft: StreakSnapshot = { ...current, activeDays, activities };
 
-  if (firstOverallToday) {
-    const nextOverall = currentStreak(draft, "overall");
-    celebrationQueue = [...celebrationQueue, { id: `daily:${dateKey}`, kind: "daily", date: dateKey, streak: nextOverall, activity }];
-    const crossed = streakMilestones.filter((milestone) => oldOverall < milestone.days && nextOverall >= milestone.days && !announcedMilestones.includes(milestone.days));
-    if (crossed.length) {
-      announcedMilestones = [...new Set([...announcedMilestones, ...crossed.map((item) => item.days)])].sort((a, b) => a - b);
-      celebrationQueue = [...celebrationQueue, ...crossed.map((item): StreakCelebration => ({ id: `milestone:${item.days}`, kind: "milestone", days: item.days }))];
-    }
+  if (firstToday) {
+    const streak = currentStreak(draft, "overall", now);
+    const milestone = streakMilestones.find((item) => item.days === streak && !current.announcedMilestones.includes(item.days));
+    if (milestone) draft.announcedMilestones = [...current.announcedMilestones, milestone.days].sort((a, b) => a - b);
+    pendingCelebration = { date: today, streak, milestone };
   }
 
-  return { ok: true, changed: true, snapshot: write({ ...draft, announcedMilestones, celebrationQueue }) };
+  return { ok: true, changed: true, snapshot: write(draft) };
 }
 
-export function consumeStreakCelebration(id?: string): StreakSnapshot {
-  const current = readStreakSnapshot();
-  const target = id ?? current.celebrationQueue[0]?.id;
-  if (!target) return current;
-  return write({ ...current, celebrationQueue: current.celebrationQueue.filter((item) => item.id !== target) });
+export function usePendingStreakCelebration(): StreakCelebration | null {
+  return useSyncExternalStore(subscribe, () => pendingCelebration, () => null);
+}
+
+// Only the tab that completed the activity can offer its live celebration.
+// Serialize presentation if two tabs finish their first task at the same time.
+export function presentStreakCelebration(celebration: StreakCelebration, open: () => boolean): void {
+  const present = () => {
+    if (pendingCelebration !== celebration) return;
+    let alreadyPresented = false;
+    try {
+      alreadyPresented = window.localStorage.getItem(presentationKey) === celebration.date;
+    } catch {
+      // The live event still deduplicates within this tab.
+    }
+    if (!alreadyPresented) {
+      if (!open()) return;
+      try {
+        window.localStorage.setItem(presentationKey, celebration.date);
+      } catch {
+        // The celebration can continue with storage disabled.
+      }
+    }
+    pendingCelebration = null;
+    notify();
+  };
+  if (navigator.locks) void navigator.locks.request(presentationKey, present).catch(present);
+  else present();
 }
 
 export function markStreakMilestoneClaimed(days: number): StreakSnapshot | null {
@@ -324,7 +296,6 @@ export function markStreakMilestoneClaimed(days: number): StreakSnapshot | null 
   return write({
     ...current,
     claimedMilestones: [...current.claimedMilestones, days].sort((a, b) => a - b),
-    celebrationQueue: current.celebrationQueue.filter((item) => !(item.kind === "milestone" && item.days === days)),
   });
 }
 

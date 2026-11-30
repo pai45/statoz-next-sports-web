@@ -121,10 +121,7 @@ export function spendGridGuess(dayKey: string, cell: number, careerId: string, c
   const settleId = `football-grid:${dayKey}`;
   const settle = done && !current.settled.includes(settleId);
   write({ days: { ...current.days, [dayKey]: next }, settled: settle ? [...current.settled, settleId].slice(-400) : current.settled });
-  if (settle) {
-    const date = parseDayKey(dayKey);
-    if (date) recordStreakActivity("grid", new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12));
-  }
+  if (settle && parseDayKey(dayKey)) recordStreakActivity("grid");
   return next;
 }
 
@@ -143,10 +140,7 @@ function spendRemaining(current: GridRecord, day: GridDay): void {
     days: { ...current.days, [day.dayKey]: { ...day, guessesUsed: gridGuesses, done: true } },
     settled: settle ? [...current.settled, settleId].slice(-400) : current.settled,
   });
-  if (settle) {
-    const date = parseDayKey(day.dayKey);
-    if (date) recordStreakActivity("grid", new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12));
-  }
+  if (settle && parseDayKey(day.dayKey)) recordStreakActivity("grid");
 }
 
 export type GridStats = { played: number; cellsFilled: number; xp: number };

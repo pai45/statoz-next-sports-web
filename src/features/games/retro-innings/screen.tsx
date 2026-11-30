@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { useAuthSession } from "@/features/auth";
 import { publicAsset } from "@/shared/config";
 import type { GameLauncherProps } from "../components/game-launcher";

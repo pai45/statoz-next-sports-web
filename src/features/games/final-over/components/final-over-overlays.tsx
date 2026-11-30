@@ -4,12 +4,12 @@ import { useEffect, type ReactNode } from "react";
 
 import {
   accentVar,
-  Button,
   feedbackVar,
   Glyph,
   hudChamferPath,
   withAlpha,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 import { bowlerRevealMs } from "../constants";
 

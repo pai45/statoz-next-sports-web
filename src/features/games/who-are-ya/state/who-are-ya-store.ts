@@ -134,10 +134,7 @@ export function submitWhoAreYaGuess(sport: WhoAreYaSport, dayKey: string, target
     bySport: { ...current.bySport, [sport]: { ...(current.bySport[sport] ?? {}), [dayKey]: day } },
     settled: finished ? [...current.settled, settleId].slice(-400) : current.settled,
   });
-  if (finished) {
-    const date = parseDayKey(dayKey);
-    if (date) recordStreakActivity("whoAreYa", new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12));
-  }
+  if (finished && parseDayKey(dayKey)) recordStreakActivity("whoAreYa");
   return day;
 }
 

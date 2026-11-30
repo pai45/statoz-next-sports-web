@@ -4,12 +4,12 @@ import type { CSSProperties } from "react";
 
 import {
   accentVar,
-  Button,
   Glyph,
   glyphRegistry,
   rarityVar,
   withAlpha,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import type { GlyphName } from "@statoz/design-system/web";
 import type { PlayerCard } from "@/domain/cards";
 

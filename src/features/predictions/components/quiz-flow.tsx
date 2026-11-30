@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/design-system/components/actions/button/button";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import {
@@ -474,15 +475,9 @@ export function BottomDock({
             PREVIOUS
           </button>
         ) : null}
-        <button
-          type="button"
-          className={[styles.pagerButton, primary.enabled ? styles.pagerFocal : ""].filter(Boolean).join(" ")}
-          disabled={!primary.enabled}
-          onClick={primary.onSelect}
-        >
+        <Button className={styles.pagerFocal} disabled={!primary.enabled} onClick={primary.onSelect}>
           {primary.label}
-          {primary.isNext ? <ArrowRightIcon size={16} aria-hidden="true" /> : null}
-        </button>
+        </Button>
       </div>
 
       <p className={styles.dockHelper}>{helper}</p>

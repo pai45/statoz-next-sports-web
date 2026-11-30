@@ -1,10 +1,10 @@
 "use client";
 
-import { DailyDrop } from "@/features/packs";
 
 import type { CSSProperties } from "react";
 
-import { accentVar, Button, Glyph, withAlpha } from "@statoz/design-system/web";
+import { accentVar, Glyph, withAlpha } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { GameLeaderboardCta } from "@/features/games/components/game-leaderboard-cta";
 
 import type { FootballChessStats } from "../state/football-chess-progress";
@@ -190,7 +190,6 @@ export function ChessLobby({
           </Button>
         </div>
         <GameLeaderboardCta sport="football" gameId="football-chess" />
-        <DailyDrop sport="football" />
       </div>
     </div>
   );

@@ -254,7 +254,6 @@ function ProfileSetupScreen({
         activeStep={step}
         stepCount={setupSteps.length}
         ctaLabel={isLastStep ? "FINISH SETUP" : "NEXT"}
-        isNext={!isLastStep}
         canGoPrevious={step > 0}
         canAdvance={canAdvance}
         helper={activeStep.helper}

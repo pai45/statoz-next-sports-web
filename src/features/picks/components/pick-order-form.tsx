@@ -2,11 +2,12 @@
 
 import { useId, useRef, useState } from "react";
 import { BrandIcon } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import type { PickMarket, PickOutcome } from "@/domain/predictions";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
 import { readEconomy, useEconomy } from "@/features/economy";
 import { formatInt } from "@/shared/utils";
-import { createPickOrderSubmission, multiplierLabel, quotePickOrder, type PickTradeSuccess } from "../order";
+import { createPickOrderSubmission, quotePickOrder, type PickTradeSuccess } from "../order";
 import { placePick } from "../state/picks-store";
 import styles from "./pick-order-form.module.css";
 
@@ -54,8 +55,8 @@ export function PickOrderForm({ outcome, order }: { outcome: PickOutcome; order:
   const { quote, phase, stakeOz, setStakeOz } = order;
   const message = order.error ?? quote.error;
   const presets = [
-    { label: "1\u00d7", value: price }, { label: "5\u00d7", value: price * 5 },
-    { label: "10\u00d7", value: price * 10 }, { label: "Max", value: quote.maxStake },
+    { label: "1 share", value: price }, { label: "5 shares", value: price * 5 },
+    { label: "10 shares", value: price * 10 }, { label: "Max", value: quote.maxStake },
   ];
 
   return (
@@ -69,19 +70,17 @@ export function PickOrderForm({ outcome, order }: { outcome: PickOutcome; order:
       <div className={styles.presets} role="group" aria-label="Quick stake in shares">
         {presets.map((preset) => <button type="button" key={preset.label} disabled={phase === "submitting" || preset.value <= 0 || preset.value > quote.maxStake} aria-pressed={preset.value === stakeOz} onClick={() => setStakeOz(preset.value)}>{preset.label}</button>)}
       </div>
-      <p id={`${id}-help`} className={styles.hint}>1 share costs {price} Oz · pays 100 Oz if correct</p>
       <dl className={styles.summary}>
+        <div id={`${id}-help`}><dt>Price per share</dt><dd>{price} Oz</dd></div>
         <div><dt>Shares</dt><dd>{formatInt(quote.shares)}</dd></div>
-        <div><dt>Price per share</dt><dd>{price} Oz <span>· {multiplierLabel(price)}</span></dd></div>
-        <div><dt>Balance after</dt><dd>{formatInt(quote.balanceAfter)} Oz</dd></div>
-        <div className={styles.payout}><dt>Maximum payout</dt><dd>{formatInt(quote.maxPayoutOz)} <small>Oz</small></dd></div>
-        <div className={styles.profit}><dt>Potential profit</dt><dd>+{formatInt(quote.profitOz)} Oz</dd></div>
+        <div className={styles.payout}><dt>Payout if correct</dt><dd>{formatInt(quote.maxPayoutOz)} <small>Oz</small></dd></div>
+        <div className={styles.profit}><dt>Profit if correct</dt><dd>+{formatInt(quote.profitOz)} Oz</dd></div>
       </dl>
       {message ? <p id={`${id}-error`} className={styles.error} role="alert">{message}</p> : null}
-      <button className={styles.confirm} type="submit" disabled={Boolean(quote.error) || phase !== "idle" || order.hydrating}>
-        {phase === "submitting" ? "Confirming…" : phase === "placed" ? "Pick locked ✓" : order.isAuthenticated ? "Confirm pick" : "Log in to confirm"}
-      </button>
-      <p className={styles.footnote}>{phase === "placed" ? "Pick saved. Adjust your stake to place another." : "Paid in Oz Coins. Payout includes your stake."}</p>
+      <Button type="submit" size="lg" fullWidth disabled={Boolean(quote.error) || order.hydrating} pending={phase === "submitting"} complete={phase === "placed"}>
+        {phase === "submitting" ? "Confirming…" : phase === "placed" ? "Pick locked" : order.isAuthenticated ? "Confirm pick" : "Log in to confirm"}
+      </Button>
+      <p className={styles.footnote}>{phase === "placed" ? "Pick saved. Adjust your stake to place another." : "Each winning share pays 100 Oz. Payout includes your stake."}</p>
     </form>
   );
 }

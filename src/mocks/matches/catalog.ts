@@ -4,7 +4,7 @@ import { sportOrder, type Sport } from "@/domain/sports";
 import { basketballFixtures } from "./basketball";
 import { cricketFixtures } from "./cricket";
 import { footballFixtures } from "./football";
-import { motorsportFixtures } from "./motorsport";
+import { motorsportFixtures, motorsportWeekends } from "./motorsport";
 import { tennisFixtures } from "./tennis";
 import { matchLeagues } from "./definitions";
 
@@ -26,6 +26,10 @@ export function matchById(id: string): SportMatch | undefined { return matchInde
 export function leagueById(id: string): MatchLeague | undefined { return leagueIndex.get(id); }
 export function fixtureCountsBySport(): Record<Sport, SportFixtureCount> {
   return Object.fromEntries(sportOrder.map((sport) => {
+    if (sport === "motorsport") return [sport, {
+      total: motorsportWeekends.length,
+      live: motorsportWeekends.filter(weekend => !weekend.status && weekend.sessions.some(session => session.status === "live")).length,
+    }];
     const fixtures = fixturesForSport(sport);
     return [sport, { total: fixtures.length, live: fixtures.filter((match) => match.status === "live").length }];
   })) as Record<Sport, SportFixtureCount>;

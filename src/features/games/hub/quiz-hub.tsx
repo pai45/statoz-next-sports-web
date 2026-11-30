@@ -74,7 +74,7 @@ export function QuizHub({ sport }: { sport: Sport | null }) {
       <Ambient />
       {/* The same sport bar as Matches, so the two tabs browse sports alike.
           Trending is the every-sport view. */}
-      <SportHubTabs selected={sport} onSelect={go} onMore={() => setSelectorOpen(true)} />
+      <SportHubTabs selected={sport} sports={sportOrder} onSelect={go} onMore={() => setSelectorOpen(true)} />
       <Spotlight
         sport={sport}
         lineup={lineup}
@@ -251,7 +251,6 @@ function Spotlight({
             {entry.meta ? <li>{entry.meta}</li> : null}
             {status.state === "done" ? <li data-tone="done">✓ {status.label}</li> : status.state === "in-progress" ? <li data-tone="progress">{status.label}</li> : <li>FREE · NEW TODAY</li>}
           </ul>
-          {entry.hook ? <p className={styles.heroHook}>{entry.hook}</p> : null}
           <div className={styles.heroActions}>
             <Link href={entry.href} className={styles.play} aria-label={`${playLabel(status)} ${entry.title}`}>
               <PlayMark size={15} />
@@ -286,7 +285,7 @@ function Spotlight({
       <section className={styles.strip} aria-labelledby="lineup-title">
         <div className={styles.head}>
           <div>
-            <span className={styles.kicker}>{sport ? `${sportNames[sport]} · TODAY` : "EVERY SPORT · TODAY"}</span>
+            {sport && <span className={styles.kicker}>{sportNames[sport]} · TODAY</span>}
             <h2 id="lineup-title" className={styles.headTitle}>
               Today&apos;s lineup <span className={styles.count}>{totals.done}/{totals.total} PLAYED</span>
             </h2>

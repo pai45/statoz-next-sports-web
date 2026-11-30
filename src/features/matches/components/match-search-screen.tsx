@@ -16,12 +16,12 @@ import {
 } from "@statoz/design-system/web";
 import type { SportMatch, SportTeam } from "@/domain/matches";
 import { sportModuleFor, type Sport } from "@/domain/sports";
-import { matchLeagues, sportFixtures } from "@/mocks/matches";
+import { groupMotorsportFixtures, matchLeagues, motorsportWeekendFor, sportFixtures } from "@/mocks/matches";
 
 import { SportFixtureCard } from "./sport-fixture-card";
 import { SportIcon } from "./sport-icon";
 
-type SearchEntityKind = "league" | "team";
+type SearchEntityKind = "league" | "team" | "weekend";
 
 type MatchSearchGroup = {
   key: string;
@@ -66,7 +66,7 @@ export function MatchSearchScreen() {
               MATCH SEARCH
             </h1>
             <p className="mt-1 truncate font-display text-2xs font-extrabold tracking-ultra text-muted">
-              {"// TEAM + LEAGUE FINDER"}
+              {"// TEAM, LEAGUE + RACE FINDER"}
             </p>
           </div>
         </div>
@@ -76,7 +76,7 @@ export function MatchSearchScreen() {
         <div className="shrink-0 px-4 pb-2 pt-4 sm:px-6">
           <SearchField
             ref={inputRef}
-            label="Search teams and leagues"
+            label="Search teams, leagues, and race weekends"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onClear={() => {
@@ -85,7 +85,7 @@ export function MatchSearchScreen() {
             }}
             autoFocus
             enterKeyHint="search"
-            placeholder="Search team or league"
+            placeholder="Search team, league, or race"
           />
         </div>
 
@@ -95,7 +95,7 @@ export function MatchSearchScreen() {
               icon={RadarIcon}
               spark={SearchIcon}
               title="Scan the fixture network"
-              message="Search every loaded sport by team name, team code, league name, or league code."
+              message="Search by team, league, race weekend, circuit, or session."
               className="min-h-56"
             />
           ) : normalizedQuery.length < 2 ? (
@@ -111,7 +111,7 @@ export function MatchSearchScreen() {
               icon={SignalOffIcon}
               spark={RadarIcon}
               title="No match found"
-              message={`No available fixture uses “${query.trim()}”. Try a team code or league abbreviation.`}
+              message={`No available fixture uses “${query.trim()}”. Try a team, league, or race name.`}
               className="min-h-56"
             />
           ) : (
@@ -181,15 +181,15 @@ function SearchGroupHeader({ group }: { group: MatchSearchGroup }) {
 
 function groupsForQuery(query: string): MatchSearchGroup[] {
   const groups: MatchSearchGroup[] = [];
+  const listedWeekends = new Set<string>();
 
   for (const league of matchLeagues) {
     if (league.sport === "tennis") continue;
-    const fixtures = sportFixtures
-      .filter((fixture) => fixture.leagueId === league.id)
-      .sort(compareKickoff);
+    const fixtures = groupMotorsportFixtures(sportFixtures.filter(fixture => fixture.leagueId === league.id)).sort(compareKickoff);
     if (fixtures.length === 0) continue;
     const rank = queryRank(query, [league.name, league.shortCode]);
     if (rank === null) continue;
+    if (league.sport === "motorsport") fixtures.forEach(fixture => listedWeekends.add(fixture.id));
     groups.push({
       key: league.id,
       kind: "league",
@@ -202,9 +202,28 @@ function groupsForQuery(query: string): MatchSearchGroup[] {
     });
   }
 
+  const eventGroups = new Map<string, MatchSearchGroup>();
+  for (const match of groupMotorsportFixtures(sportFixtures.filter(fixture => fixture.sport === "motorsport"))) {
+    const weekend = motorsportWeekendFor(match);
+    if (!weekend || listedWeekends.has(match.id)) continue;
+    const rank = queryRank(query, [weekend.title, weekend.circuit ?? "", ...weekend.sessions.map(session => session.label)]);
+    if (rank === null) continue;
+    const existing = eventGroups.get(match.leagueId);
+    if (existing) {
+      existing.fixtures.push(match);
+      existing.rank = Math.min(existing.rank, rank);
+    } else {
+      eventGroups.set(match.leagueId, {
+        key: match.leagueId, kind: "weekend", title: weekend.series, code: match.leagueLabel,
+        sport: match.sport, accent: `var(--ds-color-accent-${sportModuleFor(match.sport).accent})`, fixtures: [match], rank,
+      });
+    }
+  }
+  groups.push(...eventGroups.values());
+
   const teams = new Map<string, { team: SportTeam; sport: Sport }>();
   for (const fixture of sportFixtures) {
-    if (fixture.sport === "tennis") continue;
+    if (fixture.sport === "tennis" || fixture.sport === "motorsport") continue;
     teams.set(`${fixture.sport}:${fixture.home.id}`, {
       team: fixture.home,
       sport: fixture.sport,
@@ -235,10 +254,9 @@ function groupsForQuery(query: string): MatchSearchGroup[] {
     });
   }
 
-  return groups.sort((left, right) => {
-    const kindOrder = (left.kind === "league" ? 0 : 1) - (right.kind === "league" ? 0 : 1);
-    return kindOrder || left.rank - right.rank || left.title.localeCompare(right.title);
-  });
+  const kindOrder = { league: 0, team: 1, weekend: 2 };
+  return groups.sort((left, right) => kindOrder[left.kind] - kindOrder[right.kind]
+    || left.rank - right.rank || left.title.localeCompare(right.title));
 }
 
 function queryRank(query: string, values: string[]): number | null {

@@ -1,9 +1,9 @@
 "use client";
 
 import type { Sport } from "@/domain/sports";
-import { DailyDrop } from "@/features/packs";
 
-import { accentVar, Button, Glyph, withAlpha } from "@statoz/design-system/web";
+import { accentVar, Glyph, withAlpha } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { GameLeaderboardCta } from "@/features/games/components/game-leaderboard-cta";
 import type { GameId } from "@/features/games/types";
 
@@ -178,7 +178,6 @@ export function GuessHome({
           <div className="mt-3.5"><GameLeaderboardCta sport={sport} gameId={leaderboardMode} /></div>
         </div>
       </div>
-        <DailyDrop sport={sport} />
     </div>
   );
 }

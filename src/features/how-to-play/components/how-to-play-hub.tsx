@@ -1,9 +1,9 @@
 import { typography } from "@statoz/design-system/web/tokens/typography";
-import Link from "next/link";
 
-import { ChevronLeftIcon, DirectoryCard, paletteVar } from "@statoz/design-system/web";
+import { DirectoryCard, paletteVar } from "@statoz/design-system/web";
 
 import { guides } from "../data/guides";
+import { HowToPlayBackLink } from "./back-link";
 import styles from "./how-to-play.module.css";
 
 /**
@@ -37,13 +37,7 @@ export function HowToPlayHub() {
   return (
     <div className="min-h-full bg-background text-default">
       <header className="mx-auto flex min-h-14 w-full max-w-260 items-center gap-2 px-2 pt-2 lg:px-6 lg:pt-4">
-        <Link
-          href="/profile"
-          aria-label="Back to profile"
-          className="grid h-9 w-9 place-items-center text-default hover:bg-overlay-subtle"
-        >
-          <ChevronLeftIcon size={22} />
-        </Link>
+        <HowToPlayBackLink />
         <div className="min-w-0">
           <h1
             className="truncate font-display font-black leading-none"

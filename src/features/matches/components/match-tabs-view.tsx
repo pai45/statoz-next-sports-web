@@ -11,7 +11,7 @@ import type { MatchDetailData } from "../types";
 import { MatchLeaderboardTab } from "./match-leaderboard-tab";
 import { MatchScoreboard } from "./match-scoreboard";
 import styles from "./match-detail.module.css";
-import { matchTabFromHash } from "../stats-presentation";
+import { defaultMatchTab, matchTabFromHash, type MatchTab } from "../stats-presentation";
 
 /**
  * The four match surfaces: the quizzes, the markets on the same fixture, the
@@ -22,10 +22,8 @@ import { matchTabFromHash } from "../stats-presentation";
  * finished draft to PICKS.
  */
 
-type MainTab = "predict" | "picks" | "tops" | "stats";
-
 /** Labels only, as on the app's strip — the underline is the whole signal. */
-const mainTabs: { id: MainTab; label: string }[] = [
+const mainTabs: { id: MatchTab; label: string }[] = [
   { id: "predict", label: "PREDICT" },
   { id: "picks", label: "PICKS" },
   { id: "tops", label: "TOPS" },
@@ -33,7 +31,7 @@ const mainTabs: { id: MainTab; label: string }[] = [
 ];
 
 export function MatchTabsView({ match, detail }: { match: SportMatch; detail: MatchDetailData }) {
-  const [activeTab, setActiveTab] = useState<MainTab>("predict");
+  const [activeTab, setActiveTab] = useState<MatchTab>(() => defaultMatchTab(match.status));
   useEffect(() => {
     const sync = () => {
       const tab = matchTabFromHash(window.location.hash);
@@ -43,6 +41,11 @@ export function MatchTabsView({ match, detail }: { match: SportMatch; detail: Ma
     window.addEventListener("hashchange", sync);
     return () => { window.clearTimeout(task); window.removeEventListener("hashchange", sync); };
   }, []);
+  const selectTab = (tab: MatchTab) => {
+    setActiveTab(tab);
+    // Keep the tab across a refresh or a shared link, without scrolling.
+    window.history.replaceState(window.history.state, "", `#${tab}`);
+  };
   const activeIndex = mainTabs.findIndex((tab) => tab.id === activeTab);
   return (
     <section className={styles.tabsBody} aria-label="Match content">
@@ -51,7 +54,7 @@ export function MatchTabsView({ match, detail }: { match: SportMatch; detail: Ma
         className={styles.mainTabs}
         tabs={mainTabs}
         activeIndex={activeIndex}
-        onChange={(index) => setActiveTab(mainTabs[index].id)}
+        onChange={(index) => selectTab(mainTabs[index].id)}
         accent={accentVar("cyan")}
       />
 
@@ -64,7 +67,7 @@ export function MatchTabsView({ match, detail }: { match: SportMatch; detail: Ma
         ) : null}
         {activeTab === "picks" ? <MatchPicksPanel matchId={match.id} /> : null}
         {activeTab === "tops" ? (
-          <MatchLeaderboardTab match={match} detail={detail} onJoin={() => setActiveTab("predict")} />
+          <MatchLeaderboardTab match={match} detail={detail} onJoin={() => selectTab("predict")} />
         ) : null}
         {activeTab === "stats" ? <MatchScoreboard match={match} scoreboard={detail.scoreboard} /> : null}
       </div>

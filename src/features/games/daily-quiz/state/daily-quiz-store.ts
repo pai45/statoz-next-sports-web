@@ -203,14 +203,13 @@ export function recordDailyAnswer(sport: Sport, dayKey: string, answer: DailyQui
   return next;
 }
 
-/** Credits the streak once per finished day. */
+/** Settles the puzzle once and credits the day the player finished it. */
 function settle(sport: Sport, dayKey: string): void {
   const current = getSnapshot();
   const id = `daily-quiz:${sport}:${dayKey}`;
   if (current.settled.includes(id)) return;
   write({ ...current, settled: [...current.settled, id].slice(-400) });
-  const date = parseDayKey(dayKey);
-  if (date) recordStreakActivity("dailyQuiz", new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12));
+  if (parseDayKey(dayKey)) recordStreakActivity("dailyQuiz");
 }
 
 export function resetDailyQuiz(): void {

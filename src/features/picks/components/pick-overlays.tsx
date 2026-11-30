@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { BrandIcon, CheckIcon, WhatshotIcon } from "@statoz/design-system/web";
 import type { PickPosition } from "@/domain/predictions";
-import { useFullScreenMoment, usePrefersReducedMotion } from "@/shared/hooks";
+import { holdFullScreenMoment, useFullScreenMoment, usePrefersReducedMotion } from "@/shared/hooks";
 import { formatInt } from "@/shared/utils";
 
 import type { BatchSettlement } from "../state/picks-store";
@@ -26,7 +26,7 @@ export function PickLockedOverlay({
   onDone: () => void;
 }) {
   const reduced = usePrefersReducedMotion();
-  useFullScreenMoment();
+  useEffect(() => (success ? holdFullScreenMoment() : undefined), [success]);
 
   // The surface behind this keeps re-rendering; the beat runs on its own clock.
   const done = useRef(onDone);

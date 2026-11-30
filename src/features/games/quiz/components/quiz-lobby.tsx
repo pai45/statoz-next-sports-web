@@ -1,9 +1,9 @@
 "use client";
 
+import { Button } from "@/design-system/components/actions/button/button";
 import { useState, type CSSProperties } from "react";
 import { ArrowRightIcon, Glyph, MoreIcon } from "@statoz/design-system/web";
 import type { Sport } from "@/domain/sports";
-import { DailyDrop } from "@/features/packs";
 import { GameLeaderboardCta } from "../../components/game-leaderboard-cta";
 import type { GameId } from "../../types";
 import { modeAccent, modeBlurb, modeGlyph, modeLabels } from "@/mocks/games/quiz";
@@ -37,9 +37,9 @@ export function QuizLobby({ sport, progress, loadingMode, onPickMode, onContinue
           <div><strong>{stars}</strong><span>Mastery stars</span></div>
           <div><strong>{Math.round(cleared / total * 100)}<small>%</small></strong><span>Arena complete</span></div>
         </div>
-        <button className={styles.primary} disabled={loadingMode !== null} aria-busy={loadingMode !== null} onClick={onContinue}>
-          <span>{loadingMode ? "Opening challenge..." : complete ? "Explore your sets" : target.started ? "Continue your climb" : "Enter the arena"}</span><ArrowRightIcon size={22} />
-        </button>
+        <Button className={styles.primary} size="lg" fullWidth accent="var(--arena-accent)" pending={loadingMode !== null} onClick={onContinue}>
+          {loadingMode ? "Opening challenge..." : complete ? "Explore your sets" : target.started ? "Continue your climb" : "Enter the arena"}
+        </Button>
         <p className={styles.ctaCaption}>{complete ? "Every path cleared. Chase your perfect scores." : `${modeLabels[target.mode]} / SET ${target.set} / ${questionsPerSet} QUESTIONS / FIRST PLAY FREE`}</p>
       </div>
       <div className={styles.heroSignature} aria-hidden="true"><span>01 - 50</span><span>FOUR PATHS.<br />ONE ARENA.</span></div>
@@ -63,7 +63,7 @@ export function QuizLobby({ sport, progress, loadingMode, onPickMode, onContinue
     </div>
     {menu && <ArenaDialog title="Your arena" onClose={() => setMenu(false)}>
       <div className={styles.instructions}><p className={styles.eyebrow}>HOW TO PLAY</p><h3>Ten questions. Make them count.</h3><p>Choose a path and finish a set to unlock the next. First plays are free; replays cost 25 Oz. Earn one star for a correct answer, two for 7/10, and three for a perfect 10.</p><p>New stars earn 5, 5 and 10 Oz. Beat your best score to bank more XP. Answers advance after three seconds; the final question waits for you.</p></div>
-      <GameLeaderboardCta sport={sport} gameId={`${sport}-quiz` as GameId} /><DailyDrop sport={sport} />
+      <GameLeaderboardCta sport={sport} gameId={`${sport}-quiz` as GameId} />
     </ArenaDialog>}
   </section>;
 }

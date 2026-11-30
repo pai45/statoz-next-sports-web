@@ -23,6 +23,7 @@ export function EditorialMarketCard({ market, positions: supplied, onPick, onCla
   const positions = supplied ?? (session.isAuthenticated ? picks.positions.filter(position => position.marketId === market.id) : []);
   const claimable = positions.find(p => p.status === "settleable");
   const type = market.type === "future" ? "Future" : market.type === "event" ? "Event" : "Match Pick";
+  const showFooterLink = !featured || (market.type ?? "match") !== "match";
   const outcomes = featured ? market.outcomes.slice(0, matchDiscovery.appearance.featuredOutcomes) : market.outcomes;
   return <article ref={entrance} className={editorialPlateClass} style={editorialSportStyle(market.sport)} data-kind={market.type ?? "pick"}>
     <EditorialChrome /><EditorialStatus sport={market.sport} label={`${market.leagueLabel} · ${type}`} status={market.status ?? (market.resolved ? "settled" : undefined)} timing={deadlineLabel(market.closesAt, market.status, now) || (market.status === "live" ? market.liveLabel : undefined)} />
@@ -31,6 +32,13 @@ export function EditorialMarketCard({ market, positions: supplied, onPick, onCla
     <div className={styles.outcomes}>{outcomes.map(outcome => <MarketOutcomeRow key={outcome.id} market={market} outcome={outcome} onPick={onPick} />)}</div>
     {outcomes.length < market.outcomes.length && <Link className={styles.answer} href={`/picks/${market.id}`}>View all {market.outcomes.length} outcomes →</Link>}
     {(market.status === "voided" ? market.voidReason : market.resultNote) && <p className={styles.answer}>{market.status === "voided" ? market.voidReason : market.resultNote}</p>}
-    <div className={styles.marketFooter}><span>{market.volumeOz.toLocaleString("en-GB")} Oz volume</span>{claimable && onClaim ? <button type="button" onClick={() => onClaim(claimable)}>Claim result ↗</button> : <Link href={`/picks/${market.id}`}>View {type} ↗</Link>}</div>
+    <div className={styles.marketFooter}>
+      <span>{market.volumeOz.toLocaleString("en-GB")} Oz volume</span>
+      {claimable && onClaim ? (
+        <button type="button" onClick={() => onClaim(claimable)}>Claim result ↗</button>
+      ) : showFooterLink && (
+        <Link href={`/picks/${market.id}`}>View {type} ↗</Link>
+      )}
+    </div>
   </article>;
 }

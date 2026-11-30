@@ -125,10 +125,7 @@ export function recordHigherLowerCall(sport: Sport, dayKey: string, right: boole
     bySport: { ...current.bySport, [sport]: { ...(current.bySport[sport] ?? {}), [dayKey]: { dayKey, calls } } },
     settled: finished ? [...current.settled, settleId].slice(-400) : current.settled,
   });
-  if (finished) {
-    const date = parseDayKey(dayKey);
-    if (date) recordStreakActivity("higherLower", new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12));
-  }
+  if (finished && parseDayKey(dayKey)) recordStreakActivity("higherLower");
 }
 
 /** Keeps the best endless streak for a sport. */

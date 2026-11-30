@@ -13,13 +13,13 @@ import { useSearchParams } from "next/navigation";
 
 import {
   ActionCard,
-  Button,
   Glyph,
   PlayerCard,
   Progress,
   glyphRegistry,
   type GlyphName,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { playerRoleLabels, type ActionCard as ActionCardData, type PlayerCard as PlayerCardData } from "@/domain/cards";
 import { levelFromXp, levelProgress } from "@/domain/progression";
 import { activeLoadout, useDecks, type FootballLoadout } from "@/features/cards-decks";

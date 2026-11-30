@@ -3,8 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import { useId, useMemo, useRef, useState } from "react";
 import {
-  Button, ExpandableSearchField, FilterChips, InventoryIcon, PageSearchHeader, SearchIcon, ShieldIcon,
+  ExpandableSearchField, FilterChips, InventoryIcon, PageSearchHeader, SearchIcon, ShieldIcon,
 } from "@statoz/design-system/games";
+import { Button } from "@/design-system/components/actions/button/button";
 import { sportModuleFor, sportOrder, type Sport } from "@/domain/sports";
 import { useEconomy } from "@/features/economy";
 import { allPlayerCards, portraitForCard } from "@/features/packs";

@@ -2,12 +2,12 @@
 
 
 import { typography } from "@statoz/design-system/web/tokens/typography";
-import { DailyDrop } from "@/features/packs";
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
-import { accentVar, Button, Glyph, hudChamferPath, withAlpha } from "@statoz/design-system/web";
+import { accentVar, Glyph, hudChamferPath, withAlpha } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { GameLeaderboardCta } from "@/features/games/components/game-leaderboard-cta";
 
 import {
@@ -160,7 +160,6 @@ export function TennisLobby({
           </button>
         </div>
         <div className="mt-4"><GameLeaderboardCta sport="tennis" gameId="tennis-rally" /></div>
-        <DailyDrop sport="tennis" />
       </div>
     </div>
   );

@@ -1,29 +1,24 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-/** One clock for the animation, countdown and transition, with resumable time. */
+/** Keeps the answer reveal paused while the exit dialog or another tab is open. */
 export function useStageTimer(stage: string, duration: number | null, paused: boolean, onDone: () => void) {
-  const clock = useRef({ stage: "", remaining: 0 });
+  const clock = useRef({ stage: "", duration, remaining: 0 });
   const callback = useRef(onDone);
-  const [remaining, setRemaining] = useState(duration ?? 0);
   useEffect(() => { callback.current = onDone; }, [onDone]);
   useEffect(() => {
-    if (clock.current.stage !== stage) clock.current = { stage, remaining: duration ?? 0 };
+    if (clock.current.stage !== stage || clock.current.duration !== duration) {
+      clock.current = { stage, duration, remaining: duration ?? 0 };
+    }
     if (duration === null || paused) return;
-    let previous = performance.now();
-    let done = false;
-    const tick = () => {
-      const now = performance.now();
-      clock.current.remaining = Math.max(0, clock.current.remaining - (now - previous));
-      previous = now;
-      setRemaining(clock.current.remaining);
-      if (clock.current.remaining === 0 && !done) { done = true; clearInterval(id); callback.current(); }
-    };
-    const id = window.setInterval(tick, 40);
+    const started = performance.now();
+    const id = window.setTimeout(() => {
+      clock.current.remaining = 0;
+      callback.current();
+    }, clock.current.remaining);
     return () => {
-      clearInterval(id);
-      if (!done) clock.current.remaining = Math.max(0, clock.current.remaining - (performance.now() - previous));
+      window.clearTimeout(id);
+      clock.current.remaining = Math.max(0, clock.current.remaining - (performance.now() - started));
     };
   }, [stage, duration, paused]);
-  return remaining;
 }

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-import { ArrowRightIcon, BrandIcon, Button, CloseIcon, ShieldIcon } from "@statoz/design-system/games";
+import { ArrowRightIcon, BrandIcon, CloseIcon, ShieldIcon } from "@statoz/design-system/games";
+import { Button } from "@/design-system/components/actions/button/button";
 import { useEconomy } from "@/features/economy";
 import type { CoinBundle } from "@/mocks/shop";
 import { publicAsset } from "@/shared/config";

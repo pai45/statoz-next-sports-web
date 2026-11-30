@@ -1,0 +1,87 @@
+.card {
+  height: 100%;
+  gap: var(--ds-space-8);
+  --plate-fill: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--sport-accent) 9%, transparent), transparent 72%), var(--ds-gradient-fixture-card);
+}
+
+.header, .footer, .series, .action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-8);
+}
+
+.header, .footer { justify-content: space-between; }
+.header { padding-bottom: var(--ds-space-8); border-bottom: 1px solid var(--ds-color-fixture-border); }
+.series, .status, .picks, .action { font-size: var(--ds-text-xs); font-weight: var(--ds-weight-bold); }
+.series svg, .action svg { flex: none; }
+.series svg { color: var(--sport-accent); }
+.status, .secondary { color: var(--ds-color-text-muted); }
+.status[data-status="live"], .status[data-status="suspended"], .status[data-status="cancelled"] { color: var(--ds-color-danger); }
+.status[data-status="scheduled"], .status[data-status="postponed"], .status[data-status="delayed"], .picks { color: var(--ds-color-accent-gold); }
+
+.identity { display: grid; gap: var(--ds-space-4); }
+.identity h3, .schedule h2 {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font: var(--ds-weight-bold) var(--ed-title, 1rem)/1.4 var(--ds-font-display);
+  overflow-wrap: anywhere;
+}
+.identity p, .secondary { margin: 0; font-size: var(--ds-text-xs); line-height: 1.5; overflow-wrap: anywhere; }
+.identity p { color: var(--ds-color-text-muted); }
+
+.update {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4) var(--ds-space-8);
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.update strong { color: var(--ds-color-text-default); }
+
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4) var(--ds-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-xs);
+  overflow-wrap: anywhere;
+}
+.preview b { color: var(--ds-color-text-default); }
+.footer { margin-top: auto; padding-top: var(--ds-space-4); }
+.action { color: var(--ds-color-accent-cyan); }
+
+.schedule {
+  display: grid;
+  gap: var(--ds-space-4);
+  margin: 0 var(--ds-space-12) var(--ds-space-8);
+  padding: var(--ds-space-12);
+  border: 1px solid var(--ds-color-fixture-border);
+  background: var(--ds-color-fixture-strip);
+  scroll-margin-top: var(--ds-space-12);
+}
+.schedule:focus-visible, .scheduleRow:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: -2px; }
+.scheduleList { list-style: none; margin: var(--ds-space-4) 0 0; padding: 0; }
+.scheduleList > li { border-top: 1px solid var(--ds-color-border-subtle); }
+.scheduleList > li[data-current] { border-inline-start: 2px solid var(--ds-color-accent-racing); }
+.scheduleRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--ds-space-8);
+  min-height: 44px;
+  padding: var(--ds-space-4) var(--ds-space-8);
+  color: inherit;
+  text-decoration: none;
+}
+a.scheduleRow:hover { background: var(--ds-color-background-secondary); }
+.scheduleSession { display: grid; min-width: 0; gap: var(--ds-space-4); overflow-wrap: anywhere; }
+.scheduleSession strong { font-size: var(--ds-text-sm); }
+.scheduleUpdate { grid-row: 2; grid-column: 1 / -1; color: var(--ds-color-text-muted); font-size: var(--ds-text-xs); overflow-wrap: anywhere; }
+.sessionArrow { grid-column: 3; grid-row: 1; color: var(--ds-color-accent-cyan); }

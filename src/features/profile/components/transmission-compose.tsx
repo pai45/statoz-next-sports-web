@@ -7,13 +7,13 @@ import { useEffect, useId, useState, type CSSProperties } from "react";
 
 import {
   AccentPanel,
-  Button,
   CheckIcon,
   ChevronLeftIcon,
   GlyphTile,
   paletteVar,
   SendIcon,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 import type { SupportChannel } from "../data/support-channels";
 import styles from "./talk-to-statoz.module.css";

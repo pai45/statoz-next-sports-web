@@ -5,13 +5,13 @@ import type { CSSProperties } from "react";
 
 import {
   accentVar,
-  Button,
   feedbackVar,
   Glyph,
   Progress,
   withAlpha,
   type GlyphName,
 } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { levelProgress } from "@/domain/progression";
 import { useCountUp } from "@/shared/hooks";
 

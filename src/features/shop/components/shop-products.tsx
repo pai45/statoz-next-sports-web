@@ -4,8 +4,9 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 
 import {
-  BrandIcon, Button, CheckIcon, CloseIcon, ProfileIcon, VisibilityIcon, rarityVar, type RarityName,
+  BrandIcon, CheckIcon, CloseIcon, ProfileIcon, VisibilityIcon, rarityVar, type RarityName,
 } from "@statoz/design-system/games";
+import { Button } from "@/design-system/components/actions/button/button";
 import { type EconomySnapshot } from "@/features/economy";
 import { formatInt } from "@/shared/utils";
 import { publicAsset } from "@/shared/config";

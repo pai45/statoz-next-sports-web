@@ -2,7 +2,7 @@
 
 
 import { typography } from "@statoz/design-system/web/tokens/typography";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type Ref } from "react";
 
 import {
   BoltIcon,
@@ -40,8 +40,8 @@ import styles from "./predictions.module.css";
  * question with the pick that was locked in and how the crowd voted on it.
  */
 
-export function ReviewNotice({ text }: { text: string }) {
-  return <p className={styles.reviewNotice}>{text}</p>;
+export function ReviewNotice({ text, ref }: { text: string; ref?: Ref<HTMLParagraphElement> }) {
+  return <p ref={ref} tabIndex={ref ? -1 : undefined} className={styles.reviewNotice}>{text}</p>;
 }
 
 /** The final read for a player who never entered: how the crowd did. */

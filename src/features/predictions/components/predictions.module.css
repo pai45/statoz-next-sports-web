@@ -528,7 +528,7 @@
   cursor: pointer;
   transition: filter 150ms ease, transform 150ms ease;
 }
-.pagerFocal { border-color: transparent; background: var(--ds-color-accent-cyan); color: var(--ds-color-text-inverse); }
+.pagerFocal { flex: 1; min-height: 46px; }
 .pagerButton:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
 .pagerButton:disabled { cursor: not-allowed; background: var(--ds-color-background-muted); color: var(--ds-color-text-disabled); }
 .pagerButton:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: 2px; }
@@ -652,181 +652,6 @@
   100% { opacity: 0; transform: scale(1.18); }
 }
 
-.overlay {
-  position: absolute;
-  z-index: 6;
-  display: grid;
-  inset: 0;
-  place-items: center;
-  padding: 24px;
-  background: color-mix(in srgb, var(--ds-color-background-primary) 92%, transparent);
-  text-align: center;
-}
-
-/* ---- The seal ---------------------------------------------------------------
- *
- * The lock moment, on the app's 4.5s clock. Each beat is a keyframe delay off
- * the same start, so the sequence needs no driver.
- */
-
-.lockOverlay { align-content: center; gap: 0; animation: lockScrim 4500ms both; }
-@keyframes lockScrim { 0%, 86% { opacity: 1; } 100% { opacity: 0; } }
-
-.sealSlot {
-  position: relative;
-  display: grid;
-  width: 240px;
-  height: 240px;
-  place-items: center;
-  animation: sealPop 810ms cubic-bezier(.18, 1.5, .4, 1) both;
-}
-@keyframes sealPop { from { transform: scale(0); } }
-
-/* The flash the plate lands on. */
-.sealFlash {
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--ds-color-accent-cyan) 70%, transparent), transparent 70%);
-  animation: sealFlash 450ms ease-out both;
-}
-@keyframes sealFlash { from { opacity: .65; } to { opacity: 0; } }
-
-/* One confirm ring, expanding once. */
-.sealPulse {
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  border: 2px solid color-mix(in srgb, var(--ds-color-accent-cyan) 60%, transparent);
-  border-radius: 50%;
-  animation: sealPulse 1080ms 270ms ease-out both;
-}
-@keyframes sealPulse {
-  from { opacity: .7; transform: scale(.45); }
-  to { opacity: 0; transform: scale(1.7); }
-}
-
-.sealArt { position: absolute; width: 240px; height: 240px; overflow: visible; }
-
-.sealPlate {
-  stroke: color-mix(in srgb, var(--ds-color-accent-cyan) 85%, transparent);
-  stroke-width: 2;
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--ds-color-accent-cyan) 45%, transparent));
-}
-
-.sealBracket {
-  fill: none;
-  stroke: color-mix(in srgb, var(--ds-color-accent-cyan) 55%, transparent);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.sealTrack { fill: none; stroke: color-mix(in srgb, var(--ds-color-accent-cyan) 12%, transparent); stroke-width: 1; }
-
-/* The arc sweeps the ring, then rests as the closed ring. */
-.sealSweep {
-  fill: none;
-  stroke: color-mix(in srgb, var(--ds-color-accent-cyan) 90%, transparent);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 452.4;
-  transform: rotate(-90deg);
-  transform-origin: 120px 120px;
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ds-color-accent-cyan) 70%, transparent));
-  animation: sealSweep 1530ms 360ms cubic-bezier(.22, 1, .36, 1) both;
-}
-@keyframes sealSweep { from { stroke-dashoffset: 452.4; } to { stroke-dashoffset: 0; } }
-
-/* The check draws itself in. */
-.sealCheck {
-  fill: none;
-  stroke: var(--ds-color-text-default);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 62;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ds-color-accent-cyan) 60%, transparent));
-  animation: sealCheck 810ms 810ms cubic-bezier(.22, 1, .36, 1) both;
-}
-@keyframes sealCheck { from { stroke-dashoffset: 62; } to { stroke-dashoffset: 0; } }
-
-.lockCopy { display: grid; justify-items: center; margin-top: 26px; }
-
-/* The headline resolves a letter at a time. */
-.lockHeadline {
-  display: flex;
-  max-width: 100%;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 0;
-  color: var(--ds-color-text-default);
-  font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p22);
-  font-weight:var(--ds-weight-black);
-  letter-spacing: .07em;
-  text-shadow: 0 0 14px color-mix(in srgb, var(--ds-color-accent-cyan) 55%, transparent);
-}
-.lockHeadline span { animation: lockLetter 420ms cubic-bezier(.22, 1, .36, 1) both; }
-@keyframes lockLetter { from { opacity: 0; transform: translateY(10px); } }
-
-.lockSealed,
-.lockMeter,
-.lockXp { animation: lockCopyIn 540ms 810ms ease-out both; }
-@keyframes lockCopyIn { from { opacity: 0; } }
-
-.lockSealed { margin: 14px 0 0; color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size:var(--ds-size-p11); font-weight:var(--ds-weight-black); letter-spacing: .2em; }
-
-.lockMeter { display: block; width: 188px; height: 6px; margin-top: 12px; background: color-mix(in srgb, var(--ds-color-background-primary) 70%, transparent); box-shadow: inset 0 0 0 1px var(--ds-color-border-default); }
-.lockMeter i { display: block; height: 100%; background: var(--ds-color-accent-gold); animation: lockCharge 1350ms 1080ms cubic-bezier(.3, 1, .5, 1) both; }
-@keyframes lockCharge { from { width: 0; } to { width: 100%; } }
-
-.lockXp { margin: 9px 0 0; color: var(--ds-color-accent-gold); font-family: var(--ds-font-display); font-size:var(--ds-size-p13); font-weight:var(--ds-weight-black); font-variant-numeric: tabular-nums; letter-spacing: .13em; }
-
-/* ---- Settlement reveal ----------------------------------------------------- */
-
-/* How the player did against the field, and where the XP left them. */
-.beatenLine { margin: 0; color: var(--ds-color-accent-cyan); font-family: var(--ds-font-display); font-size:var(--ds-size-p11); font-weight:var(--ds-weight-black); letter-spacing: .13em; text-align: center; }
-
-
-.revealSheet { display: grid; width: 100%; max-width: 460px; gap: 14px; text-align: left; }
-.revealHead { display: grid; gap: 4px; text-align: center; }
-.revealTitle { margin: 0; color: var(--ds-color-accent-gold); font-family: var(--ds-font-display); font-size:var(--ds-size-p20); font-weight:var(--ds-weight-black); letter-spacing: .12em; }
-.revealFixture { margin: 0; color: var(--ds-color-text-muted); font-size:var(--ds-size-p12); }
-
-.verdictList { display: grid; gap: 8px; max-height: 42vh; overflow-y: auto; }
-.verdictRow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
-  border: 1px solid color-mix(in srgb, var(--verdict-accent) 40%, transparent);
-  background: color-mix(in srgb, var(--verdict-accent) 8%, var(--ds-color-background-secondary));
-  animation: revealRise 320ms cubic-bezier(.22, 1, .36, 1) both;
-}
-.verdictCopy { min-width: 0; flex: 1; }
-.verdictText { display: block; overflow: hidden; color: var(--ds-color-text-default); font-size:var(--ds-size-p12); font-weight:var(--ds-weight-bold); text-overflow: ellipsis; white-space: nowrap; }
-.verdictAnswer { display: block; margin-top: 2px; color: var(--ds-color-text-muted); font-size:var(--ds-size-p10); }
-.verdictStamp { flex: none; color: var(--verdict-accent); font-family: var(--ds-font-display); font-size:var(--ds-size-p11); font-weight:var(--ds-weight-black); font-variant-numeric: tabular-nums; }
-
-.revealTotals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.revealCell { padding: 9px; border: 1px solid var(--ds-color-border-default); background: var(--ds-color-background-secondary); text-align: center; }
-.revealCell dt { color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size:var(--ds-size-p8); font-weight:var(--ds-weight-black); letter-spacing: .12em; }
-.revealCell dd { margin: 4px 0 0; color: var(--cell-color, var(--ds-color-text-default)); font-family: var(--ds-font-display); font-size:var(--ds-size-p15); font-weight:var(--ds-weight-black); font-variant-numeric: tabular-nums; }
-
-.prizeBeat {
-  display: grid;
-  gap: 4px;
-  padding: 12px;
-  border: 1px solid color-mix(in srgb, var(--prize-accent) 55%, transparent);
-  background: color-mix(in srgb, var(--prize-accent) 12%, transparent);
-  text-align: center;
-}
-.prizeBeatWon { box-shadow: 0 0 26px color-mix(in srgb, var(--prize-accent) 30%, transparent); }
-
-.accuracyBar { height: 7px; background: rgb(0 0 0 / 35%); }
-.accuracyBar i { display: block; height: 100%; background: var(--ds-color-accent-cyan); transition: width 720ms cubic-bezier(.22, 1, .36, 1); }
-
 /* ---- Wider ------------------------------------------------------------- */
 
 @media (width >= 641px) {
@@ -842,7 +667,6 @@
   .dock { padding-bottom: 24px; }
   .lockDock { padding-bottom: 14px; }
   .settleDock { padding-bottom: 24px; }
-  .overlay { position: fixed; z-index: 60; }
 }
 
 @media (width >= 1024px) {
@@ -870,21 +694,8 @@
   .revealWord,
   .optionReveal,
   .numberBurst,
-  .sealSlot,
-  .sealFlash,
-  .sealPulse,
-  .sealSweep,
-  .sealCheck,
-  .lockOverlay,
-  .lockHeadline span,
-  .lockSealed,
-  .lockMeter,
-  .lockMeter i,
-  .lockXp,
-  .verdictRow,
   .boostChipActive { animation: none; }
   .numberBurst { display: none; }
 }
-.predictionTeams { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 12px; color: var(--ds-color-text-muted); font-size: var(--ds-text-xs); }
 .quizCrest, .quizCrestAway { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .quizCrestAway { justify-self: end; }

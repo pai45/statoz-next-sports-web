@@ -1,6 +1,6 @@
 "use client";
+import { Button } from "@/design-system/components/actions/button/button";
 import { useEffect, useRef, type CSSProperties } from "react";
-import { ArrowRightIcon } from "@statoz/design-system/web";
 import type { Sport } from "@/domain/sports";
 import { bandNames, firstSetOfBand, modeAccent, modeLabels } from "@/mocks/games/quiz";
 import { setCount } from "../constants";
@@ -22,7 +22,7 @@ export function QuizLadder({ mode, progress, authoredSets, launchingSet, onOpenS
         <h2>{authoredSets === 0 ? "This path is warming up." : complete ? "You've cleared the path." : <>Set {String(next).padStart(2, "0")}<span> / {modeLabels[mode]}</span></>}</h2>
         <p>{authoredSets === 0 ? "Questions are unavailable right now. Return to the arena and try another path." : complete ? "Revisit a set below and chase all three mastery stars." : "10 questions. One step closer. Your first play is free."}</p>
       </div>
-      {authoredSets > 0 && !complete && <button className={styles.primary} onClick={() => onOpenSet(next)}>Play set {next}<ArrowRightIcon size={20} /></button>}
+      {authoredSets > 0 && !complete && <Button className={styles.primary} size="lg" fullWidth accent="var(--arena-accent)" onClick={() => onOpenSet(next)}>Play set {next}</Button>}
     </section>
     <div className={styles.sectionHeading}><h2>Your climb</h2><span>{cleared}/{setCount} sets / {starCount(progress)} stars</span></div>
     <div className={styles.chapters}>

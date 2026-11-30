@@ -42,6 +42,7 @@ function row(raw: unknown): F1ClassificationRow {
 const sessions = racePackage.sessions.map((session) => ({
   id: String(session.id),
   label: session.type.abbreviation,
+  startsAt: session.date,
   classification: session.classification.map(row),
 }));
 const race = sessions.find((session) => session.label === "Race")?.classification ?? [];

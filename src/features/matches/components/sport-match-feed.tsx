@@ -21,10 +21,15 @@ import { followableLeagues } from "@/mocks/onboarding";
 
 import {
   fixturesForSport,
+  groupMotorsportFixtures,
   leagueById,
   matchDemoAnchor,
+  motorsportWeekendFor,
 } from "@/mocks/matches";
+import { selectWeekendUpdate } from "../motorsport-weekend";
 import type { MatchLeague } from "../types";
+import { useBrowserTimeZone } from "../use-browser-time-zone";
+import { SportPredictionReveals } from "./personal-predictions";
 import { SportFixtureCard } from "./sport-fixture-card";
 import styles from "./sport-match-feed.module.css";
 
@@ -32,14 +37,35 @@ const DAY_MS = 86_400_000;
 const PREVIEW_COUNT = 3;
 
 export function SportMatchFeed({ sport }: { sport: Sport }) {
+  const browserTimeZone = useBrowserTimeZone();
+  const timeZone = sport === "motorsport" ? browserTimeZone : "UTC";
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
+      <SportPredictionReveals sport={sport} />
+      <FixtureFeed key={`${sport}:${timeZone}`} sport={sport} timeZone={timeZone} />
+    </div>
+  );
+}
+
+function FixtureFeed({ sport, timeZone }: { sport: Sport; timeZone: string }) {
   const identity = useProfileIdentity();
   const weekMode = sport === "motorsport";
-  const fixtures = useMemo(() => fixturesForSport(sport), [sport]);
+  const fixtures = useMemo(() => groupMotorsportFixtures(fixturesForSport(sport)), [sport]);
+  const dayFor = useMemo(() => (value: string) => dateKey(value, timeZone), [timeZone]);
+  const fixtureDay = useMemo(() => (match: SportMatch) => {
+    const weekend = motorsportWeekendFor(match);
+    const start = weekend ? selectWeekendUpdate(weekend).focus?.startsAt : undefined;
+    return dayFor(start && Number.isFinite(Date.parse(start)) ? start : match.kickoff);
+  }, [dayFor]);
+  const anchorDay = dayFor(matchDemoAnchor);
   const periods = useMemo(
-    () => weekMode ? availableWeeks(fixtures) : availableDays(fixtures),
-    [fixtures, weekMode],
+    () => weekMode ? availableWeeks(fixtures, anchorDay, fixtureDay) : availableDays(fixtures),
+    [fixtures, weekMode, anchorDay, fixtureDay],
   );
-  const [selectedPeriod, setSelectedPeriod] = useState(() => initialPeriod(fixtures, weekMode));
+  const [selectedPeriod, setSelectedPeriod] = useState(() => {
+    const target = weekMode ? dateKey(mondayOf(fromDateKey(anchorDay))) : anchorDay;
+    return closestPeriod(periods, target);
+  });
   const [direction, setDirection] = useState<"left" | "right">("left");
   const favoriteClubs = followableLeagues.filter((league) => league.sport === sport && identity.favoriteTeams[league.id]).flatMap((league) => league.teams.filter((team) => team.id === identity.favoriteTeams[league.id]).map((team) => ({ ...team, leagueId: league.id })));
   const [selectedClubId, setSelectedClubId] = useState(() => favoriteClubs[0]?.id ?? "");
@@ -50,23 +76,24 @@ export function SportMatchFeed({ sport }: { sport: Sport }) {
   const selectedStart = fromDateKey(selectedPeriod);
   const selectedEnd = weekMode ? addDays(selectedStart, 6) : selectedStart;
   const selectedCount = fixtures.filter((match) => {
-    const date = fromDateKey(dateKey(match.kickoff));
+    const date = fromDateKey(fixtureDay(match));
     return date >= selectedStart && date <= selectedEnd;
   }).length;
   const periodFixtures = fixtures.filter((match) => {
-    const date = fromDateKey(dateKey(match.kickoff));
-    return weekMode ? date >= selectedStart && date <= selectedEnd : dateKey(match.kickoff) === selectedPeriod;
+    const day = fixtureDay(match);
+    const date = fromDateKey(day);
+    return weekMode ? date >= selectedStart && date <= selectedEnd : day === selectedPeriod;
   });
   const pinned = selectedClub ? periodFixtures.filter((match) => fixtureHasClub(match, selectedClub.name, selectedClub.shortName)).sort(pinPriority)[0] : undefined;
   const visibleFixtures = fixtures
     .filter((match) => {
-      const date = fromDateKey(dateKey(match.kickoff));
+      const date = fromDateKey(fixtureDay(match));
       if (weekMode) return date >= selectedStart && date <= selectedEnd;
       return date >= selectedStart;
     })
     .filter((match) => match.id !== pinned?.id)
     .sort((left, right) => Number(Boolean(selectedClub && fixtureHasClub(right, selectedClub.name, selectedClub.shortName))) - Number(Boolean(selectedClub && fixtureHasClub(left, selectedClub.name, selectedClub.shortName))) || compareKickoff(left, right));
-  const groupedDays = groupByDay(visibleFixtures);
+  const groupedDays = groupByDay(visibleFixtures, fixtureDay);
 
   function move(delta: number) {
     const next = periods[currentIndex + delta];
@@ -105,13 +132,13 @@ export function SportMatchFeed({ sport }: { sport: Sport }) {
 
   return (
     <div
-      className={`${styles.feed} mx-auto w-full max-w-6xl`}
+      className={styles.feed}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => { pointerStart.current = null; }}
     >
       <MatchDayNavigator
-        label={weekMode ? weekHeading(selectedStart) : dayHeading(selectedStart)}
+        label={weekMode ? weekHeading(selectedStart, anchorDay) : dayHeading(selectedStart)}
         count={selectedCount}
         canPrevious={currentIndex > 0}
         canNext={currentIndex < periods.length - 1}
@@ -322,10 +349,10 @@ function EmptyPeriod({ date, weekMode }: { date: Date; weekMode: boolean }) {
   );
 }
 
-function groupByDay(fixtures: SportMatch[]): Array<[string, SportMatch[]]> {
+function groupByDay(fixtures: SportMatch[], fixtureDay: (match: SportMatch) => string): Array<[string, SportMatch[]]> {
   const groups = new Map<string, SportMatch[]>();
   for (const match of fixtures) {
-    const key = dateKey(match.kickoff);
+    const key = fixtureDay(match);
     groups.set(key, [...(groups.get(key) ?? []), match]);
   }
   return [...groups.entries()].sort(([left], [right]) => left.localeCompare(right));
@@ -348,19 +375,11 @@ function availableDays(fixtures: SportMatch[]): string[] {
   return [...days].sort();
 }
 
-function availableWeeks(fixtures: SportMatch[]): string[] {
-  const anchorMonday = mondayOf(new Date(matchDemoAnchor));
+function availableWeeks(fixtures: SportMatch[], anchorDay: string, fixtureDay: (match: SportMatch) => string): string[] {
+  const anchorMonday = mondayOf(fromDateKey(anchorDay));
   const weeks = new Set<string>([-7, 0, 7].map((offset) => dateKey(addDays(anchorMonday, offset))));
-  for (const match of fixtures) weeks.add(dateKey(mondayOf(new Date(match.kickoff))));
+  for (const match of fixtures) weeks.add(dateKey(mondayOf(fromDateKey(fixtureDay(match)))));
   return [...weeks].sort();
-}
-
-function initialPeriod(fixtures: SportMatch[], weekMode: boolean): string {
-  const anchor = new Date(matchDemoAnchor);
-  const target = weekMode ? mondayOf(anchor) : anchor;
-  const periods = weekMode ? availableWeeks(fixtures) : availableDays(fixtures);
-  const key = dateKey(target);
-  return periods.includes(key) ? key : closestPeriod(periods, key);
 }
 
 function closestPeriod(periods: string[], target: string): string {
@@ -383,8 +402,11 @@ function addDays(date: Date, days: number): Date {
   return new Date(date.getTime() + days * DAY_MS);
 }
 
-function dateKey(value: string | Date): string {
-  return (typeof value === "string" ? new Date(value) : value).toISOString().slice(0, 10);
+function dateKey(value: string | Date, timeZone = "UTC"): string {
+  const date = typeof value === "string" ? new Date(value) : value;
+  if (timeZone === "UTC") return date.toISOString().slice(0, 10);
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  return ["year", "month", "day"].map(type => parts.find(part => part.type === type)?.value).join("-");
 }
 
 function fromDateKey(value: string): Date {
@@ -404,8 +426,8 @@ function dayHeading(date: Date): string {
   return formatMonthDay(date);
 }
 
-function weekHeading(date: Date): string {
-  const anchor = mondayOf(new Date(matchDemoAnchor));
+function weekHeading(date: Date, anchorDay: string): string {
+  const anchor = mondayOf(fromDateKey(anchorDay));
   const delta = Math.round((date.getTime() - anchor.getTime()) / (DAY_MS * 7));
   if (delta === 0) return "THIS WEEK";
   if (delta === 1) return "NEXT WEEK";

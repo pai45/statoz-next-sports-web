@@ -1,306 +1,355 @@
 "use client";
-import { typography } from "@statoz/design-system/web/tokens/typography";
-
-import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import {
-  ArrowRightIcon,
-  BoltIcon,
-  CheckIcon,
-  CloseIcon,
-  PaidIcon,
-  TrophyIcon,
-} from "@statoz/design-system/web";
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react";
+
+import { ArrowRightIcon, CheckIcon, LockIcon, TrophyIcon } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import type { SportMatch } from "@/domain/matches";
+import {
+  predictionCardVerdicts,
+  predictionMultiplierById,
+  type PredictionQuiz,
+  type PredictionVerdict,
+  type SettlementQuestionResult,
+  type UserPrediction,
+} from "@/domain/predictions";
 import { TeamBadge } from "@/features/matches/components/team-badge";
-import type { SettlementQuestionResult } from "@/domain/predictions";
 import { useFullScreenMoment, usePrefersReducedMotion } from "@/shared/hooks";
 
 import type { SettlementOutcome } from "../state/prediction-store";
-import styles from "./predictions.module.css";
+import styles from "./prediction-overlays.module.css";
 
-/**
- * The two moments the PREDICT tab earns: sealing a card, and revealing what it
- * was worth. Both are full-bleed over the tab, both can be skipped, and neither
- * decides anything — the XP and any prize are credited before they play.
- */
+const flipMs = 320;
+const lockLeadMs = 180;
+const lockHoldMs = 1250;
+const verdictLeadMs = 120;
+const verdictHoldMs = 510;
 
-/* ---- Sealing --------------------------------------------------------------- */
+type MomentProps = {
+  restoreFocus: RefObject<HTMLParagraphElement | null>;
+  onDone: () => void;
+};
 
-/**
- * The seal cinematic, on the app's 4.5s clock: the plate slams in with a cyan
- * flash and one confirm ring, a radar arc sweeps its ring, the check draws
- * itself, and the headline resolves a letter at a time while the XP charges.
- *
- * It is the tab's one focal moment, so it is the one thing here that glows.
- */
-const lockedHoldMs = 4500;
+function MomentDialog({
+  title,
+  variant,
+  restoreFocus,
+  actionLabel,
+  onAction,
+  onEscape,
+  children,
+}: {
+  title: string;
+  variant: "lock" | "reveal" | "summary";
+  restoreFocus: MomentProps["restoreFocus"];
+  actionLabel: string;
+  onAction: () => void;
+  onEscape: () => void;
+  children: ReactNode;
+}) {
+  const titleId = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useFullScreenMoment();
+
+  useLayoutEffect(() => {
+    const node = dialog.current;
+    const review = restoreFocus.current;
+    if (!node) return;
+    node.showModal();
+    return () => {
+      node.close();
+      if (review?.isConnected) review.focus({ preventScroll: true });
+    };
+  }, [restoreFocus]);
+
+  useLayoutEffect(() => {
+    heading.current?.focus();
+  }, [variant]);
+
+  return (
+    <dialog
+      ref={dialog}
+      className={styles.dialog}
+      aria-labelledby={titleId}
+      data-variant={variant}
+      onCancel={(event) => {
+        event.preventDefault();
+        onEscape();
+      }}
+    >
+      <div className={styles.body}>
+        <h2 id={titleId} ref={heading} tabIndex={-1} className={styles.title}>{title}</h2>
+        {children}
+      </div>
+      <footer className={styles.footer}>
+        <Button onClick={onAction} trailingIcon={<ArrowRightIcon size={16} />}>
+          {actionLabel}
+        </Button>
+      </footer>
+    </dialog>
+  );
+}
+
+function Fixture({ match }: { match: SportMatch }) {
+  if (match.sport === "motorsport") return <p className={styles.fixture}>{match.home.name}</p>;
+
+  return (
+    <div className={styles.fixture}>
+      <span aria-hidden="true"><TeamBadge team={match.home} size={32} /></span>
+      <span>{match.home.shortName} vs {match.away.shortName}</span>
+      <span aria-hidden="true"><TeamBadge team={match.away} size={32} /></span>
+    </div>
+  );
+}
+
+function FlipCard({
+  leadMs,
+  revealed,
+  tone,
+  before,
+  after,
+}: {
+  leadMs: number;
+  revealed: boolean;
+  tone: "seal" | "correct" | "wrong" | "neutral";
+  before: ReactNode;
+  after: ReactNode;
+}) {
+  return (
+    <div
+      className={styles.cardStage}
+      data-tone={tone}
+      data-revealed={revealed}
+      style={{ "--flip-lead": `${leadMs}ms`, "--flip-duration": `${flipMs}ms` } as CSSProperties}
+    >
+      <div className={styles.card}>
+        <div className={`${styles.face} ${styles.cardBack}`} aria-hidden={revealed}>{before}</div>
+        <div className={`${styles.face} ${styles.cardFront}`} aria-hidden={!revealed}>{after}</div>
+      </div>
+    </div>
+  );
+}
 
 export function PredictionLockedOverlay({
   match,
   potentialXp,
   count,
   automatic,
+  restoreFocus,
   onDone,
-}: {
+}: MomentProps & {
   match: SportMatch;
   potentialXp: number;
   count: number;
   automatic: boolean;
-  onDone: () => void;
 }) {
   const reduced = usePrefersReducedMotion();
-  useFullScreenMoment();
-  const [xp, setXp] = useState(reduced ? potentialXp : 0);
-  const headline = automatic ? "KICKOFF LOCK ACTIVATED" : "PREDICTION LOCKED";
-
-  // The countdown above re-renders this tab every second; the cinematic runs on
-  // its own clock, so its finish handler is held rather than depended on.
+  const [sealed, setSealed] = useState(false);
   const done = useRef(onDone);
-  useEffect(() => {
+
+  useLayoutEffect(() => {
     done.current = onDone;
-  });
+  }, [onDone]);
 
   useEffect(() => {
-    if (reduced) {
-      const skip = window.setTimeout(() => done.current(), 400);
-      return () => window.clearTimeout(skip);
-    }
-    // The XP charges over the app's window: 24% to 54% of the run.
-    const chargeFrom = lockedHoldMs * 0.24;
-    const chargeMs = lockedHoldMs * 0.3;
-    const began = performance.now();
-    let frame = requestAnimationFrame(function tick() {
-      const elapsed = performance.now() - began;
-      const progress = Math.min(1, Math.max(0, (elapsed - chargeFrom) / chargeMs));
-      setXp(Math.round(potentialXp * (1 - (1 - progress) ** 2)));
-      if (elapsed < chargeFrom + chargeMs) frame = requestAnimationFrame(tick);
-    });
-    const finish = window.setTimeout(() => done.current(), lockedHoldMs);
+    const stamp = window.setTimeout(() => setSealed(true), lockLeadMs + flipMs / 2);
+    const finish = window.setTimeout(() => done.current(), lockHoldMs);
     return () => {
-      cancelAnimationFrame(frame);
+      window.clearTimeout(stamp);
       window.clearTimeout(finish);
     };
-  }, [reduced, potentialXp]);
-
-  const letters = [...headline];
+  }, []);
 
   return (
-    <div className={`${styles.overlay} ${styles.lockOverlay}`} role="status" aria-label={headline}>
-      {match.sport !== "motorsport" && <div className={styles.predictionTeams}><TeamBadge team={match.home} size={48}/><span>{match.home.shortName} vs {match.away.shortName}</span><TeamBadge team={match.away} size={48}/></div>}
-      <SubmitSeal />
-
-      <div className={styles.lockCopy}>
-        <h2 className={styles.lockHeadline} aria-hidden>
-          {letters.map((char, index) => (
-            <span
-              key={`${char}-${index}`}
-              style={{ animationDelay: `${lockedHoldMs * 0.14 + (index / letters.length) * lockedHoldMs * 0.14}ms` }}
-            >
-              {char === " " ? " " : char}
-            </span>
-          ))}
-        </h2>
-        <p className={styles.lockSealed}>{count} ANSWERS SEALED</p>
-        <span className={styles.lockMeter} aria-hidden>
-          <i />
-        </span>
-        <p className={`${styles.lockXp} ${styles.tabular}`}>UP TO {xp} XP</p>
-      </div>
-    </div>
+    <MomentDialog
+      title={automatic ? "Kickoff lock activated" : "Prediction locked"}
+      variant="lock"
+      restoreFocus={restoreFocus}
+      actionLabel="Continue"
+      onAction={onDone}
+      onEscape={onDone}
+    >
+      <FlipCard
+        leadMs={lockLeadMs}
+        revealed={reduced || sealed}
+        tone="seal"
+        before={
+          <div className={styles.cardCenter}>
+            <LockIcon size={36} aria-hidden="true" />
+            <Fixture match={match} />
+          </div>
+        }
+        after={
+          <div className={styles.cardCenter}>
+            <span className={styles.sealMark}><CheckIcon size={38} aria-hidden="true" /></span>
+            <p className={styles.sealCount}>{count} {count === 1 ? "answer" : "answers"} sealed</p>
+            <p className={styles.xp}>Up to {potentialXp} XP</p>
+          </div>
+        }
+      />
+    </MomentDialog>
   );
 }
-
-/**
- * The seal itself: a chamfered plate ringed by corner brackets, a radar arc
- * that closes into a glowing ring, and a checkmark that draws itself in.
- */
-function SubmitSeal() {
-  return (
-    <div className={styles.sealSlot} aria-hidden>
-      <span className={styles.sealFlash} />
-      <span className={styles.sealPulse} />
-      <svg className={styles.sealArt} viewBox="0 0 240 240">
-        <defs>
-          <linearGradient id="seal-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--ds-color-accent-cyan)" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="var(--ds-color-accent-cyan)" stopOpacity="0.05" />
-          </linearGradient>
-        </defs>
-
-        {/* The radar track, and the arc that sweeps it. */}
-        <circle className={styles.sealTrack} cx="120" cy="120" r="72" />
-        <circle className={styles.sealSweep} cx="120" cy="120" r="72" />
-
-        {/* The plate: cut at the top-right and bottom-left, never square. */}
-        <path
-          className={styles.sealPlate}
-          d="M76 76 H151 L164 89 V164 H89 L76 151 Z"
-          fill="url(#seal-fill)"
-        />
-
-        {/* Corner brackets, just outside the plate. */}
-        <path className={styles.sealBracket} d="M64 78 V64 H78 M176 78 V64 H162 M176 162 V176 H162 M64 162 V176 H78" />
-
-        {/* The check, drawn on. */}
-        <path className={styles.sealCheck} d="M100 121 L114 136 L142 102" />
-      </svg>
-    </div>
-  );
-}
-
-/* ---- Revealing ------------------------------------------------------------- */
-
-const verdictStepMs = 820;
-const headerHoldMs = 1100;
 
 export function SettlementRevealOverlay({
   match,
+  quiz,
+  prediction,
   outcome,
   isContest,
+  restoreFocus,
   onDone,
-}: {
+}: MomentProps & {
   match: SportMatch;
+  quiz: PredictionQuiz;
+  prediction: UserPrediction;
   outcome: SettlementOutcome;
   isContest: boolean;
-  onDone: () => void;
 }) {
   const reduced = usePrefersReducedMotion();
-  useFullScreenMoment();
-  const results = outcome.results;
-  const summaryStage = results.length + 1;
-  const [stage, setStage] = useState(reduced ? summaryStage : 0);
+  const { results } = outcome;
+  const [index, setIndex] = useState(reduced ? results.length : 0);
+  const [revealedCount, setRevealedCount] = useState(0);
+  if (reduced && index < results.length) setIndex(results.length);
+
+  const result = results[index];
+  const question = quiz.questions[index];
+  const onSummary = !result || !question;
 
   useEffect(() => {
-    if (reduced || stage >= summaryStage) return;
-    const delay = stage === 0 ? headerHoldMs : verdictStepMs;
-    const timer = window.setTimeout(() => setStage((value) => value + 1), delay);
-    return () => window.clearTimeout(timer);
-  }, [reduced, stage, summaryStage]);
+    if (onSummary) return;
+    const showFace = window.setTimeout(() => setRevealedCount(index + 1), verdictLeadMs + flipMs / 2);
+    const nextCard = window.setTimeout(() => setIndex(index + 1), verdictLeadMs + flipMs + verdictHoldMs);
+    return () => {
+      window.clearTimeout(showFace);
+      window.clearTimeout(nextCard);
+    };
+  }, [index, onSummary]);
 
-  const onSummary = stage >= summaryStage;
-  const revealedXp = onSummary
-    ? outcome.xp
-    : results.slice(0, Math.max(0, stage - 1)).reduce((sum, result) => sum + result.earnedXp, 0);
+  const toSummary = () => setIndex(results.length);
   const perfect = results.length > 0 && outcome.correctCount === results.length;
+  const verdict = predictionCardVerdicts(quiz, prediction)[index];
+  const revealedXp = results.slice(0, revealedCount).reduce((sum, entry) => sum + entry.earnedXp, 0);
 
   return (
-    <div
-      className={styles.overlay}
-      role="dialog"
-      aria-label="Prediction settled"
-      onClick={() => !onSummary && setStage(summaryStage)}
+    <MomentDialog
+      title={onSummary ? (perfect ? "Perfect quiz" : "Prediction settled") : "Results are in"}
+      variant={onSummary ? "summary" : "reveal"}
+      restoreFocus={restoreFocus}
+      actionLabel={onSummary ? "Continue" : "Skip to summary"}
+      onAction={onSummary ? onDone : toSummary}
+      onEscape={onSummary ? onDone : toSummary}
     >
       {onSummary ? (
-        <div className={styles.revealSheet}>
-          <header className={styles.revealHead}>
-            <h2 className={styles.revealTitle} style={perfect ? undefined : { color: "var(--ds-color-text-default)" }}>
-              {perfect ? "PERFECT QUIZ" : "PREDICTION SETTLED"}
-            </h2>
-            <p className={`${styles.revealFixture} ${styles.tabular}`}>
-              {outcome.correctCount} / {results.length} CORRECT
-            </p>
-          </header>
-
-          <dl className={styles.revealTotals}>
-            <Cell label="XP EARNED" value={`+${outcome.xp}`} color="var(--ds-color-accent-gold)" />
-            <Cell label="CORRECT" value={`${outcome.correctCount}/${results.length}`} />
-            <Cell
-              label="FIELD"
-              value={isContest ? `#${outcome.rank} of ${outcome.fieldSize}` : `${outcome.fieldSize}`}
-              color="var(--ds-color-accent-cyan)"
-            />
-          </dl>
-
-          {isContest ? <ContestPrizeBeat rank={outcome.rank} field={outcome.fieldSize} prizeOz={outcome.prizeOz} /> : null}
-
-          {outcome.beatenShare != null ? (
-            <p className={`${styles.beatenLine} ${styles.tabular}`}>
-              YOU BEAT {Math.round(outcome.beatenShare * 100)}% OF PREDICTORS
-            </p>
-          ) : null}
-
-          <button type="button" className={[styles.pagerButton, styles.pagerFocal].join(" ")} onClick={onDone}>
-            CONTINUE
-            <ArrowRightIcon size={16} aria-hidden="true" />
-          </button>
-        </div>
+        <SettlementSummary outcome={outcome} isContest={isContest} celebrated={perfect || outcome.prizeOz > 0} />
       ) : (
-        <div className={styles.revealSheet}>
-          <header className={styles.revealHead}>
-            <h2 className={styles.revealTitle} style={{ color: "var(--ds-color-text-default)" }}>RESULTS ARE IN</h2>
-            <div className={styles.predictionTeams}>{match.sport !== "motorsport" && <TeamBadge team={match.home} size={40}/>}<span>{match.sport === "motorsport" ? match.home.name : `${match.home.shortName} vs ${match.away.shortName}`}</span>{match.sport !== "motorsport" && <TeamBadge team={match.away} size={40}/>}</div>
-            <p className={styles.revealFixture}>
-              <span className={styles.tabular}>REVEALING {results.length} PREDICTIONS</span>
-              {"  ·  "}
-              <b className={styles.tabular} style={{ color: "var(--ds-color-accent-gold)" }}>+{revealedXp} XP</b>
+        <>
+          <Fixture match={match} />
+          <div className={styles.progress}>
+            <p role="status" className={styles.progressText}>
+              <span>{revealedCount} / {results.length} revealed</span>
+              <strong className={styles.xp}>+{revealedXp} XP</strong>
             </p>
-          </header>
-
-          <div className={styles.verdictList}>
-            {results.slice(0, Math.min(stage, results.length)).map((result, index) => (
-              <VerdictRow key={result.text} index={index + 1} result={result} />
-            ))}
+            <div className={styles.progressTrack} aria-hidden="true">
+              <span style={{ transform: `scaleX(${revealedCount / results.length})` }} />
+            </div>
           </div>
-
-          <p className={styles.revealFixture} style={{ textAlign: "center" }}>TAP TO SKIP</p>
-        </div>
+          <FlipCard
+            key={question.id}
+            leadMs={verdictLeadMs}
+            revealed={revealedCount > index}
+            tone={verdict === "correct" || verdict === "wrong" ? verdict : "neutral"}
+            before={
+              <div className={styles.cardCenter}>
+                <LockIcon size={32} aria-hidden="true" />
+                <p className={styles.cardNumber}>Question {index + 1} of {results.length}</p>
+              </div>
+            }
+            after={<VerdictFace index={index} result={result} verdict={verdict} />}
+          />
+        </>
       )}
-    </div>
+    </MomentDialog>
   );
 }
 
-function VerdictRow({ index, result }: { index: number; result: SettlementQuestionResult }) {
-  const accent = result.correct ? "var(--ds-color-success)" : "var(--ds-color-danger)";
+const verdictLabels: Record<PredictionVerdict, string> = {
+  correct: "Correct",
+  wrong: "Missed",
+  void: "Void",
+  unanswered: "Unanswered",
+  pending: "Pending",
+};
+
+function VerdictFace({
+  index,
+  result,
+  verdict,
+}: {
+  index: number;
+  result: SettlementQuestionResult;
+  verdict: PredictionVerdict;
+}) {
+  const boost = predictionMultiplierById(result.multiplier);
+
   return (
-    <div className={styles.verdictRow} style={{ "--verdict-accent": accent } as CSSProperties}>
-      <span className={styles.reviewIndex} style={{ borderColor: accent, color: accent }}>Q{index}</span>
-      <span className={styles.verdictCopy}>
-        <span className={styles.verdictText}>{result.text}</span>
-        <span className={styles.verdictAnswer}>
-          {result.pickedLabel}
-          {result.correct ? "" : ` → ${result.correctLabel}`}
-        </span>
-      </span>
-      {result.multiplier ? <BoltIcon size={14} aria-hidden="true" style={{ color: "var(--ds-color-accent-gold)" }} /> : null}
-      {result.correct ? <CheckIcon size={16} aria-hidden="true" style={{ color: accent }} /> : <CloseIcon size={16} aria-hidden="true" style={{ color: accent }} />}
-      <span className={styles.verdictStamp}>{result.correct ? `+${result.earnedXp}` : "0"}</span>
-    </div>
+    <>
+      <div className={styles.verdictHeader}>
+        <p className={styles.cardNumber}>Question {index + 1}</p>
+        <strong className={styles.verdict}>{verdictLabels[verdict]}</strong>
+      </div>
+      <p className={styles.question}>{result.text}</p>
+      <dl className={styles.answers}>
+        <div><dt>Your pick</dt><dd>{verdict === "unanswered" ? "No pick" : result.pickedLabel}</dd></div>
+        <div><dt>Official answer</dt><dd>{verdict === "void" ? "Voided" : result.correctLabel}</dd></div>
+      </dl>
+      <div className={styles.verdictFooter}>
+        <span className={styles.xp}>+{result.earnedXp} XP</span>
+        {boost ? <span>{boost.label} boost</span> : null}
+      </div>
+    </>
   );
 }
 
-/**
- * The paid contest's payoff. On the podium this is the gold moment; off it, a
- * calm muted readout, so the glow keeps its meaning.
- */
-function ContestPrizeBeat({ rank, field, prizeOz }: { rank: number; field: number; prizeOz: number }) {
-  const won = prizeOz > 0;
-  const accent = won ? "var(--ds-color-accent-gold)" : "var(--ds-color-text-muted)";
+function SettlementSummary({
+  outcome,
+  isContest,
+  celebrated,
+}: {
+  outcome: SettlementOutcome;
+  isContest: boolean;
+  celebrated: boolean;
+}) {
   return (
-    <section
-      className={[styles.prizeBeat, won ? styles.prizeBeatWon : ""].filter(Boolean).join(" ")}
-      style={{ "--prize-accent": accent } as CSSProperties}
-    >
-      <span className={styles.pollMeta} style={{ justifyContent: "center", color: accent }}>
-        {won ? <TrophyIcon size={13} aria-hidden="true" /> : null}
-        SCORELINE CONTEST
-      </span>
-      <strong className={[styles.display, styles.tabular].join(" ")} style={{ color: accent, fontSize: typography.sizeRem.p18 }}>
-        FINISHED #{rank} OF {field}
-      </strong>
-      <span className={[styles.pollMeta, styles.tabular].join(" ")} style={{ justifyContent: "center", color: accent }}>
-        {won ? <PaidIcon size={13} aria-hidden="true" /> : null}
-        {won ? `+${prizeOz} OZ CREDITED` : "OFF THE PODIUM — NO PRIZE"}
-      </span>
+    <section className={styles.summary} data-celebrated={celebrated} aria-label="Quiz totals">
+      <dl className={styles.totals}>
+        <div><dt>XP earned</dt><dd className={styles.xp}>+{outcome.xp}</dd></div>
+        <div><dt>Correct</dt><dd>{outcome.correctCount}/{outcome.results.length}</dd></div>
+        <div>
+          <dt>{isContest ? "Rank" : "Field"}</dt>
+          <dd>{isContest ? `#${outcome.rank} of ${outcome.fieldSize}` : outcome.fieldSize}</dd>
+        </div>
+      </dl>
+      {isContest ? (
+        <p className={styles.prize}>
+          {outcome.prizeOz > 0 ? (
+            <><TrophyIcon size={18} aria-hidden="true" /> +{outcome.prizeOz} Oz credited</>
+          ) : "Off the podium · No prize"}
+        </p>
+      ) : null}
+      {outcome.beatenShare != null ? (
+        <p className={styles.comparison}>You beat {Math.round(outcome.beatenShare * 100)}% of predictors</p>
+      ) : null}
     </section>
-  );
-}
-
-function Cell({ label, value, color }: { label: string; value: string; color?: string }) {
-  return (
-    <div className={styles.revealCell} style={{ "--cell-color": color } as CSSProperties}>
-      <dt>{label}</dt>
-      <dd>{value}</dd>
-    </div>
   );
 }

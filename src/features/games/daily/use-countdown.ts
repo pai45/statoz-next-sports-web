@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { formatResetCountdown, todayKey } from "./day";
 
 /**
- * `hh:mm:ss` until the next daily drop, ticking once a second, plus today's
+ * `hh:mm:ss` until the next local midnight, ticking once a second, plus today's
  * key so a page left open over midnight rolls over to the new day.
  *
  * Empty on the server and the first client render, so the prerendered HTML and

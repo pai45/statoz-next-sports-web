@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { renderToStaticMarkup } from "react-dom/server";
-import { comparisonShares, matchTabFromHash, statText, tennisSetRows, traceIndexForKey } from "../src/features/matches/stats-presentation";
+import { comparisonShares, defaultMatchTab, matchTabFromHash, statText, tennisSetRows, traceIndexForKey } from "../src/features/matches/stats-presentation";
 import { MatchScoreboard } from "../src/features/matches/components/match-scoreboard";
 import { StatComparisonRow } from "../src/features/matches/components/match-stats-shell";
 import { MatchTraceChart } from "../src/features/matches/components/match-trace-chart";
@@ -31,6 +31,19 @@ test("stats entry preserves the existing picks entry", () => {
   assert.equal(matchTabFromHash("#stats"), "stats");
   assert.equal(matchTabFromHash("#picks"), "picks");
   assert.equal(matchTabFromHash("#unknown"), null);
+});
+
+test("every match tab is addressable by hash", () => {
+  assert.equal(matchTabFromHash("#predict"), "predict");
+  assert.equal(matchTabFromHash("#tops"), "tops");
+  assert.equal(matchTabFromHash(""), null);
+  assert.equal(matchTabFromHash("#"), null);
+});
+
+test("a live match opens on the scoreboard; others open on predict", () => {
+  assert.equal(defaultMatchTab("live"), "stats");
+  assert.equal(defaultMatchTab("scheduled"), "predict");
+  assert.equal(defaultMatchTab("finished"), "predict");
 });
 
 test("chart keyboard navigation supports endpoints and clamps its range", () => {

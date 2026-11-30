@@ -1,6 +1,7 @@
 "use client";
 
-import { accentVar, Button, Glyph, withAlpha } from "@statoz/design-system/web";
+import { accentVar, Glyph, withAlpha } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 
 import { extraAttemptCost, maxAttempts } from "../constants";
 

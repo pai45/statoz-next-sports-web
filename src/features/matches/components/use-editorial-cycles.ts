@@ -1,12 +1,12 @@
 "use client";
 import {useEffect, useMemo, useSyncExternalStore} from 'react';
-import {sportFixtures, matchById} from '@/mocks/matches';
+import {sportFixtures, matchById, motorsportWeekendFor} from '@/mocks/matches';
 import {pickMarkets, pickMarketById} from '@/mocks/picks';
 import type {usePredictions} from '@/features/predictions/state/prediction-store';
 import type {useProfileIdentity} from '@/features/profile/state/profile-identity';
 import {selectEditorialCycles} from '../editorial-cycle';
 
-const cacheKey='statoz.next.sports-web.match-editorial-cycles.v2';
+const cacheKey='statoz.next.sports-web.match-editorial-cycles.v3';
 const subscribe=()=>()=>{};
 type Cycles=ReturnType<typeof selectEditorialCycles>;
 
@@ -36,7 +36,8 @@ export function useEditorialCycles(profile:ReturnType<typeof useProfileIdentity>
   const editable=new Set(Object.values(predictions.predictions).filter(p=>p.status==='open').map(p=>p.matchId));
   return selectEditorialCycles(sportFixtures,pickMarkets,m=>
    Number(profile.favoriteTeams[m.leagueId]===m.home.id||profile.favoriteTeams[m.leagueId]===m.away.id)*4+
-   Number(followed.has(m.leagueId))*2+Number(editable.has(m.id))
+   Number(followed.has(m.leagueId))*2+Number(editable.has(m.id)),
+   match=>motorsportWeekendFor(match)?.id??match.id,
   );
   // Personalization changes update content, but must not reshuffle a mounted feed.
   // eslint-disable-next-line react-hooks/exhaustive-deps

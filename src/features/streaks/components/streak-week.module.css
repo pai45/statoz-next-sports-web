@@ -1,0 +1,130 @@
+.week {
+  display: grid;
+  gap: var(--ds-space-12);
+  text-align: left;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-4) var(--ds-space-12);
+  color: var(--ds-color-text-default);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.range {
+  color: var(--ds-color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 1.2vw, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--ds-color-text-muted);
+  font-size: clamp(0.625rem, 2.9vw, 0.75rem);
+  font-weight: 650;
+}
+
+.tile {
+  --tile-fill: var(--ds-color-background-primary);
+  --tile-edge: var(--ds-color-border-muted);
+  --tile-corner: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 54px;
+  min-height: 26px;
+  aspect-ratio: 1.16;
+  background: var(--tile-edge);
+  clip-path: var(--tile-corner);
+}
+
+.tile::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background: var(--tile-fill);
+  clip-path: inherit;
+  content: "";
+}
+
+.day[data-status="complete"] .tile {
+  --tile-edge: color-mix(in srgb, var(--ds-color-accent-gold) 58%, var(--ds-color-border-default));
+  --tile-fill: color-mix(in srgb, var(--ds-color-accent-gold) 15%, var(--ds-color-background-primary));
+  color: var(--ds-color-accent-gold);
+}
+
+.day[data-today] .tile {
+  --tile-edge: var(--ds-color-accent-cyan);
+}
+
+.day[data-today] .label {
+  color: var(--ds-color-accent-cyan);
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+}
+
+.mark {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ds-color-text-subtle);
+}
+
+.day[data-status="missed"] .mark {
+  width: 10px;
+  height: 2px;
+  border-radius: 0;
+}
+
+.day[data-status="pending"] .mark {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ds-color-accent-cyan);
+  background: transparent;
+}
+
+.day[data-status="empty"] .mark { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile[data-reveal]::before {
+    animation: fill-tile 360ms ease-out 460ms backwards;
+  }
+
+  .tile[data-reveal] .tick {
+    animation: stamp-tick 340ms cubic-bezier(.2, .8, .23, 1) 460ms backwards;
+  }
+}
+
+@keyframes fill-tile {
+  0% { background: var(--ds-color-background-primary); }
+  45% { background: color-mix(in srgb, var(--ds-color-accent-gold) 39%, var(--ds-color-background-primary)); }
+}
+
+@keyframes stamp-tick {
+  0% { opacity: 0; transform: scale(.38); }
+  63% { opacity: 1; transform: scale(1.22); }
+}
