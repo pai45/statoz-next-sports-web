@@ -5,6 +5,8 @@ import type { Sport } from "@/domain/sports";
 import { levelProgress } from "@/domain/progression";
 import { modeLabels } from "@/mocks/games/quiz";
 import type { AnswerResult, QuizMode, SetOutcome } from "../types";
+import { ShareButton } from "../../daily/components/daily-kit";
+import { sportEmojiFor } from "../../daily/share";
 import { ArenaStars, sportNames } from "./arena-shell";
 import { RoundFrame, RoundMetric, RoundScore } from "./quiz-round";
 import arena from "./arena.module.css";
@@ -31,6 +33,10 @@ export function QuizReveal({ sport, mode, setNumber, results, totalXp, xpBefore,
   const answers = results.map(result => result.correct);
   const correct = answers.filter(Boolean).length;
   const level = levelProgress(xpBefore + totalXp);
+  const shareText = [
+    `StatOz ${sportNames[sport]} Quiz ${sportEmojiFor(sport)} ${modeLabels[mode]} · Set ${setNumber} ${correct}/${answers.length}`,
+    answers.map((hit) => (hit ? "🟩" : "🟥")).join(""),
+  ].join("\n");
 
   return (
     <RoundFrame sport={sport} title={correct === answers.length ? "Perfect run" : "Set complete"}
@@ -56,6 +62,7 @@ export function QuizReveal({ sport, mode, setNumber, results, totalXp, xpBefore,
           <Button size="lg" fullWidth accent="var(--arena-accent)" onClick={hasNextSet ? onNext : onDone}>
             {hasNextSet ? `Play set ${setNumber + 1}` : "Back to sets"}
           </Button>
+          <ShareButton text={shareText} />
           <button type="button" className={arena.secondary} onClick={onReplay}>Replay set · {replayCost} Oz</button>
           {hasNextSet && <button type="button" className={arena.secondary} onClick={onDone}>Back to sets</button>}
           <details className={arena.review}>

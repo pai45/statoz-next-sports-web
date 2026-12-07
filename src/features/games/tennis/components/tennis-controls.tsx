@@ -347,7 +347,7 @@ function ShotPad({
             fill={withAlpha("#ffffff", 0.88)}
             style={{
               fontFamily: "var(--ds-font-display), sans-serif",
-              fontSize: typography.sizePx.p9,
+              fontSize: typography.sizePx.p10,
               fontWeight: typography.weight.extrabold,
               letterSpacing: "0.8px",
             }}

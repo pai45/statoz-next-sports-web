@@ -30,6 +30,11 @@
   line-height: 1;
 }
 
+/* A long code on a small badge, narrowed to clear the cut corners. */
+.squeezed {
+  white-space: nowrap;
+}
+
 .face::after {
   position: absolute;
   right: 0;
@@ -90,4 +95,24 @@
   fill: var(--team-ink);
   font-family: var(--ds-font-display);
   font-weight: var(--ds-weight-bold);
+}
+
+/* Draw crest: both teams' colours on the bend, rimmed in the draw's slate. */
+.drawShadow {
+  fill: color-mix(in srgb, var(--draw-rim) 35%, black);
+}
+
+.drawRim,
+.drawSeam {
+  fill: none;
+  stroke: var(--draw-rim);
+}
+
+.drawPlate {
+  fill: var(--ds-color-fixture-base);
+  stroke: var(--draw-rim);
+}
+
+.drawEquals {
+  fill: #fff;
 }

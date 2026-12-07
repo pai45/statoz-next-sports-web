@@ -59,9 +59,10 @@ function normalizedTrending(market: PickMarket, index: number): PickMarket {
     // context line rather than the split team labels an in-play market wants.
     homeLabel: type === "match" ? undefined : match?.home.shortName,
     awayLabel: type === "match" ? undefined : match?.away.shortName,
-    homeScore: match?.homeScore === undefined ? undefined : String(match.homeScore), awayScore: match?.awayScore === undefined ? undefined : String(match.awayScore),
-    liveLabel: match?.status === "live" ? "LIVE" : undefined, resolvedOutcomeId: settled ? (market.id === "epl_mu_over_1_5" ? "over" : "ver") : undefined,
-    resultNote: settled ? "Verstappen won from pole" : undefined,
+    // A race's "P1 / 44 LAPS" is not a score a market can show.
+    homeScore: match?.homeScore === undefined || match.sport === "motorsport" ? undefined : String(match.homeScore), awayScore: match?.awayScore === undefined || match.sport === "motorsport" ? undefined : String(match.awayScore),
+    liveLabel: match?.status === "live" ? "LIVE" : undefined, resolvedOutcomeId: settled ? (market.id === "epl_mu_over_1_5" ? "over" : "ant") : undefined,
+    resultNote: settled ? (market.id === "f1_belgian_gp_winner" ? "Antonelli won from pole" : match?.resultLine) : undefined,
   });
 }
 

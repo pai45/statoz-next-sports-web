@@ -76,7 +76,7 @@ export function GuessPlay({
   onUnlockHint,
   onBack,
 }: GuessPlayProps) {
-  const pink = accentVar("pink");
+  const pink = "var(--arena-accent)";
   const [selected, setSelected] = useState<PlayerCard | null>(null);
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null);
 
@@ -94,11 +94,11 @@ export function GuessPlay({
 
   const askGiveUp = () => {
     setConfirm({
-      title: "DECLASSIFY THIS PLAYER?",
+      title: "REVEAL THE PLAYER?",
       message:
         "Giving up ends today's mystery with no score or XP. You can still review every clue.",
       confirmLabel: "GIVE UP",
-      cancelLabel: "KEEP SCANNING",
+      cancelLabel: "KEEP GUESSING",
       destructive: true,
       onConfirm: onGiveUp,
     });
@@ -108,8 +108,8 @@ export function GuessPlay({
     const label = hintLabel(type, sport);
     if (coins < hintCost) {
       setConfirm({
-        title: "INTEL FUNDS LOW",
-        message: `This scan needs ${hintCost} coins. Earn more coins, then return to this career route.`,
+        title: "NOT ENOUGH OZ",
+        message: `This hint costs ${hintCost} Oz. Earn more Oz, then come back to this player.`,
         confirmLabel: "RETURN",
         cancelLabel: "CLOSE",
         destructive: true,
@@ -118,9 +118,9 @@ export function GuessPlay({
     }
     setConfirm({
       title: `UNLOCK ${label}?`,
-      message: `Spend ${hintCost} coins to decrypt this player-profile scan. It will not consume an attempt.`,
+      message: `Spend ${hintCost} Oz to reveal this clue. It doesn’t use a guess.`,
       confirmLabel: `SPEND ${hintCost}`,
-      cancelLabel: "KEEP COINS",
+      cancelLabel: "KEEP MY OZ",
       onConfirm: () => onUnlockHint(type),
     });
   };
@@ -128,8 +128,8 @@ export function GuessPlay({
   const askExtraAttempt = () => {
     if (coins < extraAttemptCost) {
       setConfirm({
-        title: "COINS REQUIRED",
-        message: `You need ${extraAttemptCost} coins to restore one more guess on this mystery.`,
+        title: "NOT ENOUGH OZ",
+        message: `You need ${extraAttemptCost} Oz for one more guess on this player.`,
         confirmLabel: "RETURN",
         cancelLabel: "CLOSE",
         destructive: true,
@@ -138,9 +138,9 @@ export function GuessPlay({
     }
     setConfirm({
       title: "RESTORE ONE GUESS?",
-      message: `Spend ${extraAttemptCost} coins for a single extra guess. The whole career route is decrypted with it.`,
+      message: `Spend ${extraAttemptCost} Oz for one extra guess. The whole career route is revealed with it.`,
       confirmLabel: `SPEND ${extraAttemptCost}`,
-      cancelLabel: "KEEP COINS",
+      cancelLabel: "KEEP MY OZ",
       onConfirm: onBuyExtraAttempt,
     });
   };
@@ -148,11 +148,11 @@ export function GuessPlay({
   return (
     <div className="flex h-dvh flex-col">
       <GuessHeader
-        eyebrow="GUESS THE PLAYER"
-        title={`CLUE ${record.revealedClueCount}/6 · ${record.attemptsRemaining} TRIES`}
+        eyebrow={`CLUE ${record.revealedClueCount}/6 · ${record.attemptsRemaining} ${record.attemptsRemaining === 1 ? "GUESS" : "GUESSES"} LEFT`}
+        title="Guess the Player"
         onBack={onBack}
         backLabel="Save and leave"
-        right={<Chip accent={pink}>LIVE</Chip>}
+        
       />
 
       {/* Centred on a tall desktop window: the two columns are short, and left
@@ -180,7 +180,7 @@ export function GuessPlay({
                   CAREER PATH
                 </h2>
                 <Label color={pink} tracking="var(--ds-tracking-mega)">
-                  ROUTE // {record.revealedClueCount}/6
+                  CLUES · {record.revealedClueCount}/6
                 </Label>
               </div>
 
@@ -276,7 +276,7 @@ function MysteryBay({
   portrait: string | undefined;
   shake: boolean;
 }) {
-  const pink = accentVar("pink");
+  const pink = "var(--arena-accent)";
   const orange = accentVar("orange");
 
   return (
@@ -312,7 +312,7 @@ function MysteryBay({
               letterSpacing: "var(--ds-tracking-ultra)",
             }}
           >
-            {silhouette ? "SILHOUETTE TRACE FOUND" : "IDENTITY ENCRYPTED"}
+            {silhouette ? "SILHOUETTE" : "MYSTERY PLAYER"}
           </h2>
           <p
             className="mt-1.5 leading-body text-muted"

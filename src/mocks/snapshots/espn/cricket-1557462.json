@@ -1,0 +1,431 @@
+{
+  "id": "1557462",
+  "sport": "cricket",
+  "leagueId": "ilt20",
+  "status": "scheduled",
+  "kickoff": "2026-08-25T10:00:00.000Z",
+  "rewardXp": 120,
+  "volumeOz": 29800,
+  "source": {
+    "provider": "ESPN",
+    "eventId": "1557462",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/cricket/20921/summary?event=1557462",
+    "date": "2026-12-06T10:00Z",
+    "fetchedAt": "2026-12-06T04:41:39.954Z"
+  },
+  "scoreboard": {
+    "facts": [
+      {
+        "label": "STATUS",
+        "value": "PRE-MATCH"
+      },
+      {
+        "label": "SCHEDULED",
+        "value": "6 Dec 2026 (ESPN)"
+      },
+      {
+        "label": "VENUE",
+        "value": "Zayed Cricket Stadium, Abu Dhabi"
+      }
+    ],
+    "intel": {
+      "competition": "International League T20 // 20th Match",
+      "season": "ILT20 2026/27",
+      "venue": "Zayed Cricket Stadium, Abu Dhabi // United Arab Emirates",
+      "facts": [
+        {
+          "label": "ESPN DATE",
+          "value": "6 Dec 2026"
+        },
+        {
+          "label": "FORMAT",
+          "value": "Twenty20"
+        },
+        {
+          "label": "HEAD TO HEAD",
+          "value": "Last 5: MIE 2 - 3 SW"
+        }
+      ]
+    },
+    "preview": true,
+    "stats": [
+      {
+        "label": "TABLE POSITION",
+        "home": "2nd",
+        "away": "6th",
+        "homeValue": 5,
+        "awayValue": 1
+      },
+      {
+        "label": "PLAYED",
+        "home": "6",
+        "away": "6",
+        "homeValue": 6,
+        "awayValue": 6
+      },
+      {
+        "label": "WON",
+        "home": "5",
+        "away": "1",
+        "homeValue": 5,
+        "awayValue": 1
+      },
+      {
+        "label": "LOST",
+        "home": "1",
+        "away": "5",
+        "homeValue": 1,
+        "awayValue": 5
+      },
+      {
+        "label": "POINTS",
+        "home": "10",
+        "away": "2",
+        "homeValue": 10,
+        "awayValue": 2
+      },
+      {
+        "label": "NET RUN RATE",
+        "home": "0.577",
+        "away": "-0.276",
+        "homeValue": 0.577,
+        "awayValue": -0.276
+      }
+    ],
+    "scoreRows": [
+      {
+        "label": "TABLE POSITION",
+        "home": "2nd",
+        "away": "6th"
+      },
+      {
+        "label": "PLAYED",
+        "home": "6",
+        "away": "6"
+      },
+      {
+        "label": "WON",
+        "home": "5",
+        "away": "1"
+      }
+    ],
+    "homeLineup": {
+      "formation": "SQUAD",
+      "confirmed": false,
+      "players": [
+        {
+          "name": "Ross Adair",
+          "number": 1,
+          "role": "TBT",
+          "captain": false
+        },
+        {
+          "name": "Faridoon Dawoodzai",
+          "number": 2,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Fazalhaq Farooqi",
+          "number": 3,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "AM Ghazanfar",
+          "number": 4,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Chris Jordan",
+          "number": 5,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Sanjay Krishnamurthi",
+          "number": 6,
+          "role": "AR",
+          "captain": false
+        },
+        {
+          "name": "Kyle Mayers",
+          "number": 7,
+          "role": "BTA",
+          "captain": false
+        },
+        {
+          "name": "Mohamed Shafeeq",
+          "number": 8,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Gudakesh Motie",
+          "number": 9,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Muhammad Waseem",
+          "number": 10,
+          "role": "OBT",
+          "captain": false
+        },
+        {
+          "name": "Kusal Perera",
+          "number": 11,
+          "role": "WBT",
+          "captain": false
+        },
+        {
+          "name": "Kieron Pollard",
+          "number": 12,
+          "role": "BTA",
+          "captain": false
+        },
+        {
+          "name": "Nicholas Pooran",
+          "number": 13,
+          "role": "WBT",
+          "captain": false
+        },
+        {
+          "name": "Rashid Khan",
+          "number": 14,
+          "role": "BLA",
+          "captain": false
+        },
+        {
+          "name": "Sherfane Rutherford",
+          "number": 15,
+          "role": "MBT",
+          "captain": false
+        },
+        {
+          "name": "Romario Shepherd",
+          "number": 16,
+          "role": "BLA",
+          "captain": false
+        },
+        {
+          "name": "Tajinder Singh",
+          "number": 17,
+          "role": "AR",
+          "captain": false
+        },
+        {
+          "name": "Jordan Thompson",
+          "number": 18,
+          "role": "BLA",
+          "captain": false
+        },
+        {
+          "name": "Wasim Akram",
+          "number": 19,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Lizaad Williams",
+          "number": 20,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Zahoor Khan",
+          "number": 21,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Zain Ul Abidin",
+          "number": 22,
+          "role": "UKN",
+          "captain": false
+        }
+      ],
+      "substitutes": []
+    },
+    "awayLineup": {
+      "formation": "SQUAD",
+      "confirmed": false,
+      "players": [
+        {
+          "name": "Ali Naseer",
+          "number": 1,
+          "role": "AR",
+          "captain": false
+        },
+        {
+          "name": "Tom Banton",
+          "number": 2,
+          "role": "WBT",
+          "captain": false
+        },
+        {
+          "name": "George Dockrell",
+          "number": 3,
+          "role": "AR",
+          "captain": false
+        },
+        {
+          "name": "Fareed Malikzai",
+          "number": 4,
+          "role": "BT",
+          "captain": false
+        },
+        {
+          "name": "Richard Gleeson",
+          "number": 5,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Junaid Siddique",
+          "number": 6,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "George Linde",
+          "number": 7,
+          "role": "AR",
+          "captain": false
+        },
+        {
+          "name": "Brandon McMullen",
+          "number": 8,
+          "role": "BTA",
+          "captain": false
+        },
+        {
+          "name": "Kusal Mendis",
+          "number": 9,
+          "role": "WBT",
+          "captain": false
+        },
+        {
+          "name": "Adam Milne",
+          "number": 10,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Mohammad Nabi",
+          "number": 11,
+          "role": "AR",
+          "captain": false
+        },
+        {
+          "name": "Muhammad Saqib",
+          "number": 12,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Nabeel Aziz",
+          "number": 13,
+          "role": "UKN",
+          "captain": false
+        },
+        {
+          "name": "Craig Overton",
+          "number": 14,
+          "role": "BLA",
+          "captain": false
+        },
+        {
+          "name": "Adil Rashid",
+          "number": 15,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "Tim Seifert",
+          "number": 16,
+          "role": "WBT",
+          "captain": false
+        },
+        {
+          "name": "Sharafuddin Ashraf",
+          "number": 17,
+          "role": "AR",
+          "captain": false
+        },
+        {
+          "name": "Sikandar Raza",
+          "number": 18,
+          "role": "BTA",
+          "captain": false
+        },
+        {
+          "name": "Tanish Suri",
+          "number": 19,
+          "role": "WBT",
+          "captain": false
+        },
+        {
+          "name": "Logan van Beek",
+          "number": 20,
+          "role": "BL",
+          "captain": false
+        },
+        {
+          "name": "James Vince",
+          "number": 21,
+          "role": "BT",
+          "captain": false
+        },
+        {
+          "name": "Paul Walter",
+          "number": 22,
+          "role": "AR",
+          "captain": false
+        },
+        {
+          "name": "Waqar Salamkheil",
+          "number": 23,
+          "role": "BL",
+          "captain": false
+        }
+      ],
+      "substitutes": []
+    },
+    "pulse": {
+      "value": "2nd",
+      "label": "MIE IN THE TABLE",
+      "caption": "LEAGUE POSITION",
+      "side": "home",
+      "statusLabel": "PRE-MATCH",
+      "subtitle": "ILT20 2026/27",
+      "metrics": [
+        {
+          "label": "POINTS",
+          "value": "10 - 2"
+        },
+        {
+          "label": "VENUE",
+          "value": "Zayed Cricket Stadium, Abu Dhabi"
+        }
+      ]
+    },
+    "timeline": [],
+    "commentary": []
+  },
+  "home": {
+    "id": "1328788",
+    "name": "MI Emirates",
+    "shortName": "MIE",
+    "color": "#004ba0",
+    "secondaryColor": "#d1ab3e"
+  },
+  "away": {
+    "id": "1133698",
+    "name": "Sharjah Warriorz",
+    "shortName": "SW",
+    "color": "#d71920",
+    "secondaryColor": "#111111"
+  }
+}

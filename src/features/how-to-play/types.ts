@@ -11,6 +11,13 @@ import type { GlyphName, PaletteName } from "@statoz/design-system/web";
 export type HowToPlayMode =
   | "predict"
   | "pick"
+  | "daily-quiz"
+  | "quiz-paths"
+  | "guess-player"
+  | "who-are-ya"
+  | "higher-lower"
+  | "football-grid"
+  | "connections"
   | "pitch-duel"
   | "penalty-shootout"
   | "football-bingo"

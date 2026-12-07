@@ -2,6 +2,7 @@
 
 import type { Sport } from "@/domain/sports";
 
+import { dailyNumberFor } from "../../daily/day";
 import { accentVar, Glyph, withAlpha } from "@statoz/design-system/web";
 import { Button } from "@/design-system/components/actions/button/button";
 import { GameLeaderboardCta } from "@/features/games/components/game-leaderboard-cta";
@@ -63,7 +64,7 @@ export function GuessHome({
   sportLabel,
   sport,
 }: GuessHomeProps) {
-  const pink = accentVar("pink");
+  const pink = "var(--arena-accent)";
   const streak = solveStreak(archive, currentDayKey);
   const rate = Math.round(winRate(archive) * 100);
   const average = averageAttempts(archive);
@@ -77,13 +78,10 @@ export function GuessHome({
         : "PLAY";
 
   return (
-    <div
-      className="flex min-h-dvh flex-col"
-      style={{ background: "var(--ds-gradient-arena-backdrop)" }}
-    >
+    <div className="flex min-h-dvh flex-col">
       <GuessHeader
-        eyebrow="DAILY CAREER INTEL"
-        title="GUESS THE PLAYER"
+        eyebrow={`${sportLabel} · DAILY #${dailyNumberFor(currentDayKey)}`}
+        title="Guess the Player"
         onBack={onBack}
         backLabel="Back to games"
         right={<HeaderMark />}
@@ -92,7 +90,7 @@ export function GuessHome({
       <div className="flex flex-1 flex-col overflow-y-auto px-4 pb-7 pt-5">
         <div className="mx-auto flex w-full max-w-107.5 flex-col">
           <div className={styles.enter} style={enterAfter(0)}>
-            <HeroPanel dayKey={currentDayKey} now={now} sportLabel={sportLabel} />
+            <HeroPanel now={now} />
           </div>
 
           <div
@@ -123,13 +121,13 @@ export function GuessHome({
             <span className="text-muted">
               <Glyph name="collections_bookmark" size={15} />
             </span>
-            <Label>CAREER ARCHIVE</Label>
+            <Label>YOUR RECORD</Label>
             <span className="flex-1" />
             <p
               className="font-display font-black leading-compact ds-tabular"
               style={{ color: accentVar("cyan"), fontSize: "var(--ds-text-2xs)" }}
             >
-              {solvedCount(archive)} SOLVED &nbsp;//&nbsp; {completedCount(archive)} PLAYED
+              {solvedCount(archive)} SOLVED · {completedCount(archive)} PLAYED
             </p>
           </div>
 
@@ -169,7 +167,7 @@ export function GuessHome({
                 letterSpacing: "var(--ds-tracking-ultra)",
               }}
             >
-              OPEN 30-DAY INTEL ARCHIVE
+              LAST 30 DAYS
             </span>
             <span style={{ color: accentVar("cyan") }}>
               <Glyph name="chevron_right" size={22} />
@@ -182,28 +180,11 @@ export function GuessHome({
   );
 }
 
-function HeroPanel({
-  dayKey,
-  now,
-  sportLabel,
-}: {
-  dayKey: string;
-  now: Date;
-  sportLabel: string;
-}) {
-  const pink = accentVar("pink");
-  const corner = `1px solid ${withAlpha(pink, 0.75)}`;
+function HeroPanel({ now }: { now: Date }) {
+  const pink = "var(--arena-accent)";
 
   return (
-    <div
-      className="relative p-4"
-      style={{ background: withAlpha("var(--ds-color-background-secondary)", 0.88) }}
-    >
-      {/* `HudCornerFrame`: four brackets rather than a full edge. */}
-      <span className="absolute left-0 top-0 size-4" style={{ borderTop: corner, borderLeft: corner }} />
-      <span className="absolute right-0 top-0 size-4" style={{ borderTop: corner, borderRight: corner }} />
-      <span className="absolute bottom-0 left-0 size-4" style={{ borderBottom: corner, borderLeft: corner }} />
-      <span className="absolute bottom-0 right-0 size-4" style={{ borderBottom: corner, borderRight: corner }} />
+    <Panel accent={withAlpha(pink, 0.6)} className="relative p-4">
 
       <div className="flex items-start gap-3.5">
         <span
@@ -225,22 +206,20 @@ function HeroPanel({
               letterSpacing: "var(--ds-tracking-display)",
             }}
           >
-            CLASSIFIED PLAYER
+            MYSTERY PLAYER
           </h2>
           <p
             className="mt-1.5 leading-body text-muted"
             style={{ fontSize: "var(--ds-text-xs)" }}
           >
-            Decode six career signals. Earlier solves earn more XP.
+            Six career clues, six guesses. Solve it sooner for more XP.
           </p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
-            <Chip accent={accentVar("cyan")}>{dayKey}</Chip>
-            <Chip accent={pink}>RESET {formatResetCountdown(now)}</Chip>
-            <Chip accent="var(--ds-color-text-muted)">{sportLabel}</Chip>
+            <Chip accent={pink}>NEW IN {formatResetCountdown(now)}</Chip>
           </div>
         </div>
       </div>
-    </div>
+    </Panel>
   );
 }
 

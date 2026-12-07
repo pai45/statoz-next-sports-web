@@ -200,7 +200,7 @@ export function AchievementBadge({
       <span
         className="mt-1.75 flex h-6 items-start justify-center font-display font-black leading-tight"
         style={{
-          fontSize: typography.sizeRem.p8,
+          fontSize: typography.sizeRem.p10,
           letterSpacing: "var(--ds-tracking-tight)",
           color: unlocked
             ? "var(--ds-color-text-default)"
@@ -273,7 +273,7 @@ function AchievementCatalogue({
               {achievementGroupLabels[entry]}
               <span
                 className="ds-tabular ml-1.5 opacity-70"
-                style={{ fontSize: typography.sizeRem.p9 }}
+                style={{ fontSize: typography.sizeRem.p10 }}
               >
                 {unlockedCountForGroup(stats, entry)}/
                 {achievementsForGroup(entry).length}
@@ -368,7 +368,7 @@ function AchievementDetail({
         <span
           className="mt-3 px-2 py-0.5 font-display font-black leading-none"
           style={{
-            fontSize: typography.sizeRem.p8,
+            fontSize: typography.sizeRem.p10,
             letterSpacing: "var(--ds-tracking-wide)",
             color: tier,
             border: `1px solid ${withAlpha(tier, 0.5)}`,
@@ -382,7 +382,7 @@ function AchievementDetail({
             <div className="flex items-baseline justify-between">
               <span
                 className="font-display font-black leading-none text-muted"
-                style={{ fontSize: typography.sizeRem.p9, letterSpacing: "var(--ds-tracking-wide)" }}
+                style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-wide)" }}
               >
                 PROGRESS
               </span>

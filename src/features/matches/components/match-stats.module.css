@@ -500,3 +500,48 @@ button.statsRow:focus-visible { outline-color: var(--report-accent); outline-off
   .statsScroll { padding-inline: var(--ds-space-12); }
   .stack>.tight, .reportPanel { padding: var(--ds-space-16); }
 }
+
+/* ---- Football momentum: home pressure above the line, away below ---------- */
+.momentumPanel { display: grid; gap: var(--ds-space-12, 12px); min-width: 0; padding: var(--ds-space-16, 16px); border: 1px solid var(--ds-color-border-default); background: var(--ds-color-background-data); }
+.momentumPanel[data-compact] { padding: 0; border: 0; background: none; }
+.momentumPanel[data-compact] .momentumHead .sectionHeading { flex: 1; }
+.momentumPanel[data-compact] .momentumCanvas { --canvas-pad: 22px; height: clamp(150px, 20vw, 190px); }
+/* Overlays placed in the plot's own coordinates, inside the canvas padding. */
+.chartLayer { position: absolute; inset: var(--canvas-pad) 0; pointer-events: none; }
+.momentumHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.momentumHead > b { font-family: var(--ds-font-display); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-black); letter-spacing: .08em; }
+.momentumLegend { display: flex; gap: 14px; color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-black); letter-spacing: .08em; }
+.momentumLegend span { display: inline-flex; align-items: center; gap: 6px; }
+.momentumLegend i { width: 10px; height: 10px; border-radius: 2px; }
+.momentumReadout { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; min-height: 22px; margin: 0; font: var(--ds-weight-bold) var(--ds-text-sm)/1.3 var(--ds-font-body); }
+.momentumReadout > :last-child { justify-self: end; text-align: right; }
+.momentumReadout small { color: var(--ds-color-text-muted); font-size: var(--ds-text-xs); letter-spacing: .06em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.momentumReadout b { font-family: var(--ds-font-display); }
+.momentumCanvas { --canvas-pad: 24px; position: relative; height: clamp(170px, 24vw, 230px); padding: var(--canvas-pad) 0; cursor: crosshair; touch-action: pan-y; outline-offset: 4px; }
+.momentumCanvas svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.momentumMidline { stroke: var(--ds-color-border-default); stroke-width: 1; }
+.momentumSeam { stroke: var(--ds-color-text-muted); stroke-width: 1; stroke-dasharray: 2 4; opacity: .7; }
+.momentumNow { stroke: var(--ds-color-danger); stroke-width: 1.5; opacity: .85; }
+.momentumGuide { position: absolute; top: 18px; bottom: 18px; width: 1px; transform: translateX(-50%); background: color-mix(in srgb, var(--ds-color-text-default) 70%, transparent); pointer-events: none; }
+.momentumEvent { position: absolute; left: var(--at); display: grid; place-items: center; width: 20px; height: 20px; transform: translateX(-50%); border-radius: 50%; color: var(--ds-color-text-default); background: var(--ds-color-background-data); box-shadow: 0 0 0 1.5px var(--event-color); pointer-events: none; }
+.momentumEvent[data-side="home"] { top: 0; }
+.momentumEvent[data-side="away"] { bottom: 0; }
+.momentumEvent[data-kind="red"] { width: 12px; height: 16px; border-radius: 2px; box-shadow: none; background: transparent; }
+.momentumEvent[data-kind="red"] i { width: 10px; height: 14px; border-radius: 2px; background: var(--ds-color-danger); }
+@media (max-width: 640px) { .momentumEvent { left: calc(var(--at) + var(--spread, 0) * 12px); } }
+.flowTag { position: absolute; padding: 2px 6px; transform: translate(-50%, calc(-100% - 6px)); border-radius: 999px; background: var(--event-color); color: var(--ds-color-background-primary); font: var(--ds-weight-black) var(--ds-text-xs)/1.2 var(--ds-font-display); pointer-events: none; white-space: nowrap; }
+.flowTag[data-side="away"] { transform: translate(-50%, 6px); }
+.flowAxis { position: relative; height: 18px; margin-top: -4px; border-top: 1px dotted var(--ds-color-border-default); color: var(--ds-color-text-muted); font: var(--ds-weight-bold) var(--ds-text-xs)/18px var(--ds-font-body); }
+.flowAxis span { position: absolute; top: 0; transform: translateX(-50%); }
+.wormDot { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); border: 2px solid var(--ds-color-background-data); border-radius: 50%; background: var(--event-color); pointer-events: none; }
+.wormTarget { position: absolute; right: 0; transform: translateY(-100%); padding-bottom: 2px; color: var(--ds-color-text-muted); font: var(--ds-weight-bold) var(--ds-text-xs)/1 var(--ds-font-body); pointer-events: none; }
+.wormGridLabel { position: absolute; left: 0; transform: translateY(-50%); color: var(--ds-color-text-muted); font: var(--ds-weight-medium) 10px/1 var(--ds-font-body); pointer-events: none; }
+.wormLine { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.wormGrid { stroke: var(--ds-color-border-subtle); stroke-width: 1; }
+.wormTargetLine { stroke: var(--ds-color-text-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.momentumAxis { position: relative; height: 18px; margin-top: -4px; color: var(--ds-color-text-muted); font: var(--ds-weight-bold) var(--ds-text-xs)/18px var(--ds-font-body); }
+.momentumAxis::before { content: ""; position: absolute; left: 22px; right: 26px; top: 50%; border-top: 1px dotted var(--ds-color-border-default); }
+.momentumAxis span { position: absolute; top: 0; padding: 0 6px; background: var(--ds-color-background-data); }
+.momentumAxis span[data-centre] { transform: translateX(-50%); }
+.momentumAxis span[data-now] { color: var(--ds-color-danger); }
+.momentumNote { margin: 0; color: var(--ds-color-text-muted); font-size: var(--ds-text-xs); line-height: 1.4; }

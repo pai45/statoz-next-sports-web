@@ -1,0 +1,3221 @@
+{
+ "id": "401909453",
+ "sport": "basketball",
+ "leagueId": "nba",
+ "status": "live",
+ "kickoff": "2026-08-25T02:00:00.000Z",
+ "rewardXp": 110,
+ "volumeOz": 41900,
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401909453",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909453",
+  "date": "2026-12-06T03:00Z",
+  "fetchedAt": "2026-12-06T04:41:34.350Z",
+  "liveStatus": "2:33 - 3rd Quarter"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "2:33 - 3RD QUARTER"
+   },
+   {
+    "label": "PLAYED",
+    "value": "6 Dec 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Moda Center"
+   }
+  ],
+  "intel": {
+   "competition": "National Basketball Association",
+   "season": "2026-27 NBA season",
+   "venue": "Moda Center // Portland, OR",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "6 Dec 2026"
+    },
+    {
+     "label": "FIELD GOALS",
+     "value": "21-67 - 26-60"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "label": "FIELD GOAL %",
+    "home": "31%",
+    "away": "43%",
+    "homeValue": 31,
+    "awayValue": 43
+   },
+   {
+    "label": "3PT %",
+    "home": "29%",
+    "away": "42%",
+    "homeValue": 29,
+    "awayValue": 42
+   },
+   {
+    "label": "FREE THROW %",
+    "home": "33%",
+    "away": "80%",
+    "homeValue": 33,
+    "awayValue": 80
+   },
+   {
+    "label": "REBOUNDS",
+    "home": "35",
+    "away": "41",
+    "homeValue": 35,
+    "awayValue": 41
+   },
+   {
+    "label": "ASSISTS",
+    "home": "15",
+    "away": "15",
+    "homeValue": 15,
+    "awayValue": 15
+   },
+   {
+    "label": "STEALS",
+    "home": "3",
+    "away": "5",
+    "homeValue": 3,
+    "awayValue": 5
+   },
+   {
+    "label": "BLOCKS",
+    "home": "1",
+    "away": "4",
+    "homeValue": 1,
+    "awayValue": 4
+   },
+   {
+    "label": "TURNOVERS",
+    "home": "8",
+    "away": "8",
+    "homeValue": 8,
+    "awayValue": 8
+   },
+   {
+    "label": "POINTS IN PAINT",
+    "home": "20",
+    "away": "30",
+    "homeValue": 20,
+    "awayValue": 30
+   },
+   {
+    "label": "FAST BREAK POINTS",
+    "home": "4",
+    "away": "10",
+    "homeValue": 4,
+    "awayValue": 10
+   },
+   {
+    "label": "LARGEST LEAD",
+    "home": "8",
+    "away": "13",
+    "homeValue": 8,
+    "awayValue": 13
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "Q1",
+    "home": "23",
+    "away": "19"
+   },
+   {
+    "label": "Q2",
+    "home": "19",
+    "away": "32"
+   },
+   {
+    "label": "Q3",
+    "home": "16",
+    "away": "17"
+   }
+  ],
+  "trace": {
+   "title": "SCORE RACE",
+   "unit": "POINTS",
+   "ticks": [
+    "Q1 11:43",
+    "Q1 11:27",
+    "Q1 11:02",
+    "Q1 10:35",
+    "Q1 10:23",
+    "Q1 10:08",
+    "Q1 8:45",
+    "Q1 6:50",
+    "Q1 5:38",
+    "Q1 5:07",
+    "Q1 4:32",
+    "Q1 4:19",
+    "Q1 3:58",
+    "Q1 3:31",
+    "Q1 2:51",
+    "Q1 1:22",
+    "Q1 57.3",
+    "Q1 57.3",
+    "Q1 33.0",
+    "Q1 17.3",
+    "Q1 17.3",
+    "Q2 11:43",
+    "Q2 11:23",
+    "Q2 11:10",
+    "Q2 10:47",
+    "Q2 10:22",
+    "Q2 10:01",
+    "Q2 10:01",
+    "Q2 9:45",
+    "Q2 8:47",
+    "Q2 8:02",
+    "Q2 6:17",
+    "Q2 5:39",
+    "Q2 5:14",
+    "Q2 4:35",
+    "Q2 3:51",
+    "Q2 3:37",
+    "Q2 3:37",
+    "Q2 3:37",
+    "Q2 3:21",
+    "Q2 3:01",
+    "Q2 2:41",
+    "Q2 2:25",
+    "Q2 1:29",
+    "Q2 12.3",
+    "Q2 0.8",
+    "Q3 11:30",
+    "Q3 11:09",
+    "Q3 10:30",
+    "Q3 9:24",
+    "Q3 8:47",
+    "Q3 8:18",
+    "Q3 7:59",
+    "Q3 7:08",
+    "Q3 5:05",
+    "Q3 3:56",
+    "Q3 3:21",
+    "Q3 2:57"
+   ],
+   "home": [
+    0,
+    2,
+    2,
+    5,
+    7,
+    7,
+    9,
+    9,
+    12,
+    14,
+    17,
+    17,
+    17,
+    19,
+    19,
+    19,
+    20,
+    21,
+    23,
+    23,
+    23,
+    26,
+    26,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    29,
+    31,
+    33,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    39,
+    39,
+    39,
+    39,
+    42,
+    42,
+    45,
+    45,
+    45,
+    48,
+    48,
+    50,
+    50,
+    52,
+    55,
+    55,
+    55
+   ],
+   "away": [
+    2,
+    2,
+    4,
+    4,
+    4,
+    6,
+    6,
+    9,
+    9,
+    9,
+    9,
+    11,
+    13,
+    13,
+    15,
+    17,
+    17,
+    17,
+    17,
+    18,
+    19,
+    19,
+    20,
+    20,
+    22,
+    24,
+    26,
+    27,
+    29,
+    31,
+    34,
+    37,
+    37,
+    37,
+    37,
+    37,
+    38,
+    39,
+    40,
+    43,
+    44,
+    44,
+    47,
+    49,
+    51,
+    51,
+    53,
+    53,
+    55,
+    57,
+    57,
+    59,
+    59,
+    62,
+    62,
+    62,
+    65,
+    68
+   ],
+   "markers": [
+    {
+     "index": 0,
+     "label": "MEM lead 0-2",
+     "side": "away"
+    },
+    {
+     "index": 3,
+     "label": "POR lead 5-4",
+     "side": "home"
+    },
+    {
+     "index": 28,
+     "label": "MEM lead 28-29",
+     "side": "away",
+     "decisive": true
+    }
+   ]
+  },
+  "timeline": [
+   {
+    "minute": "Q1 11:43",
+    "side": "away",
+    "type": "score",
+    "player": "0-2",
+    "secondary": "Cedric Coward makes 9-foot fade away jump shot (Zach Edey assists)"
+   },
+   {
+    "minute": "Q1 10:35",
+    "side": "home",
+    "type": "score",
+    "player": "5-4",
+    "secondary": "Ja Morant makes 24-foot three point jumper (Toumani Camara assists)"
+   },
+   {
+    "minute": "Q2 9:45",
+    "side": "away",
+    "type": "score",
+    "player": "28-29",
+    "secondary": "Javon Small makes running layup"
+   }
+  ],
+  "commentary": [
+   {
+    "minute": "Q1 11:43",
+    "text": "Cedric Coward makes 9-foot fade away jump shot (Zach Edey assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 11:27",
+    "text": "Deni Avdija makes 1-foot two point shot (Donovan Clingan assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 11:02",
+    "text": "Kris Murray makes driving layup (Ty Jerome assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:35",
+    "text": "Ja Morant makes 24-foot three point jumper (Toumani Camara assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 10:23",
+    "text": "Sidy Cissoko makes running dunk (Deni Avdija assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 10:08",
+    "text": "Ty Jerome makes 11-foot driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:45",
+    "text": "Donovan Clingan makes 7-foot jumper (Sidy Cissoko assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:50",
+    "text": "Cam Spencer makes 22-foot three point jumper (Jaylen Wells assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:38",
+    "text": "Scoot Henderson makes 25-foot three point jumper (Deni Avdija assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:07",
+    "text": "Scoot Henderson makes two point shot (Micah Potter assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:32",
+    "text": "Deni Avdija makes 25-foot three pointer",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:19",
+    "text": "Cam Spencer makes reverse layup (Isaiah Stewart assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:58",
+    "text": "Isaiah Stewart makes layup (Cedric Coward assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:31",
+    "text": "Deni Avdija makes running layup (Robert Williams III assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:51",
+    "text": "Isaiah Stewart makes 15-foot jumper (Cam Spencer assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:22",
+    "text": "Cedric Coward makes running layup (Cam Spencer assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 57.3",
+    "text": "Scoot Henderson makes free throw 1 of 3",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 57.3",
+    "text": "Scoot Henderson makes free throw 3 of 3",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 33.0",
+    "text": "Ja Morant makes 5-foot driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 17.3",
+    "text": "Zach Edey makes free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 17.3",
+    "text": "Zach Edey makes free throw 2 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 0.0",
+    "text": "End of the 1st Quarter"
+   },
+   {
+    "minute": "Q2 11:43",
+    "text": "Donovan Clingan makes 24-foot three point step back jumpshot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 11:23",
+    "text": "Zach Edey makes free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 11:10",
+    "text": "Ja Morant makes driving layup (Donovan Clingan assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:47",
+    "text": "Kris Murray makes dunk",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 10:22",
+    "text": "Ty Jerome makes 14-foot driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 10:01",
+    "text": "Taylor Hendricks makes running dunk (Javon Small assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 10:01",
+    "text": "Taylor Hendricks makes free throw 1 of 1",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:45",
+    "text": "Javon Small makes running layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:47",
+    "text": "Javon Small makes 10-foot driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:02",
+    "text": "Ty Jerome makes 24-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:17",
+    "text": "Cam Spencer makes 26-foot three point step back jumpshot (Ty Jerome assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:39",
+    "text": "Deni Avdija makes free throw 2 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:14",
+    "text": "Donovan Clingan makes alley oop layup (Scoot Henderson assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:35",
+    "text": "Deni Avdija makes 13-foot driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:51",
+    "text": "Scoot Henderson makes 23-foot three pointer (Toumani Camara assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:37",
+    "text": "Cam Spencer makes free throw 1 of 3",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:37",
+    "text": "Cam Spencer makes free throw 2 of 3",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:37",
+    "text": "Cam Spencer makes free throw 3 of 3",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:21",
+    "text": "Jaylen Wells makes 23-foot three point jumper (Cam Spencer assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:01",
+    "text": "Isaiah Stewart makes free throw 2 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:41",
+    "text": "Ja Morant makes 25-foot three point jumper (Deni Avdija assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:25",
+    "text": "Cam Spencer makes 25-foot three pointer",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:29",
+    "text": "Isaiah Stewart makes 18-foot driving floating jump shot (Cam Spencer assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 12.3",
+    "text": "Ty Jerome makes 16-foot driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 0.8",
+    "text": "Deni Avdija makes 25-foot three point jumper (Toumani Camara assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 0.0",
+    "text": "End of the 2nd Quarter"
+   },
+   {
+    "minute": "Q3 11:30",
+    "text": "Zach Edey makes dunk",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:09",
+    "text": "Toumani Camara makes 26-foot three point jumper (Ja Morant assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:30",
+    "text": "Jaylen Wells makes 2-foot reverse layup (Kris Murray assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:24",
+    "text": "Ty Jerome makes 7-foot driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 8:47",
+    "text": "Donovan Clingan makes 25-foot three point step back jumpshot (Scoot Henderson assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:18",
+    "text": "Zach Edey makes 1-foot dunk (Kris Murray assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:59",
+    "text": "Ja Morant makes 13-foot driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:08",
+    "text": "Jaylen Wells makes 25-foot three point jumper (Cedric Coward assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:05",
+    "text": "Scoot Henderson makes 13-foot fade away jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:56",
+    "text": "Deni Avdija makes 25-foot three point jumper (Sidy Cissoko assists)",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:21",
+    "text": "Taylor Hendricks makes 27-foot three point step back jumpshot (Kris Murray assists)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:57",
+    "text": "Cam Spencer makes 26-foot running pullup jump shot",
+    "side": "away"
+   }
+  ],
+  "leaders": [
+   {
+    "name": "Deni Avdija",
+    "side": "home",
+    "line": "16",
+    "note": "POINTS"
+   },
+   {
+    "name": "Deni Avdija",
+    "side": "home",
+    "line": "3",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Robert Williams III",
+    "side": "home",
+    "line": "10",
+    "note": "REBOUNDS"
+   },
+   {
+    "name": "Cam Spencer",
+    "side": "away",
+    "line": "17",
+    "note": "POINTS"
+   },
+   {
+    "name": "Cam Spencer",
+    "side": "away",
+    "line": "4",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Kris Murray",
+    "side": "away",
+    "line": "6",
+    "note": "REBOUNDS"
+   }
+  ],
+  "boxScore": {
+   "columns": [
+    "MIN",
+    "PTS",
+    "FG",
+    "3PT",
+    "FT",
+    "REB",
+    "AST",
+    "TO",
+    "STL",
+    "BLK",
+    "+/-"
+   ],
+   "rows": [
+    {
+     "name": "Kris Murray",
+     "side": "away",
+     "values": [
+      "18",
+      "4",
+      "2-5",
+      "0-2",
+      "0-0",
+      "6",
+      "3",
+      "1",
+      "1",
+      "1",
+      "+17"
+     ]
+    },
+    {
+     "name": "Cedric Coward",
+     "side": "away",
+     "values": [
+      "20",
+      "4",
+      "2-6",
+      "0-0",
+      "0-0",
+      "5",
+      "2",
+      "4",
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "Jaylen Wells",
+     "side": "away",
+     "values": [
+      "20",
+      "8",
+      "3-4",
+      "2-3",
+      "0-0",
+      "4",
+      "1",
+      "0",
+      "0",
+      "0",
+      "+1"
+     ]
+    },
+    {
+     "name": "Zach Edey",
+     "side": "away",
+     "values": [
+      "17",
+      "7",
+      "2-6",
+      "0-0",
+      "3-4",
+      "5",
+      "1",
+      "0",
+      "0",
+      "0",
+      "+11"
+     ]
+    },
+    {
+     "name": "Ty Jerome",
+     "side": "away",
+     "values": [
+      "22",
+      "11",
+      "5-14",
+      "1-4",
+      "0-0",
+      "2",
+      "2",
+      "0",
+      "0",
+      "0",
+      "+15"
+     ]
+    },
+    {
+     "name": "Olivier-Maxence Prosper",
+     "side": "away",
+     "values": [
+      "2",
+      "0",
+      "0-0",
+      "0-0",
+      "0-0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "+4"
+     ]
+    },
+    {
+     "name": "Taylor Hendricks",
+     "side": "away",
+     "values": [
+      "12",
+      "6",
+      "2-3",
+      "1-1",
+      "1-1",
+      "4",
+      "0",
+      "0",
+      "1",
+      "0",
+      "+14"
+     ]
+    },
+    {
+     "name": "Isaiah Stewart",
+     "side": "away",
+     "values": [
+      "15",
+      "7",
+      "3-7",
+      "0-2",
+      "1-2",
+      "5",
+      "1",
+      "0",
+      "0",
+      "3",
+      "-4"
+     ]
+    },
+    {
+     "name": "Cam Spencer",
+     "side": "away",
+     "values": [
+      "18",
+      "17",
+      "5-12",
+      "4-7",
+      "3-3",
+      "4",
+      "4",
+      "2",
+      "0",
+      "0",
+      "+3"
+     ]
+    },
+    {
+     "name": "Jahmai Mashack",
+     "side": "away",
+     "values": [
+      "15",
+      "0",
+      "0-1",
+      "0-0",
+      "0-0",
+      "3",
+      "0",
+      "0",
+      "1",
+      "0",
+      "-4"
+     ]
+    },
+    {
+     "name": "Javon Small",
+     "side": "away",
+     "values": [
+      "5",
+      "4",
+      "2-2",
+      "0-0",
+      "0-0",
+      "3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "+8"
+     ]
+    },
+    {
+     "name": "Quinten Post",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Lawson Lovering",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Toumani Camara",
+     "side": "home",
+     "values": [
+      "27",
+      "3",
+      "1-7",
+      "1-5",
+      "0-0",
+      "6",
+      "3",
+      "2",
+      "0",
+      "0",
+      "-9"
+     ]
+    },
+    {
+     "name": "Deni Avdija",
+     "side": "home",
+     "values": [
+      "28",
+      "16",
+      "6-15",
+      "3-6",
+      "1-5",
+      "7",
+      "3",
+      "1",
+      "1",
+      "0",
+      "-8"
+     ]
+    },
+    {
+     "name": "Donovan Clingan",
+     "side": "home",
+     "values": [
+      "20",
+      "10",
+      "4-6",
+      "2-3",
+      "0-0",
+      "4",
+      "2",
+      "0",
+      "1",
+      "0",
+      "-7"
+     ]
+    },
+    {
+     "name": "Ja Morant",
+     "side": "home",
+     "values": [
+      "22",
+      "12",
+      "5-14",
+      "2-6",
+      "0-1",
+      "2",
+      "1",
+      "0",
+      "1",
+      "0",
+      "-10"
+     ]
+    },
+    {
+     "name": "Sidy Cissoko",
+     "side": "home",
+     "values": [
+      "18",
+      "2",
+      "1-7",
+      "0-4",
+      "0-0",
+      "4",
+      "2",
+      "1",
+      "0",
+      "0",
+      "-11"
+     ]
+    },
+    {
+     "name": "Robert Williams III",
+     "side": "home",
+     "values": [
+      "13",
+      "0",
+      "0-4",
+      "0-1",
+      "0-0",
+      "10",
+      "1",
+      "0",
+      "0",
+      "1",
+      "-6"
+     ]
+    },
+    {
+     "name": "Micah Potter",
+     "side": "home",
+     "values": [
+      "8",
+      "0",
+      "0-2",
+      "0-2",
+      "0-0",
+      "2",
+      "1",
+      "0",
+      "0",
+      "0",
+      "+1"
+     ]
+    },
+    {
+     "name": "Scoot Henderson",
+     "side": "home",
+     "values": [
+      "22",
+      "12",
+      "4-10",
+      "2-5",
+      "2-3",
+      "0",
+      "2",
+      "3",
+      "0",
+      "0",
+      "-7"
+     ]
+    },
+    {
+     "name": "Jayson Kent",
+     "side": "home",
+     "values": [
+      "2",
+      "0",
+      "0-0",
+      "0-0",
+      "0-0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-3"
+     ]
+    },
+    {
+     "name": "Chris Youngblood",
+     "side": "home",
+     "values": [
+      "5",
+      "0",
+      "0-2",
+      "0-2",
+      "0-0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-5"
+     ]
+    },
+    {
+     "name": "John Tonje",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Branden Carlson",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    }
+   ]
+  },
+  "homeLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Toumani Camara",
+     "shortName": "T. Camara",
+     "number": 33,
+     "role": "F"
+    },
+    {
+     "name": "Deni Avdija",
+     "shortName": "D. Avdija",
+     "number": 8,
+     "role": "F"
+    },
+    {
+     "name": "Donovan Clingan",
+     "shortName": "D. Clingan",
+     "number": 23,
+     "role": "C"
+    },
+    {
+     "name": "Ja Morant",
+     "shortName": "J. Morant",
+     "number": 1,
+     "role": "G"
+    },
+    {
+     "name": "Sidy Cissoko",
+     "shortName": "S. Cissoko",
+     "number": 91,
+     "role": "G"
+    }
+   ],
+   "substitutes": [
+    {
+     "name": "Robert Williams III",
+     "shortName": "R. Williams III",
+     "number": 35,
+     "role": "C"
+    },
+    {
+     "name": "Micah Potter",
+     "shortName": "M. Potter",
+     "number": 9,
+     "role": "C"
+    },
+    {
+     "name": "Scoot Henderson",
+     "shortName": "S. Henderson",
+     "number": 0,
+     "role": "G"
+    },
+    {
+     "name": "Jayson Kent",
+     "shortName": "J. Kent",
+     "number": 29,
+     "role": "G"
+    },
+    {
+     "name": "Chris Youngblood",
+     "shortName": "C. Youngblood",
+     "number": 11,
+     "role": "G"
+    },
+    {
+     "name": "John Tonje",
+     "shortName": "J. Tonje",
+     "number": 2,
+     "role": "DNP"
+    },
+    {
+     "name": "Branden Carlson",
+     "shortName": "B. Carlson",
+     "number": 10,
+     "role": "DNP"
+    }
+   ]
+  },
+  "awayLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Kris Murray",
+     "shortName": "K. Murray",
+     "number": 17,
+     "role": "F"
+    },
+    {
+     "name": "Cedric Coward",
+     "shortName": "C. Coward",
+     "number": 23,
+     "role": "F"
+    },
+    {
+     "name": "Jaylen Wells",
+     "shortName": "J. Wells",
+     "number": 0,
+     "role": "F"
+    },
+    {
+     "name": "Zach Edey",
+     "shortName": "Z. Edey",
+     "number": 14,
+     "role": "C"
+    },
+    {
+     "name": "Ty Jerome",
+     "shortName": "T. Jerome",
+     "number": 2,
+     "role": "G"
+    }
+   ],
+   "substitutes": [
+    {
+     "name": "Olivier-Maxence Prosper",
+     "shortName": "O. Prosper",
+     "number": 18,
+     "role": "F"
+    },
+    {
+     "name": "Taylor Hendricks",
+     "shortName": "T. Hendricks",
+     "number": 22,
+     "role": "F"
+    },
+    {
+     "name": "Isaiah Stewart",
+     "shortName": "I. Stewart",
+     "number": 28,
+     "role": "C"
+    },
+    {
+     "name": "Cam Spencer",
+     "shortName": "C. Spencer",
+     "number": 24,
+     "role": "G"
+    },
+    {
+     "name": "Jahmai Mashack",
+     "shortName": "J. Mashack",
+     "number": 21,
+     "role": "G"
+    },
+    {
+     "name": "Javon Small",
+     "shortName": "J. Small",
+     "number": 10,
+     "role": "G"
+    },
+    {
+     "name": "Quinten Post",
+     "shortName": "Q. Post",
+     "number": 41,
+     "role": "DNP"
+    },
+    {
+     "name": "Lawson Lovering",
+     "shortName": "L. Lovering",
+     "number": 34,
+     "role": "DNP"
+    }
+   ]
+  },
+  "basketballShots": [
+   {
+    "id": "4019094537",
+    "period": 1,
+    "clock": "11:43",
+    "side": "away",
+    "player": "Cedric Coward",
+    "text": "Cedric Coward makes 9-foot fade away jump shot (Zach Edey assists)",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 10
+   },
+   {
+    "id": "4019094538",
+    "period": 1,
+    "clock": "11:27",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija makes 1-foot two point shot (Donovan Clingan assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 2
+   },
+   {
+    "id": "40190945310",
+    "period": 1,
+    "clock": "11:02",
+    "side": "away",
+    "player": "Kris Murray",
+    "text": "Kris Murray makes driving layup (Ty Jerome assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 1
+   },
+   {
+    "id": "40190945313",
+    "period": 1,
+    "clock": "10:40",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 10,
+    "y": 21
+   },
+   {
+    "id": "40190945315",
+    "period": 1,
+    "clock": "10:35",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant makes 24-foot three point jumper (Toumani Camara assists)",
+    "made": true,
+    "points": 3,
+    "x": 12,
+    "y": 22
+   },
+   {
+    "id": "40190945319",
+    "period": 1,
+    "clock": "10:23",
+    "side": "home",
+    "player": "Sidy Cissoko",
+    "text": "Sidy Cissoko makes running dunk (Deni Avdija assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "40190945321",
+    "period": 1,
+    "clock": "10:08",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome makes 11-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 32,
+    "y": 9
+   },
+   {
+    "id": "40190945322",
+    "period": 1,
+    "clock": "9:53",
+    "side": "home",
+    "player": "Toumani Camara",
+    "text": "Toumani Camara misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 7,
+    "y": 19
+   },
+   {
+    "id": "40190945325",
+    "period": 1,
+    "clock": "9:20",
+    "side": "home",
+    "player": "Sidy Cissoko",
+    "text": "Sidy Cissoko misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 0,
+    "y": 1
+   },
+   {
+    "id": "40190945328",
+    "period": 1,
+    "clock": "9:00",
+    "side": "home",
+    "player": "Toumani Camara",
+    "text": "Toumani Camara misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 7
+   },
+   {
+    "id": "40190945330",
+    "period": 1,
+    "clock": "8:45",
+    "side": "home",
+    "player": "Donovan Clingan",
+    "text": "Donovan Clingan makes 7-foot jumper (Sidy Cissoko assists)",
+    "made": true,
+    "points": 2,
+    "x": 33,
+    "y": 1
+   },
+   {
+    "id": "40190945332",
+    "period": 1,
+    "clock": "8:30",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 10
+   },
+   {
+    "id": "40190945335",
+    "period": 1,
+    "clock": "8:23",
+    "side": "away",
+    "player": "Zach Edey",
+    "text": "Zach Edey misses 9-foot hook shot",
+    "made": false,
+    "points": 2,
+    "x": 34,
+    "y": 2
+   },
+   {
+    "id": "40190945337",
+    "period": 1,
+    "clock": "8:09",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant misses 18-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 18
+   },
+   {
+    "id": "40190945339",
+    "period": 1,
+    "clock": "7:56",
+    "side": "away",
+    "player": "Kris Murray",
+    "text": "Kris Murray misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 2
+   },
+   {
+    "id": "40190945349",
+    "period": 1,
+    "clock": "7:29",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija misses 25-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 24,
+    "y": 26
+   },
+   {
+    "id": "40190945351",
+    "period": 1,
+    "clock": "7:15",
+    "side": "away",
+    "player": "Isaiah Stewart",
+    "text": "Isaiah Stewart misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 36,
+    "y": 24
+   },
+   {
+    "id": "40190945353",
+    "period": 1,
+    "clock": "7:00",
+    "side": "home",
+    "player": "Toumani Camara",
+    "text": "Toumani Camara misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 0
+   },
+   {
+    "id": "40190945355",
+    "period": 1,
+    "clock": "6:50",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer makes 22-foot three point jumper (Jaylen Wells assists)",
+    "made": true,
+    "points": 3,
+    "x": 3,
+    "y": 0
+   },
+   {
+    "id": "40190945363",
+    "period": 1,
+    "clock": "6:25",
+    "side": "home",
+    "player": "Robert Williams III",
+    "text": "Robert Williams III misses layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 1
+   },
+   {
+    "id": "40190945365",
+    "period": 1,
+    "clock": "6:23",
+    "side": "home",
+    "player": "Robert Williams III",
+    "text": "Robert Williams III misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 1
+   },
+   {
+    "id": "40190945367",
+    "period": 1,
+    "clock": "6:10",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 33,
+    "y": 9
+   },
+   {
+    "id": "40190945369",
+    "period": 1,
+    "clock": "5:59",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson misses 22-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": -1
+   },
+   {
+    "id": "40190945371",
+    "period": 1,
+    "clock": "5:46",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer misses 25-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 8,
+    "y": 19
+   },
+   {
+    "id": "40190945381",
+    "period": 1,
+    "clock": "5:38",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson makes 25-foot three point jumper (Deni Avdija assists)",
+    "made": true,
+    "points": 3,
+    "x": 5,
+    "y": 17
+   },
+   {
+    "id": "40190945383",
+    "period": 1,
+    "clock": "5:21",
+    "side": "away",
+    "player": "Isaiah Stewart",
+    "text": "Isaiah Stewart misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 38,
+    "y": 22
+   },
+   {
+    "id": "40190945387",
+    "period": 1,
+    "clock": "5:07",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson makes two point shot (Micah Potter assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 2
+   },
+   {
+    "id": "40190945390",
+    "period": 1,
+    "clock": "4:50",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer misses 15-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 15
+   },
+   {
+    "id": "40190945392",
+    "period": 1,
+    "clock": "4:32",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija makes 25-foot three pointer",
+    "made": true,
+    "points": 3,
+    "x": 12,
+    "y": 22
+   },
+   {
+    "id": "40190945393",
+    "period": 1,
+    "clock": "4:19",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer makes reverse layup (Isaiah Stewart assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "40190945395",
+    "period": 1,
+    "clock": "4:07",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 6
+   },
+   {
+    "id": "40190945397",
+    "period": 1,
+    "clock": "3:58",
+    "side": "away",
+    "player": "Isaiah Stewart",
+    "text": "Isaiah Stewart makes layup (Cedric Coward assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 0
+   },
+   {
+    "id": "40190945399",
+    "period": 1,
+    "clock": "3:43",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 33,
+    "y": 5
+   },
+   {
+    "id": "401909453101",
+    "period": 1,
+    "clock": "3:37",
+    "side": "away",
+    "player": "Cedric Coward",
+    "text": "Cedric Coward misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 1
+   },
+   {
+    "id": "401909453103",
+    "period": 1,
+    "clock": "3:31",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija makes running layup (Robert Williams III assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 1
+   },
+   {
+    "id": "401909453105",
+    "period": 1,
+    "clock": "3:24",
+    "side": "away",
+    "player": "Isaiah Stewart",
+    "text": "Robert Williams III blocks Isaiah Stewart 's 3-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 3
+   },
+   {
+    "id": "401909453108",
+    "period": 1,
+    "clock": "3:07",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 3
+   },
+   {
+    "id": "401909453110",
+    "period": 1,
+    "clock": "2:51",
+    "side": "away",
+    "player": "Isaiah Stewart",
+    "text": "Isaiah Stewart makes 15-foot jumper (Cam Spencer assists)",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 15
+   },
+   {
+    "id": "401909453114",
+    "period": 1,
+    "clock": "2:28",
+    "side": "away",
+    "player": "Jahmai Mashack",
+    "text": "Jahmai Mashack misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 2
+   },
+   {
+    "id": "401909453117",
+    "period": 1,
+    "clock": "2:16",
+    "side": "home",
+    "player": "Micah Potter",
+    "text": "Micah Potter misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 3
+   },
+   {
+    "id": "401909453120",
+    "period": 1,
+    "clock": "1:57",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer misses 13-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 13
+   },
+   {
+    "id": "401909453122",
+    "period": 1,
+    "clock": "1:47",
+    "side": "away",
+    "player": "Cedric Coward",
+    "text": "Cedric Coward misses 12-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 14,
+    "y": 5
+   },
+   {
+    "id": "401909453126",
+    "period": 1,
+    "clock": "1:22",
+    "side": "away",
+    "player": "Cedric Coward",
+    "text": "Cedric Coward makes running layup (Cam Spencer assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 1
+   },
+   {
+    "id": "401909453151",
+    "period": 1,
+    "clock": "43.4",
+    "side": "away",
+    "player": "Zach Edey",
+    "text": "Zach Edey misses 5-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 3
+   },
+   {
+    "id": "401909453153",
+    "period": 1,
+    "clock": "33.0",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant makes 5-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 20,
+    "y": 1
+   },
+   {
+    "id": "401909453164",
+    "period": 1,
+    "clock": "1.4",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Kris Murray blocks Ja Morant 's 4-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "401909453179",
+    "period": 2,
+    "clock": "11:43",
+    "side": "home",
+    "player": "Donovan Clingan",
+    "text": "Donovan Clingan makes 24-foot three point step back jumpshot",
+    "made": true,
+    "points": 3,
+    "x": 33,
+    "y": 23
+   },
+   {
+    "id": "401909453185",
+    "period": 2,
+    "clock": "11:10",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant makes driving layup (Donovan Clingan assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 1
+   },
+   {
+    "id": "401909453191",
+    "period": 2,
+    "clock": "10:51",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 30,
+    "y": 14
+   },
+   {
+    "id": "401909453193",
+    "period": 2,
+    "clock": "10:47",
+    "side": "away",
+    "player": "Kris Murray",
+    "text": "Kris Murray makes dunk",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 1
+   },
+   {
+    "id": "401909453195",
+    "period": 2,
+    "clock": "10:31",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson misses 15-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 15,
+    "y": 12
+   },
+   {
+    "id": "401909453197",
+    "period": 2,
+    "clock": "10:22",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome makes 14-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 33,
+    "y": 12
+   },
+   {
+    "id": "401909453198",
+    "period": 2,
+    "clock": "10:05",
+    "side": "home",
+    "player": "Micah Potter",
+    "text": "Micah Potter misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 4
+   },
+   {
+    "id": "401909453200",
+    "period": 2,
+    "clock": "10:01",
+    "side": "away",
+    "player": "Taylor Hendricks",
+    "text": "Taylor Hendricks makes running dunk (Javon Small assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 1
+   },
+   {
+    "id": "401909453207",
+    "period": 2,
+    "clock": "9:49",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 5
+   },
+   {
+    "id": "401909453209",
+    "period": 2,
+    "clock": "9:45",
+    "side": "away",
+    "player": "Javon Small",
+    "text": "Javon Small makes running layup",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 2
+   },
+   {
+    "id": "401909453215",
+    "period": 2,
+    "clock": "9:30",
+    "side": "home",
+    "player": "Sidy Cissoko",
+    "text": "Sidy Cissoko misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 1
+   },
+   {
+    "id": "401909453217",
+    "period": 2,
+    "clock": "9:18",
+    "side": "away",
+    "player": "Zach Edey",
+    "text": "Zach Edey misses 6-foot hook shot",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 5
+   },
+   {
+    "id": "401909453219",
+    "period": 2,
+    "clock": "8:58",
+    "side": "home",
+    "player": "Sidy Cissoko",
+    "text": "Sidy Cissoko misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 44,
+    "y": 15
+   },
+   {
+    "id": "401909453221",
+    "period": 2,
+    "clock": "8:47",
+    "side": "away",
+    "player": "Javon Small",
+    "text": "Javon Small makes 10-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 11
+   },
+   {
+    "id": "401909453222",
+    "period": 2,
+    "clock": "8:23",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson misses 12-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 34,
+    "y": 10
+   },
+   {
+    "id": "401909453224",
+    "period": 2,
+    "clock": "8:10",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 9
+   },
+   {
+    "id": "401909453234",
+    "period": 2,
+    "clock": "8:02",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome makes 24-foot three point jumper",
+    "made": true,
+    "points": 3,
+    "x": 25,
+    "y": 25
+   },
+   {
+    "id": "401909453235",
+    "period": 2,
+    "clock": "7:44",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 12
+   },
+   {
+    "id": "401909453237",
+    "period": 2,
+    "clock": "7:39",
+    "side": "away",
+    "player": "Taylor Hendricks",
+    "text": "Taylor Hendricks misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 1
+   },
+   {
+    "id": "401909453239",
+    "period": 2,
+    "clock": "7:31",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 0
+   },
+   {
+    "id": "401909453244",
+    "period": 2,
+    "clock": "7:06",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer misses 22-foot jumper",
+    "made": false,
+    "points": 2,
+    "x": 45,
+    "y": 10
+   },
+   {
+    "id": "401909453246",
+    "period": 2,
+    "clock": "6:56",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 39,
+    "y": 20
+   },
+   {
+    "id": "401909453248",
+    "period": 2,
+    "clock": "6:55",
+    "side": "home",
+    "player": "Robert Williams III",
+    "text": "Robert Williams III misses tip shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401909453250",
+    "period": 2,
+    "clock": "6:47",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome misses running pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 24,
+    "y": 27
+   },
+   {
+    "id": "401909453252",
+    "period": 2,
+    "clock": "6:41",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer misses 21-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 36,
+    "y": 19
+   },
+   {
+    "id": "401909453254",
+    "period": 2,
+    "clock": "6:28",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 15,
+    "y": 2
+   },
+   {
+    "id": "401909453256",
+    "period": 2,
+    "clock": "6:17",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer makes 26-foot three point step back jumpshot (Ty Jerome assists)",
+    "made": true,
+    "points": 3,
+    "x": 36,
+    "y": 24
+   },
+   {
+    "id": "401909453258",
+    "period": 2,
+    "clock": "5:47",
+    "side": "home",
+    "player": "Chris Youngblood",
+    "text": "Chris Youngblood misses 28-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 14,
+    "y": 26
+   },
+   {
+    "id": "401909453279",
+    "period": 2,
+    "clock": "5:26",
+    "side": "away",
+    "player": "Cedric Coward",
+    "text": "Cedric Coward misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 34,
+    "y": 7
+   },
+   {
+    "id": "401909453281",
+    "period": 2,
+    "clock": "5:14",
+    "side": "home",
+    "player": "Donovan Clingan",
+    "text": "Donovan Clingan makes alley oop layup (Scoot Henderson assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 0
+   },
+   {
+    "id": "401909453284",
+    "period": 2,
+    "clock": "4:50",
+    "side": "home",
+    "player": "Toumani Camara",
+    "text": "Toumani Camara misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 3,
+    "y": 14
+   },
+   {
+    "id": "401909453286",
+    "period": 2,
+    "clock": "4:42",
+    "side": "home",
+    "player": "Toumani Camara",
+    "text": "Toumani Camara misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 12,
+    "y": 22
+   },
+   {
+    "id": "401909453290",
+    "period": 2,
+    "clock": "4:35",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija makes 13-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 15,
+    "y": 10
+   },
+   {
+    "id": "401909453295",
+    "period": 2,
+    "clock": "4:32",
+    "side": "home",
+    "player": "Toumani Camara",
+    "text": "Toumani Camara misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 4
+   },
+   {
+    "id": "401909453298",
+    "period": 2,
+    "clock": "3:51",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson makes 23-foot three pointer (Toumani Camara assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 3
+   },
+   {
+    "id": "401909453308",
+    "period": 2,
+    "clock": "3:21",
+    "side": "away",
+    "player": "Jaylen Wells",
+    "text": "Jaylen Wells makes 23-foot three point jumper (Cam Spencer assists)",
+    "made": true,
+    "points": 3,
+    "x": 49,
+    "y": 0
+   },
+   {
+    "id": "401909453310",
+    "period": 2,
+    "clock": "3:09",
+    "side": "home",
+    "player": "Chris Youngblood",
+    "text": "Chris Youngblood misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 10
+   },
+   {
+    "id": "401909453321",
+    "period": 2,
+    "clock": "2:41",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant makes 25-foot three point jumper (Deni Avdija assists)",
+    "made": true,
+    "points": 3,
+    "x": 8,
+    "y": 19
+   },
+   {
+    "id": "401909453323",
+    "period": 2,
+    "clock": "2:25",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer makes 25-foot three pointer",
+    "made": true,
+    "points": 3,
+    "x": 11,
+    "y": 22
+   },
+   {
+    "id": "401909453324",
+    "period": 2,
+    "clock": "2:10",
+    "side": "home",
+    "player": "Sidy Cissoko",
+    "text": "Isaiah Stewart blocks Sidy Cissoko's driving dunk",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 0
+   },
+   {
+    "id": "401909453339",
+    "period": 2,
+    "clock": "1:56",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 37,
+    "y": 23
+   },
+   {
+    "id": "401909453341",
+    "period": 2,
+    "clock": "1:51",
+    "side": "home",
+    "player": "Donovan Clingan",
+    "text": "Donovan Clingan misses alley oop dunk",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "401909453343",
+    "period": 2,
+    "clock": "1:44",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Isaiah Stewart blocks Deni Avdija 's 1-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 0
+   },
+   {
+    "id": "401909453346",
+    "period": 2,
+    "clock": "1:29",
+    "side": "away",
+    "player": "Isaiah Stewart",
+    "text": "Isaiah Stewart makes 18-foot driving floating jump shot (Cam Spencer assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 19
+   },
+   {
+    "id": "401909453348",
+    "period": 2,
+    "clock": "1:00",
+    "side": "home",
+    "player": "Sidy Cissoko",
+    "text": "Sidy Cissoko misses 25-foot jump bank shot",
+    "made": false,
+    "points": 3,
+    "x": 36,
+    "y": 24
+   },
+   {
+    "id": "401909453351",
+    "period": 2,
+    "clock": "48.7",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 41,
+    "y": 20
+   },
+   {
+    "id": "401909453353",
+    "period": 2,
+    "clock": "34.0",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Isaiah Stewart blocks Deni Avdija 's 2-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 1
+   },
+   {
+    "id": "401909453356",
+    "period": 2,
+    "clock": "12.3",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome makes 16-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 38,
+    "y": 10
+   },
+   {
+    "id": "401909453357",
+    "period": 2,
+    "clock": "0.8",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija makes 25-foot three point jumper (Toumani Camara assists)",
+    "made": true,
+    "points": 3,
+    "x": 33,
+    "y": 25
+   },
+   {
+    "id": "401909453367",
+    "period": 3,
+    "clock": "11:45",
+    "side": "home",
+    "player": "Sidy Cissoko",
+    "text": "Sidy Cissoko misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": -1
+   },
+   {
+    "id": "401909453369",
+    "period": 3,
+    "clock": "11:32",
+    "side": "away",
+    "player": "Cedric Coward",
+    "text": "Cedric Coward misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 0
+   },
+   {
+    "id": "401909453371",
+    "period": 3,
+    "clock": "11:30",
+    "side": "away",
+    "player": "Zach Edey",
+    "text": "Zach Edey makes dunk",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401909453372",
+    "period": 3,
+    "clock": "11:09",
+    "side": "home",
+    "player": "Toumani Camara",
+    "text": "Toumani Camara makes 26-foot three point jumper (Ja Morant assists)",
+    "made": true,
+    "points": 3,
+    "x": 38,
+    "y": 23
+   },
+   {
+    "id": "401909453374",
+    "period": 3,
+    "clock": "10:45",
+    "side": "away",
+    "player": "Jaylen Wells",
+    "text": "Jaylen Wells misses 27-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 38,
+    "y": 24
+   },
+   {
+    "id": "401909453385",
+    "period": 3,
+    "clock": "10:30",
+    "side": "away",
+    "player": "Jaylen Wells",
+    "text": "Jaylen Wells makes 2-foot reverse layup (Kris Murray assists)",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": -1
+   },
+   {
+    "id": "401909453389",
+    "period": 3,
+    "clock": "10:12",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija misses 3-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 4
+   },
+   {
+    "id": "401909453391",
+    "period": 3,
+    "clock": "9:54",
+    "side": "away",
+    "player": "Kris Murray",
+    "text": "Kris Murray misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 11
+   },
+   {
+    "id": "401909453393",
+    "period": 3,
+    "clock": "9:51",
+    "side": "away",
+    "player": "Kris Murray",
+    "text": "Kris Murray misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "401909453396",
+    "period": 3,
+    "clock": "9:24",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome makes 7-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 32,
+    "y": 4
+   },
+   {
+    "id": "401909453397",
+    "period": 3,
+    "clock": "9:08",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 49,
+    "y": 1
+   },
+   {
+    "id": "401909453399",
+    "period": 3,
+    "clock": "9:00",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 31,
+    "y": 14
+   },
+   {
+    "id": "401909453401",
+    "period": 3,
+    "clock": "8:47",
+    "side": "home",
+    "player": "Donovan Clingan",
+    "text": "Donovan Clingan makes 25-foot three point step back jumpshot (Scoot Henderson assists)",
+    "made": true,
+    "points": 3,
+    "x": 15,
+    "y": 23
+   },
+   {
+    "id": "401909453403",
+    "period": 3,
+    "clock": "8:18",
+    "side": "away",
+    "player": "Zach Edey",
+    "text": "Zach Edey makes 1-foot dunk (Kris Murray assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 0
+   },
+   {
+    "id": "401909453408",
+    "period": 3,
+    "clock": "7:59",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant makes 13-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 31,
+    "y": 12
+   },
+   {
+    "id": "401909453409",
+    "period": 3,
+    "clock": "7:37",
+    "side": "away",
+    "player": "Zach Edey",
+    "text": "Zach Edey misses 2-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 0
+   },
+   {
+    "id": "401909453411",
+    "period": 3,
+    "clock": "7:21",
+    "side": "home",
+    "player": "Donovan Clingan",
+    "text": "Donovan Clingan misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 28,
+    "y": 26
+   },
+   {
+    "id": "401909453413",
+    "period": 3,
+    "clock": "7:08",
+    "side": "away",
+    "player": "Jaylen Wells",
+    "text": "Jaylen Wells makes 25-foot three point jumper (Cedric Coward assists)",
+    "made": true,
+    "points": 3,
+    "x": 3,
+    "y": 14
+   },
+   {
+    "id": "401909453415",
+    "period": 3,
+    "clock": "6:55",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson misses 24-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 10,
+    "y": 20
+   },
+   {
+    "id": "401909453417",
+    "period": 3,
+    "clock": "6:36",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant misses 21-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 21
+   },
+   {
+    "id": "401909453429",
+    "period": 3,
+    "clock": "6:22",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer misses 24-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 7,
+    "y": 18
+   },
+   {
+    "id": "401909453431",
+    "period": 3,
+    "clock": "6:16",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome misses 27-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 23,
+    "y": 28
+   },
+   {
+    "id": "401909453434",
+    "period": 3,
+    "clock": "6:02",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 3,
+    "y": 12
+   },
+   {
+    "id": "401909453439",
+    "period": 3,
+    "clock": "5:34",
+    "side": "home",
+    "player": "Ja Morant",
+    "text": "Ja Morant misses 22-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 3,
+    "y": 2
+   },
+   {
+    "id": "401909453441",
+    "period": 3,
+    "clock": "5:20",
+    "side": "away",
+    "player": "Isaiah Stewart",
+    "text": "Isaiah Stewart misses layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 1
+   },
+   {
+    "id": "401909453443",
+    "period": 3,
+    "clock": "5:05",
+    "side": "home",
+    "player": "Scoot Henderson",
+    "text": "Scoot Henderson makes 13-foot fade away jump shot",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 13
+   },
+   {
+    "id": "401909453444",
+    "period": 3,
+    "clock": "4:40",
+    "side": "away",
+    "player": "Ty Jerome",
+    "text": "Ty Jerome misses 16-foot floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 17
+   },
+   {
+    "id": "401909453455",
+    "period": 3,
+    "clock": "4:24",
+    "side": "home",
+    "player": "Robert Williams III",
+    "text": "Robert Williams III misses 22-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 3,
+    "y": 3
+   },
+   {
+    "id": "401909453457",
+    "period": 3,
+    "clock": "4:06",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer misses 26-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 18,
+    "y": 26
+   },
+   {
+    "id": "401909453459",
+    "period": 3,
+    "clock": "3:56",
+    "side": "home",
+    "player": "Deni Avdija",
+    "text": "Deni Avdija makes 25-foot three point jumper (Sidy Cissoko assists)",
+    "made": true,
+    "points": 3,
+    "x": 25,
+    "y": 26
+   },
+   {
+    "id": "401909453467",
+    "period": 3,
+    "clock": "3:21",
+    "side": "away",
+    "player": "Taylor Hendricks",
+    "text": "Taylor Hendricks makes 27-foot three point step back jumpshot (Kris Murray assists)",
+    "made": true,
+    "points": 3,
+    "x": 14,
+    "y": 25
+   },
+   {
+    "id": "401909453473",
+    "period": 3,
+    "clock": "2:57",
+    "side": "away",
+    "player": "Cam Spencer",
+    "text": "Cam Spencer makes 26-foot running pullup jump shot",
+    "made": true,
+    "points": 3,
+    "x": 31,
+    "y": 26
+   }
+  ],
+  "pulse": {
+   "value": "90%",
+   "label": "MEM WIN CHANCE",
+   "caption": "ESPN LIVE WIN PROBABILITY",
+   "side": "away",
+   "statusLabel": "LIVE · Q3 2:33",
+   "delta": -10,
+   "deltaSuffix": "MARGIN",
+   "subtitle": "2026-27 NBA season",
+   "metrics": [
+    {
+     "label": "SCORE",
+     "value": "58 - 68"
+    },
+    {
+     "label": "PERIOD",
+     "value": "2:33 - 3rd Quarter"
+    }
+   ]
+  },
+  "flow": {
+   "t": [
+    0,
+    17,
+    33,
+    58,
+    85,
+    97,
+    112,
+    195,
+    310,
+    382,
+    413,
+    448,
+    461,
+    482,
+    509,
+    549,
+    638,
+    663,
+    663,
+    687,
+    703,
+    703,
+    737,
+    757,
+    770,
+    793,
+    818,
+    839,
+    839,
+    855,
+    913,
+    958,
+    1063,
+    1101,
+    1126,
+    1165,
+    1209,
+    1223,
+    1223,
+    1223,
+    1239,
+    1259,
+    1279,
+    1295,
+    1351,
+    1428,
+    1439,
+    1470,
+    1491,
+    1530,
+    1596,
+    1633,
+    1662,
+    1681,
+    1732,
+    1855,
+    1924,
+    1959,
+    1983,
+    2007
+   ],
+   "home": [
+    0,
+    0,
+    2,
+    2,
+    5,
+    7,
+    7,
+    9,
+    9,
+    12,
+    14,
+    17,
+    17,
+    17,
+    19,
+    19,
+    19,
+    20,
+    21,
+    23,
+    23,
+    23,
+    26,
+    26,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    29,
+    31,
+    33,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    39,
+    39,
+    39,
+    39,
+    42,
+    42,
+    45,
+    45,
+    45,
+    48,
+    48,
+    50,
+    50,
+    52,
+    55,
+    55,
+    55,
+    58
+   ],
+   "away": [
+    0,
+    2,
+    2,
+    4,
+    4,
+    4,
+    6,
+    6,
+    9,
+    9,
+    9,
+    9,
+    11,
+    13,
+    13,
+    15,
+    17,
+    17,
+    17,
+    17,
+    18,
+    19,
+    19,
+    20,
+    20,
+    22,
+    24,
+    26,
+    27,
+    29,
+    31,
+    34,
+    37,
+    37,
+    37,
+    37,
+    37,
+    38,
+    39,
+    40,
+    43,
+    44,
+    44,
+    47,
+    49,
+    51,
+    51,
+    53,
+    53,
+    55,
+    57,
+    57,
+    59,
+    59,
+    62,
+    62,
+    62,
+    65,
+    68,
+    68
+   ],
+   "periods": [
+    {
+     "label": "Q1",
+     "start": 0,
+     "end": 720
+    },
+    {
+     "label": "Q2",
+     "start": 720,
+     "end": 1440
+    },
+    {
+     "label": "Q3",
+     "start": 1440,
+     "end": 2160
+    }
+   ],
+   "regulation": 2880,
+   "runs": [
+    {
+     "side": "away",
+     "points": 17,
+     "start": 770,
+     "end": 1063
+    },
+    {
+     "side": "home",
+     "points": 8,
+     "start": 310,
+     "end": 448
+    },
+    {
+     "side": "home",
+     "points": 8,
+     "start": 1063,
+     "end": 1209
+    }
+   ],
+   "largestLead": {
+    "home": 8,
+    "away": 13
+   },
+   "leadChanges": 2,
+   "ties": 2
+  },
+  "form": {
+   "home": [
+    {
+     "result": "W",
+     "score": "118-109",
+     "opponent": "UTAH",
+     "opponentName": "Utah Jazz",
+     "venue": "home",
+     "date": "2026-12-04T03:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "104-113",
+     "opponent": "MIN",
+     "opponentName": "Minnesota Timberwolves",
+     "venue": "home",
+     "date": "2026-12-02T04:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "112-109",
+     "opponent": "NO",
+     "opponentName": "New Orleans Pelicans",
+     "venue": "home",
+     "date": "2026-11-29T23:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "116-94",
+     "opponent": "GS",
+     "opponentName": "Golden State Warriors",
+     "venue": "home",
+     "date": "2026-11-28T02:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "116-111",
+     "opponent": "SA",
+     "opponentName": "San Antonio Spurs",
+     "venue": "home",
+     "date": "2026-11-26T03:00Z",
+     "competition": "Regular Season"
+    }
+   ],
+   "away": [
+    {
+     "result": "L",
+     "score": "89-97",
+     "opponent": "DET",
+     "opponentName": "Detroit Pistons",
+     "venue": "away",
+     "date": "2026-12-03T00:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "97-103",
+     "opponent": "PHI",
+     "opponentName": "Philadelphia 76ers",
+     "venue": "away",
+     "date": "2026-12-02T00:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "95-103",
+     "opponent": "LAL",
+     "opponentName": "Los Angeles Lakers",
+     "venue": "home",
+     "date": "2026-11-29T21:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "114-109",
+     "opponent": "MIN",
+     "opponentName": "Minnesota Timberwolves",
+     "venue": "away",
+     "date": "2026-11-28T01:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "115-97",
+     "opponent": "LAC",
+     "opponentName": "LA Clippers",
+     "venue": "home",
+     "date": "2026-11-26T01:00Z",
+     "competition": "Regular Season"
+    }
+   ]
+  },
+  "headToHead": {
+   "homeWins": 0,
+   "draws": 0,
+   "awayWins": 1,
+   "meetings": [
+    {
+     "date": "2026-10-30T02:00:00Z",
+     "competition": "National Basketball Association",
+     "host": "home",
+     "homeGoals": 103,
+     "awayGoals": 124,
+     "winner": "away"
+    }
+   ]
+  }
+ },
+ "homeScore": 58,
+ "awayScore": 68,
+ "liveMinute": 33,
+ "home": {
+  "id": "22",
+  "name": "Portland Trail Blazers",
+  "shortName": "POR",
+  "color": "#e03a3e",
+  "secondaryColor": "#000000"
+ },
+ "away": {
+  "id": "29",
+  "name": "Memphis Grizzlies",
+  "shortName": "MEM",
+  "color": "#5d76a9",
+  "secondaryColor": "#12173f"
+ }
+}

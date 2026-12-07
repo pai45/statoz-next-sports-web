@@ -124,7 +124,7 @@ function ScoreBlock({
         </span>
         <span
           className="font-display font-black leading-none text-muted"
-          style={{ fontSize: typography.sizeRem.p8, letterSpacing: "1.6px" }}
+          style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.6px" }}
         >
           {label}
         </span>
@@ -140,7 +140,7 @@ function ScoreBlock({
       <span
         className="mt-1 font-display font-black leading-none"
         style={{
-          fontSize: typography.sizeRem.p5_5,
+          fontSize: typography.sizeRem.p10,
           letterSpacing: heatActive ? "0.8px" : "1.2px",
           color: heatActive ? gold : "var(--ds-color-text-muted)",
         }}
@@ -179,7 +179,7 @@ function ClockCluster({ hud }: { hud: HudSnapshot }) {
       <span
         className="font-display font-black leading-none"
         style={{
-          fontSize: typography.sizeRem.p8,
+          fontSize: typography.sizeRem.p10,
           letterSpacing: "1.8px",
           color: overtime ? gold : "var(--ds-color-text-muted)",
         }}
@@ -210,7 +210,7 @@ function ClockCluster({ hud }: { hud: HudSnapshot }) {
       <span
         className="mt-1 px-1.5 py-px font-display font-black leading-none tabular-nums"
         style={{
-          fontSize: typography.sizeRem.p8_5,
+          fontSize: typography.sizeRem.p10,
           letterSpacing: "1.2px",
           color: shotDanger ? danger : gold,
           backgroundColor: withAlpha("#0d111a", 0.6),
@@ -231,7 +231,7 @@ export function StaminaRail({ stamina }: { stamina: number }) {
     <div className="flex w-full items-center gap-2 px-4">
       <span
         className="font-display font-black leading-none text-muted"
-        style={{ fontSize: typography.sizeRem.p7_5, letterSpacing: "1.6px" }}
+        style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.6px" }}
       >
         STAMINA
       </span>
@@ -255,7 +255,7 @@ export function StaminaRail({ stamina }: { stamina: number }) {
       <span
         className="w-7.5 text-right font-display font-black leading-none tabular-nums"
         style={{
-          fontSize: typography.sizeRem.p7_5,
+          fontSize: typography.sizeRem.p10,
           letterSpacing: "0.5px",
           color: low ? danger : "var(--ds-color-text-muted)",
         }}
@@ -325,7 +325,7 @@ export function ShotMeter({ view }: { view: ShotMeterView | null }) {
       <span
         className="font-display font-black leading-none"
         style={{
-          fontSize: typography.sizeRem.p7,
+          fontSize: typography.sizeRem.p10,
           letterSpacing: "1.2px",
           color: hot ? lime : withAlpha(gold, 0.8),
         }}

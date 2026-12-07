@@ -16,7 +16,8 @@ export type TeamBadgeProps = {
 export function TeamBadge({ team, size = 46 }: TeamBadgeProps) {
   const lift = Math.max(3, Math.round(size * 0.11));
   const fontScale = team.shortName.length > 3 ? 0.2 : 0.24;
-  const fontPx = Math.max(8, Math.round(size * fontScale));
+  // 10px is the readability floor for any text; long codes on small crests squeeze to fit.
+  const fontPx = Math.max(10, Math.round(size * fontScale));
   const style = {
     width: size,
     height: size,
@@ -31,10 +32,20 @@ export function TeamBadge({ team, size = 46 }: TeamBadgeProps) {
     return <CrestBadge team={team} crest={team.crest} size={size} lift={lift} fontPx={fontPx} style={style} />;
   }
 
+  // The octagon's cut corners leave about 80% of the width for the code.
+  const squeeze = Math.min(1, (size * 0.8) / (labelEms(team.shortName) * fontPx));
   return (
     <span className={styles.badge} style={style} role="img" aria-label={team.name}>
       <span aria-hidden className={styles.shadow} />
-      <span className={styles.face}>{team.shortName}</span>
+      <span className={styles.face}>
+        {squeeze < 1 ? (
+          <span className={styles.squeezed} style={{ transform: `scaleX(${squeeze.toFixed(3)})` }}>
+            {team.shortName}
+          </span>
+        ) : (
+          team.shortName
+        )}
+      </span>
     </span>
   );
 }
@@ -121,9 +132,8 @@ const crestArt: Record<Exclude<TeamCrest, "octagon">, (height: number, font: num
     const rim = 6;
     const bar = h * 0.56;
     const stripe = (100 - rim * 2) / 7;
-    const outline = `M0 9L9 0H91L100 9V${h * 0.5}C100 ${h * 0.78} 74 ${h * 0.92} 50 ${h}C26 ${h * 0.92} 0 ${h * 0.78} 0 ${h * 0.5}Z`;
     return {
-      face: outline,
+      face: shieldOutline(h),
       rim,
       decor: (
         <>
@@ -204,6 +214,49 @@ const crestArt: Record<Exclude<TeamCrest, "octagon">, (height: number, font: num
   },
 };
 
+function shieldOutline(h: number): string {
+  return `M0 9L9 0H91L100 9V${h * 0.5}C100 ${h * 0.78} 74 ${h * 0.92} 50 ${h}C26 ${h * 0.92} 0 ${h * 0.78} 0 ${h * 0.5}Z`;
+}
+
+const drawFallback = { home: "#5b6b82", away: "#8a97ab" };
+
+/**
+ * The crest for a "Draw" outcome: the sport's crest silhouette (shield for
+ * football, roundel otherwise) cut on the bend into both teams' colours, rimmed
+ * in the draw's slate, with a level "=" plate on the seam.
+ */
+export function DrawBadge({ teams, sport, color = "#7c8798", size = 46 }: { teams?: [SportTeam, SportTeam]; sport: string; color?: string; size?: number }) {
+  const clipId = `draw-${useId().replace(/[^\w-]/g, "")}`;
+  const lift = Math.max(3, Math.round(size * 0.11));
+  const liftUnits = (lift / size) * 100;
+  const h = 100 - liftUnits;
+  const face = sport === "football" ? shieldOutline(h) : circle(50, h / 2, h / 2);
+  const rim = sport === "football" ? 6 : 7;
+  const cy = sport === "football" ? h * 0.46 : h / 2;
+  const style = { width: size, height: size, "--draw-rim": color } as CSSProperties;
+  return (
+    <span className={styles.badge} style={style} role="img" aria-label={teams ? `Draw: ${teams[0].name} and ${teams[1].name} level` : "Draw"} data-crest="draw">
+      <svg aria-hidden className={styles.crest} viewBox="0 0 100 100">
+        <defs>
+          <clipPath id={clipId}>
+            <path d={face} />
+          </clipPath>
+        </defs>
+        <path d={face} transform={`translate(0 ${liftUnits})`} className={styles.drawShadow} />
+        <g clipPath={`url(#${clipId})`}>
+          <path d={`M0 0H64L36 ${h}H0Z`} fill={teams?.[0].color ?? drawFallback.home} />
+          <path d={`M64 0H100V${h}H36Z`} fill={teams?.[1].color ?? drawFallback.away} />
+          <path d={`M64 0L36 ${h}`} strokeWidth={5} className={styles.drawSeam} />
+          <path d={face} className={styles.drawRim} strokeWidth={rim * 2} />
+        </g>
+        <path d={chamferedRect(22, cy - 15, 56, 30, 7)} strokeWidth={2.5} className={styles.drawPlate} />
+        <rect x={34} y={cy - 9} width={32} height={6.5} className={styles.drawEquals} />
+        <rect x={34} y={cy + 2.5} width={32} height={6.5} className={styles.drawEquals} />
+      </svg>
+    </span>
+  );
+}
+
 function circle(cx: number, cy: number, r: number): string {
   return `M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`;
 }
@@ -226,6 +279,9 @@ function star(cx: number, cy: number, r: number): string {
  * wider still on M and W, so the estimate weighs those (and the slim I) apart.
  */
 function fitLabel(label: string, font: number, maxWidth: number) {
-  const ems = [...label].reduce((sum, char) => sum + (/[IJ1]/.test(char) ? 0.35 : char === "W" ? 1.1 : char === "M" ? 0.95 : 0.84), 0);
-  return ems * font > maxWidth ? { textLength: maxWidth, lengthAdjust: "spacingAndGlyphs" as const } : {};
+  return labelEms(label) * font > maxWidth ? { textLength: maxWidth, lengthAdjust: "spacingAndGlyphs" as const } : {};
+}
+
+function labelEms(label: string): number {
+  return [...label].reduce((sum, char) => sum + (/[IJ1]/.test(char) ? 0.35 : char === "W" ? 1.1 : char === "M" ? 0.95 : 0.84), 0);
 }

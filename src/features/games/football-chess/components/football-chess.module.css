@@ -256,7 +256,7 @@
   overflow: hidden;
   color: color-mix(in srgb, var(--ds-color-text-default) 82%, transparent);
   font-family: var(--ds-font-display), sans-serif;
-  font-size: clamp(var(--ds-size-p7), 2.1vw, var(--ds-size-p11));
+  font-size: clamp(var(--ds-size-p10), 2.1vw, var(--ds-size-p11));
   font-weight:var(--ds-weight-semibold);
   letter-spacing: 0.5px;
   line-height: 1;

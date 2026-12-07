@@ -21,7 +21,8 @@ function resolve(sport: string): Sport | null {
 export async function generateMetadata({ params }: PageProps<"/quiz/[sport]">): Promise<Metadata> {
   const sport = resolve((await params).sport);
   if (!sport) return { title: "Quiz" };
-  const label = sportModules[sport].label;
+  // The module's short label is "Basket"; titles want the sport's full name.
+  const label = sport === "basketball" ? "Basketball" : sportModules[sport].label;
   return {
     title: `${label} quiz`,
     description: `Today's ${label.toLowerCase()} daily quiz and games, plus four quiz paths of fifty sets.`,

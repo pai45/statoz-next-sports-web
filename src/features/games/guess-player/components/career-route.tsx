@@ -1,6 +1,7 @@
 "use client";
 
 import { accentVar, Glyph, withAlpha } from "@statoz/design-system/web";
+import { publicAsset } from "@/shared/config/base-path";
 
 import type { GuessPlayerClue } from "../types";
 
@@ -11,7 +12,7 @@ import styles from "./guess-player.module.css";
  * The six-stop career route — `_CareerRouteStrip` and its node.
  *
  * One badge per clue: locked badges carry a question mark, decrypted ones carry
- * the club's initials and the year it began. The arrow between two stops lights
+ * the club's crest (its initials when there is no logo) and the year it began. The arrow between two stops lights
  * only once both ends are out, so the route reads as a path being walked rather
  * than six separate facts.
  *
@@ -92,10 +93,12 @@ function RouteNode({
   next: boolean;
 }) {
   const cyan = accentVar("cyan");
-  const pink = accentVar("pink");
+  const pink = "var(--arena-accent)";
   const year = clue?.year ?? null;
   const isStop = year !== null;
   const teamName = clue?.value ?? "Unknown team";
+  // Only a revealed stop loads its crest, so a locked badge gives nothing away.
+  const logo = revealed && isStop ? (clue?.logo ?? null) : null;
 
   const description = revealed
     ? isStop
@@ -116,9 +119,13 @@ function RouteNode({
         className={`${styles.decrypt} ${next && !revealed ? styles.nextNode : ""} grid aspect-square w-full max-w-12 place-items-center font-display font-black leading-none`}
         style={{
           clipPath: "var(--ds-clip-octagon)",
-          background: revealed
-            ? `color-mix(in srgb, ${cyan} 20%, var(--ds-color-background-primary))`
-            : withAlpha("var(--ds-color-text-muted)", 0.22),
+          // Crests sit on a light plate: navy and black badges (Spurs, Juventus,
+          // Utah) vanish against the dark route otherwise.
+          background: logo
+            ? `color-mix(in srgb, ${cyan} 8%, var(--ds-color-accent-white))`
+            : revealed
+              ? `color-mix(in srgb, ${cyan} 20%, var(--ds-color-background-primary))`
+              : withAlpha("var(--ds-color-text-muted)", 0.22),
           border: `1px solid ${next && !revealed ? pink : "var(--ds-color-border-subtle)"}`,
           color: revealed ? cyan : "var(--ds-color-text-default)",
           fontSize: revealed && isStop ? "clamp(9px, 2.6vw, 12px)" : "clamp(12px, 3.4vw, 17px)",
@@ -126,7 +133,18 @@ function RouteNode({
         }}
       >
         {revealed ? (
-          isStop ? (
+          logo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- static export, local asset
+            <img
+              src={publicAsset(logo)}
+              alt=""
+              width={48}
+              height={48}
+              decoding="async"
+              className="h-[72%] w-[72%] object-contain"
+              draggable={false}
+            />
+          ) : isStop ? (
             teamInitials(teamName)
           ) : (
             <Glyph name="flag" size={18} />

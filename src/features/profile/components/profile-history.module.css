@@ -645,7 +645,7 @@
   border: 1px solid var(--ds-color-border-strong);
   color: var(--ds-color-text-muted);
   font-family: var(--ds-font-display);
-  font-size: var(--ds-text-nano);
+  font-size: var(--ds-text-2xs);
   font-style: normal;
   line-height: var(--ds-leading-compact);
 }

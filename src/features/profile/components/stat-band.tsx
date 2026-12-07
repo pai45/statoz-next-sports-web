@@ -126,7 +126,7 @@ function StatCell({ stat, accent }: { stat: ProfileStat; accent: string }) {
         <span
           className="truncate font-display font-black leading-none"
           style={{
-            fontSize: typography.sizeRem.p8,
+            fontSize: typography.sizeRem.p10,
             letterSpacing: "var(--ds-tracking-wide)",
             color: withAlpha(accent, 0.9),
           }}

@@ -1,0 +1,132 @@
+/*
+ * Connections on the quiz round system. Four levels, four accents: gold is the
+ * easiest club, then lime, cyan and violet. Tokens only.
+ */
+
+.board {
+  width: min(100%, 40rem);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--ds-space-12);
+  padding: clamp(1rem, 4vh, 2.25rem) var(--quiz-gutter) max(var(--ds-space-24), env(safe-area-inset-bottom));
+}
+
+/* ---- Groups found ------------------------------------------------------------- */
+
+.groups { display: grid; gap: var(--ds-space-8); margin: 0; padding: 0; list-style: none; }
+.group {
+  --level: var(--ds-color-accent-gold);
+  display: grid;
+  gap: 3px;
+  padding: var(--ds-space-12) var(--ds-space-14);
+  text-align: center;
+  background: var(--level);
+  color: var(--ds-color-text-inverse);
+  clip-path: var(--ds-clip-hud);
+}
+.group[data-level="1"] { --level: var(--ds-color-accent-lime); }
+.group[data-level="2"] { --level: var(--ds-color-accent-cyan); }
+.group[data-level="3"] { --level: var(--ds-color-accent-violet); }
+.group[data-missed] { background: color-mix(in srgb, var(--level) 32%, var(--ds-color-background-secondary)); color: var(--ds-color-text-default); }
+.group strong { font: var(--ds-weight-bold) var(--ds-size-p14)/1.2 var(--ds-font-display); letter-spacing: var(--ds-tracking-label); text-transform: uppercase; }
+.group span { font-size: var(--ds-size-p13); font-weight: var(--ds-weight-semibold); line-height: 1.35; }
+
+/* ---- The sixteen ----------------------------------------------------------------- */
+
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-6); margin: 0; padding: 0; list-style: none; }
+.tile {
+  --tile-edge: var(--ds-color-border-strong);
+  --tile-fill: var(--ds-color-background-secondary);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(3.6rem, 15vw, 4.75rem);
+  padding: var(--ds-space-6) var(--ds-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-text-default);
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+/* Two classes deep: the arena resets every button's font to inherit. */
+.grid .tile { font: var(--ds-weight-bold) clamp(.68rem, 2.9vw, .92rem)/1.2 var(--ds-font-body); letter-spacing: -.01em; }
+.tile::before, .tile::after { position: absolute; inset: 0; z-index: -1; content: ""; clip-path: var(--ds-clip-field); }
+.tile::before { background: var(--tile-edge); }
+.tile::after { inset: 1px; background: var(--tile-fill); }
+.tile:not(:disabled):hover { --tile-edge: color-mix(in srgb, var(--arena-accent) 60%, var(--ds-color-border-strong)); }
+.tile[aria-pressed="true"] {
+  --tile-edge: var(--arena-accent);
+  --tile-fill: color-mix(in srgb, var(--arena-accent) 26%, var(--ds-color-background-primary));
+}
+.tile:disabled { opacity: .6; cursor: default; }
+
+/* ---- Dock: message, mistakes, actions ------------------------------------------------ */
+
+.dock { display: grid; gap: var(--ds-space-12); }
+.status { min-height: 1.75rem; display: grid; place-items: center; }
+.message {
+  margin: 0;
+  font: var(--ds-weight-bold) var(--ds-size-p13)/1.2 var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--ds-color-danger);
+}
+.message[data-kind="correct"] { color: var(--ds-color-success); }
+.message[data-kind="away"], .message[data-kind="repeat"] { color: var(--ds-color-accent-gold); }
+
+.mistakes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-6);
+  color: var(--ds-color-text-muted);
+  font: var(--ds-weight-bold) var(--ds-size-p11)/1 var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+}
+.mistakes span { margin-inline-end: var(--ds-space-4); }
+.mistakes i { width: 14px; height: 14px; background: var(--arena-accent); clip-path: var(--ds-clip-octagon); }
+.mistakes i[data-spent] { background: var(--ds-color-border-default); }
+
+.actions { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--ds-space-8); align-items: center; }
+.iconAction, .textAction {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 48px;
+  padding-inline: var(--ds-space-14);
+  border: 1px solid var(--ds-color-border-strong);
+  background: var(--ds-color-background-secondary);
+  color: var(--ds-color-text-subtle);
+}
+.actions .textAction { font: var(--ds-weight-bold) var(--ds-size-p14)/1 var(--ds-font-body); }
+.iconAction { padding-inline: 0; color: var(--arena-accent); }
+.iconAction:hover, .textAction:not(:disabled):hover { border-color: var(--arena-accent); color: var(--ds-color-text-default); }
+.textAction:disabled { opacity: .5; cursor: default; }
+
+/* ---- Result recap ----------------------------------------------------------------------- */
+
+.recap { display: grid; gap: 4px; justify-content: start; margin-top: var(--ds-space-16); }
+.recap > span { display: flex; gap: 4px; }
+.recap i { width: 18px; height: 18px; background: var(--ds-color-accent-gold); clip-path: var(--ds-clip-octagon); }
+.recap i[data-level="1"] { background: var(--ds-color-accent-lime); }
+.recap i[data-level="2"] { background: var(--ds-color-accent-cyan); }
+.recap i[data-level="3"] { background: var(--ds-color-accent-violet); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile { transition: transform 140ms var(--quiz-ease); }
+  .tile[aria-pressed="true"] { transform: translateY(-2px); }
+  .tile:not(:disabled):active { transform: scale(.97); }
+  .tile[data-shake] { animation: shake 380ms var(--quiz-ease); }
+  .group { animation: group-in 320ms var(--quiz-ease) both; }
+  .message { animation: message-in 200ms var(--quiz-ease) both; }
+}
+@keyframes shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+@keyframes group-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes message-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }

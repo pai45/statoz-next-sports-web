@@ -164,7 +164,7 @@ function ReferralBoard() {
           </h1>
           <p
             className="mt-1 font-display font-black leading-none"
-            style={{ fontSize: typography.sizeRem.p9, color: muted, letterSpacing: "var(--ds-tracking-ultra)" }}
+            style={{ fontSize: typography.sizeRem.p10, color: muted, letterSpacing: "var(--ds-tracking-ultra)" }}
           >
             {"// INVITE & EARN"}
           </p>

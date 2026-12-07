@@ -86,7 +86,7 @@ export function HalftimeOverlay({ game, onResume }: HalftimeOverlayProps) {
 
         <p
           className="mt-5 font-display font-black leading-none text-muted"
-          style={{ fontSize: typography.sizeRem.p9, letterSpacing: "2px" }}
+          style={{ fontSize: typography.sizeRem.p10, letterSpacing: "2px" }}
         >
           WHO TAKES THE SECOND HALF?
         </p>
@@ -129,7 +129,7 @@ export function HalftimeOverlay({ game, onResume }: HalftimeOverlayProps) {
           </span>
           <span
             className="mt-1.5 block font-display font-black leading-none text-muted"
-            style={{ fontSize: typography.sizeRem.p8, letterSpacing: "1.2px" }}
+            style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.2px" }}
           >
             {selected === activeIndex
               ? `STAY WITH ${chosen.name.toUpperCase()}`
@@ -194,7 +194,7 @@ function SubCard({
           ) : null}
           <span
             className="ml-auto shrink-0 font-display font-black leading-none text-muted"
-            style={{ fontSize: typography.sizeRem.p8, letterSpacing: "1px" }}
+            style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1px" }}
           >
             {position}
           </span>
@@ -221,7 +221,7 @@ function Chip({ label, color }: { label: string; color: string }) {
     <span
       className="shrink-0 px-1.5 py-0.5 font-display font-black leading-none"
       style={{
-        fontSize: typography.sizeRem.p7,
+        fontSize: typography.sizeRem.p10,
         letterSpacing: "1px",
         color,
         border: `1px solid ${withAlpha(color, 0.5)}`,

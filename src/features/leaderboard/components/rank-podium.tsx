@@ -202,7 +202,7 @@ function WinnerCopy({ entry, color }: { entry: LeaderboardEntry; color: string }
       {entry.subtitle ? (
         <p
           className="mt-1.5 truncate font-display font-black leading-none text-muted"
-          style={{ fontSize: typography.sizeRem.p9, letterSpacing: "var(--ds-tracking-wide)" }}
+          style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-wide)" }}
         >
           {entry.subtitle}
         </p>
@@ -236,7 +236,7 @@ function WinnerScore({
       <span
         className="mt-1 font-display font-black leading-none"
         style={{
-          fontSize: typography.sizeRem.p9,
+          fontSize: typography.sizeRem.p10,
           letterSpacing: "var(--ds-tracking-label)",
           color: withAlpha(color, 0.72),
         }}

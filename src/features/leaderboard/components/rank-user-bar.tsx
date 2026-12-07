@@ -91,7 +91,7 @@ export function RankUserBar({
           {user.subtitle ? (
             <p
               className="mt-1 truncate font-display font-black leading-none text-muted"
-              style={{ fontSize: typography.sizeRem.p9, letterSpacing: "var(--ds-tracking-ultra)" }}
+              style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-ultra)" }}
             >
               {user.subtitle}
             </p>
@@ -123,7 +123,7 @@ export function RankUserBar({
           <span
             className="mt-1 font-display font-black leading-none"
             style={{
-              fontSize: typography.sizeRem.p9,
+              fontSize: typography.sizeRem.p10,
               letterSpacing: "var(--ds-tracking-label)",
               color: withAlpha(accent, 0.7),
             }}

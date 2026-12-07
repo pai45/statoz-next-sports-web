@@ -338,7 +338,7 @@ function ActionPad({
           <span
             className="whitespace-nowrap font-bold leading-none"
             style={{
-              fontSize: typography.sizeRem.p6_5,
+              fontSize: typography.sizeRem.p10,
               letterSpacing: "0.65px",
               color: down ? gold : "var(--ds-color-text-muted)",
             }}
@@ -362,7 +362,7 @@ function HintLabel({ text }: { text: string }) {
     >
       <span
         className="font-display font-black leading-none"
-        style={{ fontSize: typography.sizeRem.p8, letterSpacing: "1.4px", color: gold }}
+        style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.4px", color: gold }}
       >
         {text}
       </span>

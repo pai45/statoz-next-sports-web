@@ -18,22 +18,23 @@ import type { MatchDetailScoreboard, SportMatch } from "@/domain/matches";
 
 import {
   EmptyPanel,
-  MatchIntelPanel,
   SectionHeading,
-  StatComparisonRow,
   StatsRow,
-  TeamLegendRow,
 } from "./match-stats-shell";
 import { MatchTraceChart } from "./match-trace-chart";
+import { CricketOverview } from "./cricket-overview";
+import { TeamStatGroups } from "./report-overview";
 import styles from "./match-stats.module.css";
-import { MatchStatsLayout, ReportPanel } from "./match-stats-layout";
+import { MatchStatsLayout } from "./match-stats-layout";
 
 /**
- * The cricket report: the chase, the two worms side by side, the required rate
- * against the actual one, the card, the ball-by-ball feed, and the squads.
+ * The cricket report: OVERVIEW tells the match the way the football one does
+ * (worm and top stats, each innings' best, the table), TEAM STATS holds both
+ * sides' batting and bowling with the run race and run rates, then the card
+ * and the ball-by-ball feed.
  */
 
-const tabs = ["OVERVIEW", "RUN PROGRESSION", "SCORECARD", "MATCH FEED"];
+const tabs = ["OVERVIEW", "TEAM STATS", "SCORECARD", "MATCH FEED"];
 
 export function CricketStatsView({
   match,
@@ -46,10 +47,16 @@ export function CricketStatsView({
 
   return (
     <MatchStatsLayout match={match} sections={tabs} selected={tab} onSelect={setTab}>
-        {tab === "OVERVIEW" ? <Overview match={match} scoreboard={scoreboard} /> : null}
-        {tab === "RUN PROGRESSION" ? (
+        {tab === "OVERVIEW" ? <CricketOverview match={match} scoreboard={scoreboard} onAllStats={() => setTab("TEAM STATS")} /> : null}
+        {tab === "TEAM STATS" ? (
           scoreboard.trace ? (
             <div className={styles.stack}>
+              {scoreboard.statGroups?.length || scoreboard.stats.length ? (
+                <section className={`${styles.tight} spanFull`}>
+                  <SectionHeading label="TEAM STATS" />
+                  <TeamStatGroups match={match} scoreboard={scoreboard} />
+                </section>
+              ) : null}
               <div className="spanFull">
                 <MatchTraceChart match={match} trace={scoreboard.trace} showInningsModes />
               </div>
@@ -66,40 +73,6 @@ export function CricketStatsView({
         {tab === "SCORECARD" ? <Scorecard match={match} scoreboard={scoreboard} /> : null}
         {tab === "MATCH FEED" ? <Feed match={match} scoreboard={scoreboard} /> : null}
     </MatchStatsLayout>
-  );
-}
-
-function Overview({ match, scoreboard }: { match: SportMatch; scoreboard: MatchDetailScoreboard }) {
-  const [held, setHeld] = useState<string | null>(null);
-  return (
-    <div className={styles.stack}>
-      <ReportPanel title="INNINGS AT A GLANCE" full>
-        {scoreboard.innings?.length ? <div className={styles.inningsSummary}>{scoreboard.innings.map(innings => (
-          <div key={`${innings.side}-${innings.team}`} className={styles.inningsSnapshot}>
-            <span>{innings.team}</span><strong>{innings.score}</strong><small>{innings.overs} · Run rate {innings.runRate}</small>
-          </div>
-        ))}</div> : <EmptyPanel title="Innings scores unavailable" message="Innings totals have not been published for this match." />}
-      </ReportPanel>
-      <section className={styles.tight}>
-        <SectionHeading label="MATCH INTEL" />
-        <MatchIntelPanel match={match} intel={scoreboard.intel} />
-      </section>
-
-      <section className={styles.tight}>
-        <SectionHeading label="TEAM COMPARISON" />
-        <TeamLegendRow match={match} />
-        {scoreboard.stats.map((stat) => (
-          <StatComparisonRow
-            key={stat.label}
-            stat={stat}
-            homeColor={match.home.color}
-            awayColor={match.away.color}
-            selected={held === stat.label}
-            onSelect={() => setHeld((current) => (current === stat.label ? null : stat.label))}
-          />
-        ))}
-      </section>
-    </div>
   );
 }
 

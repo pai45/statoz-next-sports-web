@@ -97,7 +97,7 @@ export function PlayerSearch({
     <div>
       <div className="flex items-center gap-2">
         <Label className="flex-1" tracking="var(--ds-tracking-mega)">
-          PLAYER DATABASE
+          YOUR GUESS
         </Label>
         <button
           type="button"
@@ -208,7 +208,7 @@ export function PlayerSearch({
                 >
                   <span
                     className="shrink-0"
-                    style={{ color: index === active ? accentVar("pink") : cyan }}
+                    style={{ color: index === active ? "var(--arena-accent)" : cyan }}
                   >
                     <Glyph name={toGlyph(player.icon)} size={16} />
                   </span>

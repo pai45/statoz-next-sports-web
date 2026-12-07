@@ -40,6 +40,8 @@ export function MatchScoreboard({
   match: SportMatch;
   scoreboard: MatchDetailScoreboard;
 }) {
+  if (match.status === "scheduled" && match.sport === "motorsport" && scoreboard.race) return <MotorsportStatsView match={match} report={scoreboard.race} />;
+  if (match.status === "scheduled" && scoreboard.preview) return <PreMatchStatsView match={match} scoreboard={scoreboard} />;
   if (match.status === "scheduled") return <MatchStatsLayout match={match} sections={["PRE-MATCH"]} selected="PRE-MATCH" onSelect={() => {}}>
     <div className={styles.stack}>
       <ReportPanel title="BEFORE THE FIRST PLAY" full><EmptyPanel title="Pre-match report" message="Statistics, scoring and player totals will appear after the event begins." /></ReportPanel>
@@ -54,6 +56,50 @@ export function MatchScoreboard({
   if (match.sport === "tennis") return <TennisStatsView match={match} scoreboard={scoreboard} />;
   if (match.sport === "motorsport" && scoreboard.race) return <MotorsportStatsView match={match} report={scoreboard.race} />;
   return <GenericStatsView match={match} scoreboard={scoreboard} />;
+}
+
+/** A fixture yet to start, with the figures it goes in on: table, form, season averages, leaders. */
+function PreMatchStatsView({ match, scoreboard }: { match: SportMatch; scoreboard: MatchDetailScoreboard }) {
+  const [held, setHeld] = useState<string | null>(null);
+  const leaders = scoreboard.leaders ?? [];
+  return (
+    <MatchStatsLayout match={match} sections={["PRE-MATCH"]} selected="PRE-MATCH" onSelect={() => {}}>
+      <div className={styles.stack}>
+        <section className={styles.tight}>
+          <SectionHeading label="MATCH INTEL" />
+          <MatchIntelPanel match={match} intel={scoreboard.intel} />
+        </section>
+        <section className={styles.tight}>
+          <SectionHeading label="HOW THEY COME IN" />
+          <TeamLegendRow match={match} />
+          {scoreboard.stats.map((stat) => (
+            <StatComparisonRow
+              key={stat.label}
+              stat={stat}
+              homeColor={match.home.secondaryTextColor ?? match.home.color}
+              awayColor={match.away.secondaryTextColor ?? match.away.color}
+              selected={held === stat.label}
+              onSelect={() => setHeld((current) => (current === stat.label ? null : stat.label))}
+            />
+          ))}
+        </section>
+        {leaders.length > 0 ? (
+          <section className={`${styles.tight} spanFull`}>
+            <SectionHeading label="SEASON LEADERS" />
+            {leaders.map((leader) => (
+              <StatsRow key={`${leader.name}-${leader.note}`} accent={leader.side === "home" ? match.home.color : match.away.color}>
+                <span className={styles.comparisonHead}>
+                  <b>{leader.name}</b>
+                  <small>{leader.note}</small>
+                  <b className="ds-tabular">{leader.line}</b>
+                </span>
+              </StatsRow>
+            ))}
+          </section>
+        ) : null}
+      </div>
+    </MatchStatsLayout>
+  );
 }
 
 function GenericStatsView({

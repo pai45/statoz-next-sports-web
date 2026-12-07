@@ -93,7 +93,7 @@
 
 .copyEyebrow {
   color: var(--ds-color-text-muted);
-  font-size: var(--ds-size-p8);
+  font-size: var(--ds-size-p10);
   letter-spacing: var(--ds-tracking-ultra);
 }
 
@@ -105,7 +105,7 @@
 
 .copyDetail {
   color: var(--ds-color-accent-lime);
-  font-size: var(--ds-size-p8);
+  font-size: var(--ds-size-p10);
   letter-spacing: var(--ds-tracking-wide);
 }
 
@@ -188,7 +188,7 @@
 
 .anchor .wireframeCopy span {
   width: 100%;
-  font-size: var(--ds-text-nano);
+  font-size: var(--ds-text-2xs);
 }
 
 .anchor .wireframeCopy strong,

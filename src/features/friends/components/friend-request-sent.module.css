@@ -15,7 +15,7 @@
   background: var(--ds-color-background-elevated);
   animation: friend-panel 1900ms ease both;
 }
-.eyebrow { margin: 0; color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size:var(--ds-size-p9); font-weight:var(--ds-weight-black); letter-spacing: var(--ds-tracking-ultra); }
+.eyebrow { margin: 0; color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); letter-spacing: var(--ds-tracking-ultra); }
 .track { position: relative; display: flex; height: 72px; align-items: center; margin: 14px 0; }
 .node { z-index: 1; display: grid; width: 52px; height: 52px; flex: none; place-items: center; border: 1px solid var(--ds-color-border-strong); border-radius: 50%; background: var(--ds-color-background-secondary); color: var(--ds-color-text-muted); }
 .line { height: 2px; flex: 1; background: linear-gradient(to right, var(--ds-color-accent-cyan) 0 100%); transform: scaleX(0); transform-origin: left; animation: friend-line 460ms ease-in-out 150ms forwards; }

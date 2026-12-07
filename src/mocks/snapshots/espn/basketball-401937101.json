@@ -1,0 +1,219 @@
+{
+ "id": "401937101",
+ "sport": "basketball",
+ "leagueId": "nba",
+ "status": "scheduled",
+ "kickoff": "2026-08-26T00:00:00.000Z",
+ "rewardXp": 130,
+ "volumeOz": 77100,
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401937101",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937101",
+  "date": "2026-12-07T00:00Z",
+  "fetchedAt": "2026-12-06T04:41:35.506Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "PRE-MATCH"
+   },
+   {
+    "label": "SCHEDULED",
+    "value": "7 Dec 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Paycom Center"
+   }
+  ],
+  "intel": {
+   "competition": "National Basketball Association",
+   "season": "2026-27 NBA season",
+   "venue": "Paycom Center // Oklahoma City, OK",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "7 Dec 2026"
+    },
+    {
+     "label": "OKC INJURIES",
+     "value": "Jaylin Williams (Out), Jalen Williams (Out), Thomas Sorber (Out), Cason Wallace (Out), Chet Holmgren (Out)"
+    },
+    {
+     "label": "LAL INJURIES",
+     "value": "None reported"
+    },
+    {
+     "label": "LAST 10",
+     "value": "OKC 3-7 // LAL 7-3"
+    },
+    {
+     "label": "SEASON SERIES",
+     "value": "Series starts 12/6"
+    }
+   ]
+  },
+  "preview": true,
+  "stats": [
+   {
+    "label": "POINTS PER GAME",
+    "home": "112.6",
+    "away": "117.4",
+    "homeValue": 112.6,
+    "awayValue": 117.4
+   },
+   {
+    "label": "POINTS ALLOWED",
+    "home": "110.7",
+    "away": "111.6",
+    "homeValue": 110.7,
+    "awayValue": 111.6
+   },
+   {
+    "label": "FIELD GOAL %",
+    "home": "46%",
+    "away": "48%",
+    "homeValue": 46,
+    "awayValue": 48
+   },
+   {
+    "label": "3PT %",
+    "home": "35%",
+    "away": "36%",
+    "homeValue": 35,
+    "awayValue": 36
+   },
+   {
+    "label": "REBOUNDS PER GAME",
+    "home": "45.2",
+    "away": "41.9",
+    "homeValue": 45.2,
+    "awayValue": 41.9
+   },
+   {
+    "label": "ASSISTS PER GAME",
+    "home": "23.2",
+    "away": "23.9",
+    "homeValue": 23.2,
+    "awayValue": 23.9
+   },
+   {
+    "label": "STEALS PER GAME",
+    "home": "8.0",
+    "away": "10.4",
+    "homeValue": 8,
+    "awayValue": 10.4
+   },
+   {
+    "label": "BLOCKS PER GAME",
+    "home": "5.0",
+    "away": "5.9",
+    "homeValue": 5,
+    "awayValue": 5.9
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "POINTS PER GAME",
+    "home": "112.6",
+    "away": "117.4"
+   },
+   {
+    "label": "POINTS ALLOWED",
+    "home": "110.7",
+    "away": "111.6"
+   },
+   {
+    "label": "FIELD GOAL %",
+    "home": "46%",
+    "away": "48%"
+   }
+  ],
+  "leaders": [
+   {
+    "name": "Shai Gilgeous-Alexander",
+    "side": "home",
+    "line": "32.0",
+    "note": "POINTS"
+   },
+   {
+    "name": "Shai Gilgeous-Alexander",
+    "side": "home",
+    "line": "5.0",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Isaiah Hartenstein",
+    "side": "home",
+    "line": "11.0",
+    "note": "REBOUNDS"
+   },
+   {
+    "name": "Luka Doncic",
+    "side": "away",
+    "line": "36.3",
+    "note": "POINTS"
+   },
+   {
+    "name": "Luka Doncic",
+    "side": "away",
+    "line": "7.8",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Walker Kessler",
+    "side": "away",
+    "line": "11.1",
+    "note": "REBOUNDS"
+   }
+  ],
+  "pulse": {
+   "value": "56%",
+   "label": "OKC WIN CHANCE",
+   "caption": "ESPN BPI PROJECTION",
+   "side": "home",
+   "statusLabel": "PRE-MATCH",
+   "subtitle": "2026-27 NBA season",
+   "metrics": [
+    {
+     "label": "STREAK",
+     "value": "L1 - W1"
+    },
+    {
+     "label": "SERIES",
+     "value": "Series starts 12/6"
+    }
+   ]
+  },
+  "homeLineup": {
+   "formation": "STARTING 5",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "STARTING 5",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "timeline": [],
+  "commentary": []
+ },
+ "home": {
+  "id": "25",
+  "name": "Oklahoma City Thunder",
+  "shortName": "OKC",
+  "color": "#007ac1",
+  "secondaryColor": "#ef3b24"
+ },
+ "away": {
+  "id": "13",
+  "name": "Los Angeles Lakers",
+  "shortName": "LAL",
+  "color": "#552583",
+  "secondaryColor": "#fdb927"
+ }
+}

@@ -54,7 +54,7 @@
 .systemLabel {
   margin-top: 8px;
   color: var(--ds-color-text-muted);
-  font-size: var(--ds-text-micro);
+  font-size: var(--ds-text-2xs);
   letter-spacing: 2.2px;
 }
 
@@ -203,7 +203,7 @@
 .balanceLabel {
   margin-right: 10px;
   color: var(--ds-color-text-muted);
-  font-size: var(--ds-text-micro);
+  font-size: var(--ds-text-2xs);
   letter-spacing: 1.8px;
   white-space: nowrap;
 }

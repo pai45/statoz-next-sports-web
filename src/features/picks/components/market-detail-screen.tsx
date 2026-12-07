@@ -1,6 +1,5 @@
 "use client";
-import { MarketOutcomeMark } from "@/features/matches/components/market-outcome-mark";
-import { teamForMarketOutcome } from "@/features/matches/market-team";
+import { MarketOutcomeMark, hasMarketOutcomeMark } from "@/features/matches/components/market-outcome-mark";
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
@@ -96,7 +95,7 @@ function OutcomeRow({ market, outcome, selected, held, canBuy, onSelect, onBuy }
   return (
     <div className={styles.outcomeRow} data-selected={selected} style={{ "--outcome-color": outcomeChartColor(market, outcome.id), "--identity-color": identityColor } as CSSProperties}>
       <button type="button" className={styles.outcomeSelect} aria-pressed={selected} onClick={onSelect}>
-        {teamForMarketOutcome(market, outcome) ? <MarketOutcomeMark market={market} outcome={outcome} size={36}/> : <span className={styles.outcomeMark} aria-hidden>{pickOutcomeCode(outcome.label)}</span>}
+        {hasMarketOutcomeMark(market, outcome) ? <MarketOutcomeMark market={market} outcome={outcome} size={36}/> : <span className={styles.outcomeMark} aria-hidden>{pickOutcomeCode(outcome.label)}</span>}
         <span className={styles.outcomeName}><strong>{outcome.label}{held ? <small>Held</small> : null}</strong></span>
       </button>
       <div className={styles.chance}><b>{outcome.probabilityPercent}<small>%</small></b><span aria-hidden><i style={{ width: `${outcome.probabilityPercent}%` }} /></span></div>

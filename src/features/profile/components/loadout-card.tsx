@@ -68,7 +68,7 @@ export function LoadoutCard() {
             <p
               className="mt-1 truncate font-display font-black leading-none"
               style={{
-                fontSize: typography.sizeRem.p8,
+                fontSize: typography.sizeRem.p10,
                 letterSpacing: "var(--ds-tracking-label)",
                 color: cyan,
               }}
@@ -110,7 +110,7 @@ export function LoadoutCard() {
 
         <p
           className="mt-2 font-display font-black leading-none text-muted"
-          style={{ fontSize: typography.sizeRem.p7, letterSpacing: "var(--ds-tracking-label)" }}
+          style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-label)" }}
         >
           {allReady
             ? "EVERY SPORT LOADOUT IS LOCKED AND READY"

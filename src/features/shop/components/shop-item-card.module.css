@@ -107,7 +107,7 @@
   clip-path: var(--chip-clip);
   background: color-mix(in srgb, var(--ds-color-background-muted) 86%, transparent);
   color: var(--tier-light);
-  font: var(--ds-weight-black) var(--ds-size-p8)/1 var(--ds-font-display);
+  font: var(--ds-weight-black) var(--ds-size-p10)/1 var(--ds-font-display);
   letter-spacing: var(--ds-tracking-ultra);
   text-transform: uppercase;
 }
@@ -128,7 +128,7 @@
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--ds-space-8)) 100%, 0 100%);
   background: var(--ds-color-accent-cyan);
   color: var(--ds-color-text-inverse);
-  font: var(--ds-weight-black) var(--ds-size-p8)/1 var(--ds-font-display);
+  font: var(--ds-weight-black) var(--ds-size-p10)/1 var(--ds-font-display);
   letter-spacing: var(--ds-tracking-ultra);
   text-transform: uppercase;
   pointer-events: none;
@@ -147,7 +147,7 @@
   padding: var(--ds-space-4) var(--ds-space-6);
   background: color-mix(in srgb, var(--ds-color-background-muted) 82%, transparent);
   color: var(--ds-color-text-subtle);
-  font: var(--ds-weight-semibold) var(--ds-size-p8)/1 var(--ds-font-body);
+  font: var(--ds-weight-semibold) var(--ds-size-p10)/1 var(--ds-font-body);
   opacity: 0;
   transition: opacity 150ms ease-out;
 }

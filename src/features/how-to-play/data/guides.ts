@@ -1,8 +1,9 @@
 import type { ModeGuide } from "../types";
+import { quizGuides } from "./quiz-guides";
 
 /**
- * The seven guides, in hub order: the two platform surfaces first, then the
- * games. Copy is the app's, verbatim — this is reference material, and a guide
+ * The guides, in hub order: the two platform surfaces first, then the QUIZ
+ * tab's games, then the arcade games. Copy is the app's, verbatim — this is reference material, and a guide
  * that paraphrases the rules is a guide that drifts from them.
  *
  * The app's `Cyber.red` (#e31f26) opens only once, on the bingo lives counter.
@@ -121,6 +122,8 @@ export const guides: ModeGuide[] = [
       },
     ],
   },
+
+  ...quizGuides,
 
   // ── Pitch Duel ─────────────────────────────────────────────────────────────
   {
@@ -260,8 +263,8 @@ export const guides: ModeGuide[] = [
     ],
     steps: [
       {
-        title: "Check the Active Player",
-        body: "The panel shows a player. Your goal is to find the one cell they belong to.",
+        title: "Read the player",
+        body: "The prompt beside the grid names a player. Find the one cell they belong to.",
       },
       {
         title: "Match the criteria",
@@ -277,7 +280,7 @@ export const guides: ModeGuide[] = [
       },
       {
         title: "Buy a lifeline",
-        body: "Run out of lives? You can buy an extra lifeline for 25 Oz Coins to keep playing.",
+        body: "Run out of lives? Buy a lifeline for 25 Oz to keep playing.",
       },
       {
         title: "Complete the grid",
@@ -286,7 +289,7 @@ export const guides: ModeGuide[] = [
     ],
     facts: [
       { icon: "timer", label: "Daily Refresh", body: "A new grid unlocks every day." },
-      { icon: "paid", label: "Lifeline cost", body: "25 Oz Coins to revive." },
+      { icon: "paid", label: "Lifeline cost", body: "25 Oz to revive." },
       {
         icon: "history",
         label: "Archive mode",

@@ -23,7 +23,7 @@ export type GuessPlayerHintType = "position" | "affiliation";
 
 export type GuessPlayerClue = {
   kind: GuessPlayerClueKind;
-  /** `CAREER ORIGIN`, `CAREER MOVE 3`, or a padded `CAREER ARCHIVE 5`. */
+  /** `FIRST CLUB`, `MOVE 3`, or a padded `STOP 5`. */
   label: string;
   /** The club, upper-cased. */
   value: string;
@@ -31,6 +31,11 @@ export type GuessPlayerClue = {
   year: number | null;
   /** The year before the next move, so a spell reads as a span. */
   endYear: number | null;
+  /**
+   * The club's crest under `public/` (see `club-logos.generated.ts`). Null on a
+   * padded marker or a club with no logo, which shows its initials instead.
+   */
+  logo: string | null;
 };
 
 export type GuessPlayerPuzzle = {

@@ -50,6 +50,11 @@ export type SportMatch = {
   status: MatchStatus;
   /** ISO 8601 timestamp. */
   kickoff: string;
+  /**
+   * When a real match behind a demo fixture was actually played (ESPN's date).
+   * The demo `kickoff` still places it in the feed; the match page shows this.
+   */
+  playedAt?: string;
   /** Display-ready score. Cricket innings include wickets and overs. */
   homeScore?: number | string;
   awayScore?: number | string;

@@ -221,7 +221,7 @@
   background: none;
   color: var(--ds-color-text-muted);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p9);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-black);
   font-variant-numeric: tabular-nums;
   letter-spacing: .078em;
@@ -231,7 +231,7 @@
 .actionActive { color: var(--ds-color-accent-cyan); }
 .action:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: -6px; }
 
-.edited { padding: 17px 8px; color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size:var(--ds-size-p8); font-weight:var(--ds-weight-black); letter-spacing: .1em; }
+.edited { padding: 17px 8px; color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); letter-spacing: .1em; }
 
 .emptyAction {
   display: inline-flex;
@@ -243,7 +243,7 @@
   background: none;
   color: var(--ds-color-accent-cyan);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p9);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-black);
   letter-spacing: .12em;
   cursor: pointer;
@@ -271,7 +271,7 @@
   background: color-mix(in srgb, var(--ds-color-accent-cyan) 8%, transparent);
   color: var(--ds-color-accent-cyan);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p9);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-black);
   letter-spacing: .1em;
 }
@@ -286,7 +286,7 @@
 .composerRow { display: flex; align-items: flex-start; gap: 8px; }
 
 .field { display: grid; min-width: 0; flex: 1; gap: 4px; }
-.field small { padding-right: 4px; color: var(--ds-color-text-muted); font-size:var(--ds-size-p9); text-align: right; }
+.field small { padding-right: 4px; color: var(--ds-color-text-muted); font-size:var(--ds-size-p10); text-align: right; }
 .countWarn { color: var(--ds-color-accent-gold); }
 
 .input {

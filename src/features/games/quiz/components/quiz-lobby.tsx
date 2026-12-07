@@ -62,7 +62,7 @@ export function QuizLobby({ sport, progress, loadingMode, onPickMode, onContinue
       <p className={styles.footerNote}>From the basics to the moments only a true fan remembers.</p>
     </div>
     {menu && <ArenaDialog title="Your arena" onClose={() => setMenu(false)}>
-      <div className={styles.instructions}><p className={styles.eyebrow}>HOW TO PLAY</p><h3>Ten questions. Make them count.</h3><p>Choose a path and finish a set to unlock the next. First plays are free; replays cost 25 Oz. Earn one star for a correct answer, two for 7/10, and three for a perfect 10.</p><p>New stars earn 5, 5 and 10 Oz. Beat your best score to bank more XP. Answers advance after three seconds; the final question waits for you.</p></div>
+      <div className={styles.instructions}><p className={styles.eyebrow}>HOW TO PLAY</p><h3>Ten questions. Make them count.</h3><p>Choose a path and finish a set to unlock the next. First plays are free; replays cost 25 Oz. Earn one star for a correct answer, two for 7/10, and three for a perfect 10.</p><p>New stars earn 5, 5 and 10 Oz. Beat your best score to bank more XP. Lock in each answer, then tap Next when you’re ready.</p></div>
       <GameLeaderboardCta sport={sport} gameId={`${sport}-quiz` as GameId} />
     </ArenaDialog>}
   </section>;

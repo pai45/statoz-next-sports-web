@@ -18,7 +18,7 @@
 
 .vault { min-width: 0; scroll-margin-top: var(--ds-space-12); }
 .header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--ds-space-10) var(--ds-space-12); margin-bottom: var(--ds-space-14); }
-.eyebrow { display: flex; align-items: center; gap: var(--ds-space-6); margin: 0; color: var(--ds-color-accent-gold); font: var(--ds-weight-black) var(--ds-size-p9)/1 var(--ds-font-display); letter-spacing: var(--ds-tracking-mega); text-transform: uppercase; }
+.eyebrow { display: flex; align-items: center; gap: var(--ds-space-6); margin: 0; color: var(--ds-color-accent-gold); font: var(--ds-weight-black) var(--ds-size-p10)/1 var(--ds-font-display); letter-spacing: var(--ds-tracking-mega); text-transform: uppercase; }
 .title { margin: var(--ds-space-8) 0 0; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; font: var(--ds-weight-black) var(--ds-size-p22)/1.1 var(--ds-font-display); letter-spacing: var(--ds-tracking-tight); }
 .lede { margin: var(--ds-space-6) 0 0; color: var(--ds-color-text-muted); font-size: var(--ds-size-p12); line-height: 1.4; }
 .demo { display: inline-flex; align-items: center; gap: var(--ds-space-6); padding: var(--ds-space-6) var(--ds-space-10); border: 1px solid var(--ds-color-border-muted); background: var(--ds-color-background-secondary); color: var(--ds-color-text-muted); font: var(--ds-weight-semibold) var(--ds-size-p10)/1 var(--ds-font-body); white-space: nowrap; }
@@ -115,7 +115,7 @@
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--ds-space-8)) 100%, 0 100%);
   background: linear-gradient(90deg, var(--tier), var(--tier-light));
   color: var(--ds-color-text-inverse);
-  font: var(--ds-weight-black) var(--ds-size-p8)/1 var(--ds-font-display);
+  font: var(--ds-weight-black) var(--ds-size-p10)/1 var(--ds-font-display);
   letter-spacing: var(--ds-tracking-ultra);
 }
 .burst {
@@ -136,7 +136,7 @@
   animation: burst-in 480ms cubic-bezier(0.2, 1.5, 0.4, 1) calc(var(--i) * 70ms + 300ms) backwards;
 }
 .burst b { font: var(--ds-weight-black) var(--ds-size-p11)/1 var(--ds-font-display); }
-.burst small { font: var(--ds-weight-black) var(--ds-size-p6)/1 var(--ds-font-display); letter-spacing: var(--ds-tracking-label); text-transform: uppercase; }
+.burst small { font: var(--ds-weight-black) var(--ds-size-p10)/1 var(--ds-font-display); letter-spacing: var(--ds-tracking-label); text-transform: uppercase; }
 
 .info { position: relative; display: grid; flex: 1; align-content: start; gap: var(--ds-space-4); padding: var(--ds-space-10) var(--ds-space-10) var(--ds-space-8); }
 .info::before {
@@ -148,7 +148,7 @@
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--tier) 28%, var(--tier-light) 50%, var(--tier) 72%, transparent);
 }
-.name { color: var(--tier-light); font: var(--ds-weight-black) var(--ds-size-p9)/1 var(--ds-font-display); letter-spacing: var(--ds-tracking-ultra); text-transform: uppercase; }
+.name { color: var(--tier-light); font: var(--ds-weight-black) var(--ds-size-p10)/1 var(--ds-font-display); letter-spacing: var(--ds-tracking-ultra); text-transform: uppercase; }
 .amount { display: flex; align-items: center; gap: var(--ds-space-6); margin: var(--ds-space-2) 0 0; }
 .amount > span {
   background: var(--gold-text);
@@ -163,7 +163,7 @@
 .ladder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ds-space-2); margin-top: var(--ds-space-4); }
 .ladder > span { height: var(--ds-size-p5); clip-path: polygon(var(--ds-space-2) 0, 100% 0, calc(100% - var(--ds-space-2)) 100%, 0 100%); background: var(--ds-color-border-muted); }
 .ladder > span[data-on] { background: linear-gradient(90deg, var(--ds-color-accent-lime), var(--ds-color-rarity-gold-light)); }
-.unlocks { color: var(--ds-color-text-muted); font-size: var(--ds-size-p9); line-height: 1.3; }
+.unlocks { color: var(--ds-color-text-muted); font-size: var(--ds-size-p10); line-height: 1.3; }
 
 /* Gold buy plate with a glossy top half. */
 .card .buy,
@@ -178,7 +178,7 @@
   background: linear-gradient(180deg, color-mix(in srgb, var(--ds-color-text-default) 50%, transparent), transparent);
   pointer-events: none;
 }
-.demoChip { padding: var(--ds-space-2) var(--ds-space-4); border: 1px solid color-mix(in srgb, var(--ds-color-text-inverse) 45%, transparent); font: var(--ds-weight-black) var(--ds-size-p7)/1 var(--ds-font-display); letter-spacing: var(--ds-tracking-ultra); text-transform: uppercase; }
+.demoChip { padding: var(--ds-space-2) var(--ds-space-4); border: 1px solid color-mix(in srgb, var(--ds-color-text-inverse) 45%, transparent); font: var(--ds-weight-black) var(--ds-size-p10)/1 var(--ds-font-display); letter-spacing: var(--ds-tracking-ultra); text-transform: uppercase; }
 
 /* Checkout sheet. */
 .checkout { --i: 0; width: min(380px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: visible; border: 0; background: transparent; color: var(--ds-color-text-default); }

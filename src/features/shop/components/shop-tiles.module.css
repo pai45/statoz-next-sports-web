@@ -224,7 +224,7 @@
   margin: 0;
   color: color-mix(in srgb, var(--ds-color-text-default) 54%, transparent);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p8);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-bold);
   letter-spacing: 1.2px;
 }
@@ -404,12 +404,12 @@
   margin: 4px 0 0;
   color: var(--ds-color-accent-cyan);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p8);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-bold);
   letter-spacing: 1px;
 }
 @media (width >= 30rem) {
-  .packMeta { font-size:var(--ds-size-p9); }
+  .packMeta { font-size:var(--ds-size-p10); }
 }
 
 .packStar {
@@ -472,7 +472,7 @@
   border: 1px solid var(--ds-color-border-strong);
   color: var(--ds-color-text-muted);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p9);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-black);
   letter-spacing: var(--ds-tracking-ultra);
 }

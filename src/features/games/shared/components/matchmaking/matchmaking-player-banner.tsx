@@ -118,7 +118,7 @@ export function MatchmakingPlayerBanner({
               clipPath: badgeClip,
               color: accent,
               background: `color-mix(in srgb, ${accent} 18%, var(--ds-color-background-primary))`,
-              fontSize: "var(--ds-text-micro)",
+              fontSize: "var(--ds-text-2xs)",
               letterSpacing: "var(--ds-tracking-ultra)",
             }}
           >

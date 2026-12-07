@@ -235,7 +235,6 @@
 .hubCopy { display: grid; gap: var(--ds-space-8); min-width: 0; flex: 1; }
 .hubSignal { display: block; width: 28px; height: 3px; margin-bottom: var(--ds-space-4); background: var(--hub-accent); }
 .hubTitle { color: var(--ds-color-text-default); font-size: var(--ds-size-p22); font-weight: var(--ds-weight-extrabold); line-height: 1.2; letter-spacing: var(--ds-tracking-tight); overflow-wrap: anywhere; }
-.hubSubtitle { color: var(--ds-color-text-muted); font: var(--ds-weight-medium) var(--ds-text-sm)/1.5 var(--ds-font-body); }
 .hubFixture { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-12); margin-top: var(--ds-space-8); }
 .hubTeam { display: inline-flex; align-items: center; gap: var(--ds-space-8); color: var(--ds-color-text-subtle); }
 .hubTeam strong { font: var(--ds-weight-semibold) var(--ds-text-xs)/1.4 var(--ds-font-body); }
@@ -243,12 +242,8 @@
 
 .hubCta { display: inline-flex; flex: none; align-items: center; justify-content: flex-end; gap: var(--ds-space-12); max-width: 48%; min-height: 44px; color: var(--hub-accent); }
 .hubCtaText { min-width: 0; font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); line-height: 1.5; letter-spacing: var(--ds-tracking-label); text-align: right; text-transform: uppercase; }
-.hubPlayPlate { --hub-plate-cut: var(--ds-shape-bevel-plate-cut); --hub-plate: polygon(0 0, calc(100% - var(--hub-plate-cut)) 0, 100% var(--hub-plate-cut), 100% 100%, var(--hub-plate-cut) 100%, 0 calc(100% - var(--hub-plate-cut))); position: relative; isolation: isolate; display: grid; place-items: center; width: 44px; height: 44px; flex: none; }
-.hubPlayPlate::before, .hubPlayPlate::after { position: absolute; z-index: -1; content: ""; inset: 0; clip-path: var(--hub-plate); }
-.hubPlayPlate::before { background: color-mix(in srgb, var(--hub-accent) 65%, var(--ds-color-border-default)); }
-.hubPlayPlate::after { inset: 1px; background: color-mix(in srgb, var(--hub-accent) 8%, var(--ds-color-background-primary)); }
+.hubPlayPlate { display: grid; place-items: center; flex: none; }
 .hubPlayPlate svg { transition: transform 160ms ease; }
-.hubCard:hover .hubPlayPlate::before, .hubCard:focus-visible .hubPlayPlate::before { background: var(--hub-accent); }
 .hubCard:hover .hubPlayPlate svg, .hubCard:focus-visible .hubPlayPlate svg { transform: translateX(2px); }
 .hubCorner { position: absolute; right: var(--ds-space-8); bottom: var(--ds-space-8); width: 8px; height: 8px; border-right: 1px solid var(--hub-accent); border-bottom: 1px solid var(--hub-accent); opacity: .5; pointer-events: none; }
 .hubBlocked .hubSignal { background: var(--ds-color-text-muted); }
@@ -293,7 +288,7 @@
 .lockLine { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 20px 2px; font-size:var(--ds-size-p11); letter-spacing: .14em; }
 .lockLineStack { display: grid; justify-items: center; gap: 7px; padding: 12px 20px 2px; }
 
-.xpPot { display: inline-flex; align-items: center; gap: 5px; color: var(--ds-color-text-muted); font-size:var(--ds-size-p9); letter-spacing: .14em; }
+.xpPot { display: inline-flex; align-items: center; gap: 5px; color: var(--ds-color-text-muted); font-size:var(--ds-size-p10); letter-spacing: .14em; }
 .xpPotValue { color: var(--ds-color-accent-gold); font-size:var(--ds-size-p12); letter-spacing: .06em; transition: transform 140ms ease-out; }
 .xpPotBump { transform: scale(1.2); }
 
@@ -422,7 +417,7 @@
 
 /* Boost chips and the XP pill that rides the panel's top-right corner. */
 .boostRow { display: flex; align-items: center; gap: 8px; }
-.boostLabel { color: var(--ds-color-text-muted); font-size:var(--ds-size-p9); letter-spacing: .12em; }
+.boostLabel { color: var(--ds-color-text-muted); font-size:var(--ds-size-p10); letter-spacing: .12em; }
 
 .boostChip {
   display: inline-flex;
@@ -464,7 +459,7 @@
   letter-spacing: 0;
 }
 .xpPill small { font-size:var(--ds-size-p10); letter-spacing: .05em; }
-.xpPill b { color: var(--pill-accent); font-size:var(--ds-size-p9); }
+.xpPill b { color: var(--pill-accent); font-size:var(--ds-size-p10); }
 
 /* ---- The score picker ------------------------------------------------------ */
 
@@ -570,7 +565,7 @@
 }
 
 .reviewQuestion { margin: 0; color: var(--ds-color-text-default); font-family: var(--ds-font-display); font-size:var(--ds-size-p13_5); font-weight:var(--ds-weight-black); letter-spacing: .02em; line-height: 1.25; }
-.reviewPickLabel { color: var(--ds-color-text-muted); font-size:var(--ds-size-p9); letter-spacing: .12em; }
+.reviewPickLabel { color: var(--ds-color-text-muted); font-size:var(--ds-size-p10); letter-spacing: .12em; }
 .reviewPickValue { overflow: hidden; flex: 1; font-family: var(--ds-font-body); font-size:var(--ds-size-p13); font-weight:var(--ds-weight-bold); text-overflow: ellipsis; white-space: nowrap; }
 
 .reviewBody { padding: 0 12px 12px; border-top: 1px solid var(--ds-color-border-subtle); margin-top: 0; }
@@ -594,7 +589,7 @@
 .reviewChoiceSelected { border-width: 1.5px; border-color: var(--ds-color-accent-cyan); background: color-mix(in srgb, var(--ds-color-accent-cyan) 12%, transparent); color: var(--ds-color-text-default); }
 .reviewChoice:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: -2px; }
 
-.pollMeta { display: flex; align-items: center; justify-content: space-between; color: var(--ds-color-text-muted); font-size:var(--ds-size-p9); letter-spacing: .12em; }
+.pollMeta { display: flex; align-items: center; justify-content: space-between; color: var(--ds-color-text-muted); font-size:var(--ds-size-p10); letter-spacing: .12em; }
 .pollRow { display: grid; gap: 5px; }
 .pollHead { display: flex; align-items: center; gap: 6px; font-family: var(--ds-font-body); font-size:var(--ds-size-p12); font-weight:var(--ds-weight-bold); }
 .pollTrack { height: 7px; background: rgb(0 0 0 / 35%); }
@@ -603,7 +598,7 @@
 /* ---- Docks that end a review ----------------------------------------------- */
 
 .lockDock { flex: none; padding: 10px 16px calc(12px + 78px + env(safe-area-inset-bottom)); border-top: 1px solid color-mix(in srgb, var(--ds-color-accent-cyan) 34%, transparent); background: var(--ds-color-background-nav); }
-.lockDockLabel { color: var(--ds-color-text-muted); font-size:var(--ds-size-p8); letter-spacing: .12em; }
+.lockDockLabel { color: var(--ds-color-text-muted); font-size:var(--ds-size-p10); letter-spacing: .12em; }
 .lockCharge { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
 .lockChargeTrack { height: 4px; flex: 1; background: rgb(0 0 0 / 35%); }
 .lockChargeTrack i { display: block; height: 100%; background: var(--ds-color-accent-cyan); }

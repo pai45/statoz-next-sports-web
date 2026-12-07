@@ -1,0 +1,6643 @@
+{
+ "id": "401909452",
+ "sport": "basketball",
+ "leagueId": "nba",
+ "status": "finished",
+ "kickoff": "2026-08-24T00:30:00.000Z",
+ "rewardXp": 110,
+ "volumeOz": 52800,
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401909452",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909452",
+  "date": "2026-12-06T00:30Z",
+  "fetchedAt": "2026-12-06T19:22:31.838Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "FULL TIME"
+   },
+   {
+    "label": "PLAYED",
+    "value": "6 Dec 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Little Caesars Arena"
+   },
+   {
+    "label": "ATTENDANCE",
+    "value": "19,033"
+   }
+  ],
+  "intel": {
+   "competition": "National Basketball Association",
+   "season": "2026-27 NBA season",
+   "venue": "Little Caesars Arena // Detroit, MI",
+   "attendance": "19,033",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "6 Dec 2026"
+    },
+    {
+     "label": "FIELD GOALS",
+     "value": "40-87 - 45-84"
+    }
+   ],
+   "resultNote": "Boston Celtics won 117-103"
+  },
+  "stats": [
+   {
+    "label": "FIELD GOAL %",
+    "home": "46%",
+    "away": "54%",
+    "homeValue": 46,
+    "awayValue": 54
+   },
+   {
+    "label": "3PT %",
+    "home": "39%",
+    "away": "38%",
+    "homeValue": 39,
+    "awayValue": 38
+   },
+   {
+    "label": "FREE THROW %",
+    "home": "71%",
+    "away": "76%",
+    "homeValue": 71,
+    "awayValue": 76
+   },
+   {
+    "label": "REBOUNDS",
+    "home": "31",
+    "away": "46",
+    "homeValue": 31,
+    "awayValue": 46
+   },
+   {
+    "label": "ASSISTS",
+    "home": "24",
+    "away": "27",
+    "homeValue": 24,
+    "awayValue": 27
+   },
+   {
+    "label": "STEALS",
+    "home": "12",
+    "away": "6",
+    "homeValue": 12,
+    "awayValue": 6
+   },
+   {
+    "label": "BLOCKS",
+    "home": "5",
+    "away": "6",
+    "homeValue": 5,
+    "awayValue": 6
+   },
+   {
+    "label": "TURNOVERS",
+    "home": "9",
+    "away": "17",
+    "homeValue": 9,
+    "awayValue": 17
+   },
+   {
+    "label": "POINTS IN PAINT",
+    "home": "46",
+    "away": "50",
+    "homeValue": 46,
+    "awayValue": 50
+   },
+   {
+    "label": "FAST BREAK POINTS",
+    "home": "15",
+    "away": "12",
+    "homeValue": 15,
+    "awayValue": 12
+   },
+   {
+    "label": "LARGEST LEAD",
+    "home": "10",
+    "away": "16",
+    "homeValue": 10,
+    "awayValue": 16
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "Q1",
+    "home": "28",
+    "away": "25"
+   },
+   {
+    "label": "Q2",
+    "home": "31",
+    "away": "26"
+   },
+   {
+    "label": "Q3",
+    "home": "23",
+    "away": "38"
+   },
+   {
+    "label": "Q4",
+    "home": "21",
+    "away": "28"
+   }
+  ],
+  "trace": {
+   "title": "SCORE RACE",
+   "unit": "POINTS",
+   "ticks": [
+    "Q1 10:56",
+    "Q1 10:23",
+    "Q1 10:09",
+    "Q1 9:28",
+    "Q1 9:16",
+    "Q1 8:58",
+    "Q1 8:38",
+    "Q1 8:24",
+    "Q1 8:05",
+    "Q1 7:50",
+    "Q1 7:20",
+    "Q1 6:08",
+    "Q1 5:26",
+    "Q1 4:58",
+    "Q1 3:41",
+    "Q1 3:11",
+    "Q1 2:53",
+    "Q1 2:29",
+    "Q1 2:07",
+    "Q1 1:07",
+    "Q1 39.6",
+    "Q1 39.6",
+    "Q1 32.0",
+    "Q1 6.8",
+    "Q1 1.5",
+    "Q2 11:37",
+    "Q2 11:11",
+    "Q2 9:58",
+    "Q2 9:42",
+    "Q2 8:58",
+    "Q2 8:38",
+    "Q2 8:14",
+    "Q2 7:58",
+    "Q2 7:39",
+    "Q2 6:14",
+    "Q2 5:41",
+    "Q2 5:16",
+    "Q2 5:01",
+    "Q2 4:25",
+    "Q2 4:13",
+    "Q2 3:46",
+    "Q2 3:33",
+    "Q2 3:14",
+    "Q2 2:56",
+    "Q2 2:39",
+    "Q2 2:17",
+    "Q2 2:03",
+    "Q2 2:03",
+    "Q2 1:08",
+    "Q2 23.2",
+    "Q2 2.4",
+    "Q3 11:42",
+    "Q3 11:14",
+    "Q3 10:29",
+    "Q3 10:29",
+    "Q3 10:09",
+    "Q3 9:03",
+    "Q3 8:44",
+    "Q3 8:22",
+    "Q3 7:53",
+    "Q3 7:41",
+    "Q3 7:13",
+    "Q3 6:52",
+    "Q3 6:02",
+    "Q3 5:43",
+    "Q3 5:28",
+    "Q3 4:55",
+    "Q3 4:18",
+    "Q3 4:18",
+    "Q3 3:55",
+    "Q3 3:22",
+    "Q3 3:03",
+    "Q3 3:03",
+    "Q3 2:41",
+    "Q3 2:22",
+    "Q3 1:41",
+    "Q3 1:18",
+    "Q3 36.0",
+    "Q3 27.1",
+    "Q3 5.1",
+    "Q3 0.0",
+    "Q4 11:18",
+    "Q4 11:05",
+    "Q4 10:16",
+    "Q4 10:16",
+    "Q4 9:53",
+    "Q4 9:24",
+    "Q4 9:09",
+    "Q4 9:09",
+    "Q4 8:57",
+    "Q4 8:32",
+    "Q4 8:32",
+    "Q4 8:18",
+    "Q4 7:30",
+    "Q4 7:05",
+    "Q4 6:45",
+    "Q4 6:09",
+    "Q4 5:20",
+    "Q4 4:54",
+    "Q4 4:11",
+    "Q4 3:57",
+    "Q4 3:38",
+    "Q4 2:40",
+    "Q4 2:40",
+    "Q4 2:14",
+    "Q4 2:14",
+    "Q4 2:05",
+    "Q4 1:41",
+    "Q4 1:41",
+    "Q4 1:16",
+    "Q4 1:16"
+   ],
+   "home": [
+    0,
+    0,
+    2,
+    4,
+    4,
+    4,
+    7,
+    7,
+    8,
+    8,
+    11,
+    13,
+    13,
+    13,
+    15,
+    17,
+    17,
+    19,
+    22,
+    24,
+    25,
+    26,
+    26,
+    26,
+    28,
+    28,
+    31,
+    33,
+    33,
+    36,
+    36,
+    38,
+    38,
+    40,
+    43,
+    43,
+    43,
+    45,
+    47,
+    47,
+    49,
+    49,
+    51,
+    51,
+    54,
+    54,
+    55,
+    56,
+    56,
+    59,
+    59,
+    59,
+    59,
+    61,
+    62,
+    62,
+    62,
+    65,
+    65,
+    68,
+    68,
+    70,
+    70,
+    72,
+    72,
+    74,
+    74,
+    74,
+    74,
+    76,
+    78,
+    78,
+    78,
+    79,
+    79,
+    79,
+    79,
+    79,
+    79,
+    82,
+    82,
+    84,
+    84,
+    84,
+    84,
+    84,
+    84,
+    85,
+    86,
+    86,
+    86,
+    86,
+    88,
+    91,
+    91,
+    93,
+    95,
+    95,
+    97,
+    97,
+    98,
+    100,
+    100,
+    100,
+    100,
+    100,
+    103,
+    103,
+    103,
+    103,
+    103
+   ],
+   "away": [
+    2,
+    4,
+    4,
+    4,
+    6,
+    8,
+    8,
+    10,
+    10,
+    13,
+    13,
+    13,
+    16,
+    18,
+    18,
+    18,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    23,
+    25,
+    25,
+    27,
+    27,
+    27,
+    29,
+    29,
+    31,
+    31,
+    33,
+    33,
+    33,
+    35,
+    37,
+    37,
+    37,
+    39,
+    39,
+    41,
+    41,
+    44,
+    44,
+    47,
+    47,
+    47,
+    49,
+    49,
+    51,
+    53,
+    55,
+    55,
+    55,
+    57,
+    59,
+    59,
+    62,
+    62,
+    64,
+    64,
+    66,
+    66,
+    69,
+    69,
+    72,
+    74,
+    75,
+    75,
+    75,
+    76,
+    77,
+    77,
+    80,
+    82,
+    84,
+    85,
+    87,
+    87,
+    89,
+    89,
+    91,
+    92,
+    93,
+    96,
+    98,
+    98,
+    98,
+    100,
+    101,
+    102,
+    102,
+    102,
+    104,
+    104,
+    104,
+    106,
+    106,
+    109,
+    109,
+    109,
+    110,
+    111,
+    112,
+    113,
+    113,
+    114,
+    115,
+    116,
+    117
+   ],
+   "markers": [
+    {
+     "index": 0,
+     "label": "BOS lead 0-2",
+     "side": "away"
+    },
+    {
+     "index": 18,
+     "label": "DET lead 22-20",
+     "side": "home"
+    },
+    {
+     "index": 68,
+     "label": "BOS lead 74-75",
+     "side": "away"
+    },
+    {
+     "index": 69,
+     "label": "DET lead 76-75",
+     "side": "home"
+    },
+    {
+     "index": 74,
+     "label": "BOS lead 79-80",
+     "side": "away",
+     "decisive": true
+    }
+   ]
+  },
+  "timeline": [
+   {
+    "minute": "Q1 10:56",
+    "side": "away",
+    "type": "score",
+    "player": "0-2",
+    "secondary": "Paul George makes 13-foot two point shot"
+   },
+   {
+    "minute": "Q1 2:07",
+    "side": "home",
+    "type": "score",
+    "player": "22-20",
+    "secondary": "Duncan Robinson makes 23-foot running jump shot (Kevin Huerter assists)"
+   },
+   {
+    "minute": "Q3 4:18",
+    "side": "away",
+    "type": "score",
+    "player": "74-75",
+    "secondary": "Neemias Queta makes free throw 1 of 1"
+   },
+   {
+    "minute": "Q3 3:55",
+    "side": "home",
+    "type": "score",
+    "player": "76-75",
+    "secondary": "Kevin Huerter makes 12-foot two point shot"
+   },
+   {
+    "minute": "Q3 2:22",
+    "side": "away",
+    "type": "score",
+    "player": "79-80",
+    "secondary": "Derrick White makes 23-foot three point jumper (Payton Pritchard assists)"
+   }
+  ],
+  "commentary": [
+   {
+    "minute": "Q1 12:00",
+    "text": "Neemias Queta vs. John Collins (Ausar Thompson gains possession)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 11:43",
+    "text": "Isaiah Joe misses 18-foot jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 11:43",
+    "text": "Jordan Walsh defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 11:29",
+    "text": "Neemias Queta bad pass turnover (Duncan Robinson steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 11:11",
+    "text": "John Collins misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 11:11",
+    "text": "Derrick White defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:56",
+    "text": "Paul George makes 13-foot two point shot (DET 0-2 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:44",
+    "text": "Duncan Robinson misses driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 10:44",
+    "text": "Celtics defensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:28",
+    "text": "Isaiah Joe personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 10:23",
+    "text": "Jayson Tatum makes layup (Derrick White assists) (DET 0-4 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:09",
+    "text": "Ausar Thompson makes driving layup (DET 2-4 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 10:09",
+    "text": "Neemias Queta shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:09",
+    "text": "Ausar Thompson misses free throw 1 of 1",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 10:09",
+    "text": "Neemias Queta defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:45",
+    "text": "Neemias Queta misses driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:45",
+    "text": "Celtics offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:44",
+    "text": "shot clock turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:28",
+    "text": "Daniss Jenkins makes driving layup (DET 4-4 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 9:16",
+    "text": "Jayson Tatum makes layup (Derrick White assists) (DET 4-6 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:04",
+    "text": "Ausar Thompson bad pass turnover (Neemias Queta steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:58",
+    "text": "Jordan Walsh makes 2-foot running dunk (Derrick White assists) (DET 4-8 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:38",
+    "text": "John Collins makes 24-foot three point jumper (Ausar Thompson assists) (DET 7-8 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:24",
+    "text": "Neemias Queta makes alley oop layup (Jayson Tatum assists) (DET 7-10 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:05",
+    "text": "Neemias Queta shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:05",
+    "text": "John Collins misses free throw 1 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:05",
+    "text": "Pistons offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:05",
+    "text": "John Collins makes free throw 2 of 2 (DET 8-10 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:05",
+    "text": "Kevin Huerter enters the game for Duncan Robinson",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:05",
+    "text": "Mitchell Robinson enters the game for Neemias Queta",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:50",
+    "text": "Jordan Walsh makes 22-foot three point jumper (Paul George assists) (DET 8-13 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:42",
+    "text": "John Collins misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:42",
+    "text": "Mitchell Robinson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:28",
+    "text": "Jayson Tatum misses 10-foot two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:28",
+    "text": "Ausar Thompson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:20",
+    "text": "Isaiah Joe makes 23-foot running jump shot (Ausar Thompson assists) (DET 11-13 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:05",
+    "text": "Paul George misses 24-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:05",
+    "text": "Celtics offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:46",
+    "text": "Jayson Tatum misses 9-foot fade away jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:46",
+    "text": "Celtics offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:44",
+    "text": "Pistons Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:44",
+    "text": "Elijah Harkless enters the game for Daniss Jenkins",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:44",
+    "text": "Payton Pritchard enters the game for Derrick White",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:29",
+    "text": "shot clock turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:24",
+    "text": "Payton Pritchard personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:08",
+    "text": "John Collins makes 3-foot floating jump shot (Elijah Harkless assists) (DET 13-13 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:58",
+    "text": "Payton Pritchard misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:58",
+    "text": "Pistons defensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:56",
+    "text": "Sam Hauser enters the game for Paul George",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:56",
+    "text": "Baylor Scheierman enters the game for Jordan Walsh",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:45",
+    "text": "Isaiah Joe lost ball turnover (Payton Pritchard steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:39",
+    "text": "Jayson Tatum bad pass turnover (Ausar Thompson steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:34",
+    "text": "John Collins misses running layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:34",
+    "text": "Sam Hauser defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:26",
+    "text": "Jayson Tatum makes 23-foot three point jumper (Baylor Scheierman assists) (DET 13-16 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:11",
+    "text": "Elijah Harkless misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:11",
+    "text": "Celtics defensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:09",
+    "text": "Elijah Harkless loose ball foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:09",
+    "text": "Paul Reed enters the game for John Collins",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:09",
+    "text": "Luka Garza enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:58",
+    "text": "Luka Garza makes 5-foot floating jump shot (Payton Pritchard assists) (DET 13-18 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:33",
+    "text": "Isaiah Joe misses driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:33",
+    "text": "Sam Hauser defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:22",
+    "text": "Baylor Scheierman misses 23-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:22",
+    "text": "Ausar Thompson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:14",
+    "text": "Paul Reed misses dunk",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:14",
+    "text": "Baylor Scheierman defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:59",
+    "text": "Baylor Scheierman misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:59",
+    "text": "Kevin Huerter defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:49",
+    "text": "Ausar Thompson misses driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:49",
+    "text": "Ausar Thompson offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:41",
+    "text": "Isaiah Joe makes 12-foot pullup jump shot (Ausar Thompson assists) (DET 15-18 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:28",
+    "text": "Elijah Harkless personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:28",
+    "text": "Daniss Jenkins enters the game for Elijah Harkless",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:28",
+    "text": "Ronald Holland II enters the game for Isaiah Joe",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:28",
+    "text": "Duncan Robinson enters the game for Ausar Thompson",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:18",
+    "text": "Jayson Tatum misses 25-foot three point pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:18",
+    "text": "Daniss Jenkins defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:11",
+    "text": "Daniss Jenkins makes running layup (DET 17-18 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:53",
+    "text": "Jayson Tatum makes 16-foot pullup jump shot (DET 17-20 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:35",
+    "text": "Jayson Tatum blocks Kevin Huerter 's 3-foot driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:35",
+    "text": "Pistons offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:34",
+    "text": "Duncan Robinson misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:34",
+    "text": "Ronald Holland II offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:29",
+    "text": "Ronald Holland II makes layup (DET 19-20 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:14",
+    "text": "Luka Garza misses 24-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:14",
+    "text": "Kevin Huerter defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:07",
+    "text": "Duncan Robinson makes 23-foot running jump shot (Kevin Huerter assists) (DET 22-20 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:39",
+    "text": "Luka Garza misses 25-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:39",
+    "text": "Paul Reed defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:25",
+    "text": "Kevin Huerter misses driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:25",
+    "text": "Jayson Tatum defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:23",
+    "text": "Paul Reed personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:23",
+    "text": "Javonte Green enters the game for Kevin Huerter",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:23",
+    "text": "Mitchell Robinson enters the game for Luka Garza",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:11",
+    "text": "Payton Pritchard bad pass turnover (Daniss Jenkins steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:07",
+    "text": "Duncan Robinson makes running layup (Paul Reed assists) (DET 24-20 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 52.2",
+    "text": "Payton Pritchard misses 14-foot step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 52.2",
+    "text": "Javonte Green defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 39.6",
+    "text": "Mitchell Robinson shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 39.6",
+    "text": "Daniss Jenkins makes free throw 1 of 2 (DET 25-20 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 39.6",
+    "text": "Daniss Jenkins makes free throw 2 of 2 (DET 26-20 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 32.0",
+    "text": "Jayson Tatum makes 25-foot three point jumper (DET 26-23 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 13.9",
+    "text": "Jayson Tatum blocks Javonte Green 's 11-foot driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 13.9",
+    "text": "Jayson Tatum defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6.8",
+    "text": "Sam Hauser makes running layup (Jayson Tatum assists) (DET 26-25 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1.5",
+    "text": "Daniss Jenkins makes 17-foot pullup jump shot (DET 28-25 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 0.0",
+    "text": "End of the 1st Quarter"
+   },
+   {
+    "minute": "Q2 12:00",
+    "text": "Derrick White enters the game for Sam Hauser",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 12:00",
+    "text": "Hugo Gonzalez enters the game for Jayson Tatum",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 12:00",
+    "text": "Neemias Queta enters the game for Baylor Scheierman",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 12:00",
+    "text": "Paul George enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 11:45",
+    "text": "Neemias Queta misses 10-foot jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 11:45",
+    "text": "Paul George offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 11:37",
+    "text": "Paul George makes 15-foot step back jumpshot (DET 28-27 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 11:11",
+    "text": "Daniss Jenkins makes 26-foot three point jumper (Paul Reed assists) (DET 31-27 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:46",
+    "text": "Duncan Robinson personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:46",
+    "text": "Kevin Huerter enters the game for Javonte Green",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:40",
+    "text": "Paul George back court turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 10:19",
+    "text": "Kevin Huerter misses 20-foot step back jumpshot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:19",
+    "text": "Paul George defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 10:07",
+    "text": "Neemias Queta bad pass turnover (Paul Reed steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:58",
+    "text": "Ronald Holland II makes 4-foot layup (Daniss Jenkins assists) (DET 33-27 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:42",
+    "text": "Payton Pritchard makes 14-foot pullup jump shot (Derrick White assists) (DET 33-29 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:25",
+    "text": "Kevin Huerter misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:25",
+    "text": "Paul George defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:08",
+    "text": "Paul George misses 24-foot three point pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:08",
+    "text": "Daniss Jenkins defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:58",
+    "text": "Daniss Jenkins makes 27-foot three point jumper (Duncan Robinson assists) (DET 36-29 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:56",
+    "text": "Celtics Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:38",
+    "text": "Paul George makes 14-foot pullup jump shot (Derrick White assists) (DET 36-31 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:14",
+    "text": "Paul Reed makes 9-foot two point shot (Ronald Holland II assists) (DET 38-31 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:58",
+    "text": "Paul George makes 16-foot jumper (Neemias Queta assists) (DET 38-33 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:39",
+    "text": "Kevin Huerter makes driving layup (DET 40-33 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:39",
+    "text": "Neemias Queta defensive goaltending violation",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:29",
+    "text": "Paul George misses 25-foot three point step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:29",
+    "text": "Kevin Huerter defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:17",
+    "text": "Ronald Holland II misses 17-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:17",
+    "text": "Paul George defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:05",
+    "text": "Pistons Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:05",
+    "text": "(07:05) [Pistons] COACH'S CHALLENGE (CALL OVERTURNED) [Pistons] retain their timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:05",
+    "text": "Elijah Harkless enters the game for Ronald Holland II",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:05",
+    "text": "John Collins enters the game for Daniss Jenkins",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:05",
+    "text": "Isaiah Joe enters the game for Duncan Robinson",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:05",
+    "text": "Ausar Thompson enters the game for Paul Reed",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:05",
+    "text": "Neemias Queta lost ball turnover (Kevin Huerter steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:00",
+    "text": "Payton Pritchard personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:48",
+    "text": "Elijah Harkless bad pass turnover (Hugo Gonzalez steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:37",
+    "text": "Hugo Gonzalez lost ball turnover (Elijah Harkless steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:33",
+    "text": "Elijah Harkless misses running layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:33",
+    "text": "Neemias Queta defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:20",
+    "text": "Ausar Thompson blocks Neemias Queta's layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:20",
+    "text": "Ausar Thompson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:14",
+    "text": "Isaiah Joe makes 23-foot running jump shot (Ausar Thompson assists) (DET 43-33 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:58",
+    "text": "Hugo Gonzalez misses 12-foot floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:58",
+    "text": "John Collins defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:50",
+    "text": "Elijah Harkless misses 23-foot running jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:50",
+    "text": "Paul George defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:41",
+    "text": "Payton Pritchard makes 8-foot running jump shot (DET 43-35 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:26",
+    "text": "Isaiah Joe misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:26",
+    "text": "Derrick White defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:16",
+    "text": "Payton Pritchard makes driving layup (DET 43-37 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:15",
+    "text": "Pistons Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:15",
+    "text": "Jayson Tatum enters the game for Derrick White",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:15",
+    "text": "Mitchell Robinson enters the game for Hugo Gonzalez",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:15",
+    "text": "Sam Hauser enters the game for Neemias Queta",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:15",
+    "text": "Jordan Walsh enters the game for Paul George",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:01",
+    "text": "John Collins makes 3-foot hook shot (Elijah Harkless assists) (DET 45-37 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:34",
+    "text": "Elijah Harkless blocks Jordan Walsh 's 5-foot layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:34",
+    "text": "Ausar Thompson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:25",
+    "text": "Ausar Thompson makes reverse layup (DET 47-37 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:13",
+    "text": "Mitchell Robinson makes 1-foot dunk (Jayson Tatum assists) (DET 47-39 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:13",
+    "text": "John Collins shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:13",
+    "text": "Mitchell Robinson misses free throw 1 of 1",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:13",
+    "text": "Daniss Jenkins enters the game for Elijah Harkless",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:13",
+    "text": "John Collins defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:59",
+    "text": "Jordan Walsh personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:46",
+    "text": "Ausar Thompson makes layup (DET 49-39 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:33",
+    "text": "Payton Pritchard makes 7-foot fade away jump shot (DET 49-41 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:14",
+    "text": "Daniss Jenkins makes 17-foot step back jumpshot (DET 51-41 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:56",
+    "text": "Jordan Walsh makes 22-foot three point jumper (Payton Pritchard assists) (DET 51-44 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:39",
+    "text": "John Collins makes 24-foot three point jumper (Ausar Thompson assists) (DET 54-44 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:26",
+    "text": "Ausar Thompson blocks Jayson Tatum 's 5-foot layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:26",
+    "text": "Celtics offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:24",
+    "text": "Duncan Robinson enters the game for Kevin Huerter",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:24",
+    "text": "Neemias Queta enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:17",
+    "text": "Jordan Walsh makes 24-foot three point jumper (Payton Pritchard assists) (DET 54-47 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:03",
+    "text": "Neemias Queta shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:03",
+    "text": "Ausar Thompson makes free throw 1 of 2 (DET 55-47 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:03",
+    "text": "Ausar Thompson makes free throw 2 of 2 (DET 56-47 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:03",
+    "text": "Mitchell Robinson enters the game for Neemias Queta",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:55",
+    "text": "Daniss Jenkins personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:41",
+    "text": "Payton Pritchard misses 29-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:41",
+    "text": "Duncan Robinson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:32",
+    "text": "Ausar Thompson misses running layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:32",
+    "text": "Mitchell Robinson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:23",
+    "text": "Jayson Tatum bad pass turnover (Duncan Robinson steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:20",
+    "text": "Duncan Robinson bad pass turnover (Jordan Walsh steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:08",
+    "text": "Mitchell Robinson makes layup (Jayson Tatum assists) (DET 56-49 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 42.5",
+    "text": "Isaiah Joe misses finger roll layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 42.5",
+    "text": "Jayson Tatum defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 37.3",
+    "text": "Sam Hauser misses running pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 37.3",
+    "text": "John Collins defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 34.8",
+    "text": "Jordan Walsh personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 23.2",
+    "text": "Isaiah Joe makes 23-foot three point jumper (Daniss Jenkins assists) (DET 59-49 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2.4",
+    "text": "Payton Pritchard makes 15-foot step back jumpshot (DET 59-51 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 0.0",
+    "text": "Daniss Jenkins misses heave jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 0.0",
+    "text": "Pistons offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 0.0",
+    "text": "End of the 2nd Quarter"
+   },
+   {
+    "minute": "Q3 12:00",
+    "text": "Derrick White enters the game for Payton Pritchard",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 12:00",
+    "text": "Paul George enters the game for Sam Hauser",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 12:00",
+    "text": "Neemias Queta enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:42",
+    "text": "Jordan Walsh makes 4-foot layup (Paul George assists) (DET 59-53 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:21",
+    "text": "Jordan Walsh blocks Daniss Jenkins 's 24-foot three point pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 11:21",
+    "text": "Derrick White defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:14",
+    "text": "Jordan Walsh makes running dunk (Jayson Tatum assists) (DET 59-55 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:13",
+    "text": "Pistons Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:50",
+    "text": "Daniss Jenkins misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:50",
+    "text": "Neemias Queta defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 10:42",
+    "text": "Paul George lost ball turnover (Isaiah Joe steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 10:29",
+    "text": "Duncan Robinson makes driving layup (Ausar Thompson assists) (DET 61-55 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:29",
+    "text": "Jordan Walsh shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 10:29",
+    "text": "Duncan Robinson makes free throw 1 of 1 (DET 62-55 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:29",
+    "text": "Mitchell Robinson enters the game for Neemias Queta",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 10:09",
+    "text": "Derrick White makes 16-foot pullup jump shot (DET 62-57 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:56",
+    "text": "Ausar Thompson offensive foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 9:56",
+    "text": "Ausar Thompson offensive foul turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 9:43",
+    "text": "Daniss Jenkins blocks Jayson Tatum 's 7-foot driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:43",
+    "text": "Celtics offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:38",
+    "text": "Paul George misses 20-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:38",
+    "text": "Jordan Walsh offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:34",
+    "text": "John Collins blocks Jordan Walsh 's 3-foot layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:34",
+    "text": "Jordan Walsh offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:30",
+    "text": "Paul George out of bounds bad pass turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:16",
+    "text": "John Collins misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 9:16",
+    "text": "Jordan Walsh defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:03",
+    "text": "Jayson Tatum makes 10-foot fade away jump shot (Derrick White assists) (DET 62-59 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 8:44",
+    "text": "Isaiah Joe makes 24-foot three point jumper (Duncan Robinson assists) (DET 65-59 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:22",
+    "text": "Jayson Tatum makes 29-foot three pointer (DET 65-62 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 8:01",
+    "text": "Derrick White blocks Isaiah Joe 's 24-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:01",
+    "text": "Mitchell Robinson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:56",
+    "text": "Mitchell Robinson bad pass turnover (Daniss Jenkins steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:53",
+    "text": "Daniss Jenkins makes 25-foot three point jumper (DET 68-62 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:41",
+    "text": "Derrick White makes 4-foot two point shot (DET 68-64 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:15",
+    "text": "Jordan Walsh blocks John Collins 's 5-foot layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:15",
+    "text": "Pistons offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:15",
+    "text": "Kevin Huerter enters the game for John Collins",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:15",
+    "text": "Paul Reed enters the game for Duncan Robinson",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:13",
+    "text": "Ausar Thompson makes 16-foot jumper (Daniss Jenkins assists) (DET 70-64 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:52",
+    "text": "Jayson Tatum makes driving layup (Derrick White assists) (DET 70-66 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:38",
+    "text": "Paul Reed misses 13-foot floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:38",
+    "text": "Paul George defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:16",
+    "text": "Jayson Tatum misses 25-foot three point step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:16",
+    "text": "Ausar Thompson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:02",
+    "text": "Isaiah Joe makes 16-foot pullup jump shot (Ausar Thompson assists) (DET 72-66 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:43",
+    "text": "Derrick White makes 26-foot three point step back jumpshot (DET 72-69 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:28",
+    "text": "Kevin Huerter makes 4-foot two point shot (Ausar Thompson assists) (DET 74-69 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:20",
+    "text": "Isaiah Joe personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:20",
+    "text": "John Collins enters the game for Daniss Jenkins",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:20",
+    "text": "Chaz Lanier enters the game for Paul Reed",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:20",
+    "text": "Baylor Scheierman enters the game for Jordan Walsh",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:05",
+    "text": "Isaiah Joe personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:05",
+    "text": "Neemias Queta enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:01",
+    "text": "Derrick White misses driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:01",
+    "text": "Jayson Tatum offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:55",
+    "text": "Jayson Tatum makes 23-foot three point jumper (Baylor Scheierman assists) (DET 74-72 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:28",
+    "text": "Ausar Thompson misses 6-foot turnaround jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:28",
+    "text": "Neemias Queta defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:18",
+    "text": "Neemias Queta makes layup (Jayson Tatum assists) (DET 74-74 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:18",
+    "text": "Kevin Huerter shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:18",
+    "text": "Neemias Queta makes free throw 1 of 1 (DET 74-75 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:55",
+    "text": "Kevin Huerter makes 12-foot two point shot (DET 76-75 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:41",
+    "text": "Jayson Tatum bad pass turnover (Isaiah Joe steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:40",
+    "text": "Neemias Queta personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:40",
+    "text": "Elijah Harkless enters the game for Isaiah Joe",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:40",
+    "text": "Duncan Robinson enters the game for Ausar Thompson",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:40",
+    "text": "Ronald Holland II enters the game for Chaz Lanier",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:40",
+    "text": "Mitchell Robinson enters the game for Neemias Queta",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:26",
+    "text": "John Collins misses alley oop dunk",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:26",
+    "text": "Ronald Holland II offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:22",
+    "text": "Ronald Holland II makes 4-foot two point shot (DET 78-75 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:03",
+    "text": "Kevin Huerter shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:03",
+    "text": "Derrick White makes free throw 1 of 2 (DET 78-76 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:03",
+    "text": "Derrick White makes free throw 2 of 2 (DET 78-77 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:03",
+    "text": "Tolu Smith enters the game for John Collins",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:50",
+    "text": "Duncan Robinson misses 24-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:50",
+    "text": "Ronald Holland II offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:41",
+    "text": "Derrick White shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:41",
+    "text": "Tolu Smith makes free throw 1 of 2 (DET 79-77 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:41",
+    "text": "Celtics Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:41",
+    "text": "Payton Pritchard enters the game for Paul George",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:41",
+    "text": "Tolu Smith misses free throw 2 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:41",
+    "text": "Baylor Scheierman defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:22",
+    "text": "Derrick White makes 23-foot three point jumper (Payton Pritchard assists) (DET 79-80 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:03",
+    "text": "Elijah Harkless misses 28-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:03",
+    "text": "Celtics defensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:41",
+    "text": "Payton Pritchard makes 12-foot jumper (Baylor Scheierman assists) (DET 79-82 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:34",
+    "text": "Tolu Smith offensive foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:34",
+    "text": "Tolu Smith offensive foul turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:34",
+    "text": "delay of game violation"
+   },
+   {
+    "minute": "Q3 1:18",
+    "text": "Payton Pritchard makes 14-foot fade away jump shot (DET 79-84 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:02",
+    "text": "Kevin Huerter misses 16-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:02",
+    "text": "Jayson Tatum defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 50.7",
+    "text": "Jayson Tatum misses 12-foot floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 50.7",
+    "text": "Baylor Scheierman offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 38.2",
+    "text": "Baylor Scheierman misses 3-foot floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 38.2",
+    "text": "Jayson Tatum offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 36.0",
+    "text": "Ronald Holland II personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 36.0",
+    "text": "Jayson Tatum misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 36.0",
+    "text": "Celtics offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 36.0",
+    "text": "Jayson Tatum makes free throw 2 of 2 (DET 79-85 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 36.0",
+    "text": "Daniss Jenkins enters the game for Elijah Harkless",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 36.0",
+    "text": "John Collins enters the game for Ronald Holland II",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 36.0",
+    "text": "Isaiah Joe enters the game for Tolu Smith",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 36.0",
+    "text": "Jordan Walsh enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 30.3",
+    "text": "Daniss Jenkins lost ball turnover (Derrick White steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 27.1",
+    "text": "Jordan Walsh makes running layup (Derrick White assists) (DET 79-87 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5.1",
+    "text": "Daniss Jenkins makes 26-foot three pointer (DET 82-87 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 0.0",
+    "text": "Payton Pritchard makes 11-foot driving floating jump shot (DET 82-89 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 0.0",
+    "text": "(00:00) [Celtics] REF-INITIATED REVIEW (CALL STANDS)"
+   },
+   {
+    "minute": "Q3 0.0",
+    "text": "End of the 3rd Quarter"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Paul George enters the game for Jayson Tatum",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Neemias Queta enters the game for Derrick White",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Sam Hauser enters the game for Jordan Walsh",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Ausar Thompson enters the game for Duncan Robinson",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Ronald Holland II enters the game for Kevin Huerter",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 11:48",
+    "text": "Baylor Scheierman personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 11:38",
+    "text": "Daniss Jenkins misses 25-foot three point step back jumpshot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 11:38",
+    "text": "Ausar Thompson offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 11:34",
+    "text": "Ausar Thompson misses tip shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 11:34",
+    "text": "Paul George defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 11:22",
+    "text": "Baylor Scheierman bad pass turnover (Isaiah Joe steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 11:18",
+    "text": "Isaiah Joe makes running layup (DET 84-89 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 11:05",
+    "text": "Payton Pritchard makes driving layup (Neemias Queta assists) (DET 84-91 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:50",
+    "text": "Isaiah Joe misses 14-foot fade away jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:50",
+    "text": "Paul George defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:36",
+    "text": "Sam Hauser misses 23-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:36",
+    "text": "Isaiah Joe defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:24",
+    "text": "John Collins misses 24-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:24",
+    "text": "Baylor Scheierman defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:16",
+    "text": "Ronald Holland II shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:16",
+    "text": "Baylor Scheierman makes free throw 1 of 2 (DET 84-92 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:16",
+    "text": "Baylor Scheierman makes free throw 2 of 2 (DET 84-93 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:16",
+    "text": "Duncan Robinson enters the game for Ronald Holland II",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:04",
+    "text": "John Collins offensive foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:04",
+    "text": "John Collins offensive foul turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:04",
+    "text": "Derrick White enters the game for Baylor Scheierman",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:04",
+    "text": "Tolu Smith enters the game for John Collins",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:53",
+    "text": "Neemias Queta makes 23-foot three point jumper (Payton Pritchard assists) (DET 84-96 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:33",
+    "text": "Duncan Robinson misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:33",
+    "text": "Payton Pritchard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:24",
+    "text": "Paul George makes driving layup (DET 84-98 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:24",
+    "text": "Duncan Robinson shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:24",
+    "text": "Paul George misses free throw 1 of 1",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:24",
+    "text": "Tolu Smith defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:09",
+    "text": "Neemias Queta shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:09",
+    "text": "Ausar Thompson makes free throw 1 of 2 (DET 85-98 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:09",
+    "text": "Ausar Thompson makes free throw 2 of 2 (DET 86-98 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:09",
+    "text": "Kevin Huerter enters the game for Tolu Smith",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:09",
+    "text": "Mitchell Robinson enters the game for Neemias Queta",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:57",
+    "text": "Payton Pritchard makes 11-foot pullup jump shot (DET 86-100 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:46",
+    "text": "Daniss Jenkins misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:46",
+    "text": "Mitchell Robinson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:32",
+    "text": "Daniss Jenkins shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:32",
+    "text": "Paul George makes free throw 1 of 2 (DET 86-101 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:32",
+    "text": "Paul George makes free throw 2 of 2 (DET 86-102 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:18",
+    "text": "Ausar Thompson makes 1-foot dunk (Kevin Huerter assists) (DET 88-102 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:58",
+    "text": "Payton Pritchard misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:58",
+    "text": "Derrick White offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:52",
+    "text": "Paul George misses 17-foot jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:52",
+    "text": "Celtics offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:51",
+    "text": "Elijah Harkless enters the game for Isaiah Joe",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:51",
+    "text": "Jayson Tatum enters the game for Sam Hauser",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:39",
+    "text": "Payton Pritchard misses 26-foot three point pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:39",
+    "text": "Ausar Thompson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:30",
+    "text": "Kevin Huerter makes 23-foot three point jumper (Duncan Robinson assists) (DET 91-102 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:05",
+    "text": "Jayson Tatum makes 14-foot fade away jump shot (DET 91-104 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 6:45",
+    "text": "Duncan Robinson makes 1-foot reverse layup (Ausar Thompson assists) (DET 93-104 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:26",
+    "text": "Jayson Tatum misses 12-foot fade away jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 6:26",
+    "text": "Mitchell Robinson offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 6:22",
+    "text": "Paul George misses 23-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 6:22",
+    "text": "Ausar Thompson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:12",
+    "text": "Ausar Thompson misses running layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:12",
+    "text": "Ausar Thompson offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:09",
+    "text": "Ausar Thompson makes tip shot (DET 95-104 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:45",
+    "text": "Payton Pritchard lost ball turnover (Elijah Harkless steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:40",
+    "text": "Kevin Huerter misses running layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:40",
+    "text": "Elijah Harkless offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:40",
+    "text": "Elijah Harkless misses tip shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:40",
+    "text": "Celtics defensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:40",
+    "text": "Pistons Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:40",
+    "text": "(05:40) [Celtics] COACH'S CHALLENGE (CALL OVERTURNED) [Celtics] retain their timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:40",
+    "text": "Elijah Harkless loose ball foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:40",
+    "text": "John Collins enters the game for Elijah Harkless",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:40",
+    "text": "Neemias Queta enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:23",
+    "text": "Derrick White misses driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:23",
+    "text": "Neemias Queta offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:20",
+    "text": "Neemias Queta makes tip shot (DET 95-106 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:00",
+    "text": "John Collins misses 24-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:00",
+    "text": "Ausar Thompson offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:54",
+    "text": "Ausar Thompson makes tip shot (DET 97-106 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:39",
+    "text": "Jayson Tatum misses 20-foot step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:39",
+    "text": "Kevin Huerter defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:28",
+    "text": "Duncan Robinson misses 25-foot three point pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:28",
+    "text": "Neemias Queta defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:18",
+    "text": "Paul George misses 26-foot three point pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:18",
+    "text": "Derrick White offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:11",
+    "text": "Payton Pritchard makes 23-foot three point jumper (Paul George assists) (DET 97-109 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:57",
+    "text": "Neemias Queta shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:57",
+    "text": "John Collins misses free throw 1 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:57",
+    "text": "Mitchell Robinson enters the game for Neemias Queta",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:57",
+    "text": "Pistons offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:57",
+    "text": "John Collins makes free throw 2 of 2 (DET 98-109 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:57",
+    "text": "Isaiah Joe enters the game for Duncan Robinson",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:52",
+    "text": "John Collins personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:52",
+    "text": "Mitchell Robinson misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:52",
+    "text": "delay of game violation"
+   },
+   {
+    "minute": "Q4 3:52",
+    "text": "Celtics offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:52",
+    "text": "Mitchell Robinson misses free throw 2 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:52",
+    "text": "Ausar Thompson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:38",
+    "text": "John Collins makes alley oop layup (Kevin Huerter assists) (DET 100-109 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:33",
+    "text": "Celtics Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:33",
+    "text": "Baylor Scheierman enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:12",
+    "text": "Jayson Tatum misses 10-foot turnaround jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:12",
+    "text": "Baylor Scheierman offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:00",
+    "text": "Payton Pritchard misses 20-foot step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:00",
+    "text": "Ausar Thompson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:51",
+    "text": "Jayson Tatum blocks Ausar Thompson 's 7-foot driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:51",
+    "text": "Paul George defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:40",
+    "text": "John Collins shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:40",
+    "text": "Paul George makes free throw 1 of 2 (DET 100-110 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:40",
+    "text": "Paul George makes free throw 2 of 2 (DET 100-111 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:30",
+    "text": "Isaiah Joe misses 24-foot three point step back jumpshot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:30",
+    "text": "Derrick White defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:14",
+    "text": "John Collins personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:14",
+    "text": "Jayson Tatum makes free throw 1 of 2 (DET 100-112 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:14",
+    "text": "Pistons Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:14",
+    "text": "(02:14) [Pistons] COACH'S CHALLENGE (CALL OVERTURNED) [Pistons] retain their timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:14",
+    "text": "Duncan Robinson enters the game for Kevin Huerter",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:14",
+    "text": "Jayson Tatum makes free throw 2 of 2 (DET 100-113 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:05",
+    "text": "Isaiah Joe makes 24-foot three point jumper (Ausar Thompson assists) (DET 103-113 BOS)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:43",
+    "text": "Payton Pritchard misses 25-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:43",
+    "text": "Celtics offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:41",
+    "text": "Isaiah Joe loose ball foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:41",
+    "text": "Celtics Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:41",
+    "text": "(01:41) [Celtics] COACH'S CHALLENGE (CALL OVERTURNED) [Celtics] retain their timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:41",
+    "text": "Paul George makes free throw 1 of 2 (DET 103-114 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:41",
+    "text": "Paul George makes free throw 2 of 2 (DET 103-115 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:41",
+    "text": "Mitchell Robinson enters the game for Baylor Scheierman",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:31",
+    "text": "Isaiah Joe misses 22-foot three point step back jumpshot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:31",
+    "text": "Paul George defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:24",
+    "text": "Celtics Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:24",
+    "text": "Kevin Huerter enters the game for Duncan Robinson",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:24",
+    "text": "Baylor Scheierman enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:16",
+    "text": "John Collins shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:16",
+    "text": "Baylor Scheierman makes free throw 1 of 2 (DET 103-116 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:16",
+    "text": "Elijah Harkless enters the game for John Collins",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:16",
+    "text": "Baylor Scheierman makes free throw 2 of 2 (DET 103-117 BOS)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 55.8",
+    "text": "Elijah Harkless bad pass turnover (Derrick White steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 31.5",
+    "text": "shot clock turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 31.5",
+    "text": "Tolu Smith enters the game for Daniss Jenkins",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 31.5",
+    "text": "Ronald Holland II enters the game for Isaiah Joe",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 31.5",
+    "text": "Chaz Lanier enters the game for Ausar Thompson",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 31.5",
+    "text": "Jordan Walsh enters the game for Jayson Tatum",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 31.5",
+    "text": "Hugo Gonzalez enters the game for Derrick White",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 31.5",
+    "text": "Ron Harper Jr. enters the game for Paul George",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 12.2",
+    "text": "Chaz Lanier misses 24-foot three point step back jumpshot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 12.2",
+    "text": "Jordan Walsh defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 0.0",
+    "text": "End of the 4th Quarter"
+   },
+   {
+    "minute": "Q4 0.0",
+    "text": "End of Game"
+   }
+  ],
+  "leaders": [
+   {
+    "name": "Daniss Jenkins",
+    "side": "home",
+    "line": "22",
+    "note": "POINTS"
+   },
+   {
+    "name": "Ausar Thompson",
+    "side": "home",
+    "line": "10",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Ausar Thompson",
+    "side": "home",
+    "line": "13",
+    "note": "REBOUNDS"
+   },
+   {
+    "name": "Jayson Tatum",
+    "side": "away",
+    "line": "27",
+    "note": "POINTS"
+   },
+   {
+    "name": "Derrick White",
+    "side": "away",
+    "line": "8",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Paul George",
+    "side": "away",
+    "line": "10",
+    "note": "REBOUNDS"
+   }
+  ],
+  "boxScore": {
+   "columns": [
+    "MIN",
+    "PTS",
+    "FG",
+    "3PT",
+    "FT",
+    "REB",
+    "AST",
+    "TO",
+    "STL",
+    "BLK",
+    "+/-"
+   ],
+   "rows": [
+    {
+     "name": "Paul George",
+     "side": "away",
+     "values": [
+      "34",
+      "16",
+      "5-12",
+      "0-5",
+      "6-7",
+      "10",
+      "3",
+      "3",
+      "0",
+      "0",
+      "+10"
+     ]
+    },
+    {
+     "name": "Jayson Tatum",
+     "side": "away",
+     "values": [
+      "37",
+      "27",
+      "10-20",
+      "4-6",
+      "3-4",
+      "6",
+      "6",
+      "3",
+      "0",
+      "3",
+      "+10"
+     ]
+    },
+    {
+     "name": "Neemias Queta",
+     "side": "away",
+     "values": [
+      "19",
+      "10",
+      "4-7",
+      "1-1",
+      "1-1",
+      "6",
+      "2",
+      "3",
+      "1",
+      "0",
+      "+12"
+     ]
+    },
+    {
+     "name": "Derrick White",
+     "side": "away",
+     "values": [
+      "34",
+      "12",
+      "4-6",
+      "2-2",
+      "2-2",
+      "6",
+      "8",
+      "0",
+      "2",
+      "1",
+      "+19"
+     ]
+    },
+    {
+     "name": "Jordan Walsh",
+     "side": "away",
+     "values": [
+      "19",
+      "17",
+      "7-9",
+      "3-3",
+      "0-0",
+      "5",
+      "0",
+      "0",
+      "1",
+      "2",
+      "+2"
+     ]
+    },
+    {
+     "name": "Sam Hauser",
+     "side": "away",
+     "values": [
+      "15",
+      "2",
+      "1-3",
+      "0-2",
+      "0-0",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "+2"
+     ]
+    },
+    {
+     "name": "Luka Garza",
+     "side": "away",
+     "values": [
+      "4",
+      "2",
+      "1-3",
+      "0-2",
+      "0-0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-5"
+     ]
+    },
+    {
+     "name": "Mitchell Robinson",
+     "side": "away",
+     "values": [
+      "22",
+      "4",
+      "2-2",
+      "0-0",
+      "0-3",
+      "5",
+      "0",
+      "1",
+      "0",
+      "0",
+      "+1"
+     ]
+    },
+    {
+     "name": "Payton Pritchard",
+     "side": "away",
+     "values": [
+      "33",
+      "23",
+      "11-18",
+      "1-6",
+      "0-0",
+      "1",
+      "5",
+      "2",
+      "1",
+      "0",
+      "+6"
+     ]
+    },
+    {
+     "name": "Ron Harper Jr.",
+     "side": "away",
+     "values": [
+      "1",
+      "0",
+      "0-0",
+      "0-0",
+      "0-0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "Baylor Scheierman",
+     "side": "away",
+     "values": [
+      "16",
+      "4",
+      "0-3",
+      "0-2",
+      "4-4",
+      "5",
+      "3",
+      "1",
+      "0",
+      "0",
+      "+16"
+     ]
+    },
+    {
+     "name": "Hugo Gonzalez",
+     "side": "away",
+     "values": [
+      "7",
+      "0",
+      "0-1",
+      "0-0",
+      "0-0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "-3"
+     ]
+    },
+    {
+     "name": "Chris Cenac Jr.",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Mike Conley",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Duncan Robinson",
+     "side": "home",
+     "values": [
+      "30",
+      "10",
+      "4-9",
+      "1-5",
+      "1-1",
+      "1",
+      "3",
+      "1",
+      "2",
+      "0",
+      "-7"
+     ]
+    },
+    {
+     "name": "John Collins",
+     "side": "home",
+     "values": [
+      "28",
+      "14",
+      "5-13",
+      "2-7",
+      "2-4",
+      "3",
+      "0",
+      "1",
+      "0",
+      "1",
+      "-18"
+     ]
+    },
+    {
+     "name": "Isaiah Joe",
+     "side": "home",
+     "values": [
+      "32",
+      "21",
+      "8-16",
+      "5-9",
+      "0-0",
+      "1",
+      "0",
+      "1",
+      "3",
+      "0",
+      "-20"
+     ]
+    },
+    {
+     "name": "Ausar Thompson",
+     "side": "home",
+     "values": [
+      "35",
+      "18",
+      "7-13",
+      "0-0",
+      "4-5",
+      "13",
+      "10",
+      "2",
+      "1",
+      "2",
+      "-16"
+     ]
+    },
+    {
+     "name": "Daniss Jenkins",
+     "side": "home",
+     "values": [
+      "37",
+      "22",
+      "8-12",
+      "4-7",
+      "2-2",
+      "2",
+      "3",
+      "1",
+      "2",
+      "1",
+      "-3"
+     ]
+    },
+    {
+     "name": "Paul Reed",
+     "side": "home",
+     "values": [
+      "12",
+      "2",
+      "1-3",
+      "0-0",
+      "0-0",
+      "1",
+      "2",
+      "0",
+      "1",
+      "0",
+      "+11"
+     ]
+    },
+    {
+     "name": "Tolu Smith",
+     "side": "home",
+     "values": [
+      "4",
+      "1",
+      "0-0",
+      "0-0",
+      "1-2",
+      "1",
+      "0",
+      "1",
+      "0",
+      "0",
+      "-10"
+     ]
+    },
+    {
+     "name": "Ronald Holland II",
+     "side": "home",
+     "values": [
+      "14",
+      "6",
+      "3-4",
+      "0-0",
+      "0-0",
+      "3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "+1"
+     ]
+    },
+    {
+     "name": "Javonte Green",
+     "side": "home",
+     "values": [
+      "3",
+      "0",
+      "0-1",
+      "0-0",
+      "0-0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "+2"
+     ]
+    },
+    {
+     "name": "Kevin Huerter",
+     "side": "home",
+     "values": [
+      "31",
+      "9",
+      "4-10",
+      "1-2",
+      "0-0",
+      "4",
+      "3",
+      "0",
+      "1",
+      "0",
+      "-4"
+     ]
+    },
+    {
+     "name": "Elijah Harkless",
+     "side": "home",
+     "values": [
+      "13",
+      "0",
+      "0-5",
+      "0-2",
+      "0-0",
+      "1",
+      "2",
+      "2",
+      "2",
+      "1",
+      "-2"
+     ]
+    },
+    {
+     "name": "Chaz Lanier",
+     "side": "home",
+     "values": [
+      "2",
+      "0",
+      "0-1",
+      "0-1",
+      "0-0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-4"
+     ]
+    },
+    {
+     "name": "Ebuka Okorie",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    }
+   ]
+  },
+  "homeLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Duncan Robinson",
+     "shortName": "D. Robinson",
+     "number": 55,
+     "role": "F"
+    },
+    {
+     "name": "John Collins",
+     "shortName": "J. Collins",
+     "number": 20,
+     "role": "F"
+    },
+    {
+     "name": "Isaiah Joe",
+     "shortName": "I. Joe",
+     "number": 17,
+     "role": "G"
+    },
+    {
+     "name": "Ausar Thompson",
+     "shortName": "A. Thompson",
+     "number": 9,
+     "role": "G"
+    },
+    {
+     "name": "Daniss Jenkins",
+     "shortName": "D. Jenkins",
+     "number": 24,
+     "role": "G"
+    }
+   ],
+   "substitutes": [
+    {
+     "name": "Paul Reed",
+     "shortName": "P. Reed",
+     "number": 7,
+     "role": "F"
+    },
+    {
+     "name": "Tolu Smith",
+     "shortName": "T. Smith",
+     "number": 35,
+     "role": "F"
+    },
+    {
+     "name": "Ronald Holland II",
+     "shortName": "R. Holland II",
+     "number": 5,
+     "role": "F"
+    },
+    {
+     "name": "Javonte Green",
+     "shortName": "J. Green",
+     "number": 31,
+     "role": "G"
+    },
+    {
+     "name": "Kevin Huerter",
+     "shortName": "K. Huerter",
+     "number": 27,
+     "role": "G"
+    },
+    {
+     "name": "Elijah Harkless",
+     "shortName": "E. Harkless",
+     "number": 94,
+     "role": "G"
+    },
+    {
+     "name": "Chaz Lanier",
+     "shortName": "C. Lanier",
+     "number": 8,
+     "role": "G"
+    },
+    {
+     "name": "Ebuka Okorie",
+     "shortName": "E. Okorie",
+     "number": 23,
+     "role": "DNP"
+    }
+   ]
+  },
+  "awayLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Paul George",
+     "shortName": "P. George",
+     "number": 13,
+     "role": "F"
+    },
+    {
+     "name": "Jayson Tatum",
+     "shortName": "J. Tatum",
+     "number": 0,
+     "role": "F"
+    },
+    {
+     "name": "Neemias Queta",
+     "shortName": "N. Queta",
+     "number": 88,
+     "role": "C"
+    },
+    {
+     "name": "Derrick White",
+     "shortName": "D. White",
+     "number": 9,
+     "role": "G"
+    },
+    {
+     "name": "Jordan Walsh",
+     "shortName": "J. Walsh",
+     "number": 27,
+     "role": "G"
+    }
+   ],
+   "substitutes": [
+    {
+     "name": "Sam Hauser",
+     "shortName": "S. Hauser",
+     "number": 30,
+     "role": "F"
+    },
+    {
+     "name": "Luka Garza",
+     "shortName": "L. Garza",
+     "number": 52,
+     "role": "C"
+    },
+    {
+     "name": "Mitchell Robinson",
+     "shortName": "M. Robinson",
+     "number": 4,
+     "role": "C"
+    },
+    {
+     "name": "Payton Pritchard",
+     "shortName": "P. Pritchard",
+     "number": 11,
+     "role": "G"
+    },
+    {
+     "name": "Ron Harper Jr.",
+     "shortName": "R. Harper Jr.",
+     "number": 8,
+     "role": "G"
+    },
+    {
+     "name": "Baylor Scheierman",
+     "shortName": "B. Scheierman",
+     "number": 55,
+     "role": "G"
+    },
+    {
+     "name": "Hugo Gonzalez",
+     "shortName": "H. Gonzalez",
+     "number": 28,
+     "role": "G"
+    },
+    {
+     "name": "Chris Cenac Jr.",
+     "shortName": "C. Cenac Jr.",
+     "number": 12,
+     "role": "DNP"
+    },
+    {
+     "name": "Mike Conley",
+     "shortName": "M. Conley",
+     "number": 45,
+     "role": "DNP"
+    }
+   ]
+  },
+  "flow": {
+   "t": [
+    0,
+    64,
+    97,
+    111,
+    152,
+    164,
+    182,
+    202,
+    216,
+    235,
+    250,
+    280,
+    352,
+    394,
+    422,
+    499,
+    529,
+    547,
+    571,
+    593,
+    653,
+    680,
+    680,
+    688,
+    713,
+    719,
+    743,
+    769,
+    842,
+    858,
+    902,
+    922,
+    946,
+    962,
+    981,
+    1066,
+    1099,
+    1124,
+    1139,
+    1175,
+    1187,
+    1214,
+    1227,
+    1246,
+    1264,
+    1281,
+    1303,
+    1317,
+    1317,
+    1372,
+    1417,
+    1438,
+    1458,
+    1486,
+    1531,
+    1531,
+    1551,
+    1617,
+    1636,
+    1658,
+    1687,
+    1699,
+    1727,
+    1748,
+    1798,
+    1817,
+    1832,
+    1865,
+    1902,
+    1902,
+    1925,
+    1958,
+    1977,
+    1977,
+    1999,
+    2018,
+    2059,
+    2082,
+    2124,
+    2133,
+    2155,
+    2160,
+    2202,
+    2215,
+    2264,
+    2264,
+    2287,
+    2316,
+    2331,
+    2331,
+    2343,
+    2368,
+    2368,
+    2382,
+    2430,
+    2455,
+    2475,
+    2511,
+    2560,
+    2586,
+    2629,
+    2643,
+    2662,
+    2720,
+    2720,
+    2746,
+    2746,
+    2755,
+    2779,
+    2779,
+    2804,
+    2804
+   ],
+   "home": [
+    0,
+    0,
+    0,
+    2,
+    4,
+    4,
+    4,
+    7,
+    7,
+    8,
+    8,
+    11,
+    13,
+    13,
+    13,
+    15,
+    17,
+    17,
+    19,
+    22,
+    24,
+    25,
+    26,
+    26,
+    26,
+    28,
+    28,
+    31,
+    33,
+    33,
+    36,
+    36,
+    38,
+    38,
+    40,
+    43,
+    43,
+    43,
+    45,
+    47,
+    47,
+    49,
+    49,
+    51,
+    51,
+    54,
+    54,
+    55,
+    56,
+    56,
+    59,
+    59,
+    59,
+    59,
+    61,
+    62,
+    62,
+    62,
+    65,
+    65,
+    68,
+    68,
+    70,
+    70,
+    72,
+    72,
+    74,
+    74,
+    74,
+    74,
+    76,
+    78,
+    78,
+    78,
+    79,
+    79,
+    79,
+    79,
+    79,
+    79,
+    82,
+    82,
+    84,
+    84,
+    84,
+    84,
+    84,
+    84,
+    85,
+    86,
+    86,
+    86,
+    86,
+    88,
+    91,
+    91,
+    93,
+    95,
+    95,
+    97,
+    97,
+    98,
+    100,
+    100,
+    100,
+    100,
+    100,
+    103,
+    103,
+    103,
+    103,
+    103
+   ],
+   "away": [
+    0,
+    2,
+    4,
+    4,
+    4,
+    6,
+    8,
+    8,
+    10,
+    10,
+    13,
+    13,
+    13,
+    16,
+    18,
+    18,
+    18,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    23,
+    25,
+    25,
+    27,
+    27,
+    27,
+    29,
+    29,
+    31,
+    31,
+    33,
+    33,
+    33,
+    35,
+    37,
+    37,
+    37,
+    39,
+    39,
+    41,
+    41,
+    44,
+    44,
+    47,
+    47,
+    47,
+    49,
+    49,
+    51,
+    53,
+    55,
+    55,
+    55,
+    57,
+    59,
+    59,
+    62,
+    62,
+    64,
+    64,
+    66,
+    66,
+    69,
+    69,
+    72,
+    74,
+    75,
+    75,
+    75,
+    76,
+    77,
+    77,
+    80,
+    82,
+    84,
+    85,
+    87,
+    87,
+    89,
+    89,
+    91,
+    92,
+    93,
+    96,
+    98,
+    98,
+    98,
+    100,
+    101,
+    102,
+    102,
+    102,
+    104,
+    104,
+    104,
+    106,
+    106,
+    109,
+    109,
+    109,
+    110,
+    111,
+    112,
+    113,
+    113,
+    114,
+    115,
+    116,
+    117
+   ],
+   "periods": [
+    {
+     "label": "Q1",
+     "start": 0,
+     "end": 720
+    },
+    {
+     "label": "Q2",
+     "start": 720,
+     "end": 1440
+    },
+    {
+     "label": "Q3",
+     "start": 1440,
+     "end": 2160
+    },
+    {
+     "label": "Q4",
+     "start": 2160,
+     "end": 2880
+    }
+   ],
+   "regulation": 2880,
+   "runs": [
+    {
+     "side": "away",
+     "points": 10,
+     "start": 1999,
+     "end": 2133
+    },
+    {
+     "side": "home",
+     "points": 9,
+     "start": 547,
+     "end": 680
+    },
+    {
+     "side": "away",
+     "points": 9,
+     "start": 2202,
+     "end": 2316
+    }
+   ],
+   "largestLead": {
+    "home": 10,
+    "away": 16
+   },
+   "leadChanges": 4,
+   "ties": 3
+  },
+  "statGroups": [
+   {
+    "title": "Top stats",
+    "stats": [
+     {
+      "label": "Field goal %",
+      "home": "46%",
+      "away": "54%",
+      "homeValue": 46,
+      "awayValue": 54
+     },
+     {
+      "label": "3-point %",
+      "home": "39%",
+      "away": "38%",
+      "homeValue": 39,
+      "awayValue": 38
+     },
+     {
+      "label": "Rebounds",
+      "home": "31",
+      "away": "46",
+      "homeValue": 31,
+      "awayValue": 46
+     },
+     {
+      "label": "Assists",
+      "home": "24",
+      "away": "27",
+      "homeValue": 24,
+      "awayValue": 27
+     }
+    ]
+   },
+   {
+    "title": "Shooting",
+    "stats": [
+     {
+      "label": "Field goals",
+      "home": "40-87",
+      "away": "45-84",
+      "homeValue": 40,
+      "awayValue": 45
+     },
+     {
+      "label": "3-pointers",
+      "home": "13-33",
+      "away": "11-29",
+      "homeValue": 13,
+      "awayValue": 11
+     },
+     {
+      "label": "Free throws",
+      "home": "10-14",
+      "away": "16-21",
+      "homeValue": 10,
+      "awayValue": 16
+     },
+     {
+      "label": "Free throw %",
+      "home": "71%",
+      "away": "76%",
+      "homeValue": 71,
+      "awayValue": 76
+     }
+    ]
+   },
+   {
+    "title": "Rebounding",
+    "stats": [
+     {
+      "label": "Offensive rebounds",
+      "home": "8",
+      "away": "11",
+      "homeValue": 8,
+      "awayValue": 11
+     },
+     {
+      "label": "Defensive rebounds",
+      "home": "23",
+      "away": "35",
+      "homeValue": 23,
+      "awayValue": 35
+     }
+    ]
+   },
+   {
+    "title": "Ball control",
+    "stats": [
+     {
+      "label": "Turnovers",
+      "home": "9",
+      "away": "17",
+      "homeValue": 9,
+      "awayValue": 17
+     },
+     {
+      "label": "Points off turnovers",
+      "home": "9",
+      "away": "18",
+      "homeValue": 9,
+      "awayValue": 18
+     },
+     {
+      "label": "Steals",
+      "home": "12",
+      "away": "6",
+      "homeValue": 12,
+      "awayValue": 6
+     },
+     {
+      "label": "Blocks",
+      "home": "5",
+      "away": "6",
+      "homeValue": 5,
+      "awayValue": 6
+     }
+    ]
+   },
+   {
+    "title": "Scoring",
+    "stats": [
+     {
+      "label": "Points in the paint",
+      "home": "46",
+      "away": "50",
+      "homeValue": 46,
+      "awayValue": 50
+     },
+     {
+      "label": "Fast break points",
+      "home": "15",
+      "away": "12",
+      "homeValue": 15,
+      "awayValue": 12
+     },
+     {
+      "label": "Largest lead",
+      "home": "10",
+      "away": "16",
+      "homeValue": 10,
+      "awayValue": 16
+     }
+    ]
+   },
+   {
+    "title": "Fouls",
+    "stats": [
+     {
+      "label": "Fouls",
+      "home": "24",
+      "away": "14",
+      "homeValue": 24,
+      "awayValue": 14
+     },
+     {
+      "label": "Technical fouls",
+      "home": "0",
+      "away": "0",
+      "homeValue": 0,
+      "awayValue": 0
+     },
+     {
+      "label": "Flagrant fouls",
+      "home": "0",
+      "away": "0",
+      "homeValue": 0,
+      "awayValue": 0
+     }
+    ]
+   }
+  ],
+  "topStats": [
+   {
+    "label": "Field goal %",
+    "home": "46%",
+    "away": "54%",
+    "homeValue": 46,
+    "awayValue": 54
+   },
+   {
+    "label": "3-point %",
+    "home": "39%",
+    "away": "38%",
+    "homeValue": 39,
+    "awayValue": 38
+   },
+   {
+    "label": "Rebounds",
+    "home": "31",
+    "away": "46",
+    "homeValue": 31,
+    "awayValue": 46
+   },
+   {
+    "label": "Assists",
+    "home": "24",
+    "away": "27",
+    "homeValue": 24,
+    "awayValue": 27
+   }
+  ],
+  "form": {
+   "home": [
+    {
+     "result": "W",
+     "score": "97-89",
+     "opponent": "MEM",
+     "opponentName": "Memphis Grizzlies",
+     "venue": "home",
+     "date": "2026-12-03T00:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "112-99",
+     "opponent": "DEN",
+     "opponentName": "Denver Nuggets",
+     "venue": "home",
+     "date": "2026-12-01T00:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "101-108",
+     "opponent": "ORL",
+     "opponentName": "Orlando Magic",
+     "venue": "home",
+     "date": "2026-11-29T23:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "113-98",
+     "opponent": "MIL",
+     "opponentName": "Milwaukee Bucks",
+     "venue": "home",
+     "date": "2026-11-28T00:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "104-86",
+     "opponent": "ORL",
+     "opponentName": "Orlando Magic",
+     "venue": "away",
+     "date": "2026-11-25T00:00Z",
+     "competition": "Regular Season"
+    }
+   ],
+   "away": [
+    {
+     "result": "W",
+     "score": "105-99",
+     "opponent": "CHA",
+     "opponentName": "Charlotte Hornets",
+     "venue": "home",
+     "date": "2026-12-03T00:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "125-101",
+     "opponent": "DAL",
+     "opponentName": "Dallas Mavericks",
+     "venue": "away",
+     "date": "2026-12-01T01:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "105-126",
+     "opponent": "SA",
+     "opponentName": "San Antonio Spurs",
+     "venue": "away",
+     "date": "2026-11-29T21:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "86-87",
+     "opponent": "ATL",
+     "opponentName": "Atlanta Hawks",
+     "venue": "home",
+     "date": "2026-11-28T01:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "131-116",
+     "opponent": "WSH",
+     "opponentName": "Washington Wizards",
+     "venue": "away",
+     "date": "2026-11-25T01:00Z",
+     "competition": "Regular Season"
+    }
+   ]
+  },
+  "headToHead": {
+   "homeWins": 1,
+   "draws": 0,
+   "awayWins": 0,
+   "meetings": [
+    {
+     "date": "2026-10-20T19:00:00Z",
+     "competition": "National Basketball Association",
+     "host": "home",
+     "homeGoals": 121,
+     "awayGoals": 113,
+     "winner": "home"
+    }
+   ]
+  },
+  "table": {
+   "groups": [
+    {
+     "title": "Atlantic",
+     "total": 5,
+     "columns": [
+      "W",
+      "L",
+      "PCT",
+      "GB"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "20",
+       "name": "Philadelphia",
+       "values": [
+        "18",
+        "6",
+        ".750",
+        "-"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "2",
+       "name": "Boston",
+       "values": [
+        "15",
+        "8",
+        ".652",
+        "2.5"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "18",
+       "name": "New York",
+       "values": [
+        "12",
+        "10",
+        ".545",
+        "5"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "28",
+       "name": "Toronto",
+       "values": [
+        "8",
+        "13",
+        ".381",
+        "8.5"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "17",
+       "name": "Brooklyn",
+       "values": [
+        "6",
+        "15",
+        ".286",
+        "10.5"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Central",
+     "total": 5,
+     "columns": [
+      "W",
+      "L",
+      "PCT",
+      "GB"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "8",
+       "name": "Detroit",
+       "values": [
+        "14",
+        "8",
+        ".636",
+        "-"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "5",
+       "name": "Cleveland",
+       "values": [
+        "10",
+        "12",
+        ".455",
+        "4"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "4",
+       "name": "Chicago",
+       "values": [
+        "8",
+        "13",
+        ".381",
+        "5.5"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "11",
+       "name": "Indiana",
+       "values": [
+        "8",
+        "14",
+        ".364",
+        "6"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "15",
+       "name": "Milwaukee",
+       "values": [
+        "5",
+        "18",
+        ".217",
+        "9.5"
+       ]
+      }
+     ]
+    }
+   ],
+   "asOf": "2026-12-06T19:22:31.838Z"
+  },
+  "basketballShots": [
+   {
+    "id": "4019094527",
+    "period": 1,
+    "clock": "11:43",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe misses 18-foot jumper",
+    "made": false,
+    "points": 2,
+    "x": 44,
+    "y": 0
+   },
+   {
+    "id": "40190945211",
+    "period": 1,
+    "clock": "11:11",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 40,
+    "y": 22
+   },
+   {
+    "id": "40190945213",
+    "period": 1,
+    "clock": "10:56",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George makes 13-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 14,
+    "y": 7
+   },
+   {
+    "id": "40190945214",
+    "period": 1,
+    "clock": "10:44",
+    "side": "home",
+    "player": "Duncan Robinson",
+    "text": "Duncan Robinson misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 6
+   },
+   {
+    "id": "40190945219",
+    "period": 1,
+    "clock": "10:23",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes layup (Derrick White assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 2
+   },
+   {
+    "id": "40190945221",
+    "period": 1,
+    "clock": "10:09",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 1
+   },
+   {
+    "id": "40190945227",
+    "period": 1,
+    "clock": "9:45",
+    "side": "away",
+    "player": "Neemias Queta",
+    "text": "Neemias Queta misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 5
+   },
+   {
+    "id": "40190945230",
+    "period": 1,
+    "clock": "9:28",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 2
+   },
+   {
+    "id": "40190945231",
+    "period": 1,
+    "clock": "9:16",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes layup (Derrick White assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 1
+   },
+   {
+    "id": "40190945235",
+    "period": 1,
+    "clock": "8:58",
+    "side": "away",
+    "player": "Jordan Walsh",
+    "text": "Jordan Walsh makes 2-foot running dunk (Derrick White assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 3
+   },
+   {
+    "id": "40190945237",
+    "period": 1,
+    "clock": "8:38",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins makes 24-foot three point jumper (Ausar Thompson assists)",
+    "made": true,
+    "points": 3,
+    "x": 27,
+    "y": 25
+   },
+   {
+    "id": "40190945239",
+    "period": 1,
+    "clock": "8:24",
+    "side": "away",
+    "player": "Neemias Queta",
+    "text": "Neemias Queta makes alley oop layup (Jayson Tatum assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 0
+   },
+   {
+    "id": "40190945250",
+    "period": 1,
+    "clock": "7:50",
+    "side": "away",
+    "player": "Jordan Walsh",
+    "text": "Jordan Walsh makes 22-foot three point jumper (Paul George assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": -1
+   },
+   {
+    "id": "40190945252",
+    "period": 1,
+    "clock": "7:42",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 49,
+    "y": -1
+   },
+   {
+    "id": "40190945254",
+    "period": 1,
+    "clock": "7:28",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum misses 10-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 19,
+    "y": 9
+   },
+   {
+    "id": "40190945256",
+    "period": 1,
+    "clock": "7:20",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe makes 23-foot running jump shot (Ausar Thompson assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 2
+   },
+   {
+    "id": "40190945258",
+    "period": 1,
+    "clock": "7:05",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 9
+   },
+   {
+    "id": "40190945264",
+    "period": 1,
+    "clock": "6:46",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum misses 9-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 34,
+    "y": -2
+   },
+   {
+    "id": "40190945275",
+    "period": 1,
+    "clock": "6:08",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins makes 3-foot floating jump shot (Elijah Harkless assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 4
+   },
+   {
+    "id": "40190945277",
+    "period": 1,
+    "clock": "5:58",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 43,
+    "y": 20
+   },
+   {
+    "id": "40190945288",
+    "period": 1,
+    "clock": "5:34",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 2
+   },
+   {
+    "id": "40190945290",
+    "period": 1,
+    "clock": "5:26",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes 23-foot three point jumper (Baylor Scheierman assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 8
+   },
+   {
+    "id": "40190945292",
+    "period": 1,
+    "clock": "5:11",
+    "side": "home",
+    "player": "Elijah Harkless",
+    "text": "Elijah Harkless misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 19,
+    "y": 10
+   },
+   {
+    "id": "401909452100",
+    "period": 1,
+    "clock": "4:58",
+    "side": "away",
+    "player": "Luka Garza",
+    "text": "Luka Garza makes 5-foot floating jump shot (Payton Pritchard assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 5
+   },
+   {
+    "id": "401909452153",
+    "period": 1,
+    "clock": "4:33",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 11
+   },
+   {
+    "id": "401909452102",
+    "period": 1,
+    "clock": "4:22",
+    "side": "away",
+    "player": "Baylor Scheierman",
+    "text": "Baylor Scheierman misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 0
+   },
+   {
+    "id": "401909452104",
+    "period": 1,
+    "clock": "4:14",
+    "side": "home",
+    "player": "Paul Reed",
+    "text": "Paul Reed misses dunk",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 4
+   },
+   {
+    "id": "401909452211",
+    "period": 1,
+    "clock": "3:59",
+    "side": "away",
+    "player": "Baylor Scheierman",
+    "text": "Baylor Scheierman misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 19,
+    "y": 26
+   },
+   {
+    "id": "401909452224",
+    "period": 1,
+    "clock": "3:49",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 3
+   },
+   {
+    "id": "401909452106",
+    "period": 1,
+    "clock": "3:41",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe makes 12-foot pullup jump shot (Ausar Thompson assists)",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 13
+   },
+   {
+    "id": "401909452116",
+    "period": 1,
+    "clock": "3:18",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum misses 25-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 22,
+    "y": 25
+   },
+   {
+    "id": "401909452118",
+    "period": 1,
+    "clock": "3:11",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins makes running layup",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401909452119",
+    "period": 1,
+    "clock": "2:53",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes 16-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 13,
+    "y": 11
+   },
+   {
+    "id": "401909452120",
+    "period": 1,
+    "clock": "2:35",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Jayson Tatum blocks Kevin Huerter 's 3-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 3
+   },
+   {
+    "id": "401909452124",
+    "period": 1,
+    "clock": "2:34",
+    "side": "home",
+    "player": "Duncan Robinson",
+    "text": "Duncan Robinson misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 49,
+    "y": -1
+   },
+   {
+    "id": "401909452126",
+    "period": 1,
+    "clock": "2:29",
+    "side": "home",
+    "player": "Ronald Holland II",
+    "text": "Ronald Holland II makes layup",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401909452127",
+    "period": 1,
+    "clock": "2:14",
+    "side": "away",
+    "player": "Luka Garza",
+    "text": "Luka Garza misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 0
+   },
+   {
+    "id": "401909452129",
+    "period": 1,
+    "clock": "2:07",
+    "side": "home",
+    "player": "Duncan Robinson",
+    "text": "Duncan Robinson makes 23-foot running jump shot (Kevin Huerter assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 0
+   },
+   {
+    "id": "401909452131",
+    "period": 1,
+    "clock": "1:39",
+    "side": "away",
+    "player": "Luka Garza",
+    "text": "Luka Garza misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 30,
+    "y": 26
+   },
+   {
+    "id": "401909452133",
+    "period": 1,
+    "clock": "1:25",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Kevin Huerter misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 19,
+    "y": 11
+   },
+   {
+    "id": "401909452143",
+    "period": 1,
+    "clock": "1:07",
+    "side": "home",
+    "player": "Duncan Robinson",
+    "text": "Duncan Robinson makes running layup (Paul Reed assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 4
+   },
+   {
+    "id": "401909452145",
+    "period": 1,
+    "clock": "52.2",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard misses 14-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 15
+   },
+   {
+    "id": "401909452152",
+    "period": 1,
+    "clock": "32.0",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes 25-foot three point jumper",
+    "made": true,
+    "points": 3,
+    "x": 44,
+    "y": 17
+   },
+   {
+    "id": "401909452318",
+    "period": 1,
+    "clock": "13.9",
+    "side": "home",
+    "player": "Javonte Green",
+    "text": "Jayson Tatum blocks Javonte Green 's 11-foot driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 16,
+    "y": 5
+   },
+   {
+    "id": "401909452157",
+    "period": 1,
+    "clock": "6.8",
+    "side": "away",
+    "player": "Sam Hauser",
+    "text": "Sam Hauser makes running layup (Jayson Tatum assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 2
+   },
+   {
+    "id": "401909452159",
+    "period": 1,
+    "clock": "1.5",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins makes 17-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 17
+   },
+   {
+    "id": "401909452170",
+    "period": 2,
+    "clock": "11:45",
+    "side": "away",
+    "player": "Neemias Queta",
+    "text": "Neemias Queta misses 10-foot jumper",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 11
+   },
+   {
+    "id": "401909452172",
+    "period": 2,
+    "clock": "11:37",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George makes 15-foot step back jumpshot",
+    "made": true,
+    "points": 2,
+    "x": 40,
+    "y": 4
+   },
+   {
+    "id": "401909452173",
+    "period": 2,
+    "clock": "11:11",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins makes 26-foot three point jumper (Paul Reed assists)",
+    "made": true,
+    "points": 3,
+    "x": 36,
+    "y": 24
+   },
+   {
+    "id": "401909452180",
+    "period": 2,
+    "clock": "10:19",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Kevin Huerter misses 20-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 10,
+    "y": 14
+   },
+   {
+    "id": "401909452184",
+    "period": 2,
+    "clock": "9:58",
+    "side": "home",
+    "player": "Ronald Holland II",
+    "text": "Ronald Holland II makes 4-foot layup (Daniss Jenkins assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 4
+   },
+   {
+    "id": "401909452186",
+    "period": 2,
+    "clock": "9:42",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes 14-foot pullup jump shot (Derrick White assists)",
+    "made": true,
+    "points": 2,
+    "x": 37,
+    "y": 9
+   },
+   {
+    "id": "401909452188",
+    "period": 2,
+    "clock": "9:25",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Kevin Huerter misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 44,
+    "y": 18
+   },
+   {
+    "id": "401909452190",
+    "period": 2,
+    "clock": "9:08",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George misses 24-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 4,
+    "y": 13
+   },
+   {
+    "id": "401909452192",
+    "period": 2,
+    "clock": "8:58",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins makes 27-foot three point jumper (Duncan Robinson assists)",
+    "made": true,
+    "points": 3,
+    "x": 39,
+    "y": 24
+   },
+   {
+    "id": "401909452195",
+    "period": 2,
+    "clock": "8:38",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George makes 14-foot pullup jump shot (Derrick White assists)",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 14
+   },
+   {
+    "id": "401909452197",
+    "period": 2,
+    "clock": "8:14",
+    "side": "home",
+    "player": "Paul Reed",
+    "text": "Paul Reed makes 9-foot two point shot (Ronald Holland II assists)",
+    "made": true,
+    "points": 2,
+    "x": 17,
+    "y": 6
+   },
+   {
+    "id": "401909452199",
+    "period": 2,
+    "clock": "7:58",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George makes 16-foot jumper (Neemias Queta assists)",
+    "made": true,
+    "points": 2,
+    "x": 41,
+    "y": 0
+   },
+   {
+    "id": "401909452201",
+    "period": 2,
+    "clock": "7:39",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Kevin Huerter makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 3
+   },
+   {
+    "id": "401909452203",
+    "period": 2,
+    "clock": "7:29",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 18,
+    "y": 24
+   },
+   {
+    "id": "401909452205",
+    "period": 2,
+    "clock": "7:17",
+    "side": "home",
+    "player": "Ronald Holland II",
+    "text": "Ronald Holland II misses 17-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 18
+   },
+   {
+    "id": "401909452230",
+    "period": 2,
+    "clock": "6:33",
+    "side": "home",
+    "player": "Elijah Harkless",
+    "text": "Elijah Harkless misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401909452232",
+    "period": 2,
+    "clock": "6:20",
+    "side": "away",
+    "player": "Neemias Queta",
+    "text": "Ausar Thompson blocks Neemias Queta's layup",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 1
+   },
+   {
+    "id": "401909452235",
+    "period": 2,
+    "clock": "6:14",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe makes 23-foot running jump shot (Ausar Thompson assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 0
+   },
+   {
+    "id": "401909452237",
+    "period": 2,
+    "clock": "5:58",
+    "side": "away",
+    "player": "Hugo Gonzalez",
+    "text": "Hugo Gonzalez misses 12-foot floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 13
+   },
+   {
+    "id": "401909452239",
+    "period": 2,
+    "clock": "5:50",
+    "side": "home",
+    "player": "Elijah Harkless",
+    "text": "Elijah Harkless misses 23-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": -1
+   },
+   {
+    "id": "401909452241",
+    "period": 2,
+    "clock": "5:41",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes 8-foot running jump shot",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 7
+   },
+   {
+    "id": "401909452242",
+    "period": 2,
+    "clock": "5:26",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 6,
+    "y": 18
+   },
+   {
+    "id": "401909452244",
+    "period": 2,
+    "clock": "5:16",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401909452255",
+    "period": 2,
+    "clock": "5:01",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins makes 3-foot hook shot (Elijah Harkless assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 4
+   },
+   {
+    "id": "401909452257",
+    "period": 2,
+    "clock": "4:34",
+    "side": "away",
+    "player": "Jordan Walsh",
+    "text": "Elijah Harkless blocks Jordan Walsh 's 5-foot layup",
+    "made": false,
+    "points": 2,
+    "x": 30,
+    "y": -1
+   },
+   {
+    "id": "401909452260",
+    "period": 2,
+    "clock": "4:25",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson makes reverse layup",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 1
+   },
+   {
+    "id": "401909452261",
+    "period": 2,
+    "clock": "4:13",
+    "side": "away",
+    "player": "Mitchell Robinson",
+    "text": "Mitchell Robinson makes 1-foot dunk (Jayson Tatum assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": -1
+   },
+   {
+    "id": "401909452271",
+    "period": 2,
+    "clock": "3:46",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson makes layup",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 2
+   },
+   {
+    "id": "401909452272",
+    "period": 2,
+    "clock": "3:33",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes 7-foot fade away jump shot",
+    "made": true,
+    "points": 2,
+    "x": 19,
+    "y": 5
+   },
+   {
+    "id": "401909452273",
+    "period": 2,
+    "clock": "3:14",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins makes 17-foot step back jumpshot",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 17
+   },
+   {
+    "id": "401909452274",
+    "period": 2,
+    "clock": "2:56",
+    "side": "away",
+    "player": "Jordan Walsh",
+    "text": "Jordan Walsh makes 22-foot three point jumper (Payton Pritchard assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 4
+   },
+   {
+    "id": "401909452276",
+    "period": 2,
+    "clock": "2:39",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins makes 24-foot three point jumper (Ausar Thompson assists)",
+    "made": true,
+    "points": 3,
+    "x": 31,
+    "y": 24
+   },
+   {
+    "id": "401909452278",
+    "period": 2,
+    "clock": "2:26",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Ausar Thompson blocks Jayson Tatum 's 5-foot layup",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 2
+   },
+   {
+    "id": "401909452286",
+    "period": 2,
+    "clock": "2:17",
+    "side": "away",
+    "player": "Jordan Walsh",
+    "text": "Jordan Walsh makes 24-foot three point jumper (Payton Pritchard assists)",
+    "made": true,
+    "points": 3,
+    "x": 1,
+    "y": 7
+   },
+   {
+    "id": "401909452296",
+    "period": 2,
+    "clock": "1:41",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard misses 29-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 43,
+    "y": 24
+   },
+   {
+    "id": "401909452298",
+    "period": 2,
+    "clock": "1:32",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 2
+   },
+   {
+    "id": "401909452304",
+    "period": 2,
+    "clock": "1:08",
+    "side": "away",
+    "player": "Mitchell Robinson",
+    "text": "Mitchell Robinson makes layup (Jayson Tatum assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 2
+   },
+   {
+    "id": "401909452306",
+    "period": 2,
+    "clock": "42.5",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe misses finger roll layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 3
+   },
+   {
+    "id": "401909452308",
+    "period": 2,
+    "clock": "37.3",
+    "side": "away",
+    "player": "Sam Hauser",
+    "text": "Sam Hauser misses running pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 9,
+    "y": 18
+   },
+   {
+    "id": "401909452312",
+    "period": 2,
+    "clock": "23.2",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe makes 23-foot three point jumper (Daniss Jenkins assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 1
+   },
+   {
+    "id": "401909452314",
+    "period": 2,
+    "clock": "2.4",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes 15-foot step back jumpshot",
+    "made": true,
+    "points": 2,
+    "x": 33,
+    "y": 14
+   },
+   {
+    "id": "401909452328",
+    "period": 3,
+    "clock": "11:42",
+    "side": "away",
+    "player": "Jordan Walsh",
+    "text": "Jordan Walsh makes 4-foot layup (Paul George assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 4
+   },
+   {
+    "id": "401909452330",
+    "period": 3,
+    "clock": "11:21",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Jordan Walsh blocks Daniss Jenkins 's 24-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 18,
+    "y": 23
+   },
+   {
+    "id": "401909452333",
+    "period": 3,
+    "clock": "11:14",
+    "side": "away",
+    "player": "Jordan Walsh",
+    "text": "Jordan Walsh makes running dunk (Jayson Tatum assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 1
+   },
+   {
+    "id": "401909452336",
+    "period": 3,
+    "clock": "10:50",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "401909452340",
+    "period": 3,
+    "clock": "10:29",
+    "side": "home",
+    "player": "Duncan Robinson",
+    "text": "Duncan Robinson makes driving layup (Ausar Thompson assists)",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 1
+   },
+   {
+    "id": "401909452347",
+    "period": 3,
+    "clock": "10:09",
+    "side": "away",
+    "player": "Derrick White",
+    "text": "Derrick White makes 16-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 19,
+    "y": 15
+   },
+   {
+    "id": "401909452351",
+    "period": 3,
+    "clock": "9:43",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Daniss Jenkins blocks Jayson Tatum 's 7-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 6
+   },
+   {
+    "id": "401909452355",
+    "period": 3,
+    "clock": "9:38",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George misses 20-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 5,
+    "y": 5
+   },
+   {
+    "id": "401909452357",
+    "period": 3,
+    "clock": "9:34",
+    "side": "away",
+    "player": "Jordan Walsh",
+    "text": "John Collins blocks Jordan Walsh 's 3-foot layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 3
+   },
+   {
+    "id": "401909452361",
+    "period": 3,
+    "clock": "9:16",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 40,
+    "y": 20
+   },
+   {
+    "id": "401909452363",
+    "period": 3,
+    "clock": "9:03",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes 10-foot fade away jump shot (Derrick White assists)",
+    "made": true,
+    "points": 2,
+    "x": 17,
+    "y": 7
+   },
+   {
+    "id": "401909452365",
+    "period": 3,
+    "clock": "8:44",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe makes 24-foot three point jumper (Duncan Robinson assists)",
+    "made": true,
+    "points": 3,
+    "x": 3,
+    "y": 11
+   },
+   {
+    "id": "401909452367",
+    "period": 3,
+    "clock": "8:22",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes 29-foot three pointer",
+    "made": true,
+    "points": 3,
+    "x": 25,
+    "y": 29
+   },
+   {
+    "id": "401909452369",
+    "period": 3,
+    "clock": "8:01",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Derrick White blocks Isaiah Joe 's 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 2
+   },
+   {
+    "id": "401909452374",
+    "period": 3,
+    "clock": "7:53",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins makes 25-foot three point jumper",
+    "made": true,
+    "points": 3,
+    "x": 42,
+    "y": 20
+   },
+   {
+    "id": "401909452375",
+    "period": 3,
+    "clock": "7:41",
+    "side": "away",
+    "player": "Derrick White",
+    "text": "Derrick White makes 4-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 4
+   },
+   {
+    "id": "401909452376",
+    "period": 3,
+    "clock": "7:15",
+    "side": "home",
+    "player": "John Collins",
+    "text": "Jordan Walsh blocks John Collins 's 5-foot layup",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 5
+   },
+   {
+    "id": "401909452384",
+    "period": 3,
+    "clock": "7:13",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson makes 16-foot jumper (Daniss Jenkins assists)",
+    "made": true,
+    "points": 2,
+    "x": 41,
+    "y": -2
+   },
+   {
+    "id": "401909452386",
+    "period": 3,
+    "clock": "6:52",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes driving layup (Derrick White assists)",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 3
+   },
+   {
+    "id": "401909452388",
+    "period": 3,
+    "clock": "6:38",
+    "side": "home",
+    "player": "Paul Reed",
+    "text": "Paul Reed misses 13-foot floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 32,
+    "y": 11
+   },
+   {
+    "id": "401909452390",
+    "period": 3,
+    "clock": "6:16",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 14,
+    "y": 23
+   },
+   {
+    "id": "401909452392",
+    "period": 3,
+    "clock": "6:02",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe makes 16-foot pullup jump shot (Ausar Thompson assists)",
+    "made": true,
+    "points": 2,
+    "x": 16,
+    "y": 14
+   },
+   {
+    "id": "401909452394",
+    "period": 3,
+    "clock": "5:43",
+    "side": "away",
+    "player": "Derrick White",
+    "text": "Derrick White makes 26-foot three point step back jumpshot",
+    "made": true,
+    "points": 3,
+    "x": 8,
+    "y": 21
+   },
+   {
+    "id": "401909452395",
+    "period": 3,
+    "clock": "5:28",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Kevin Huerter makes 4-foot two point shot (Ausar Thompson assists)",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 2
+   },
+   {
+    "id": "401909452411",
+    "period": 3,
+    "clock": "5:01",
+    "side": "away",
+    "player": "Derrick White",
+    "text": "Derrick White misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 31,
+    "y": 4
+   },
+   {
+    "id": "401909452413",
+    "period": 3,
+    "clock": "4:55",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes 23-foot three point jumper (Baylor Scheierman assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 0
+   },
+   {
+    "id": "401909452415",
+    "period": 3,
+    "clock": "4:28",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson misses 6-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 6
+   },
+   {
+    "id": "401909452417",
+    "period": 3,
+    "clock": "4:18",
+    "side": "away",
+    "player": "Neemias Queta",
+    "text": "Neemias Queta makes layup (Jayson Tatum assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "401909452422",
+    "period": 3,
+    "clock": "3:55",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Kevin Huerter makes 12-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 12
+   },
+   {
+    "id": "401909452437",
+    "period": 3,
+    "clock": "3:26",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins misses alley oop dunk",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 0
+   },
+   {
+    "id": "401909452439",
+    "period": 3,
+    "clock": "3:22",
+    "side": "home",
+    "player": "Ronald Holland II",
+    "text": "Ronald Holland II makes 4-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "401909452446",
+    "period": 3,
+    "clock": "2:50",
+    "side": "home",
+    "player": "Duncan Robinson",
+    "text": "Duncan Robinson misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 9,
+    "y": 18
+   },
+   {
+    "id": "401909452457",
+    "period": 3,
+    "clock": "2:22",
+    "side": "away",
+    "player": "Derrick White",
+    "text": "Derrick White makes 23-foot three point jumper (Payton Pritchard assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": -1
+   },
+   {
+    "id": "401909452459",
+    "period": 3,
+    "clock": "2:03",
+    "side": "home",
+    "player": "Elijah Harkless",
+    "text": "Elijah Harkless misses 28-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 41,
+    "y": 24
+   },
+   {
+    "id": "401909452462",
+    "period": 3,
+    "clock": "1:41",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes 12-foot jumper (Baylor Scheierman assists)",
+    "made": true,
+    "points": 2,
+    "x": 37,
+    "y": -2
+   },
+   {
+    "id": "401909452468",
+    "period": 3,
+    "clock": "1:18",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes 14-foot fade away jump shot",
+    "made": true,
+    "points": 2,
+    "x": 40,
+    "y": -2
+   },
+   {
+    "id": "401909452469",
+    "period": 3,
+    "clock": "1:02",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Kevin Huerter misses 16-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 17
+   },
+   {
+    "id": "401909452471",
+    "period": 3,
+    "clock": "50.7",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum misses 12-foot floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 13
+   },
+   {
+    "id": "401909452473",
+    "period": 3,
+    "clock": "38.2",
+    "side": "away",
+    "player": "Baylor Scheierman",
+    "text": "Baylor Scheierman misses 3-foot floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 4
+   },
+   {
+    "id": "401909452490",
+    "period": 3,
+    "clock": "27.1",
+    "side": "away",
+    "player": "Jordan Walsh",
+    "text": "Jordan Walsh makes running layup (Derrick White assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 3
+   },
+   {
+    "id": "401909452492",
+    "period": 3,
+    "clock": "5.1",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins makes 26-foot three pointer",
+    "made": true,
+    "points": 3,
+    "x": 38,
+    "y": 23
+   },
+   {
+    "id": "401909452493",
+    "period": 3,
+    "clock": "0.0",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes 11-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 18,
+    "y": 9
+   },
+   {
+    "id": "401909452509",
+    "period": 4,
+    "clock": "11:38",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 15,
+    "y": 24
+   },
+   {
+    "id": "401909452511",
+    "period": 4,
+    "clock": "11:34",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson misses tip shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401909452515",
+    "period": 4,
+    "clock": "11:18",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe makes running layup",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 3
+   },
+   {
+    "id": "401909452516",
+    "period": 4,
+    "clock": "11:05",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes driving layup (Neemias Queta assists)",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401909452518",
+    "period": 4,
+    "clock": "10:50",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe misses 14-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 13,
+    "y": 8
+   },
+   {
+    "id": "401909452520",
+    "period": 4,
+    "clock": "10:36",
+    "side": "away",
+    "player": "Sam Hauser",
+    "text": "Sam Hauser misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": -4
+   },
+   {
+    "id": "401909452522",
+    "period": 4,
+    "clock": "10:24",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 42,
+    "y": 18
+   },
+   {
+    "id": "401909452537",
+    "period": 4,
+    "clock": "9:53",
+    "side": "away",
+    "player": "Neemias Queta",
+    "text": "Neemias Queta makes 23-foot three point jumper (Payton Pritchard assists)",
+    "made": true,
+    "points": 3,
+    "x": 49,
+    "y": -2
+   },
+   {
+    "id": "401909452540",
+    "period": 4,
+    "clock": "9:33",
+    "side": "home",
+    "player": "Duncan Robinson",
+    "text": "Duncan Robinson misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 5
+   },
+   {
+    "id": "401909452542",
+    "period": 4,
+    "clock": "9:24",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401909452555",
+    "period": 4,
+    "clock": "8:57",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes 11-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 11
+   },
+   {
+    "id": "401909452556",
+    "period": 4,
+    "clock": "8:46",
+    "side": "home",
+    "player": "Daniss Jenkins",
+    "text": "Daniss Jenkins misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 40,
+    "y": 22
+   },
+   {
+    "id": "401909452562",
+    "period": 4,
+    "clock": "8:18",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson makes 1-foot dunk (Kevin Huerter assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 1
+   },
+   {
+    "id": "401909452564",
+    "period": 4,
+    "clock": "7:58",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 14,
+    "y": 24
+   },
+   {
+    "id": "401909452566",
+    "period": 4,
+    "clock": "7:52",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George misses 17-foot jumper",
+    "made": false,
+    "points": 2,
+    "x": 41,
+    "y": 8
+   },
+   {
+    "id": "401909452573",
+    "period": 4,
+    "clock": "7:39",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard misses 26-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 42,
+    "y": 21
+   },
+   {
+    "id": "401909452575",
+    "period": 4,
+    "clock": "7:30",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Kevin Huerter makes 23-foot three point jumper (Duncan Robinson assists)",
+    "made": true,
+    "points": 3,
+    "x": 49,
+    "y": 1
+   },
+   {
+    "id": "401909452578",
+    "period": 4,
+    "clock": "7:05",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum makes 14-foot fade away jump shot",
+    "made": true,
+    "points": 2,
+    "x": 32,
+    "y": 13
+   },
+   {
+    "id": "401909452580",
+    "period": 4,
+    "clock": "6:45",
+    "side": "home",
+    "player": "Duncan Robinson",
+    "text": "Duncan Robinson makes 1-foot reverse layup (Ausar Thompson assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 1
+   },
+   {
+    "id": "401909452582",
+    "period": 4,
+    "clock": "6:26",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum misses 12-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 37,
+    "y": 4
+   },
+   {
+    "id": "401909452584",
+    "period": 4,
+    "clock": "6:22",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 4
+   },
+   {
+    "id": "401909452586",
+    "period": 4,
+    "clock": "6:12",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401909452588",
+    "period": 4,
+    "clock": "6:09",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson makes tip shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401909452591",
+    "period": 4,
+    "clock": "5:40",
+    "side": "home",
+    "player": "Kevin Huerter",
+    "text": "Kevin Huerter misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 2
+   },
+   {
+    "id": "401909452593",
+    "period": 4,
+    "clock": "5:40",
+    "side": "home",
+    "player": "Elijah Harkless",
+    "text": "Elijah Harkless misses tip shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401909452606",
+    "period": 4,
+    "clock": "5:23",
+    "side": "away",
+    "player": "Derrick White",
+    "text": "Derrick White misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 12
+   },
+   {
+    "id": "401909452608",
+    "period": 4,
+    "clock": "5:20",
+    "side": "away",
+    "player": "Neemias Queta",
+    "text": "Neemias Queta makes tip shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401909452609",
+    "period": 4,
+    "clock": "5:00",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 0,
+    "y": 0
+   },
+   {
+    "id": "401909452611",
+    "period": 4,
+    "clock": "4:54",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Ausar Thompson makes tip shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401909452612",
+    "period": 4,
+    "clock": "4:39",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum misses 20-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 33,
+    "y": 19
+   },
+   {
+    "id": "401909452615",
+    "period": 4,
+    "clock": "4:28",
+    "side": "home",
+    "player": "Duncan Robinson",
+    "text": "Duncan Robinson misses 25-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 39,
+    "y": 22
+   },
+   {
+    "id": "401909452617",
+    "period": 4,
+    "clock": "4:18",
+    "side": "away",
+    "player": "Paul George",
+    "text": "Paul George misses 26-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 27,
+    "y": 26
+   },
+   {
+    "id": "401909452619",
+    "period": 4,
+    "clock": "4:11",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard makes 23-foot three point jumper (Paul George assists)",
+    "made": true,
+    "points": 3,
+    "x": 1,
+    "y": 1
+   },
+   {
+    "id": "401909452637",
+    "period": 4,
+    "clock": "3:38",
+    "side": "home",
+    "player": "John Collins",
+    "text": "John Collins makes alley oop layup (Kevin Huerter assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 2
+   },
+   {
+    "id": "401909452642",
+    "period": 4,
+    "clock": "3:12",
+    "side": "away",
+    "player": "Jayson Tatum",
+    "text": "Jayson Tatum misses 10-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 15,
+    "y": 4
+   },
+   {
+    "id": "401909452644",
+    "period": 4,
+    "clock": "3:00",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard misses 20-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 30,
+    "y": 20
+   },
+   {
+    "id": "401909452646",
+    "period": 4,
+    "clock": "2:51",
+    "side": "home",
+    "player": "Ausar Thompson",
+    "text": "Jayson Tatum blocks Ausar Thompson 's 7-foot driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 7
+   },
+   {
+    "id": "401909452653",
+    "period": 4,
+    "clock": "2:30",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe misses 24-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 7
+   },
+   {
+    "id": "401909452663",
+    "period": 4,
+    "clock": "2:05",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe makes 24-foot three point jumper (Ausar Thompson assists)",
+    "made": true,
+    "points": 3,
+    "x": 1,
+    "y": 6
+   },
+   {
+    "id": "401909452664",
+    "period": 4,
+    "clock": "1:43",
+    "side": "away",
+    "player": "Payton Pritchard",
+    "text": "Payton Pritchard misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 7,
+    "y": 19
+   },
+   {
+    "id": "401909452676",
+    "period": 4,
+    "clock": "1:31",
+    "side": "home",
+    "player": "Isaiah Joe",
+    "text": "Isaiah Joe misses 22-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 3,
+    "y": 5
+   },
+   {
+    "id": "401909452705",
+    "period": 4,
+    "clock": "12.2",
+    "side": "home",
+    "player": "Chaz Lanier",
+    "text": "Chaz Lanier misses 24-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 16,
+    "y": 23
+   }
+  ],
+  "pulse": {
+   "value": "54%",
+   "label": "BOS SHOOTING",
+   "caption": "FIELD GOAL %",
+   "side": "away",
+   "statusLabel": "FULL TIME",
+   "subtitle": "2026-27 NBA season",
+   "metrics": [
+    {
+     "label": "SCORE",
+     "value": "103 - 117"
+    },
+    {
+     "label": "MARGIN",
+     "value": "14 PTS"
+    }
+   ]
+  }
+ },
+ "homeScore": 103,
+ "awayScore": 117,
+ "resultLine": "Boston Celtics won 117-103",
+ "home": {
+  "id": "8",
+  "name": "Detroit Pistons",
+  "shortName": "DET",
+  "color": "#1d428a",
+  "secondaryColor": "#c8102e"
+ },
+ "away": {
+  "id": "2",
+  "name": "Boston Celtics",
+  "shortName": "BOS",
+  "color": "#008348",
+  "secondaryColor": "#ffffff"
+ }
+}

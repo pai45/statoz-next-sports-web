@@ -1,0 +1,78 @@
+/* The player search: a cut-corner field and a list that sits over the board. */
+
+.combobox { position: relative; min-width: 0; }
+
+.field {
+  --field-edge: color-mix(in srgb, var(--arena-accent, var(--ds-color-accent-cyan)) 48%, var(--ds-color-border-default));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-10);
+  min-height: 52px;
+  padding-inline: var(--ds-space-14) var(--ds-space-4);
+}
+.field::before, .field::after { position: absolute; inset: 0; z-index: -1; content: ""; clip-path: var(--ds-clip-field); }
+.field::before { background: var(--field-edge); }
+.field::after { inset: 1px; background: var(--ds-color-background-secondary); }
+.field:focus-within { --field-edge: var(--arena-accent, var(--ds-color-accent-cyan)); }
+.field[data-disabled] { opacity: .55; }
+.icon { flex: none; color: var(--arena-accent, var(--ds-color-accent-cyan)); }
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-text-default);
+  font: var(--ds-weight-semibold) var(--ds-size-p16)/1.2 var(--ds-font-body);
+}
+/* The edge lights up on focus instead of an outline ring around the input. */
+.field input:focus-visible { outline: none; }
+.field input::placeholder { color: var(--ds-color-text-muted); }
+.clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-text-muted);
+}
+.clear:hover { color: var(--ds-color-text-default); }
+
+.list {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  max-height: min(18rem, 45vh);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid color-mix(in srgb, var(--arena-accent, var(--ds-color-accent-cyan)) 55%, transparent);
+  background: var(--ds-color-background-secondary);
+  box-shadow: var(--ds-shadow-panel);
+}
+.list[hidden] { display: none; }
+.list li {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-10);
+  min-height: 46px;
+  padding: var(--ds-space-8) var(--ds-space-14);
+  cursor: pointer;
+}
+.list li + li { border-top: 1px solid var(--ds-color-border-subtle); }
+.list li[data-active] { background: color-mix(in srgb, var(--arena-accent, var(--ds-color-accent-cyan)) 14%, transparent); }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--ds-weight-semibold); }
+.meta {
+  flex: none;
+  color: var(--ds-color-text-muted);
+  font: var(--ds-weight-bold) var(--ds-size-p11)/1 var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-label);
+}
+.empty { min-height: 1.25rem; margin: var(--ds-space-6) 0 0; color: var(--ds-color-text-muted); font-size: var(--ds-size-p13); }
+.empty:empty { min-height: 0; margin: 0; }

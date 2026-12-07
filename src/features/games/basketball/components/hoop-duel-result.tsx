@@ -110,7 +110,7 @@ export function HoopDuelResult({
               <span
                 className="mt-2 px-2 py-0.5 font-display font-black leading-none"
                 style={{
-                  fontSize: typography.sizeRem.p8,
+                  fontSize: typography.sizeRem.p10,
                   letterSpacing: "1.4px",
                   color: gold,
                   border: `1px solid ${withAlpha(gold, 0.5)}`,
@@ -163,7 +163,7 @@ export function HoopDuelResult({
               <XpLine xp={xp} run={stage >= 3} />
               <p
                 className="mt-2 text-center font-display font-black leading-none text-muted"
-                style={{ fontSize: typography.sizeRem.p9, letterSpacing: "1.6px" }}
+                style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.6px" }}
               >
                 RECORD {stats.wins}W — {stats.losses}L
                 {stats.currentStreak > 1 ? ` · ${stats.currentStreak} STRAIGHT` : ""}
@@ -281,7 +281,7 @@ function BoxScoreGrid({ summary }: { summary: BasketballMatchSummary }) {
                 </span>
                 <span
                   className="mt-1 whitespace-nowrap font-display font-black leading-none text-muted"
-                  style={{ fontSize: typography.sizeRem.p6_8, letterSpacing: "0.6px" }}
+                  style={{ fontSize: typography.sizeRem.p10, letterSpacing: "0.6px" }}
                 >
                   {label}
                 </span>

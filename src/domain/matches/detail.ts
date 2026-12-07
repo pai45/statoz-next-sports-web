@@ -4,6 +4,12 @@ import type {
   FeedEvent,
   InningsLine,
   MatchIntel,
+  CricketWorm,
+  LeagueTableExcerpt,
+  MatchFormGuide,
+  MatchHeadToHead,
+  MatchMomentum,
+  MatchScoreFlow,
   MatchPulse,
   MatchScorer,
   MatchTrace,
@@ -61,7 +67,12 @@ export type MatchDetailTimelineEvent = {
   label?: string;
   scoreDisplay?: string;
   description?: string;
+  /** The goal type and assist, or a card's reason: "Header · assist Pedro Neto", "Foul". */
+  detail?: string;
 };
+
+/** A titled run of comparison rows: "Shots", "Passing". */
+export type MatchStatGroup = { title: string; stats: MatchDetailStat[] };
 
 export type MatchDetailCommentary = {
   minute: string;
@@ -106,6 +117,19 @@ export type MatchDetailScoreboard = {
   intel: MatchIntel;
   /** Football momentum, basketball win probability, a cricket run race. */
   trace?: MatchTrace;
+  /** Football only: minute-by-minute pressure. */
+  momentum?: MatchMomentum;
+  /** The four figures the overview leads with. */
+  topStats?: MatchDetailStat[];
+  /** Every published figure, grouped, for the team stats section. */
+  statGroups?: MatchStatGroup[];
+  /** Basketball only: the score against game time. */
+  flow?: MatchScoreFlow;
+  /** Cricket only: runs after every ball, per innings. */
+  worm?: CricketWorm;
+  form?: MatchFormGuide;
+  headToHead?: MatchHeadToHead;
+  table?: LeagueTableExcerpt;
   /** Cricket only: the chase against the required rate. */
   chase?: MatchTrace;
   scorers?: MatchScorer[];
@@ -122,6 +146,13 @@ export type MatchDetailScoreboard = {
   players?: MatchPlayerDossier[];
   basketballShots?: BasketballScoringEvent[];
   race?: F1RaceReport;
+  /**
+   * Set when a fixture yet to start carries real pre-match figures (table,
+   * form, season averages); without it the STATS tab keeps its placeholder.
+   */
+  preview?: boolean;
+  /** Heads the comparison block when it holds more than the sport's usual figures. */
+  statsTitle?: string;
 };
 
 /** Static, feature-owned data that makes a fixture's match-detail tabs complete. */

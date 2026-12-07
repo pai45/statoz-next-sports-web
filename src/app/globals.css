@@ -107,6 +107,13 @@
   --background-image-streak-milestone: var(--ds-gradient-streak-milestone);
 }
 
+/* Readability floor: no text renders below 10px. The shared package still ships
+   8px (nano) and 9px (micro) text tokens, so pin them to the 10px step here. */
+:root {
+  --ds-text-nano: var(--ds-text-2xs);
+  --ds-text-micro: var(--ds-text-2xs);
+}
+
 body {
   font-size: var(--ds-type-body-size);
   font-weight: var(--ds-type-body-weight);

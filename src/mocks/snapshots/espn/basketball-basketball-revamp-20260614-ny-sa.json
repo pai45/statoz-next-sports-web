@@ -1,0 +1,6985 @@
+{
+ "id": "basketball-revamp-20260614-ny-sa",
+ "sport": "basketball",
+ "leagueId": "nba",
+ "status": "finished",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401859967",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401859967",
+  "date": "2026-06-14T00:30Z",
+  "fetchedAt": "2026-12-06T19:23:00.869Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "FULL TIME"
+   },
+   {
+    "label": "PLAYED",
+    "value": "14 Jun 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Frost Bank Center"
+   },
+   {
+    "label": "ATTENDANCE",
+    "value": "18,984"
+   }
+  ],
+  "intel": {
+   "competition": "National Basketball Association",
+   "season": "2025-26 NBA season",
+   "venue": "Frost Bank Center // San Antonio, TX",
+   "attendance": "18,984",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "14 Jun 2026"
+    },
+    {
+     "label": "FIELD GOALS",
+     "value": "33-86 - 31-87"
+    }
+   ],
+   "resultNote": "New York Knicks won 94-90"
+  },
+  "stats": [
+   {
+    "label": "FIELD GOAL %",
+    "home": "38%",
+    "away": "36%",
+    "homeValue": 38,
+    "awayValue": 36
+   },
+   {
+    "label": "3PT %",
+    "home": "32%",
+    "away": "32%",
+    "homeValue": 32,
+    "awayValue": 32
+   },
+   {
+    "label": "FREE THROW %",
+    "home": "63%",
+    "away": "71%",
+    "homeValue": 63,
+    "awayValue": 71
+   },
+   {
+    "label": "REBOUNDS",
+    "home": "47",
+    "away": "48",
+    "homeValue": 47,
+    "awayValue": 48
+   },
+   {
+    "label": "ASSISTS",
+    "home": "18",
+    "away": "14",
+    "homeValue": 18,
+    "awayValue": 14
+   },
+   {
+    "label": "STEALS",
+    "home": "6",
+    "away": "8",
+    "homeValue": 6,
+    "awayValue": 8
+   },
+   {
+    "label": "BLOCKS",
+    "home": "7",
+    "away": "4",
+    "homeValue": 7,
+    "awayValue": 4
+   },
+   {
+    "label": "TURNOVERS",
+    "home": "13",
+    "away": "14",
+    "homeValue": 13,
+    "awayValue": 14
+   },
+   {
+    "label": "POINTS IN PAINT",
+    "home": "38",
+    "away": "30",
+    "homeValue": 38,
+    "awayValue": 30
+   },
+   {
+    "label": "FAST BREAK POINTS",
+    "home": "13",
+    "away": "13",
+    "homeValue": 13,
+    "awayValue": 13
+   },
+   {
+    "label": "LARGEST LEAD",
+    "home": "16",
+    "away": "4",
+    "homeValue": 16,
+    "awayValue": 4
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "Q1",
+    "home": "23",
+    "away": "13"
+   },
+   {
+    "label": "Q2",
+    "home": "19",
+    "away": "24"
+   },
+   {
+    "label": "Q3",
+    "home": "30",
+    "away": "28"
+   },
+   {
+    "label": "Q4",
+    "home": "18",
+    "away": "29"
+   }
+  ],
+  "trace": {
+   "title": "SCORE RACE",
+   "unit": "POINTS",
+   "ticks": [
+    "Q1 9:44",
+    "Q1 9:30",
+    "Q1 8:43",
+    "Q1 8:08",
+    "Q1 8:08",
+    "Q1 7:49",
+    "Q1 7:49",
+    "Q1 7:16",
+    "Q1 6:40",
+    "Q1 6:20",
+    "Q1 5:35",
+    "Q1 4:43",
+    "Q1 3:06",
+    "Q1 2:14",
+    "Q1 1:24",
+    "Q1 1:00",
+    "Q1 22.5",
+    "Q2 10:59",
+    "Q2 9:29",
+    "Q2 9:29",
+    "Q2 9:04",
+    "Q2 8:29",
+    "Q2 7:44",
+    "Q2 6:41",
+    "Q2 6:21",
+    "Q2 5:28",
+    "Q2 4:57",
+    "Q2 4:44",
+    "Q2 4:06",
+    "Q2 3:32",
+    "Q2 3:15",
+    "Q2 2:45",
+    "Q2 2:34",
+    "Q2 2:34",
+    "Q2 1:18",
+    "Q2 1:18",
+    "Q2 1:07",
+    "Q2 0.1",
+    "Q3 10:54",
+    "Q3 10:41",
+    "Q3 10:22",
+    "Q3 9:42",
+    "Q3 9:42",
+    "Q3 9:29",
+    "Q3 8:49",
+    "Q3 8:36",
+    "Q3 8:06",
+    "Q3 7:41",
+    "Q3 7:12",
+    "Q3 6:33",
+    "Q3 6:17",
+    "Q3 5:39",
+    "Q3 5:29",
+    "Q3 5:19",
+    "Q3 4:31",
+    "Q3 3:35",
+    "Q3 3:11",
+    "Q3 2:59",
+    "Q3 2:59",
+    "Q3 2:51",
+    "Q3 2:25",
+    "Q3 2:04",
+    "Q3 1:26",
+    "Q3 1:26",
+    "Q3 1:26",
+    "Q3 1:16",
+    "Q3 39.5",
+    "Q3 3.5",
+    "Q4 11:13",
+    "Q4 10:59",
+    "Q4 10:35",
+    "Q4 9:28",
+    "Q4 9:10",
+    "Q4 8:51",
+    "Q4 8:31",
+    "Q4 8:21",
+    "Q4 7:43",
+    "Q4 7:43",
+    "Q4 7:14",
+    "Q4 6:28",
+    "Q4 5:18",
+    "Q4 5:18",
+    "Q4 4:48",
+    "Q4 4:14",
+    "Q4 3:40",
+    "Q4 3:40",
+    "Q4 3:40",
+    "Q4 2:07",
+    "Q4 1:53",
+    "Q4 1:16",
+    "Q4 1:05",
+    "Q4 26.1",
+    "Q4 21.6",
+    "Q4 16.3",
+    "Q4 8.8",
+    "Q4 7.7"
+   ],
+   "home": [
+    2,
+    2,
+    4,
+    4,
+    4,
+    5,
+    6,
+    8,
+    11,
+    11,
+    13,
+    15,
+    18,
+    18,
+    20,
+    20,
+    23,
+    26,
+    27,
+    28,
+    28,
+    31,
+    31,
+    33,
+    33,
+    33,
+    35,
+    35,
+    35,
+    38,
+    38,
+    38,
+    39,
+    40,
+    40,
+    40,
+    40,
+    42,
+    42,
+    45,
+    45,
+    47,
+    48,
+    51,
+    53,
+    53,
+    53,
+    55,
+    55,
+    55,
+    57,
+    59,
+    59,
+    62,
+    65,
+    66,
+    68,
+    68,
+    68,
+    69,
+    70,
+    70,
+    70,
+    70,
+    70,
+    72,
+    72,
+    72,
+    75,
+    75,
+    77,
+    77,
+    80,
+    81,
+    81,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    85,
+    85,
+    85,
+    85,
+    85,
+    86,
+    88,
+    88,
+    88,
+    88,
+    90,
+    90,
+    90
+   ],
+   "away": [
+    0,
+    3,
+    3,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    8,
+    8,
+    8,
+    8,
+    10,
+    10,
+    13,
+    13,
+    13,
+    13,
+    13,
+    15,
+    15,
+    18,
+    18,
+    21,
+    24,
+    24,
+    26,
+    28,
+    28,
+    29,
+    32,
+    32,
+    32,
+    34,
+    35,
+    37,
+    37,
+    39,
+    39,
+    41,
+    41,
+    41,
+    41,
+    41,
+    44,
+    46,
+    46,
+    48,
+    50,
+    50,
+    50,
+    53,
+    53,
+    53,
+    53,
+    53,
+    54,
+    55,
+    55,
+    55,
+    58,
+    59,
+    60,
+    61,
+    61,
+    63,
+    65,
+    65,
+    68,
+    68,
+    71,
+    71,
+    71,
+    73,
+    73,
+    74,
+    75,
+    77,
+    79,
+    80,
+    81,
+    83,
+    83,
+    84,
+    85,
+    86,
+    88,
+    88,
+    88,
+    90,
+    91,
+    92,
+    92,
+    93,
+    94
+   ],
+   "markers": [
+    {
+     "index": 0,
+     "label": "SA lead 2-0",
+     "side": "home"
+    },
+    {
+     "index": 1,
+     "label": "NY lead 2-3",
+     "side": "away"
+    },
+    {
+     "index": 2,
+     "label": "SA lead 4-3",
+     "side": "home"
+    },
+    {
+     "index": 4,
+     "label": "NY lead 4-5",
+     "side": "away"
+    },
+    {
+     "index": 6,
+     "label": "SA lead 6-5",
+     "side": "home"
+    },
+    {
+     "index": 86,
+     "label": "NY lead 85-86",
+     "side": "away",
+     "decisive": true
+    }
+   ]
+  },
+  "timeline": [
+   {
+    "minute": "Q1 9:44",
+    "side": "home",
+    "type": "score",
+    "player": "2-0",
+    "secondary": "Victor Wembanyama makes 1-foot running dunk (Stephon Castle assists)"
+   },
+   {
+    "minute": "Q1 9:30",
+    "side": "away",
+    "type": "score",
+    "player": "2-3",
+    "secondary": "Jalen Brunson makes 25-foot three pointer (Mikal Bridges assists)"
+   },
+   {
+    "minute": "Q1 8:43",
+    "side": "home",
+    "type": "score",
+    "player": "4-3",
+    "secondary": "Julian Champagnie makes two point shot"
+   },
+   {
+    "minute": "Q1 8:08",
+    "side": "away",
+    "type": "score",
+    "player": "4-5",
+    "secondary": "OG Anunoby makes free throw 2 of 2"
+   },
+   {
+    "minute": "Q1 7:49",
+    "side": "home",
+    "type": "score",
+    "player": "6-5",
+    "secondary": "Victor Wembanyama makes free throw 2 of 2"
+   },
+   {
+    "minute": "Q4 3:40",
+    "side": "away",
+    "type": "score",
+    "player": "85-86",
+    "secondary": "Jalen Brunson makes free throw 3 of 3"
+   }
+  ],
+  "commentary": [
+   {
+    "minute": "Q1 12:00",
+    "text": "Karl-Anthony Towns vs. Victor Wembanyama (OG Anunoby gains possession)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 11:35",
+    "text": "Jalen Brunson misses driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 11:32",
+    "text": "Julian Champagnie defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 11:12",
+    "text": "Stephon Castle misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 11:08",
+    "text": "OG Anunoby defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:45",
+    "text": "Josh Hart misses 19-foot two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:43",
+    "text": "Victor Wembanyama defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 10:26",
+    "text": "Stephon Castle lost ball turnover (Karl-Anthony Towns steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 10:16",
+    "text": "Mikal Bridges misses 13-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:16",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:16",
+    "text": "Stephon Castle loose ball foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 10:06",
+    "text": "Josh Hart misses two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:06",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 10:06",
+    "text": "Victor Wembanyama loose ball foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 9:57",
+    "text": "Victor Wembanyama blocks Karl-Anthony Towns 's 5-foot driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:55",
+    "text": "Karl-Anthony Towns offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:55",
+    "text": "Karl-Anthony Towns bad pass turnover (De'Aaron Fox steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:44",
+    "text": "Victor Wembanyama makes 1-foot running dunk (Stephon Castle assists) (SA 2-0 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 9:30",
+    "text": "Jalen Brunson makes 25-foot three pointer (Mikal Bridges assists) (SA 2-3 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:15",
+    "text": "De'Aaron Fox misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 9:15",
+    "text": "Knicks defensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:58",
+    "text": "Victor Wembanyama blocks Karl-Anthony Towns 's 1-foot driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:55",
+    "text": "Victor Wembanyama defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:47",
+    "text": "Victor Wembanyama misses 2-foot two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:47",
+    "text": "Julian Champagnie offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:43",
+    "text": "Julian Champagnie makes two point shot (SA 4-3 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:21",
+    "text": "Victor Wembanyama blocks OG Anunoby's driving dunk",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:18",
+    "text": "Devin Vassell defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:13",
+    "text": "De'Aaron Fox misses running layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:10",
+    "text": "Karl-Anthony Towns defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:08",
+    "text": "Julian Champagnie shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:08",
+    "text": "OG Anunoby makes free throw 1 of 2 (SA 4-4 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:08",
+    "text": "OG Anunoby makes free throw 2 of 2 (SA 4-5 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:49",
+    "text": "Karl-Anthony Towns shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:49",
+    "text": "Victor Wembanyama makes free throw 1 of 2 (SA 5-5 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:49",
+    "text": "Dylan Harper enters the game for De'Aaron Fox",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:49",
+    "text": "Keldon Johnson enters the game for Julian Champagnie",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:49",
+    "text": "Victor Wembanyama makes free throw 2 of 2 (SA 6-5 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:29",
+    "text": "Karl-Anthony Towns misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:27",
+    "text": "Keldon Johnson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:17",
+    "text": "Keldon Johnson misses driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:16",
+    "text": "Victor Wembanyama offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:16",
+    "text": "Victor Wembanyama makes tip in dunk (SA 8-5 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:59",
+    "text": "OG Anunoby misses 12-foot step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:55",
+    "text": "Stephon Castle defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:40",
+    "text": "Dylan Harper makes 25-foot three point jumper (Victor Wembanyama assists) (SA 11-5 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:20",
+    "text": "OG Anunoby makes 22-foot three point jumper (Karl-Anthony Towns assists) (SA 11-8 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:08",
+    "text": "Devin Vassell misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:05",
+    "text": "Karl-Anthony Towns defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:53",
+    "text": "Jalen Brunson misses 14-foot step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:51",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:51",
+    "text": "Spurs Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:51",
+    "text": "Luke Kornet enters the game for Victor Wembanyama",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:51",
+    "text": "De'Aaron Fox enters the game for Stephon Castle",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:51",
+    "text": "Landry Shamet enters the game for OG Anunoby",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:44",
+    "text": "Josh Hart misses 23-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:40",
+    "text": "Devin Vassell defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:35",
+    "text": "Dylan Harper makes 7-foot running pullup jump shot (SA 13-8 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:27",
+    "text": "Luke Kornet kicked ball violation",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:10",
+    "text": "Mikal Bridges misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:08",
+    "text": "Josh Hart offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:08",
+    "text": "Josh Hart lost ball turnover (De'Aaron Fox steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:58",
+    "text": "Keldon Johnson misses running pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:56",
+    "text": "Karl-Anthony Towns defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:54",
+    "text": "Karl-Anthony Towns bad pass turnover (Devin Vassell steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:51",
+    "text": "Keldon Johnson misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:51",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:51",
+    "text": "Mikal Bridges loose ball foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:51",
+    "text": "Jose Alvarado enters the game for Mikal Bridges",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:43",
+    "text": "Dylan Harper makes two point shot (SA 15-8 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:19",
+    "text": "Landry Shamet misses 25-foot three point step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:18",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:18",
+    "text": "shot clock turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:18",
+    "text": "Julian Champagnie enters the game for Devin Vassell",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:04",
+    "text": "De'Aaron Fox misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:01",
+    "text": "Keldon Johnson offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:01",
+    "text": "Landry Shamet kicked ball violation",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:01",
+    "text": "OG Anunoby enters the game for Josh Hart",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:01",
+    "text": "Mitchell Robinson enters the game for Karl-Anthony Towns",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:52",
+    "text": "Julian Champagnie lost ball turnover (OG Anunoby steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:47",
+    "text": "OG Anunoby misses running layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:45",
+    "text": "Luke Kornet defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:40",
+    "text": "De'Aaron Fox out of bounds bad pass turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:20",
+    "text": "Jalen Brunson misses driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:16",
+    "text": "Julian Champagnie defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:06",
+    "text": "Keldon Johnson makes 22-foot three point jumper (Dylan Harper assists) (SA 18-8 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:43",
+    "text": "OG Anunoby misses 25-foot three point step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:40",
+    "text": "Mitchell Robinson offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:30",
+    "text": "Jalen Brunson lost ball turnover (Julian Champagnie steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:24",
+    "text": "Julian Champagnie misses 23-foot running jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:22",
+    "text": "Landry Shamet defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:14",
+    "text": "Jalen Brunson makes 11-foot step back jumpshot (SA 18-10 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:52",
+    "text": "Julian Champagnie misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:49",
+    "text": "Jose Alvarado defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:41",
+    "text": "Jose Alvarado misses driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:40",
+    "text": "Mitchell Robinson offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:40",
+    "text": "Luke Kornet shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:40",
+    "text": "Knicks Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:40",
+    "text": "Victor Wembanyama enters the game for Dylan Harper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:40",
+    "text": "Stephon Castle enters the game for Keldon Johnson",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:40",
+    "text": "Devin Vassell enters the game for Luke Kornet",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:40",
+    "text": "Mitchell Robinson misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:40",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:40",
+    "text": "Mitchell Robinson misses free throw 2 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:37",
+    "text": "Victor Wembanyama defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:24",
+    "text": "De'Aaron Fox makes 9-foot pullup jump shot (SA 20-10 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:00",
+    "text": "Jalen Brunson makes 27-foot three pointer (SA 20-13 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 51.7",
+    "text": "Victor Wembanyama misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 48.4",
+    "text": "OG Anunoby defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 42.0",
+    "text": "Jalen Brunson vs. Stephon Castle (Stephon Castle gains possession)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 42.0",
+    "text": "Jalen Brunson lost ball turnover (Stephon Castle steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 28.6",
+    "text": "OG Anunoby personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 22.5",
+    "text": "Julian Champagnie makes 25-foot three point jumper (De'Aaron Fox assists) (SA 23-13 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1.6",
+    "text": "Jose Alvarado misses 29-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 0.1",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 0.0",
+    "text": "End of the 1st Quarter"
+   },
+   {
+    "minute": "Q2 12:00",
+    "text": "Carter Bryant enters the game for Devin Vassell",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 12:00",
+    "text": "Miles McBride enters the game for Jalen Brunson",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 12:00",
+    "text": "Karl-Anthony Towns enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 11:36",
+    "text": "De'Aaron Fox misses 27-foot three point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 11:32",
+    "text": "Karl-Anthony Towns defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 11:17",
+    "text": "Victor Wembanyama blocks Jose Alvarado 's 22-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 11:14",
+    "text": "Victor Wembanyama defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:59",
+    "text": "Julian Champagnie makes 24-foot three point jumper (SA 26-13 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:42",
+    "text": "Dylan Harper enters the game for De'Aaron Fox",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:34",
+    "text": "Victor Wembanyama blocks Landry Shamet 's 2-foot layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 10:33",
+    "text": "Spurs defensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:24",
+    "text": "Jose Alvarado personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 10:24",
+    "text": "Mikal Bridges enters the game for Landry Shamet",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 10:13",
+    "text": "Karl-Anthony Towns blocks Stephon Castle's driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:12",
+    "text": "Victor Wembanyama offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:11",
+    "text": "OG Anunoby blocks Stephon Castle's fade away jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:10",
+    "text": "Victor Wembanyama offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:10",
+    "text": "shot clock turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:10",
+    "text": "Victor Wembanyama misses 3-foot hook shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:10",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:02",
+    "text": "8 second turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:52",
+    "text": "Victor Wembanyama lost ball turnover (Karl-Anthony Towns steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:33",
+    "text": "Jose Alvarado misses two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:32",
+    "text": "Carter Bryant defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:29",
+    "text": "OG Anunoby shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:29",
+    "text": "Dylan Harper makes free throw 1 of 2 (SA 27-13 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:29",
+    "text": "Josh Hart enters the game for OG Anunoby",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:29",
+    "text": "Dylan Harper makes free throw 2 of 2 (SA 28-13 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:04",
+    "text": "Karl-Anthony Towns makes 18-foot two point shot (SA 28-15 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:39",
+    "text": "Dylan Harper misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:37",
+    "text": "Victor Wembanyama offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:37",
+    "text": "Victor Wembanyama misses 1-foot tip shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:36",
+    "text": "Karl-Anthony Towns defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:35",
+    "text": "Karl-Anthony Towns out of bounds lost ball turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:35",
+    "text": "Jalen Brunson enters the game for Jose Alvarado",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:29",
+    "text": "Victor Wembanyama makes 25-foot three point jumper (SA 31-15 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:19",
+    "text": "Spurs Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:19",
+    "text": "(08:19) [Spurs] COACH'S CHALLENGE (CALL OVERTURNED) [Spurs] retain their timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:19",
+    "text": "Karl-Anthony Towns offensive foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:19",
+    "text": "Karl-Anthony Towns offensive foul turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:19",
+    "text": "Devin Vassell enters the game for Victor Wembanyama",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:19",
+    "text": "Luke Kornet enters the game for Julian Champagnie",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:04",
+    "text": "Carter Bryant lost ball turnover (Jalen Brunson steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:44",
+    "text": "Mikal Bridges makes 23-foot three point jumper (Miles McBride assists) (SA 31-18 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:30",
+    "text": "Stephon Castle misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:28",
+    "text": "Luke Kornet offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:26",
+    "text": "Devin Vassell misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:24",
+    "text": "Karl-Anthony Towns defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:16",
+    "text": "Karl-Anthony Towns misses driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:14",
+    "text": "Spurs defensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:06",
+    "text": "Stephon Castle misses 27-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:02",
+    "text": "Karl-Anthony Towns defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:51",
+    "text": "Jalen Brunson misses driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:49",
+    "text": "Carter Bryant defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:41",
+    "text": "Dylan Harper makes 14-foot pullup jump shot (SA 33-18 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:21",
+    "text": "Josh Hart makes 25-foot three point jumper (Mikal Bridges assists) (SA 33-21 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:04",
+    "text": "Luke Kornet out of bounds bad pass turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:04",
+    "text": "Keldon Johnson enters the game for Stephon Castle",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:04",
+    "text": "De'Aaron Fox enters the game for Carter Bryant",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:04",
+    "text": "Mitchell Robinson enters the game for Karl-Anthony Towns",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:47",
+    "text": "Jalen Brunson misses driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:46",
+    "text": "Mitchell Robinson offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:46",
+    "text": "Mitchell Robinson misses tip shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:46",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:46",
+    "text": "Victor Wembanyama enters the game for Luke Kornet",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:32",
+    "text": "Josh Hart misses 25-foot three point step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:29",
+    "text": "Jalen Brunson offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:28",
+    "text": "Jalen Brunson makes 26-foot three point jumper (SA 33-24 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:17",
+    "text": "Victor Wembanyama misses 15-foot jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:15",
+    "text": "Josh Hart defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:06",
+    "text": "Miles McBride misses 27-foot jump bank shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:02",
+    "text": "Keldon Johnson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:57",
+    "text": "Devin Vassell makes two point shot (SA 35-24 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:57",
+    "text": "Mitchell Robinson defensive goaltending violation",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:44",
+    "text": "Jalen Brunson makes 10-foot pullup jump shot (SA 35-26 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:30",
+    "text": "Victor Wembanyama misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:30",
+    "text": "Mitchell Robinson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:06",
+    "text": "Jalen Brunson makes 20-foot jumper (SA 35-28 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:50",
+    "text": "Victor Wembanyama misses driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:50",
+    "text": "Victor Wembanyama offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:32",
+    "text": "De'Aaron Fox makes 24-foot three point jumper (Victor Wembanyama assists) (SA 38-28 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "Victor Wembanyama shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "Jalen Brunson misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "Julian Champagnie enters the game for Dylan Harper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "Stephon Castle enters the game for Keldon Johnson",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "OG Anunoby enters the game for Miles McBride",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "Jalen Brunson makes free throw 2 of 2 (SA 38-29 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "Karl-Anthony Towns enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:05",
+    "text": "Stephon Castle misses 22-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:00",
+    "text": "OG Anunoby defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:45",
+    "text": "Mikal Bridges makes 26-foot three point jumper (Jalen Brunson assists) (SA 38-32 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:34",
+    "text": "Karl-Anthony Towns shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:34",
+    "text": "Knicks Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:34",
+    "text": "Stephon Castle makes free throw 1 of 2 (SA 39-32 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:34",
+    "text": "Stephon Castle makes free throw 2 of 2 (SA 40-32 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:34",
+    "text": "Mitchell Robinson enters the game for Karl-Anthony Towns",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:23",
+    "text": "Mikal Bridges misses 25-foot three point pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:21",
+    "text": "Julian Champagnie defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:10",
+    "text": "Stephon Castle misses driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:08",
+    "text": "Jalen Brunson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:57",
+    "text": "Mikal Bridges misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:54",
+    "text": "Julian Champagnie defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:43",
+    "text": "De'Aaron Fox misses 10-foot step back jumpshot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:40",
+    "text": "Josh Hart defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:37",
+    "text": "Jalen Brunson misses running pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:34",
+    "text": "Devin Vassell defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:21",
+    "text": "Stephon Castle bad pass turnover (OG Anunoby steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:18",
+    "text": "Josh Hart makes two point shot (SA 40-34 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:18",
+    "text": "De'Aaron Fox flagrant foul type 1",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:18",
+    "text": "(01:18) [Knicks] REF-INITIATED REVIEW (CALL OVERTURNED)"
+   },
+   {
+    "minute": "Q2 1:18",
+    "text": "Josh Hart makes free throw flagrant 1 of 1 (SA 40-35 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:18",
+    "text": "Dylan Harper enters the game for Stephon Castle",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:07",
+    "text": "Mikal Bridges makes 4-foot driving floating jump shot (Mitchell Robinson assists) (SA 40-37 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 50.7",
+    "text": "Dylan Harper misses 9-foot turnaround jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 47.2",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 47.2",
+    "text": "Josh Hart loose ball foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 36.3",
+    "text": "De'Aaron Fox misses 26-foot three point pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 32.9",
+    "text": "Josh Hart defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 18.0",
+    "text": "Josh Hart misses 9-foot turnaround jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 14.0",
+    "text": "Devin Vassell defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 0.1",
+    "text": "Devin Vassell makes 12-foot pullup jump shot (De'Aaron Fox assists) (SA 42-37 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 0.0",
+    "text": "(00:00) [Knicks] REF-INITIATED REVIEW (REPLAY SUPPORTS CALL)"
+   },
+   {
+    "minute": "Q2 0.0",
+    "text": "End of the 2nd Quarter"
+   },
+   {
+    "minute": "Q3 12:00",
+    "text": "Stephon Castle enters the game for Dylan Harper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 12:00",
+    "text": "Karl-Anthony Towns enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:45",
+    "text": "Karl-Anthony Towns personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:45",
+    "text": "Mitchell Robinson enters the game for Karl-Anthony Towns",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:36",
+    "text": "De'Aaron Fox misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 11:32",
+    "text": "Josh Hart defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:26",
+    "text": "OG Anunoby misses 24-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 11:24",
+    "text": "Victor Wembanyama defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 11:16",
+    "text": "Stephon Castle offensive foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 11:16",
+    "text": "Stephon Castle offensive foul turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:54",
+    "text": "Mikal Bridges makes 6-foot driving floating jump shot (SA 42-39 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 10:41",
+    "text": "Julian Champagnie makes 23-foot three point jumper (Stephon Castle assists) (SA 45-39 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:22",
+    "text": "Jalen Brunson makes 12-foot pullup jump shot (Mitchell Robinson assists) (SA 45-41 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 10:16",
+    "text": "Julian Champagnie offensive foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:16",
+    "text": "Julian Champagnie offensive foul turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 9:59",
+    "text": "Jalen Brunson misses 26-foot three point pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:56",
+    "text": "Mitchell Robinson offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:46",
+    "text": "OG Anunoby bad pass turnover (Devin Vassell steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:42",
+    "text": "Victor Wembanyama makes 1-foot running dunk (De'Aaron Fox assists) (SA 47-41 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 9:42",
+    "text": "Mitchell Robinson flagrant foul type 1",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:42",
+    "text": "(09:42) [Knicks] REF-INITIATED REVIEW (CALL OVERTURNED)"
+   },
+   {
+    "minute": "Q3 9:42",
+    "text": "Victor Wembanyama makes free throw flagrant 1 of 1 (SA 48-41 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 9:29",
+    "text": "Julian Champagnie makes 25-foot three point step back jumpshot (De'Aaron Fox assists) (SA 51-41 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 9:12",
+    "text": "Stephon Castle personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 9:00",
+    "text": "Mikal Bridges misses 23-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 8:57",
+    "text": "Devin Vassell defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:49",
+    "text": "Victor Wembanyama makes 10-foot turnaround jump shot (SA 53-41 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:36",
+    "text": "Mikal Bridges makes 25-foot three point jumper (Jalen Brunson assists) (SA 53-44 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 8:21",
+    "text": "Victor Wembanyama misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:18",
+    "text": "Josh Hart defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 8:06",
+    "text": "Jalen Brunson makes 16-foot pullup jump shot (SA 53-46 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:48",
+    "text": "OG Anunoby personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:48",
+    "text": "Dylan Harper enters the game for Victor Wembanyama",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:48",
+    "text": "Luke Kornet enters the game for De'Aaron Fox",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:48",
+    "text": "Ariel Hukporti enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:41",
+    "text": "Dylan Harper makes 1-foot two point shot (SA 55-46 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:22",
+    "text": "Devin Vassell blocks OG Anunoby 's 23-foot three point step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:22",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:22",
+    "text": "Landry Shamet enters the game for Ariel Hukporti",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:12",
+    "text": "Jalen Brunson makes 3-foot two point shot (Josh Hart assists) (SA 55-48 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:01",
+    "text": "Julian Champagnie misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:58",
+    "text": "Josh Hart defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:49",
+    "text": "Jalen Brunson misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:44",
+    "text": "Julian Champagnie defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:40",
+    "text": "Dylan Harper misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:39",
+    "text": "OG Anunoby defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:33",
+    "text": "OG Anunoby makes running layup (SA 55-50 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:27",
+    "text": "Spurs Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:27",
+    "text": "Victor Wembanyama enters the game for Stephon Castle",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:27",
+    "text": "De'Aaron Fox enters the game for Luke Kornet",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:27",
+    "text": "Keldon Johnson enters the game for Julian Champagnie",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:27",
+    "text": "Miles McBride enters the game for OG Anunoby",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:17",
+    "text": "Dylan Harper makes 16-foot step back jumpshot (Devin Vassell assists) (SA 57-50 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:51",
+    "text": "Landry Shamet misses 27-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:48",
+    "text": "Victor Wembanyama defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:39",
+    "text": "Victor Wembanyama makes layup (Dylan Harper assists) (SA 59-50 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:29",
+    "text": "Jalen Brunson makes 26-foot three pointer (SA 59-53 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:19",
+    "text": "Devin Vassell makes 25-foot three point jumper (Dylan Harper assists) (SA 62-53 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:18",
+    "text": "Knicks Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:18",
+    "text": "OG Anunoby enters the game for Josh Hart",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:18",
+    "text": "Mitchell Robinson enters the game for Miles McBride",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:05",
+    "text": "Victor Wembanyama kicked ball violation",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:53",
+    "text": "Mikal Bridges vs. Dylan Harper (Landry Shamet gains possession)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:48",
+    "text": "Landry Shamet misses 20-foot two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:44",
+    "text": "Keldon Johnson defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:31",
+    "text": "Dylan Harper makes 26-foot three point jumper (De'Aaron Fox assists) (SA 65-53 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:15",
+    "text": "Jordan Clarkson enters the game for Landry Shamet",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:15",
+    "text": "Jalen Brunson vs. Dylan Harper (Mitchell Robinson gains possession)",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:03",
+    "text": "Jalen Brunson misses 14-foot turnaround jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:00",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:00",
+    "text": "Keldon Johnson loose ball foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:00",
+    "text": "Stephon Castle enters the game for De'Aaron Fox",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:00",
+    "text": "Julian Champagnie enters the game for Devin Vassell",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:57",
+    "text": "Dylan Harper personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:57",
+    "text": "Keldon Johnson personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:57",
+    "text": "Josh Hart enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:43",
+    "text": "OG Anunoby misses driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:42",
+    "text": "Jordan Clarkson offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:42",
+    "text": "Jordan Clarkson misses tip shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:41",
+    "text": "Stephon Castle defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:35",
+    "text": "Josh Hart shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:35",
+    "text": "Dylan Harper misses free throw 1 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:35",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:35",
+    "text": "Luke Kornet enters the game for Victor Wembanyama",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:35",
+    "text": "Dylan Harper makes free throw 2 of 2 (SA 66-53 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:22",
+    "text": "OG Anunoby misses 25-foot three point step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:19",
+    "text": "Stephon Castle defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:13",
+    "text": "Dylan Harper misses driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:12",
+    "text": "Dylan Harper offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:11",
+    "text": "Dylan Harper makes two point shot (SA 68-53 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:59",
+    "text": "Dylan Harper personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:59",
+    "text": "Jalen Brunson makes free throw 1 of 2 (SA 68-54 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:59",
+    "text": "Miles McBride enters the game for Mikal Bridges",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:59",
+    "text": "Jalen Brunson makes free throw 2 of 2 (SA 68-55 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:51",
+    "text": "OG Anunoby personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:51",
+    "text": "Keldon Johnson makes free throw 1 of 2 (SA 69-55 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:51",
+    "text": "De'Aaron Fox enters the game for Dylan Harper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:51",
+    "text": "Ariel Hukporti enters the game for OG Anunoby",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:51",
+    "text": "Keldon Johnson misses free throw 2 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:48",
+    "text": "Julian Champagnie offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:43",
+    "text": "Ariel Hukporti blocks Luke Kornet 's 4-foot alley oop layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:42",
+    "text": "Jalen Brunson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:34",
+    "text": "Jordan Clarkson misses 23-foot running jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:31",
+    "text": "Stephon Castle defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:25",
+    "text": "Miles McBride shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:25",
+    "text": "Stephon Castle misses free throw 1 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:25",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:25",
+    "text": "Victor Wembanyama enters the game for Keldon Johnson",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:25",
+    "text": "Dylan Harper enters the game for Luke Kornet",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:25",
+    "text": "Stephon Castle makes free throw 2 of 2 (SA 70-55 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:04",
+    "text": "Josh Hart makes 26-foot three pointer (Ariel Hukporti assists) (SA 70-58 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:48",
+    "text": "Julian Champagnie misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:44",
+    "text": "Victor Wembanyama offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:42",
+    "text": "Victor Wembanyama bad pass turnover (Jalen Brunson steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:36",
+    "text": "Jalen Brunson misses two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:34",
+    "text": "Ariel Hukporti offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:31",
+    "text": "Dylan Harper blocks Jordan Clarkson 's 11-foot driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:31",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:31",
+    "text": "Devin Vassell enters the game for Stephon Castle",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:26",
+    "text": "Dylan Harper shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:26",
+    "text": "Jalen Brunson makes free throw 1 of 3 (SA 70-59 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:26",
+    "text": "Mitchell Robinson enters the game for Ariel Hukporti",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:26",
+    "text": "Jalen Brunson makes free throw 2 of 3 (SA 70-60 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:26",
+    "text": "Jalen Brunson makes free throw 3 of 3 (SA 70-61 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:16",
+    "text": "De'Aaron Fox makes 7-foot driving floating jump shot (SA 72-61 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:03",
+    "text": "Miles McBride misses 23-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:00",
+    "text": "Dylan Harper defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 51.6",
+    "text": "Dylan Harper misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 47.9",
+    "text": "Mitchell Robinson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 39.5",
+    "text": "Jordan Clarkson makes 10-foot driving floating jump shot (Jalen Brunson assists) (SA 72-63 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 27.5",
+    "text": "De'Aaron Fox misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 24.2",
+    "text": "Mitchell Robinson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5.1",
+    "text": "Jalen Brunson misses 9-foot fade away jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3.5",
+    "text": "Mitchell Robinson offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3.5",
+    "text": "Mitchell Robinson makes tip shot (SA 72-65 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 0.1",
+    "text": "Victor Wembanyama misses heave jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 0.1",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 0.0",
+    "text": "End of the 3rd Quarter"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Keldon Johnson enters the game for Dylan Harper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Stephon Castle enters the game for Julian Champagnie",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Jose Alvarado enters the game for Miles McBride",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Mikal Bridges enters the game for Jalen Brunson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 12:00",
+    "text": "Karl-Anthony Towns enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 11:35",
+    "text": "Jordan Clarkson misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 11:31",
+    "text": "Josh Hart offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 11:26",
+    "text": "Karl-Anthony Towns out of bounds bad pass turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 11:13",
+    "text": "Keldon Johnson makes 24-foot three point jumper (Stephon Castle assists) (SA 75-65 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:59",
+    "text": "Josh Hart makes 25-foot three point jumper (Mikal Bridges assists) (SA 75-68 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:45",
+    "text": "Devin Vassell misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:43",
+    "text": "Keldon Johnson offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:35",
+    "text": "Victor Wembanyama makes 1-foot driving dunk (Devin Vassell assists) (SA 77-68 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10:08",
+    "text": "shot clock turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:08",
+    "text": "Landry Shamet enters the game for Jordan Clarkson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:46",
+    "text": "Victor Wembanyama misses alley oop layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:43",
+    "text": "Karl-Anthony Towns defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:28",
+    "text": "Landry Shamet makes 25-foot three point jumper (Mikal Bridges assists) (SA 77-71 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:10",
+    "text": "Devin Vassell makes 26-foot three point jumper (Stephon Castle assists) (SA 80-71 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:57",
+    "text": "Jose Alvarado misses two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:54",
+    "text": "Devin Vassell defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "Josh Hart shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "Knicks Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "(08:51) [Knicks] COACH'S CHALLENGE (CALL STANDS) [Knicks] charged with a timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "Julian Champagnie enters the game for Keldon Johnson",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "OG Anunoby enters the game for Josh Hart",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "Jalen Brunson enters the game for Jose Alvarado",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "Stephon Castle misses free throw 1 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "Dylan Harper enters the game for De'Aaron Fox",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:51",
+    "text": "Stephon Castle makes free throw 2 of 2 (SA 81-71 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:31",
+    "text": "Landry Shamet makes driving layup (SA 81-73 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:21",
+    "text": "Dylan Harper makes 1-foot two point shot (Julian Champagnie assists) (SA 83-73 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:01",
+    "text": "Landry Shamet misses 23-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:58",
+    "text": "Dylan Harper defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:54",
+    "text": "Landry Shamet personal take foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:54",
+    "text": "Josh Hart enters the game for Landry Shamet",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:47",
+    "text": "Julian Champagnie bad pass turnover (OG Anunoby steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:43",
+    "text": "Stephon Castle shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:43",
+    "text": "Jalen Brunson misses free throw 1 of 3",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:43",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:43",
+    "text": "Jalen Brunson makes free throw 2 of 3 (SA 83-74 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:43",
+    "text": "Jalen Brunson makes free throw 3 of 3 (SA 83-75 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:24",
+    "text": "Victor Wembanyama misses 16-foot fade away jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:21",
+    "text": "OG Anunoby defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:14",
+    "text": "Jalen Brunson makes 1-foot two point shot (SA 83-77 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:14",
+    "text": "Spurs Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:50",
+    "text": "Stephon Castle misses 13-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:50",
+    "text": "Knicks defensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 6:50",
+    "text": "Victor Wembanyama loose ball foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:50",
+    "text": "De'Aaron Fox enters the game for Stephon Castle",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:28",
+    "text": "Jalen Brunson makes 1-foot two point shot (SA 83-79 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 6:06",
+    "text": "Julian Champagnie lost ball turnover (Karl-Anthony Towns steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:48",
+    "text": "Karl-Anthony Towns misses 25-foot three point step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:45",
+    "text": "Victor Wembanyama defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:31",
+    "text": "Spurs Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:31",
+    "text": "(05:31) [Spurs] COACH'S CHALLENGE (CALL OVERTURNED) [Spurs] retain their timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:31",
+    "text": "Karl-Anthony Towns personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:31",
+    "text": "Mitchell Robinson enters the game for Karl-Anthony Towns",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:23",
+    "text": "De'Aaron Fox misses 11-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:22",
+    "text": "Mikal Bridges defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:18",
+    "text": "Julian Champagnie shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:18",
+    "text": "Jalen Brunson makes free throw 1 of 2 (SA 83-80 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:18",
+    "text": "Luke Kornet enters the game for Victor Wembanyama",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:18",
+    "text": "Jalen Brunson makes free throw 2 of 2 (SA 83-81 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:59",
+    "text": "De'Aaron Fox misses 16-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:52",
+    "text": "OG Anunoby defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:48",
+    "text": "Jalen Brunson makes two point shot (SA 83-83 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:26",
+    "text": "Dylan Harper misses 15-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:25",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:25",
+    "text": "OG Anunoby loose ball foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:25",
+    "text": "Victor Wembanyama enters the game for Luke Kornet",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:14",
+    "text": "Devin Vassell makes 16-foot pullup jump shot (Dylan Harper assists) (SA 85-83 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:54",
+    "text": "Jalen Brunson misses 13-foot two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:53",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:40",
+    "text": "Devin Vassell shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:40",
+    "text": "Jalen Brunson makes free throw 1 of 3 (SA 85-84 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:40",
+    "text": "Jalen Brunson makes free throw 2 of 3 (SA 85-85 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:40",
+    "text": "Jalen Brunson makes free throw 3 of 3 (SA 85-86 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:24",
+    "text": "De'Aaron Fox misses 17-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:20",
+    "text": "Mitchell Robinson defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:17",
+    "text": "Knicks Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:17",
+    "text": "Stephon Castle enters the game for Julian Champagnie",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:17",
+    "text": "Karl-Anthony Towns enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:15",
+    "text": "Jalen Brunson offensive foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:15",
+    "text": "Jalen Brunson offensive foul turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:59",
+    "text": "Stephon Castle misses driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:56",
+    "text": "Mikal Bridges defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:37",
+    "text": "Karl-Anthony Towns misses driving floating jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:36",
+    "text": "Josh Hart offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:36",
+    "text": "Josh Hart misses two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:35",
+    "text": "Victor Wembanyama defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:29",
+    "text": "Mikal Bridges blocks Dylan Harper 's 6-foot running layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:28",
+    "text": "Dylan Harper offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:19",
+    "text": "Dylan Harper misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:18",
+    "text": "Karl-Anthony Towns defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:07",
+    "text": "OG Anunoby makes dunk (Josh Hart assists) (SA 85-88 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:07",
+    "text": "Devin Vassell defensive goaltending violation",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:53",
+    "text": "Karl-Anthony Towns shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:53",
+    "text": "Mitchell Robinson enters the game for Karl-Anthony Towns",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:53",
+    "text": "Victor Wembanyama misses free throw 1 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:53",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:53",
+    "text": "Victor Wembanyama makes free throw 2 of 2 (SA 86-88 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:29",
+    "text": "Jalen Brunson misses 14-foot step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:29",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:29",
+    "text": "shot clock turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:16",
+    "text": "Dylan Harper makes 8-foot turnaround jump shot (SA 88-88 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:05",
+    "text": "Jalen Brunson makes 11-foot driving floating jump shot (SA 88-90 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 54.3",
+    "text": "De'Aaron Fox misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 51.3",
+    "text": "Josh Hart defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 36.3",
+    "text": "Josh Hart misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 32.1",
+    "text": "Dylan Harper defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 27.3",
+    "text": "Dylan Harper misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 27.3",
+    "text": "Josh Hart defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 26.1",
+    "text": "De'Aaron Fox personal take foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 26.1",
+    "text": "Josh Hart makes free throw 1 of 2 (SA 88-91 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 26.1",
+    "text": "Luke Kornet enters the game for De'Aaron Fox",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 26.1",
+    "text": "Landry Shamet enters the game for Jalen Brunson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 26.1",
+    "text": "Josh Hart misses free throw 2 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 22.2",
+    "text": "Mitchell Robinson offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 21.6",
+    "text": "Luke Kornet personal take foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 21.6",
+    "text": "OG Anunoby makes free throw 1 of 2 (SA 88-92 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 21.6",
+    "text": "OG Anunoby misses free throw 2 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 20.0",
+    "text": "Devin Vassell defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 20.0",
+    "text": "Spurs Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 20.0",
+    "text": "De'Aaron Fox enters the game for Luke Kornet",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 17.9",
+    "text": "Victor Wembanyama misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 16.3",
+    "text": "Stephon Castle offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 16.3",
+    "text": "Stephon Castle makes tip in dunk (SA 90-92 NY)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 16.3",
+    "text": "Knicks Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 16.3",
+    "text": "Jalen Brunson enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8.8",
+    "text": "Dylan Harper personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8.8",
+    "text": "Mikal Bridges misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8.8",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8.8",
+    "text": "Luke Kornet enters the game for De'Aaron Fox",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8.8",
+    "text": "Mitchell Robinson enters the game for Jalen Brunson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8.8",
+    "text": "Mikal Bridges makes free throw 2 of 2 (SA 90-93 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8.8",
+    "text": "Spurs Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8.8",
+    "text": "Jeremy Sochan enters the game for Mitchell Robinson",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8.8",
+    "text": "De'Aaron Fox enters the game for Luke Kornet",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8.5",
+    "text": "Landry Shamet personal take foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8.5",
+    "text": "Dylan Harper misses free throw 1 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8.5",
+    "text": "Luke Kornet enters the game for De'Aaron Fox",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8.5",
+    "text": "Ariel Hukporti enters the game for Landry Shamet",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8.5",
+    "text": "Spurs offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8.5",
+    "text": "Dylan Harper misses free throw 2 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8.5",
+    "text": "OG Anunoby defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7.7",
+    "text": "Dylan Harper personal take foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7.7",
+    "text": "OG Anunoby misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7.7",
+    "text": "Knicks offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7.7",
+    "text": "Julian Champagnie enters the game for Stephon Castle",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7.7",
+    "text": "De'Aaron Fox enters the game for Luke Kornet",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7.7",
+    "text": "Landry Shamet enters the game for Ariel Hukporti",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7.7",
+    "text": "OG Anunoby makes free throw 2 of 2 (SA 90-94 NY)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2.0",
+    "text": "Victor Wembanyama misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2.0",
+    "text": "OG Anunoby defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 0.0",
+    "text": "End of the 4th Quarter"
+   },
+   {
+    "minute": "Q4 0.0",
+    "text": "End of Game"
+   }
+  ],
+  "leaders": [
+   {
+    "name": "Dylan Harper",
+    "side": "home",
+    "line": "25",
+    "note": "POINTS"
+   },
+   {
+    "name": "De'Aaron Fox",
+    "side": "home",
+    "line": "5",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Victor Wembanyama",
+    "side": "home",
+    "line": "14",
+    "note": "REBOUNDS"
+   },
+   {
+    "name": "Jalen Brunson",
+    "side": "away",
+    "line": "45",
+    "note": "POINTS"
+   },
+   {
+    "name": "Mikal Bridges",
+    "side": "away",
+    "line": "4",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Josh Hart",
+    "side": "away",
+    "line": "11",
+    "note": "REBOUNDS"
+   }
+  ],
+  "boxScore": {
+   "columns": [
+    "MIN",
+    "PTS",
+    "FG",
+    "3PT",
+    "FT",
+    "REB",
+    "AST",
+    "TO",
+    "STL",
+    "BLK",
+    "+/-"
+   ],
+   "rows": [
+    {
+     "name": "OG Anunoby",
+     "side": "away",
+     "values": [
+      "33",
+      "11",
+      "3-11",
+      "1-5",
+      "4-6",
+      "8",
+      "0",
+      "1",
+      "3",
+      "1",
+      "+2"
+     ]
+    },
+    {
+     "name": "Karl-Anthony Towns",
+     "side": "away",
+     "values": [
+      "23",
+      "2",
+      "1-7",
+      "0-2",
+      "0-0",
+      "10",
+      "1",
+      "5",
+      "3",
+      "1",
+      "-4"
+     ]
+    },
+    {
+     "name": "Josh Hart",
+     "side": "away",
+     "values": [
+      "39",
+      "13",
+      "4-11",
+      "3-6",
+      "2-3",
+      "11",
+      "2",
+      "1",
+      "0",
+      "0",
+      "+15"
+     ]
+    },
+    {
+     "name": "Mikal Bridges",
+     "side": "away",
+     "values": [
+      "39",
+      "14",
+      "5-10",
+      "3-7",
+      "1-2",
+      "2",
+      "4",
+      "0",
+      "0",
+      "1",
+      "+6"
+     ]
+    },
+    {
+     "name": "Jalen Brunson",
+     "side": "away",
+     "values": [
+      "41",
+      "45",
+      "14-27",
+      "4-7",
+      "13-15",
+      "3",
+      "3",
+      "3",
+      "2",
+      "0",
+      "+10"
+     ]
+    },
+    {
+     "name": "Jeremy Sochan",
+     "side": "away",
+     "values": [
+      "0",
+      "0",
+      "0-0",
+      "0-0",
+      "0-0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "+1"
+     ]
+    },
+    {
+     "name": "Mitchell Robinson",
+     "side": "away",
+     "values": [
+      "20",
+      "2",
+      "1-2",
+      "0-0",
+      "0-2",
+      "10",
+      "2",
+      "0",
+      "0",
+      "0",
+      "+5"
+     ]
+    },
+    {
+     "name": "Ariel Hukporti",
+     "side": "away",
+     "values": [
+      "2",
+      "0",
+      "0-0",
+      "0-0",
+      "0-0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "1",
+      "+4"
+     ]
+    },
+    {
+     "name": "Jordan Clarkson",
+     "side": "away",
+     "values": [
+      "6",
+      "2",
+      "1-5",
+      "0-2",
+      "0-0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "+3"
+     ]
+    },
+    {
+     "name": "Landry Shamet",
+     "side": "away",
+     "values": [
+      "13",
+      "5",
+      "2-7",
+      "1-4",
+      "0-0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-14"
+     ]
+    },
+    {
+     "name": "Jose Alvarado",
+     "side": "away",
+     "values": [
+      "11",
+      "0",
+      "0-5",
+      "0-2",
+      "0-0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-11"
+     ]
+    },
+    {
+     "name": "Miles McBride",
+     "side": "away",
+     "values": [
+      "13",
+      "0",
+      "0-2",
+      "0-2",
+      "0-0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "+3"
+     ]
+    },
+    {
+     "name": "Pacome Dadiet",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Mohamed Diawara",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Tyler Kolek",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Julian Champagnie",
+     "side": "home",
+     "values": [
+      "31",
+      "14",
+      "5-9",
+      "4-8",
+      "0-0",
+      "7",
+      "1",
+      "4",
+      "1",
+      "0",
+      "-10"
+     ]
+    },
+    {
+     "name": "Victor Wembanyama",
+     "side": "home",
+     "values": [
+      "38",
+      "19",
+      "7-19",
+      "1-6",
+      "4-5",
+      "14",
+      "2",
+      "2",
+      "0",
+      "5",
+      "-3"
+     ]
+    },
+    {
+     "name": "De'Aaron Fox",
+     "side": "home",
+     "values": [
+      "37",
+      "7",
+      "3-15",
+      "1-8",
+      "0-0",
+      "0",
+      "5",
+      "1",
+      "2",
+      "0",
+      "+1"
+     ]
+    },
+    {
+     "name": "Devin Vassell",
+     "side": "home",
+     "values": [
+      "39",
+      "12",
+      "5-8",
+      "2-5",
+      "0-0",
+      "7",
+      "2",
+      "0",
+      "2",
+      "1",
+      "-11"
+     ]
+    },
+    {
+     "name": "Stephon Castle",
+     "side": "home",
+     "values": [
+      "32",
+      "6",
+      "1-10",
+      "0-3",
+      "4-6",
+      "5",
+      "4",
+      "3",
+      "1",
+      "0",
+      "-1"
+     ]
+    },
+    {
+     "name": "Keldon Johnson",
+     "side": "home",
+     "values": [
+      "16",
+      "7",
+      "2-5",
+      "2-3",
+      "1-2",
+      "5",
+      "0",
+      "0",
+      "0",
+      "0",
+      "+17"
+     ]
+    },
+    {
+     "name": "Carter Bryant",
+     "side": "home",
+     "values": [
+      "6",
+      "0",
+      "0-0",
+      "0-0",
+      "0-0",
+      "2",
+      "0",
+      "1",
+      "0",
+      "0",
+      "+2"
+     ]
+    },
+    {
+     "name": "Luke Kornet",
+     "side": "home",
+     "values": [
+      "10",
+      "0",
+      "0-1",
+      "0-0",
+      "0-0",
+      "2",
+      "0",
+      "1",
+      "0",
+      "0",
+      "-3"
+     ]
+    },
+    {
+     "name": "Dylan Harper",
+     "side": "home",
+     "values": [
+      "31",
+      "25",
+      "10-19",
+      "2-4",
+      "3-6",
+      "5",
+      "4",
+      "0",
+      "0",
+      "1",
+      "-12"
+     ]
+    },
+    {
+     "name": "Harrison Barnes",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Kelly Olynyk",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Lindy Waters III",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Bismack Biyombo",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Mason Plumlee",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Jordan McLaughlin",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    }
+   ]
+  },
+  "homeLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Julian Champagnie",
+     "shortName": "J. Champagnie",
+     "number": 30,
+     "role": "F"
+    },
+    {
+     "name": "Victor Wembanyama",
+     "shortName": "V. Wembanyama",
+     "number": 1,
+     "role": "F"
+    },
+    {
+     "name": "De'Aaron Fox",
+     "shortName": "D. Fox",
+     "number": 4,
+     "role": "G"
+    },
+    {
+     "name": "Devin Vassell",
+     "shortName": "D. Vassell",
+     "number": 24,
+     "role": "G"
+    },
+    {
+     "name": "Stephon Castle",
+     "shortName": "S. Castle",
+     "number": 5,
+     "role": "G"
+    }
+   ],
+   "substitutes": [
+    {
+     "name": "Keldon Johnson",
+     "shortName": "K. Johnson",
+     "number": 3,
+     "role": "F"
+    },
+    {
+     "name": "Carter Bryant",
+     "shortName": "C. Bryant",
+     "number": 11,
+     "role": "F"
+    },
+    {
+     "name": "Luke Kornet",
+     "shortName": "L. Kornet",
+     "number": 7,
+     "role": "C"
+    },
+    {
+     "name": "Dylan Harper",
+     "shortName": "D. Harper",
+     "number": 2,
+     "role": "G"
+    },
+    {
+     "name": "Harrison Barnes",
+     "shortName": "H. Barnes",
+     "number": 40,
+     "role": "DNP"
+    },
+    {
+     "name": "Kelly Olynyk",
+     "shortName": "K. Olynyk",
+     "number": 8,
+     "role": "DNP"
+    },
+    {
+     "name": "Lindy Waters III",
+     "shortName": "L. Waters III",
+     "number": 43,
+     "role": "DNP"
+    },
+    {
+     "name": "Bismack Biyombo",
+     "shortName": "B. Biyombo",
+     "number": 18,
+     "role": "DNP"
+    },
+    {
+     "name": "Mason Plumlee",
+     "shortName": "M. Plumlee",
+     "number": 45,
+     "role": "DNP"
+    },
+    {
+     "name": "Jordan McLaughlin",
+     "shortName": "J. McLaughlin",
+     "number": 0,
+     "role": "DNP"
+    }
+   ]
+  },
+  "awayLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "OG Anunoby",
+     "shortName": "O. Anunoby",
+     "number": 8,
+     "role": "F"
+    },
+    {
+     "name": "Karl-Anthony Towns",
+     "shortName": "K. Towns",
+     "number": 32,
+     "role": "C"
+    },
+    {
+     "name": "Josh Hart",
+     "shortName": "J. Hart",
+     "number": 3,
+     "role": "G"
+    },
+    {
+     "name": "Mikal Bridges",
+     "shortName": "M. Bridges",
+     "number": 25,
+     "role": "G"
+    },
+    {
+     "name": "Jalen Brunson",
+     "shortName": "J. Brunson",
+     "number": 11,
+     "role": "G"
+    }
+   ],
+   "substitutes": [
+    {
+     "name": "Jeremy Sochan",
+     "shortName": "J. Sochan",
+     "number": 20,
+     "role": "F"
+    },
+    {
+     "name": "Mitchell Robinson",
+     "shortName": "M. Robinson",
+     "number": 23,
+     "role": "C"
+    },
+    {
+     "name": "Ariel Hukporti",
+     "shortName": "A. Hukporti",
+     "number": 55,
+     "role": "C"
+    },
+    {
+     "name": "Jordan Clarkson",
+     "shortName": "J. Clarkson",
+     "number": 0,
+     "role": "G"
+    },
+    {
+     "name": "Landry Shamet",
+     "shortName": "L. Shamet",
+     "number": 44,
+     "role": "G"
+    },
+    {
+     "name": "Jose Alvarado",
+     "shortName": "J. Alvarado",
+     "number": 5,
+     "role": "G"
+    },
+    {
+     "name": "Miles McBride",
+     "shortName": "M. McBride",
+     "number": 2,
+     "role": "G"
+    },
+    {
+     "name": "Pacome Dadiet",
+     "shortName": "P. Dadiet",
+     "number": 4,
+     "role": "DNP"
+    },
+    {
+     "name": "Mohamed Diawara",
+     "shortName": "M. Diawara",
+     "number": 51,
+     "role": "DNP"
+    },
+    {
+     "name": "Tyler Kolek",
+     "shortName": "T. Kolek",
+     "number": 13,
+     "role": "DNP"
+    }
+   ]
+  },
+  "flow": {
+   "t": [
+    0,
+    136,
+    150,
+    197,
+    232,
+    232,
+    251,
+    251,
+    284,
+    320,
+    340,
+    385,
+    437,
+    534,
+    586,
+    636,
+    660,
+    698,
+    781,
+    871,
+    871,
+    896,
+    931,
+    976,
+    1039,
+    1059,
+    1112,
+    1143,
+    1156,
+    1194,
+    1228,
+    1245,
+    1275,
+    1286,
+    1286,
+    1362,
+    1362,
+    1373,
+    1440,
+    1506,
+    1519,
+    1538,
+    1578,
+    1578,
+    1591,
+    1631,
+    1644,
+    1674,
+    1699,
+    1728,
+    1767,
+    1783,
+    1821,
+    1831,
+    1841,
+    1889,
+    1945,
+    1969,
+    1981,
+    1981,
+    1989,
+    2015,
+    2036,
+    2074,
+    2074,
+    2074,
+    2084,
+    2121,
+    2157,
+    2207,
+    2221,
+    2245,
+    2312,
+    2330,
+    2349,
+    2369,
+    2379,
+    2417,
+    2417,
+    2446,
+    2492,
+    2562,
+    2562,
+    2592,
+    2626,
+    2660,
+    2660,
+    2660,
+    2753,
+    2767,
+    2804,
+    2815,
+    2854,
+    2858,
+    2864,
+    2871,
+    2872
+   ],
+   "home": [
+    0,
+    2,
+    2,
+    4,
+    4,
+    4,
+    5,
+    6,
+    8,
+    11,
+    11,
+    13,
+    15,
+    18,
+    18,
+    20,
+    20,
+    23,
+    26,
+    27,
+    28,
+    28,
+    31,
+    31,
+    33,
+    33,
+    33,
+    35,
+    35,
+    35,
+    38,
+    38,
+    38,
+    39,
+    40,
+    40,
+    40,
+    40,
+    42,
+    42,
+    45,
+    45,
+    47,
+    48,
+    51,
+    53,
+    53,
+    53,
+    55,
+    55,
+    55,
+    57,
+    59,
+    59,
+    62,
+    65,
+    66,
+    68,
+    68,
+    68,
+    69,
+    70,
+    70,
+    70,
+    70,
+    70,
+    72,
+    72,
+    72,
+    75,
+    75,
+    77,
+    77,
+    80,
+    81,
+    81,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    85,
+    85,
+    85,
+    85,
+    85,
+    86,
+    88,
+    88,
+    88,
+    88,
+    90,
+    90,
+    90
+   ],
+   "away": [
+    0,
+    0,
+    3,
+    3,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    8,
+    8,
+    8,
+    8,
+    10,
+    10,
+    13,
+    13,
+    13,
+    13,
+    13,
+    15,
+    15,
+    18,
+    18,
+    21,
+    24,
+    24,
+    26,
+    28,
+    28,
+    29,
+    32,
+    32,
+    32,
+    34,
+    35,
+    37,
+    37,
+    39,
+    39,
+    41,
+    41,
+    41,
+    41,
+    41,
+    44,
+    46,
+    46,
+    48,
+    50,
+    50,
+    50,
+    53,
+    53,
+    53,
+    53,
+    53,
+    54,
+    55,
+    55,
+    55,
+    58,
+    59,
+    60,
+    61,
+    61,
+    63,
+    65,
+    65,
+    68,
+    68,
+    71,
+    71,
+    71,
+    73,
+    73,
+    74,
+    75,
+    77,
+    79,
+    80,
+    81,
+    83,
+    83,
+    84,
+    85,
+    86,
+    88,
+    88,
+    88,
+    90,
+    91,
+    92,
+    92,
+    93,
+    94
+   ],
+   "periods": [
+    {
+     "label": "Q1",
+     "start": 0,
+     "end": 720
+    },
+    {
+     "label": "Q2",
+     "start": 720,
+     "end": 1440
+    },
+    {
+     "label": "Q3",
+     "start": 1440,
+     "end": 2160
+    },
+    {
+     "label": "Q4",
+     "start": 2160,
+     "end": 2880
+    }
+   ],
+   "regulation": 2880,
+   "runs": [
+    {
+     "side": "away",
+     "points": 10,
+     "start": 2379,
+     "end": 2592
+    },
+    {
+     "side": "home",
+     "points": 9,
+     "start": 1831,
+     "end": 1969
+    },
+    {
+     "side": "home",
+     "points": 8,
+     "start": 660,
+     "end": 871
+    },
+    {
+     "side": "home",
+     "points": 8,
+     "start": 1538,
+     "end": 1631
+    }
+   ],
+   "largestLead": {
+    "home": 16,
+    "away": 4
+   },
+   "leadChanges": 5,
+   "ties": 5
+  },
+  "statGroups": [
+   {
+    "title": "Top stats",
+    "stats": [
+     {
+      "label": "Field goal %",
+      "home": "38%",
+      "away": "36%",
+      "homeValue": 38,
+      "awayValue": 36
+     },
+     {
+      "label": "3-point %",
+      "home": "32%",
+      "away": "32%",
+      "homeValue": 32,
+      "awayValue": 32
+     },
+     {
+      "label": "Rebounds",
+      "home": "47",
+      "away": "48",
+      "homeValue": 47,
+      "awayValue": 48
+     },
+     {
+      "label": "Assists",
+      "home": "18",
+      "away": "14",
+      "homeValue": 18,
+      "awayValue": 14
+     }
+    ]
+   },
+   {
+    "title": "Shooting",
+    "stats": [
+     {
+      "label": "Field goals",
+      "home": "33-86",
+      "away": "31-87",
+      "homeValue": 33,
+      "awayValue": 31
+     },
+     {
+      "label": "3-pointers",
+      "home": "12-37",
+      "away": "12-37",
+      "homeValue": 12,
+      "awayValue": 12
+     },
+     {
+      "label": "Free throws",
+      "home": "12-19",
+      "away": "20-28",
+      "homeValue": 12,
+      "awayValue": 20
+     },
+     {
+      "label": "Free throw %",
+      "home": "63%",
+      "away": "71%",
+      "homeValue": 63,
+      "awayValue": 71
+     }
+    ]
+   },
+   {
+    "title": "Rebounding",
+    "stats": [
+     {
+      "label": "Offensive rebounds",
+      "home": "14",
+      "away": "13",
+      "homeValue": 14,
+      "awayValue": 13
+     },
+     {
+      "label": "Defensive rebounds",
+      "home": "33",
+      "away": "35",
+      "homeValue": 33,
+      "awayValue": 35
+     }
+    ]
+   },
+   {
+    "title": "Ball control",
+    "stats": [
+     {
+      "label": "Turnovers",
+      "home": "13",
+      "away": "14",
+      "homeValue": 13,
+      "awayValue": 14
+     },
+     {
+      "label": "Points off turnovers",
+      "home": "18",
+      "away": "21",
+      "homeValue": 18,
+      "awayValue": 21
+     },
+     {
+      "label": "Steals",
+      "home": "6",
+      "away": "8",
+      "homeValue": 6,
+      "awayValue": 8
+     },
+     {
+      "label": "Blocks",
+      "home": "7",
+      "away": "4",
+      "homeValue": 7,
+      "awayValue": 4
+     }
+    ]
+   },
+   {
+    "title": "Scoring",
+    "stats": [
+     {
+      "label": "Points in the paint",
+      "home": "38",
+      "away": "30",
+      "homeValue": 38,
+      "awayValue": 30
+     },
+     {
+      "label": "Fast break points",
+      "home": "13",
+      "away": "13",
+      "homeValue": 13,
+      "awayValue": 13
+     },
+     {
+      "label": "Largest lead",
+      "home": "16",
+      "away": "4",
+      "homeValue": 16,
+      "awayValue": 4
+     }
+    ]
+   },
+   {
+    "title": "Fouls",
+    "stats": [
+     {
+      "label": "Fouls",
+      "home": "22",
+      "away": "21",
+      "homeValue": 22,
+      "awayValue": 21
+     },
+     {
+      "label": "Technical fouls",
+      "home": "0",
+      "away": "0",
+      "homeValue": 0,
+      "awayValue": 0
+     },
+     {
+      "label": "Flagrant fouls",
+      "home": "1",
+      "away": "1",
+      "homeValue": 1,
+      "awayValue": 1
+     }
+    ]
+   }
+  ],
+  "topStats": [
+   {
+    "label": "Field goal %",
+    "home": "38%",
+    "away": "36%",
+    "homeValue": 38,
+    "awayValue": 36
+   },
+   {
+    "label": "3-point %",
+    "home": "32%",
+    "away": "32%",
+    "homeValue": 32,
+    "awayValue": 32
+   },
+   {
+    "label": "Rebounds",
+    "home": "47",
+    "away": "48",
+    "homeValue": 47,
+    "awayValue": 48
+   },
+   {
+    "label": "Assists",
+    "home": "18",
+    "away": "14",
+    "homeValue": 18,
+    "awayValue": 14
+   }
+  ],
+  "form": {
+   "home": [
+    {
+     "result": "L",
+     "score": "106-107",
+     "opponent": "NY",
+     "opponentName": "New York Knicks",
+     "venue": "away",
+     "date": "2026-06-11T00:30Z",
+     "competition": "Postseason"
+    },
+    {
+     "result": "W",
+     "score": "115-111",
+     "opponent": "NY",
+     "opponentName": "New York Knicks",
+     "venue": "away",
+     "date": "2026-06-09T00:30Z",
+     "competition": "Postseason"
+    },
+    {
+     "result": "L",
+     "score": "104-105",
+     "opponent": "NY",
+     "opponentName": "New York Knicks",
+     "venue": "home",
+     "date": "2026-06-06T00:30Z",
+     "competition": "Postseason"
+    },
+    {
+     "result": "L",
+     "score": "95-105",
+     "opponent": "NY",
+     "opponentName": "New York Knicks",
+     "venue": "home",
+     "date": "2026-06-04T00:30Z",
+     "competition": "Postseason"
+    },
+    {
+     "result": "W",
+     "score": "111-103",
+     "opponent": "OKC",
+     "opponentName": "Oklahoma City Thunder",
+     "venue": "away",
+     "date": "2026-05-31T00:00Z",
+     "competition": "Postseason"
+    }
+   ],
+   "away": [
+    {
+     "result": "W",
+     "score": "107-106",
+     "opponent": "SA",
+     "opponentName": "San Antonio Spurs",
+     "venue": "home",
+     "date": "2026-06-11T00:30Z",
+     "competition": "Postseason"
+    },
+    {
+     "result": "L",
+     "score": "111-115",
+     "opponent": "SA",
+     "opponentName": "San Antonio Spurs",
+     "venue": "home",
+     "date": "2026-06-09T00:30Z",
+     "competition": "Postseason"
+    },
+    {
+     "result": "W",
+     "score": "105-104",
+     "opponent": "SA",
+     "opponentName": "San Antonio Spurs",
+     "venue": "away",
+     "date": "2026-06-06T00:30Z",
+     "competition": "Postseason"
+    },
+    {
+     "result": "W",
+     "score": "105-95",
+     "opponent": "SA",
+     "opponentName": "San Antonio Spurs",
+     "venue": "away",
+     "date": "2026-06-04T00:30Z",
+     "competition": "Postseason"
+    },
+    {
+     "result": "W",
+     "score": "130-93",
+     "opponent": "CLE",
+     "opponentName": "Cleveland Cavaliers",
+     "venue": "away",
+     "date": "2026-05-26T00:00Z",
+     "competition": "Postseason"
+    }
+   ]
+  },
+  "headToHead": {
+   "homeWins": 1,
+   "draws": 0,
+   "awayWins": 1,
+   "meetings": [
+    {
+     "date": "2026-03-01T18:00:00Z",
+     "competition": "National Basketball Association",
+     "host": "away",
+     "homeGoals": 89,
+     "awayGoals": 114,
+     "winner": "away"
+    },
+    {
+     "date": "2026-01-01T00:00:00Z",
+     "competition": "National Basketball Association",
+     "host": "home",
+     "homeGoals": 134,
+     "awayGoals": 132,
+     "winner": "home"
+    }
+   ]
+  },
+  "table": {
+   "groups": [
+    {
+     "title": "Atlantic",
+     "total": 5,
+     "columns": [
+      "W",
+      "L",
+      "PCT",
+      "GB"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "20",
+       "name": "Philadelphia",
+       "values": [
+        "18",
+        "6",
+        ".750",
+        "-"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "2",
+       "name": "Boston",
+       "values": [
+        "15",
+        "8",
+        ".652",
+        "2.5"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "18",
+       "name": "New York",
+       "values": [
+        "12",
+        "10",
+        ".545",
+        "5"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "28",
+       "name": "Toronto",
+       "values": [
+        "8",
+        "13",
+        ".381",
+        "8.5"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "17",
+       "name": "Brooklyn",
+       "values": [
+        "6",
+        "15",
+        ".286",
+        "10.5"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Southwest",
+     "total": 5,
+     "columns": [
+      "W",
+      "L",
+      "PCT",
+      "GB"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "24",
+       "name": "San Antonio",
+       "values": [
+        "19",
+        "5",
+        ".792",
+        "-"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "10",
+       "name": "Houston",
+       "values": [
+        "17",
+        "5",
+        ".773",
+        "1"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "29",
+       "name": "Memphis",
+       "values": [
+        "16",
+        "8",
+        ".667",
+        "3"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "6",
+       "name": "Dallas",
+       "values": [
+        "12",
+        "10",
+        ".545",
+        "6"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "3",
+       "name": "New Orleans",
+       "values": [
+        "7",
+        "16",
+        ".304",
+        "11.5"
+       ]
+      }
+     ]
+    }
+   ],
+   "asOf": "2026-12-06T19:23:00.869Z"
+  },
+  "basketballShots": [
+   {
+    "id": "4018599677",
+    "period": 1,
+    "clock": "11:35",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 7
+   },
+   {
+    "id": "4018599679",
+    "period": 1,
+    "clock": "11:12",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "Stephon Castle misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 7,
+    "y": 20
+   },
+   {
+    "id": "40185996711",
+    "period": 1,
+    "clock": "10:45",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart misses 19-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 19
+   },
+   {
+    "id": "40185996715",
+    "period": 1,
+    "clock": "10:16",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges misses 13-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 39,
+    "y": 1
+   },
+   {
+    "id": "40185996719",
+    "period": 1,
+    "clock": "10:06",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 1
+   },
+   {
+    "id": "40185996725",
+    "period": 1,
+    "clock": "9:57",
+    "side": "away",
+    "player": "Karl-Anthony Towns",
+    "text": "Victor Wembanyama blocks Karl-Anthony Towns 's 5-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 3
+   },
+   {
+    "id": "40185996730",
+    "period": 1,
+    "clock": "9:44",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama makes 1-foot running dunk (Stephon Castle assists)",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "40185996732",
+    "period": 1,
+    "clock": "9:30",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 25-foot three pointer (Mikal Bridges assists)",
+    "made": true,
+    "points": 3,
+    "x": 42,
+    "y": 19
+   },
+   {
+    "id": "40185996734",
+    "period": 1,
+    "clock": "9:15",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 3,
+    "y": 15
+   },
+   {
+    "id": "40185996737",
+    "period": 1,
+    "clock": "8:58",
+    "side": "away",
+    "player": "Karl-Anthony Towns",
+    "text": "Victor Wembanyama blocks Karl-Anthony Towns 's 1-foot driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 2
+   },
+   {
+    "id": "40185996740",
+    "period": 1,
+    "clock": "8:47",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 2-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "40185996742",
+    "period": 1,
+    "clock": "8:43",
+    "side": "home",
+    "player": "Julian Champagnie",
+    "text": "Julian Champagnie makes two point shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "40185996743",
+    "period": 1,
+    "clock": "8:21",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "Victor Wembanyama blocks OG Anunoby's driving dunk",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 1
+   },
+   {
+    "id": "40185996746",
+    "period": 1,
+    "clock": "8:13",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "40185996761",
+    "period": 1,
+    "clock": "7:29",
+    "side": "away",
+    "player": "Karl-Anthony Towns",
+    "text": "Karl-Anthony Towns misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 14,
+    "y": 24
+   },
+   {
+    "id": "40185996763",
+    "period": 1,
+    "clock": "7:17",
+    "side": "home",
+    "player": "Keldon Johnson",
+    "text": "Keldon Johnson misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 7
+   },
+   {
+    "id": "40185996765",
+    "period": 1,
+    "clock": "7:16",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama makes tip in dunk",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "40185996766",
+    "period": 1,
+    "clock": "6:59",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "OG Anunoby misses 12-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 12,
+    "y": 0
+   },
+   {
+    "id": "40185996768",
+    "period": 1,
+    "clock": "6:40",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes 25-foot three point jumper (Victor Wembanyama assists)",
+    "made": true,
+    "points": 3,
+    "x": 26,
+    "y": 26
+   },
+   {
+    "id": "40185996770",
+    "period": 1,
+    "clock": "6:20",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "OG Anunoby makes 22-foot three point jumper (Karl-Anthony Towns assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": -1
+   },
+   {
+    "id": "40185996772",
+    "period": 1,
+    "clock": "6:08",
+    "side": "home",
+    "player": "Devin Vassell",
+    "text": "Devin Vassell misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 4
+   },
+   {
+    "id": "40185996774",
+    "period": 1,
+    "clock": "5:53",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses 14-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 11,
+    "y": 0
+   },
+   {
+    "id": "40185996784",
+    "period": 1,
+    "clock": "5:44",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 0
+   },
+   {
+    "id": "40185996786",
+    "period": 1,
+    "clock": "5:35",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes 7-foot running pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 8
+   },
+   {
+    "id": "40185996788",
+    "period": 1,
+    "clock": "5:10",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 46,
+    "y": 17
+   },
+   {
+    "id": "40185996790",
+    "period": 1,
+    "clock": "4:58",
+    "side": "home",
+    "player": "Keldon Johnson",
+    "text": "Keldon Johnson misses running pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 4
+   },
+   {
+    "id": "40185996794",
+    "period": 1,
+    "clock": "4:51",
+    "side": "home",
+    "player": "Keldon Johnson",
+    "text": "Keldon Johnson misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 9
+   },
+   {
+    "id": "401859967100",
+    "period": 1,
+    "clock": "4:43",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes two point shot",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 1
+   },
+   {
+    "id": "401859967101",
+    "period": 1,
+    "clock": "4:19",
+    "side": "away",
+    "player": "Landry Shamet",
+    "text": "Landry Shamet misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 9
+   },
+   {
+    "id": "401859967106",
+    "period": 1,
+    "clock": "4:04",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 7,
+    "y": 19
+   },
+   {
+    "id": "401859967115",
+    "period": 1,
+    "clock": "3:47",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "OG Anunoby misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 0
+   },
+   {
+    "id": "401859967118",
+    "period": 1,
+    "clock": "3:20",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 7
+   },
+   {
+    "id": "401859967120",
+    "period": 1,
+    "clock": "3:06",
+    "side": "home",
+    "player": "Keldon Johnson",
+    "text": "Keldon Johnson makes 22-foot three point jumper (Dylan Harper assists)",
+    "made": true,
+    "points": 3,
+    "x": 48,
+    "y": 0
+   },
+   {
+    "id": "401859967122",
+    "period": 1,
+    "clock": "2:43",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "OG Anunoby misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 9,
+    "y": 21
+   },
+   {
+    "id": "401859967126",
+    "period": 1,
+    "clock": "2:24",
+    "side": "home",
+    "player": "Julian Champagnie",
+    "text": "Julian Champagnie misses 23-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 1
+   },
+   {
+    "id": "401859967128",
+    "period": 1,
+    "clock": "2:14",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 11-foot step back jumpshot",
+    "made": true,
+    "points": 2,
+    "x": 36,
+    "y": 4
+   },
+   {
+    "id": "401859967129",
+    "period": 1,
+    "clock": "1:52",
+    "side": "home",
+    "player": "Julian Champagnie",
+    "text": "Julian Champagnie misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 2
+   },
+   {
+    "id": "401859967131",
+    "period": 1,
+    "clock": "1:41",
+    "side": "away",
+    "player": "Jose Alvarado",
+    "text": "Jose Alvarado misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 19,
+    "y": 6
+   },
+   {
+    "id": "401859967148",
+    "period": 1,
+    "clock": "1:24",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox makes 9-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 10
+   },
+   {
+    "id": "401859967149",
+    "period": 1,
+    "clock": "1:00",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 27-foot three pointer",
+    "made": true,
+    "points": 3,
+    "x": 39,
+    "y": 24
+   },
+   {
+    "id": "401859967150",
+    "period": 1,
+    "clock": "51.7",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 9,
+    "y": 22
+   },
+   {
+    "id": "401859967159",
+    "period": 1,
+    "clock": "22.5",
+    "side": "home",
+    "player": "Julian Champagnie",
+    "text": "Julian Champagnie makes 25-foot three point jumper (De'Aaron Fox assists)",
+    "made": true,
+    "points": 3,
+    "x": 35,
+    "y": 24
+   },
+   {
+    "id": "401859967161",
+    "period": 1,
+    "clock": "1.6",
+    "side": "away",
+    "player": "Jose Alvarado",
+    "text": "Jose Alvarado misses 29-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 16,
+    "y": 28
+   },
+   {
+    "id": "401859967171",
+    "period": 2,
+    "clock": "11:36",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 27-foot three point shot",
+    "made": false,
+    "points": 3,
+    "x": 25,
+    "y": 28
+   },
+   {
+    "id": "401859967173",
+    "period": 2,
+    "clock": "11:17",
+    "side": "away",
+    "player": "Jose Alvarado",
+    "text": "Victor Wembanyama blocks Jose Alvarado 's 22-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 1
+   },
+   {
+    "id": "401859967176",
+    "period": 2,
+    "clock": "10:59",
+    "side": "home",
+    "player": "Julian Champagnie",
+    "text": "Julian Champagnie makes 24-foot three point jumper",
+    "made": true,
+    "points": 3,
+    "x": 1,
+    "y": 1
+   },
+   {
+    "id": "401859967181",
+    "period": 2,
+    "clock": "10:34",
+    "side": "away",
+    "player": "Landry Shamet",
+    "text": "Victor Wembanyama blocks Landry Shamet 's 2-foot layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 1
+   },
+   {
+    "id": "401859967189",
+    "period": 2,
+    "clock": "10:13",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "Karl-Anthony Towns blocks Stephon Castle's driving layup",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 0
+   },
+   {
+    "id": "401859967192",
+    "period": 2,
+    "clock": "10:11",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "OG Anunoby blocks Stephon Castle's fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 17,
+    "y": 0
+   },
+   {
+    "id": "401859967225",
+    "period": 2,
+    "clock": "10:10",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 3-foot hook shot",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": -1
+   },
+   {
+    "id": "401859967199",
+    "period": 2,
+    "clock": "9:33",
+    "side": "away",
+    "player": "Jose Alvarado",
+    "text": "Jose Alvarado misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 2
+   },
+   {
+    "id": "401859967207",
+    "period": 2,
+    "clock": "9:04",
+    "side": "away",
+    "player": "Karl-Anthony Towns",
+    "text": "Karl-Anthony Towns makes 18-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 36,
+    "y": 15
+   },
+   {
+    "id": "401859967208",
+    "period": 2,
+    "clock": "8:39",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 37,
+    "y": 23
+   },
+   {
+    "id": "401859967300",
+    "period": 2,
+    "clock": "8:37",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 1-foot tip shot",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 0
+   },
+   {
+    "id": "401859967213",
+    "period": 2,
+    "clock": "8:29",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama makes 25-foot three point jumper",
+    "made": true,
+    "points": 3,
+    "x": 38,
+    "y": 22
+   },
+   {
+    "id": "401859967229",
+    "period": 2,
+    "clock": "7:44",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges makes 23-foot three point jumper (Miles McBride assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": -1
+   },
+   {
+    "id": "401859967231",
+    "period": 2,
+    "clock": "7:30",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "Stephon Castle misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 2
+   },
+   {
+    "id": "401859967233",
+    "period": 2,
+    "clock": "7:26",
+    "side": "home",
+    "player": "Devin Vassell",
+    "text": "Devin Vassell misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 2
+   },
+   {
+    "id": "401859967235",
+    "period": 2,
+    "clock": "7:16",
+    "side": "away",
+    "player": "Karl-Anthony Towns",
+    "text": "Karl-Anthony Towns misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 1
+   },
+   {
+    "id": "401859967238",
+    "period": 2,
+    "clock": "7:06",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "Stephon Castle misses 27-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 26,
+    "y": 27
+   },
+   {
+    "id": "401859967240",
+    "period": 2,
+    "clock": "6:51",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "401859967242",
+    "period": 2,
+    "clock": "6:41",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes 14-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 14
+   },
+   {
+    "id": "401859967243",
+    "period": 2,
+    "clock": "6:21",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart makes 25-foot three point jumper (Mikal Bridges assists)",
+    "made": true,
+    "points": 3,
+    "x": 25,
+    "y": 26
+   },
+   {
+    "id": "401859967252",
+    "period": 2,
+    "clock": "5:47",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 17,
+    "y": 1
+   },
+   {
+    "id": "401859967254",
+    "period": 2,
+    "clock": "5:46",
+    "side": "away",
+    "player": "Mitchell Robinson",
+    "text": "Mitchell Robinson misses tip shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401859967259",
+    "period": 2,
+    "clock": "5:32",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 43,
+    "y": 19
+   },
+   {
+    "id": "401859967261",
+    "period": 2,
+    "clock": "5:28",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 26-foot three point jumper",
+    "made": true,
+    "points": 3,
+    "x": 9,
+    "y": 21
+   },
+   {
+    "id": "401859967262",
+    "period": 2,
+    "clock": "5:17",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 15-foot jumper",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 16
+   },
+   {
+    "id": "401859967264",
+    "period": 2,
+    "clock": "5:06",
+    "side": "away",
+    "player": "Miles McBride",
+    "text": "Miles McBride misses 27-foot jump bank shot",
+    "made": false,
+    "points": 3,
+    "x": 34,
+    "y": 26
+   },
+   {
+    "id": "401859967268",
+    "period": 2,
+    "clock": "4:57",
+    "side": "home",
+    "player": "Devin Vassell",
+    "text": "Devin Vassell makes two point shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401859967270",
+    "period": 2,
+    "clock": "4:44",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 10-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 20,
+    "y": 10
+   },
+   {
+    "id": "401859967271",
+    "period": 2,
+    "clock": "4:30",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 26,
+    "y": 27
+   },
+   {
+    "id": "401859967273",
+    "period": 2,
+    "clock": "4:06",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 20-foot jumper",
+    "made": true,
+    "points": 2,
+    "x": 6,
+    "y": 8
+   },
+   {
+    "id": "401859967274",
+    "period": 2,
+    "clock": "3:50",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 20,
+    "y": 8
+   },
+   {
+    "id": "401859967276",
+    "period": 2,
+    "clock": "3:32",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox makes 24-foot three point jumper (Victor Wembanyama assists)",
+    "made": true,
+    "points": 3,
+    "x": 1,
+    "y": 8
+   },
+   {
+    "id": "401859967293",
+    "period": 2,
+    "clock": "3:05",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "Stephon Castle misses 22-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 3
+   },
+   {
+    "id": "401859967295",
+    "period": 2,
+    "clock": "2:45",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges makes 26-foot three point jumper (Jalen Brunson assists)",
+    "made": true,
+    "points": 3,
+    "x": 31,
+    "y": 26
+   },
+   {
+    "id": "401859967308",
+    "period": 2,
+    "clock": "2:23",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges misses 25-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 12
+   },
+   {
+    "id": "401859967310",
+    "period": 2,
+    "clock": "2:10",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "Stephon Castle misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 31,
+    "y": 1
+   },
+   {
+    "id": "401859967312",
+    "period": 2,
+    "clock": "1:57",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 46,
+    "y": 16
+   },
+   {
+    "id": "401859967314",
+    "period": 2,
+    "clock": "1:43",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 10-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 11
+   },
+   {
+    "id": "401859967316",
+    "period": 2,
+    "clock": "1:37",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses running pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 8,
+    "y": 20
+   },
+   {
+    "id": "401859967320",
+    "period": 2,
+    "clock": "1:18",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart makes two point shot",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 1
+   },
+   {
+    "id": "401859967328",
+    "period": 2,
+    "clock": "1:07",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges makes 4-foot driving floating jump shot (Mitchell Robinson assists)",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 4
+   },
+   {
+    "id": "401859967329",
+    "period": 2,
+    "clock": "50.7",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper misses 9-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 31,
+    "y": 7
+   },
+   {
+    "id": "401859967334",
+    "period": 2,
+    "clock": "36.3",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 26-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 31,
+    "y": 26
+   },
+   {
+    "id": "401859967336",
+    "period": 2,
+    "clock": "18.0",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart misses 9-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 9
+   },
+   {
+    "id": "401859967338",
+    "period": 2,
+    "clock": "0.1",
+    "side": "home",
+    "player": "Devin Vassell",
+    "text": "Devin Vassell makes 12-foot pullup jump shot (De'Aaron Fox assists)",
+    "made": true,
+    "points": 2,
+    "x": 18,
+    "y": 11
+   },
+   {
+    "id": "401859967353",
+    "period": 3,
+    "clock": "11:36",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 3
+   },
+   {
+    "id": "401859967355",
+    "period": 3,
+    "clock": "11:26",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "OG Anunoby misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 6
+   },
+   {
+    "id": "401859967360",
+    "period": 3,
+    "clock": "10:54",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges makes 6-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 31,
+    "y": 2
+   },
+   {
+    "id": "401859967361",
+    "period": 3,
+    "clock": "10:41",
+    "side": "home",
+    "player": "Julian Champagnie",
+    "text": "Julian Champagnie makes 23-foot three point jumper (Stephon Castle assists)",
+    "made": true,
+    "points": 3,
+    "x": 1,
+    "y": 1
+   },
+   {
+    "id": "401859967363",
+    "period": 3,
+    "clock": "10:22",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 12-foot pullup jump shot (Mitchell Robinson assists)",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 12
+   },
+   {
+    "id": "401859967367",
+    "period": 3,
+    "clock": "9:59",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses 26-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 36,
+    "y": 24
+   },
+   {
+    "id": "401859967371",
+    "period": 3,
+    "clock": "9:42",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama makes 1-foot running dunk (De'Aaron Fox assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 2
+   },
+   {
+    "id": "401859967378",
+    "period": 3,
+    "clock": "9:29",
+    "side": "home",
+    "player": "Julian Champagnie",
+    "text": "Julian Champagnie makes 25-foot three point step back jumpshot (De'Aaron Fox assists)",
+    "made": true,
+    "points": 3,
+    "x": 44,
+    "y": 18
+   },
+   {
+    "id": "401859967382",
+    "period": 3,
+    "clock": "9:00",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 1
+   },
+   {
+    "id": "401859967384",
+    "period": 3,
+    "clock": "8:49",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama makes 10-foot turnaround jump shot",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 9
+   },
+   {
+    "id": "401859967385",
+    "period": 3,
+    "clock": "8:36",
+    "side": "away",
+    "player": "Mikal Bridges",
+    "text": "Mikal Bridges makes 25-foot three point jumper (Jalen Brunson assists)",
+    "made": true,
+    "points": 3,
+    "x": 48,
+    "y": 10
+   },
+   {
+    "id": "401859967387",
+    "period": 3,
+    "clock": "8:21",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 33,
+    "y": 25
+   },
+   {
+    "id": "401859967389",
+    "period": 3,
+    "clock": "8:06",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 16-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 16
+   },
+   {
+    "id": "401859967398",
+    "period": 3,
+    "clock": "7:41",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes 1-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 2
+   },
+   {
+    "id": "401859967399",
+    "period": 3,
+    "clock": "7:22",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "Devin Vassell blocks OG Anunoby 's 23-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 3
+   },
+   {
+    "id": "401859967405",
+    "period": 3,
+    "clock": "7:12",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 3-foot two point shot (Josh Hart assists)",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 1
+   },
+   {
+    "id": "401859967406",
+    "period": 3,
+    "clock": "7:01",
+    "side": "home",
+    "player": "Julian Champagnie",
+    "text": "Julian Champagnie misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 3
+   },
+   {
+    "id": "401859967408",
+    "period": 3,
+    "clock": "6:49",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 26,
+    "y": 27
+   },
+   {
+    "id": "401859967410",
+    "period": 3,
+    "clock": "6:40",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401859967412",
+    "period": 3,
+    "clock": "6:33",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "OG Anunoby makes running layup",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 1
+   },
+   {
+    "id": "401859967423",
+    "period": 3,
+    "clock": "6:17",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes 16-foot step back jumpshot (Devin Vassell assists)",
+    "made": true,
+    "points": 2,
+    "x": 36,
+    "y": 12
+   },
+   {
+    "id": "401859967425",
+    "period": 3,
+    "clock": "5:51",
+    "side": "away",
+    "player": "Landry Shamet",
+    "text": "Landry Shamet misses 27-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 32,
+    "y": 26
+   },
+   {
+    "id": "401859967427",
+    "period": 3,
+    "clock": "5:39",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama makes layup (Dylan Harper assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 1
+   },
+   {
+    "id": "401859967429",
+    "period": 3,
+    "clock": "5:29",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 26-foot three pointer",
+    "made": true,
+    "points": 3,
+    "x": 16,
+    "y": 26
+   },
+   {
+    "id": "401859967430",
+    "period": 3,
+    "clock": "5:19",
+    "side": "home",
+    "player": "Devin Vassell",
+    "text": "Devin Vassell makes 25-foot three point jumper (Dylan Harper assists)",
+    "made": true,
+    "points": 3,
+    "x": 48,
+    "y": 11
+   },
+   {
+    "id": "401859967441",
+    "period": 3,
+    "clock": "4:48",
+    "side": "away",
+    "player": "Landry Shamet",
+    "text": "Landry Shamet misses 20-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 42,
+    "y": 11
+   },
+   {
+    "id": "401859967443",
+    "period": 3,
+    "clock": "4:31",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes 26-foot three point jumper (De'Aaron Fox assists)",
+    "made": true,
+    "points": 3,
+    "x": 37,
+    "y": 24
+   },
+   {
+    "id": "401859967450",
+    "period": 3,
+    "clock": "4:03",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses 14-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 31,
+    "y": 13
+   },
+   {
+    "id": "401859967464",
+    "period": 3,
+    "clock": "3:43",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "OG Anunoby misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 1
+   },
+   {
+    "id": "401859967507",
+    "period": 3,
+    "clock": "3:42",
+    "side": "away",
+    "player": "Jordan Clarkson",
+    "text": "Jordan Clarkson misses tip shot",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 0
+   },
+   {
+    "id": "401859967473",
+    "period": 3,
+    "clock": "3:22",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "OG Anunoby misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 37,
+    "y": 23
+   },
+   {
+    "id": "401859967475",
+    "period": 3,
+    "clock": "3:13",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 1
+   },
+   {
+    "id": "401859967477",
+    "period": 3,
+    "clock": "3:11",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes two point shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401859967563",
+    "period": 3,
+    "clock": "2:43",
+    "side": "home",
+    "player": "Luke Kornet",
+    "text": "Ariel Hukporti blocks Luke Kornet 's 4-foot alley oop layup",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 3
+   },
+   {
+    "id": "401859967496",
+    "period": 3,
+    "clock": "2:34",
+    "side": "away",
+    "player": "Jordan Clarkson",
+    "text": "Jordan Clarkson misses 23-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 1
+   },
+   {
+    "id": "401859967509",
+    "period": 3,
+    "clock": "2:04",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart makes 26-foot three pointer (Ariel Hukporti assists)",
+    "made": true,
+    "points": 3,
+    "x": 12,
+    "y": 24
+   },
+   {
+    "id": "401859967511",
+    "period": 3,
+    "clock": "1:48",
+    "side": "home",
+    "player": "Julian Champagnie",
+    "text": "Julian Champagnie misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 13,
+    "y": 24
+   },
+   {
+    "id": "401859967515",
+    "period": 3,
+    "clock": "1:36",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 2
+   },
+   {
+    "id": "401859967517",
+    "period": 3,
+    "clock": "1:31",
+    "side": "away",
+    "player": "Jordan Clarkson",
+    "text": "Dylan Harper blocks Jordan Clarkson 's 11-foot driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 18,
+    "y": 8
+   },
+   {
+    "id": "401859967530",
+    "period": 3,
+    "clock": "1:16",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox makes 7-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 8
+   },
+   {
+    "id": "401859967531",
+    "period": 3,
+    "clock": "1:03",
+    "side": "away",
+    "player": "Miles McBride",
+    "text": "Miles McBride misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 3
+   },
+   {
+    "id": "401859967533",
+    "period": 3,
+    "clock": "51.6",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 4
+   },
+   {
+    "id": "401859967535",
+    "period": 3,
+    "clock": "39.5",
+    "side": "away",
+    "player": "Jordan Clarkson",
+    "text": "Jordan Clarkson makes 10-foot driving floating jump shot (Jalen Brunson assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 11
+   },
+   {
+    "id": "401859967537",
+    "period": 3,
+    "clock": "27.5",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 6
+   },
+   {
+    "id": "401859967539",
+    "period": 3,
+    "clock": "5.1",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses 9-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 10
+   },
+   {
+    "id": "401859967541",
+    "period": 3,
+    "clock": "3.5",
+    "side": "away",
+    "player": "Mitchell Robinson",
+    "text": "Mitchell Robinson makes tip shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401859967556",
+    "period": 4,
+    "clock": "11:35",
+    "side": "away",
+    "player": "Jordan Clarkson",
+    "text": "Jordan Clarkson misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 6,
+    "y": 19
+   },
+   {
+    "id": "401859967560",
+    "period": 4,
+    "clock": "11:13",
+    "side": "home",
+    "player": "Keldon Johnson",
+    "text": "Keldon Johnson makes 24-foot three point jumper (Stephon Castle assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 7
+   },
+   {
+    "id": "401859967562",
+    "period": 4,
+    "clock": "10:59",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart makes 25-foot three point jumper (Mikal Bridges assists)",
+    "made": true,
+    "points": 3,
+    "x": 38,
+    "y": 22
+   },
+   {
+    "id": "401859967566",
+    "period": 4,
+    "clock": "10:45",
+    "side": "home",
+    "player": "Devin Vassell",
+    "text": "Devin Vassell misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 7,
+    "y": 18
+   },
+   {
+    "id": "401859967568",
+    "period": 4,
+    "clock": "10:35",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama makes 1-foot driving dunk (Devin Vassell assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 2
+   },
+   {
+    "id": "401859967573",
+    "period": 4,
+    "clock": "9:46",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses alley oop layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 2
+   },
+   {
+    "id": "401859967577",
+    "period": 4,
+    "clock": "9:28",
+    "side": "away",
+    "player": "Landry Shamet",
+    "text": "Landry Shamet makes 25-foot three point jumper (Mikal Bridges assists)",
+    "made": true,
+    "points": 3,
+    "x": 43,
+    "y": 19
+   },
+   {
+    "id": "401859967579",
+    "period": 4,
+    "clock": "9:10",
+    "side": "home",
+    "player": "Devin Vassell",
+    "text": "Devin Vassell makes 26-foot three point jumper (Stephon Castle assists)",
+    "made": true,
+    "points": 3,
+    "x": 10,
+    "y": 22
+   },
+   {
+    "id": "401859967581",
+    "period": 4,
+    "clock": "8:57",
+    "side": "away",
+    "player": "Jose Alvarado",
+    "text": "Jose Alvarado misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401859967600",
+    "period": 4,
+    "clock": "8:31",
+    "side": "away",
+    "player": "Landry Shamet",
+    "text": "Landry Shamet makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 1
+   },
+   {
+    "id": "401859967601",
+    "period": 4,
+    "clock": "8:21",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes 1-foot two point shot (Julian Champagnie assists)",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 1
+   },
+   {
+    "id": "401859967603",
+    "period": 4,
+    "clock": "8:01",
+    "side": "away",
+    "player": "Landry Shamet",
+    "text": "Landry Shamet misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 49,
+    "y": 1
+   },
+   {
+    "id": "401859967617",
+    "period": 4,
+    "clock": "7:24",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 16-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 16
+   },
+   {
+    "id": "401859967619",
+    "period": 4,
+    "clock": "7:14",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 1-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "401859967621",
+    "period": 4,
+    "clock": "6:50",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "Stephon Castle misses 13-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 14
+   },
+   {
+    "id": "401859967627",
+    "period": 4,
+    "clock": "6:28",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 1-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 1
+   },
+   {
+    "id": "401859967630",
+    "period": 4,
+    "clock": "5:48",
+    "side": "away",
+    "player": "Karl-Anthony Towns",
+    "text": "Karl-Anthony Towns misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 41,
+    "y": 20
+   },
+   {
+    "id": "401859967641",
+    "period": 4,
+    "clock": "5:23",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 11-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 18,
+    "y": 9
+   },
+   {
+    "id": "401859967650",
+    "period": 4,
+    "clock": "4:59",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 16-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 16
+   },
+   {
+    "id": "401859967652",
+    "period": 4,
+    "clock": "4:48",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes two point shot",
+    "made": true,
+    "points": 2,
+    "x": 24,
+    "y": 2
+   },
+   {
+    "id": "401859967653",
+    "period": 4,
+    "clock": "4:26",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper misses 15-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 12,
+    "y": 9
+   },
+   {
+    "id": "401859967659",
+    "period": 4,
+    "clock": "4:14",
+    "side": "home",
+    "player": "Devin Vassell",
+    "text": "Devin Vassell makes 16-foot pullup jump shot (Dylan Harper assists)",
+    "made": true,
+    "points": 2,
+    "x": 12,
+    "y": 11
+   },
+   {
+    "id": "401859967661",
+    "period": 4,
+    "clock": "3:54",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses 13-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 37,
+    "y": 7
+   },
+   {
+    "id": "401859967669",
+    "period": 4,
+    "clock": "3:24",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 17-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 20,
+    "y": 17
+   },
+   {
+    "id": "401859967679",
+    "period": 4,
+    "clock": "2:59",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "Stephon Castle misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 3
+   },
+   {
+    "id": "401859967681",
+    "period": 4,
+    "clock": "2:37",
+    "side": "away",
+    "player": "Karl-Anthony Towns",
+    "text": "Karl-Anthony Towns misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 2
+   },
+   {
+    "id": "401859967699",
+    "period": 4,
+    "clock": "2:36",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 1
+   },
+   {
+    "id": "401859967683",
+    "period": 4,
+    "clock": "2:29",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Mikal Bridges blocks Dylan Harper 's 6-foot running layup",
+    "made": false,
+    "points": 2,
+    "x": 31,
+    "y": 2
+   },
+   {
+    "id": "401859967686",
+    "period": 4,
+    "clock": "2:19",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 1
+   },
+   {
+    "id": "401859967688",
+    "period": 4,
+    "clock": "2:07",
+    "side": "away",
+    "player": "OG Anunoby",
+    "text": "OG Anunoby makes dunk (Josh Hart assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401859967701",
+    "period": 4,
+    "clock": "1:29",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson misses 14-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 39,
+    "y": 4
+   },
+   {
+    "id": "401859967704",
+    "period": 4,
+    "clock": "1:16",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper makes 8-foot turnaround jump shot",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 7
+   },
+   {
+    "id": "401859967705",
+    "period": 4,
+    "clock": "1:05",
+    "side": "away",
+    "player": "Jalen Brunson",
+    "text": "Jalen Brunson makes 11-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 20,
+    "y": 11
+   },
+   {
+    "id": "401859967706",
+    "period": 4,
+    "clock": "54.3",
+    "side": "home",
+    "player": "De'Aaron Fox",
+    "text": "De'Aaron Fox misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 3
+   },
+   {
+    "id": "401859967708",
+    "period": 4,
+    "clock": "36.3",
+    "side": "away",
+    "player": "Josh Hart",
+    "text": "Josh Hart misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 37,
+    "y": 24
+   },
+   {
+    "id": "401859967710",
+    "period": 4,
+    "clock": "27.3",
+    "side": "home",
+    "player": "Dylan Harper",
+    "text": "Dylan Harper misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "401859967729",
+    "period": 4,
+    "clock": "17.9",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 43,
+    "y": 20
+   },
+   {
+    "id": "401859967731",
+    "period": 4,
+    "clock": "16.3",
+    "side": "home",
+    "player": "Stephon Castle",
+    "text": "Stephon Castle makes tip in dunk",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401859967769",
+    "period": 4,
+    "clock": "2.0",
+    "side": "home",
+    "player": "Victor Wembanyama",
+    "text": "Victor Wembanyama misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 6,
+    "y": 18
+   }
+  ],
+  "pulse": {
+   "value": "38%",
+   "label": "SA SHOOTING",
+   "caption": "FIELD GOAL %",
+   "side": "home",
+   "statusLabel": "FULL TIME",
+   "subtitle": "2025-26 NBA season",
+   "metrics": [
+    {
+     "label": "SCORE",
+     "value": "90 - 94"
+    },
+    {
+     "label": "MARGIN",
+     "value": "4 PTS"
+    }
+   ]
+  }
+ },
+ "homeScore": 90,
+ "awayScore": 94,
+ "resultLine": "New York Knicks won 94-90",
+ "home": {
+  "id": "24",
+  "name": "San Antonio Spurs",
+  "shortName": "SA",
+  "color": "#000000",
+  "secondaryColor": "#c4ced4"
+ },
+ "away": {
+  "id": "18",
+  "name": "New York Knicks",
+  "shortName": "NY",
+  "color": "#1d428a",
+  "secondaryColor": "#f58426"
+ },
+ "attach": true
+}

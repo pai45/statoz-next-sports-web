@@ -131,7 +131,7 @@ function HoldPad({ icon, text, label, accent, wide = false, down, onHold }: Hold
           <span
             className="font-display font-black leading-none"
             style={{
-              fontSize: typography.sizeRem.p8_5,
+              fontSize: typography.sizeRem.p10,
               letterSpacing: "1.4px",
               color: down ? accent : "var(--ds-color-text-muted)",
             }}

@@ -1,0 +1,5961 @@
+{
+ "id": "wnba_phx_dal_result",
+ "sport": "basketball",
+ "leagueId": "wnba",
+ "status": "finished",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401857207",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary?event=401857207",
+  "date": "2026-09-22T02:00Z",
+  "fetchedAt": "2026-12-06T19:23:04.720Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "FULL TIME"
+   },
+   {
+    "label": "PLAYED",
+    "value": "22 Sept 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Mortgage Matchup Center"
+   },
+   {
+    "label": "ATTENDANCE",
+    "value": "11,941"
+   }
+  ],
+  "intel": {
+   "competition": "Women's National Basketball Association",
+   "season": "2026 WNBA season",
+   "venue": "Mortgage Matchup Center // Phoenix, AZ",
+   "attendance": "11,941",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "22 Sept 2026"
+    },
+    {
+     "label": "FIELD GOALS",
+     "value": "28-67 - 31-74"
+    }
+   ],
+   "resultNote": "Phoenix Mercury won 87-86"
+  },
+  "stats": [
+   {
+    "label": "FIELD GOAL %",
+    "home": "42%",
+    "away": "42%",
+    "homeValue": 42,
+    "awayValue": 42
+   },
+   {
+    "label": "3PT %",
+    "home": "24%",
+    "away": "43%",
+    "homeValue": 24,
+    "awayValue": 43
+   },
+   {
+    "label": "FREE THROW %",
+    "home": "87%",
+    "away": "67%",
+    "homeValue": 87,
+    "awayValue": 67
+   },
+   {
+    "label": "REBOUNDS",
+    "home": "32",
+    "away": "42",
+    "homeValue": 32,
+    "awayValue": 42
+   },
+   {
+    "label": "ASSISTS",
+    "home": "22",
+    "away": "24",
+    "homeValue": 22,
+    "awayValue": 24
+   },
+   {
+    "label": "STEALS",
+    "home": "4",
+    "away": "3",
+    "homeValue": 4,
+    "awayValue": 3
+   },
+   {
+    "label": "BLOCKS",
+    "home": "5",
+    "away": "6",
+    "homeValue": 5,
+    "awayValue": 6
+   },
+   {
+    "label": "TURNOVERS",
+    "home": "5",
+    "away": "9",
+    "homeValue": 5,
+    "awayValue": 9
+   },
+   {
+    "label": "POINTS IN PAINT",
+    "home": "40",
+    "away": "22",
+    "homeValue": 40,
+    "awayValue": 22
+   },
+   {
+    "label": "FAST BREAK POINTS",
+    "home": "5",
+    "away": "9",
+    "homeValue": 5,
+    "awayValue": 9
+   },
+   {
+    "label": "LARGEST LEAD",
+    "home": "1",
+    "away": "14",
+    "homeValue": 1,
+    "awayValue": 14
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "Q1",
+    "home": "19",
+    "away": "26"
+   },
+   {
+    "label": "Q2",
+    "home": "24",
+    "away": "21"
+   },
+   {
+    "label": "Q3",
+    "home": "18",
+    "away": "21"
+   },
+   {
+    "label": "Q4",
+    "home": "26",
+    "away": "18"
+   }
+  ],
+  "trace": {
+   "title": "SCORE RACE",
+   "unit": "POINTS",
+   "ticks": [
+    "Q1 9:07",
+    "Q1 8:42",
+    "Q1 7:56",
+    "Q1 7:16",
+    "Q1 6:49",
+    "Q1 6:37",
+    "Q1 6:17",
+    "Q1 6:05",
+    "Q1 5:34",
+    "Q1 4:30",
+    "Q1 4:30",
+    "Q1 4:30",
+    "Q1 4:14",
+    "Q1 3:00",
+    "Q1 2:46",
+    "Q1 2:07",
+    "Q1 2:07",
+    "Q1 1:25",
+    "Q1 1:13",
+    "Q1 56.7",
+    "Q1 41.3",
+    "Q1 31.9",
+    "Q1 29.0",
+    "Q1 29.0",
+    "Q2 9:40",
+    "Q2 9:13",
+    "Q2 8:30",
+    "Q2 7:46",
+    "Q2 7:32",
+    "Q2 7:21",
+    "Q2 7:04",
+    "Q2 7:04",
+    "Q2 5:35",
+    "Q2 5:05",
+    "Q2 4:23",
+    "Q2 4:02",
+    "Q2 3:46",
+    "Q2 3:46",
+    "Q2 3:14",
+    "Q2 3:14",
+    "Q2 2:58",
+    "Q2 2:45",
+    "Q2 2:20",
+    "Q2 2:05",
+    "Q2 1:43",
+    "Q2 1:32",
+    "Q2 1:03",
+    "Q2 34.2",
+    "Q2 34.2",
+    "Q3 9:40",
+    "Q3 8:58",
+    "Q3 8:20",
+    "Q3 7:36",
+    "Q3 7:36",
+    "Q3 7:17",
+    "Q3 6:52",
+    "Q3 6:34",
+    "Q3 5:59",
+    "Q3 5:49",
+    "Q3 5:35",
+    "Q3 4:58",
+    "Q3 4:33",
+    "Q3 4:33",
+    "Q3 4:00",
+    "Q3 3:15",
+    "Q3 2:56",
+    "Q3 2:20",
+    "Q3 1:19",
+    "Q3 1:19",
+    "Q3 29.0",
+    "Q4 9:45",
+    "Q4 9:30",
+    "Q4 9:13",
+    "Q4 8:48",
+    "Q4 7:53",
+    "Q4 7:53",
+    "Q4 6:44",
+    "Q4 5:50",
+    "Q4 5:33",
+    "Q4 4:31",
+    "Q4 4:10",
+    "Q4 3:49",
+    "Q4 3:18",
+    "Q4 3:06",
+    "Q4 3:06",
+    "Q4 2:48",
+    "Q4 2:48",
+    "Q4 2:23",
+    "Q4 1:43",
+    "Q4 1:23",
+    "Q4 49.6",
+    "Q4 49.6",
+    "Q4 33.3",
+    "Q4 27.7",
+    "Q4 27.7",
+    "Q4 16.9",
+    "Q4 16.9",
+    "Q4 15.7",
+    "Q4 2.4"
+   ],
+   "home": [
+    0,
+    2,
+    2,
+    4,
+    6,
+    6,
+    8,
+    8,
+    8,
+    9,
+    10,
+    11,
+    11,
+    11,
+    13,
+    13,
+    13,
+    13,
+    15,
+    15,
+    17,
+    17,
+    18,
+    19,
+    19,
+    19,
+    19,
+    19,
+    21,
+    21,
+    23,
+    24,
+    27,
+    27,
+    29,
+    29,
+    30,
+    31,
+    32,
+    33,
+    33,
+    35,
+    35,
+    37,
+    37,
+    40,
+    43,
+    43,
+    43,
+    43,
+    45,
+    48,
+    49,
+    50,
+    50,
+    52,
+    52,
+    52,
+    54,
+    54,
+    54,
+    54,
+    54,
+    55,
+    55,
+    55,
+    56,
+    57,
+    58,
+    61,
+    63,
+    63,
+    63,
+    63,
+    64,
+    65,
+    67,
+    67,
+    68,
+    70,
+    70,
+    72,
+    73,
+    73,
+    73,
+    74,
+    75,
+    77,
+    77,
+    79,
+    80,
+    81,
+    81,
+    82,
+    83,
+    83,
+    83,
+    85,
+    87
+   ],
+   "away": [
+    3,
+    3,
+    5,
+    5,
+    5,
+    7,
+    7,
+    10,
+    13,
+    13,
+    13,
+    13,
+    15,
+    17,
+    17,
+    18,
+    19,
+    21,
+    21,
+    24,
+    24,
+    26,
+    26,
+    26,
+    27,
+    29,
+    31,
+    32,
+    32,
+    35,
+    35,
+    35,
+    35,
+    37,
+    37,
+    39,
+    39,
+    39,
+    39,
+    39,
+    40,
+    40,
+    43,
+    43,
+    45,
+    45,
+    45,
+    46,
+    47,
+    49,
+    49,
+    49,
+    49,
+    49,
+    51,
+    51,
+    54,
+    56,
+    56,
+    59,
+    61,
+    63,
+    64,
+    64,
+    67,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    70,
+    72,
+    74,
+    74,
+    74,
+    74,
+    76,
+    76,
+    76,
+    77,
+    77,
+    77,
+    78,
+    79,
+    79,
+    79,
+    79,
+    81,
+    81,
+    81,
+    81,
+    84,
+    84,
+    84,
+    85,
+    86,
+    86,
+    86
+   ],
+   "markers": [
+    {
+     "index": 0,
+     "label": "DAL lead 0-3",
+     "side": "away"
+    },
+    {
+     "index": 4,
+     "label": "PHX lead 6-5",
+     "side": "home"
+    },
+    {
+     "index": 5,
+     "label": "DAL lead 6-7",
+     "side": "away"
+    },
+    {
+     "index": 6,
+     "label": "PHX lead 8-7",
+     "side": "home"
+    },
+    {
+     "index": 7,
+     "label": "DAL lead 8-10",
+     "side": "away"
+    },
+    {
+     "index": 53,
+     "label": "PHX lead 50-49",
+     "side": "home"
+    },
+    {
+     "index": 54,
+     "label": "DAL lead 50-51",
+     "side": "away"
+    },
+    {
+     "index": 55,
+     "label": "PHX lead 52-51",
+     "side": "home"
+    },
+    {
+     "index": 56,
+     "label": "DAL lead 52-54",
+     "side": "away"
+    },
+    {
+     "index": 98,
+     "label": "PHX lead 87-86",
+     "side": "home",
+     "decisive": true
+    }
+   ]
+  },
+  "timeline": [
+   {
+    "minute": "Q1 9:07",
+    "side": "away",
+    "type": "score",
+    "player": "0-3",
+    "secondary": "Awak Kuier makes 25-foot three point jumper (Paige Bueckers assists)"
+   },
+   {
+    "minute": "Q1 6:49",
+    "side": "home",
+    "type": "score",
+    "player": "6-5",
+    "secondary": "Alyssa Thomas makes 18-foot jumper (Kahleah Copper assists)"
+   },
+   {
+    "minute": "Q1 6:37",
+    "side": "away",
+    "type": "score",
+    "player": "6-7",
+    "secondary": "Paige Bueckers makes 13-foot fade away jump shot"
+   },
+   {
+    "minute": "Q1 6:17",
+    "side": "home",
+    "type": "score",
+    "player": "8-7",
+    "secondary": "Natasha Mack makes 4-foot layup (Alyssa Thomas assists)"
+   },
+   {
+    "minute": "Q1 6:05",
+    "side": "away",
+    "type": "score",
+    "player": "8-10",
+    "secondary": "Paige Bueckers makes 26-foot three point jumper (Jessica Shepard assists)"
+   },
+   {
+    "minute": "Q3 7:36",
+    "side": "home",
+    "type": "score",
+    "player": "50-49",
+    "secondary": "Natasha Mack makes free throw 2 of 2"
+   },
+   {
+    "minute": "Q3 7:17",
+    "side": "away",
+    "type": "score",
+    "player": "50-51",
+    "secondary": "Paige Bueckers makes 9-foot two point shot (Jessica Shepard assists)"
+   },
+   {
+    "minute": "Q3 6:52",
+    "side": "home",
+    "type": "score",
+    "player": "52-51",
+    "secondary": "Noemie Brochant makes 16-foot pullup jump shot (Alyssa Thomas assists)"
+   },
+   {
+    "minute": "Q3 6:34",
+    "side": "away",
+    "type": "score",
+    "player": "52-54",
+    "secondary": "Paige Bueckers makes 23-foot three point jumper (Arike Ogunbowale assists)"
+   },
+   {
+    "minute": "Q4 2.4",
+    "side": "home",
+    "type": "score",
+    "player": "87-86",
+    "secondary": "Kahleah Copper makes 4-foot layup (Alyssa Thomas assists)"
+   }
+  ],
+  "commentary": [
+   {
+    "minute": "Q1 10:00",
+    "text": "Awak Kuier vs. Natasha Mack (Noemie Brochant gains possession)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 9:42",
+    "text": "Noemie Brochant misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 9:40",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:21",
+    "text": "Natasha Mack personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 9:16",
+    "text": "Alyssa Thomas blocks Arike Ogunbowale 's 9-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:16",
+    "text": "Wings offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:16",
+    "text": "Arike Ogunbowale vs. Alyssa Thomas (Paige Bueckers gains possession)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 9:07",
+    "text": "Awak Kuier makes 25-foot three point jumper (Paige Bueckers assists) (PHX 0-3 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:42",
+    "text": "Alyssa Thomas makes driving layup (Noemie Brochant assists) (PHX 2-3 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:25",
+    "text": "Paige Bueckers misses 13-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:21",
+    "text": "Wings offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:21",
+    "text": "Jessica Shepard vs. Natasha Mack (Paige Bueckers gains possession)",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:13",
+    "text": "Maddy Siegrist misses 15-foot step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:11",
+    "text": "Natasha Mack defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:01",
+    "text": "Alyssa Thomas bad pass turnover (Awak Kuier steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:56",
+    "text": "Maddy Siegrist makes running layup (Paige Bueckers assists) (PHX 2-5 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:38",
+    "text": "Noemie Brochant misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:35",
+    "text": "Noemie Brochant offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:33",
+    "text": "Kahleah Copper misses 24-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:30",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:24",
+    "text": "Awak Kuier misses running layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 7:22",
+    "text": "Lexi Held defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:16",
+    "text": "Alyssa Thomas makes 8-foot driving floating jump shot (Lexi Held assists) (PHX 4-5 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:59",
+    "text": "Arike Ogunbowale misses 26-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:56",
+    "text": "Kahleah Copper defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:49",
+    "text": "Alyssa Thomas makes 18-foot jumper (Kahleah Copper assists) (PHX 6-5 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:37",
+    "text": "Paige Bueckers makes 13-foot fade away jump shot (PHX 6-7 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:17",
+    "text": "Natasha Mack makes 4-foot layup (Alyssa Thomas assists) (PHX 8-7 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 6:05",
+    "text": "Paige Bueckers makes 26-foot three point jumper (Jessica Shepard assists) (PHX 8-10 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:48",
+    "text": "Kahleah Copper misses 18-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:46",
+    "text": "Alyssa Thomas offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:45",
+    "text": "Lexi Held misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:42",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:34",
+    "text": "Awak Kuier makes 23-foot three point jumper (Paige Bueckers assists) (PHX 8-13 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:12",
+    "text": "Alyssa Thomas misses driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:11",
+    "text": "Mercury offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:11",
+    "text": "Sami Whitcomb enters the game for Kahleah Copper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:11",
+    "text": "Odyssey Sims enters the game for Maddy Siegrist",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:01",
+    "text": "Awak Kuier blocks Sami Whitcomb 's 6-foot driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:58",
+    "text": "Paige Bueckers defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:49",
+    "text": "Jessica Shepard misses driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:49",
+    "text": "Mercury defensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:49",
+    "text": "Official timeout"
+   },
+   {
+    "minute": "Q1 4:49",
+    "text": "Kara Dunn enters the game for Noemie Brochant",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:49",
+    "text": "Awak Kuier vs. Natasha Mack (Alyssa Thomas gains possession)",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:33",
+    "text": "Awak Kuier blocks Sami Whitcomb 's 7-foot driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:33",
+    "text": "Mercury offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:33",
+    "text": "Maddy Westbeld enters the game for Natasha Mack",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:30",
+    "text": "Arike Ogunbowale shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 4:30",
+    "text": "Sami Whitcomb makes free throw 1 of 3 (PHX 9-13 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:30",
+    "text": "Sami Whitcomb makes free throw 2 of 3 (PHX 10-13 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:30",
+    "text": "Sami Whitcomb makes free throw 3 of 3 (PHX 11-13 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:14",
+    "text": "Paige Bueckers makes 17-foot pullup jump shot (Odyssey Sims assists) (PHX 11-15 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:52",
+    "text": "Maddy Westbeld misses 11-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:51",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:34",
+    "text": "Paige Bueckers misses 17-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:31",
+    "text": "Sami Whitcomb defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:26",
+    "text": "Lexi Held misses 24-foot running jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:23",
+    "text": "Awak Kuier defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:00",
+    "text": "Jessica Shepard makes 16-foot jumper (Paige Bueckers assists) (PHX 11-17 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:46",
+    "text": "Alyssa Thomas makes driving layup (PHX 13-17 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:35",
+    "text": "Arike Ogunbowale misses 25-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:31",
+    "text": "Jessica Shepard offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:29",
+    "text": "Jessica Shepard misses two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:27",
+    "text": "Kara Dunn defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:15",
+    "text": "Awak Kuier blocks Lexi Held 's 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:15",
+    "text": "Awak Kuier defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:07",
+    "text": "Maddy Westbeld personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:07",
+    "text": "Paige Bueckers makes free throw 1 of 2 (PHX 13-18 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:07",
+    "text": "Shay Ciezki enters the game for Lexi Held",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:07",
+    "text": "Kahleah Copper enters the game for Kara Dunn",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:07",
+    "text": "Alysha Clark enters the game for Arike Ogunbowale",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:07",
+    "text": "Kitija Laksa enters the game for Awak Kuier",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:07",
+    "text": "Paige Bueckers makes free throw 2 of 2 (PHX 13-19 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:55",
+    "text": "Shay Ciezki misses 27-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:49",
+    "text": "Sami Whitcomb offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:47",
+    "text": "Paige Bueckers personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:47",
+    "text": "Natasha Mack enters the game for Alyssa Thomas",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:47",
+    "text": "Li Yueru enters the game for Paige Bueckers",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:47",
+    "text": "Aziaha James enters the game for Jessica Shepard",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:38",
+    "text": "Maddy Westbeld misses 7-foot jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:36",
+    "text": "Aziaha James defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:25",
+    "text": "Li Yueru makes 4-foot two point shot (Aziaha James assists) (PHX 13-21 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:13",
+    "text": "Natasha Mack makes 2-foot layup (Sami Whitcomb assists) (PHX 15-21 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 56.7",
+    "text": "Alysha Clark makes 25-foot three point jumper (Aziaha James assists) (PHX 15-24 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 41.3",
+    "text": "Kahleah Copper makes driving layup (PHX 17-24 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 34.9",
+    "text": "Natasha Mack blocks Odyssey Sims 's 8-foot driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 32.9",
+    "text": "Odyssey Sims offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 31.9",
+    "text": "Odyssey Sims makes driving layup (PHX 17-26 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 29.0",
+    "text": "Alysha Clark personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 29.0",
+    "text": "Shay Ciezki makes free throw 1 of 2 (PHX 18-26 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 29.0",
+    "text": "Shay Ciezki makes free throw 2 of 2 (PHX 19-26 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7.6",
+    "text": "Natasha Mack kicked ball violation",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1.5",
+    "text": "Kitija Laksa misses 20-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1.5",
+    "text": "Maddy Westbeld defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 0.0",
+    "text": "End of the 1st Quarter"
+   },
+   {
+    "minute": "Q2 10:00",
+    "text": "Marta Suarez enters the game for Maddy Westbeld",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 10:00",
+    "text": "Noemie Brochant enters the game for Sami Whitcomb",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:40",
+    "text": "Natasha Mack shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:40",
+    "text": "Alysha Clark misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:40",
+    "text": "Wings offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:40",
+    "text": "Alysha Clark makes free throw 2 of 2 (PHX 19-27 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:21",
+    "text": "Noemie Brochant misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:20",
+    "text": "Aziaha James defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:13",
+    "text": "Aziaha James makes 17-foot step back jumpshot (PHX 19-29 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:51",
+    "text": "Alysha Clark blocks Kahleah Copper 's 6-foot driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:49",
+    "text": "Odyssey Sims defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:46",
+    "text": "Odyssey Sims misses running layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:43",
+    "text": "Noemie Brochant defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:42",
+    "text": "Noemie Brochant out of bounds bad pass turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:42",
+    "text": "Maddy Siegrist enters the game for Alysha Clark",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:42",
+    "text": "Wings Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:30",
+    "text": "Aziaha James makes 15-foot pullup jump shot (Odyssey Sims assists) (PHX 19-31 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:11",
+    "text": "Aziaha James personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:00",
+    "text": "Natasha Mack misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:59",
+    "text": "Kitija Laksa defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:57",
+    "text": "Natasha Mack personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:57",
+    "text": "Lexi Held enters the game for Natasha Mack",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:57",
+    "text": "Alyssa Thomas enters the game for Shay Ciezki",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:57",
+    "text": "Paige Bueckers enters the game for Odyssey Sims",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:57",
+    "text": "Jessica Shepard enters the game for Li Yueru",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:46",
+    "text": "Alyssa Thomas shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:46",
+    "text": "Jessica Shepard misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:46",
+    "text": "Wings offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:46",
+    "text": "Jessica Shepard makes free throw 2 of 2 (PHX 19-32 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:32",
+    "text": "Alyssa Thomas makes 3-foot layup (Lexi Held assists) (PHX 21-32 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:21",
+    "text": "Maddy Siegrist makes 26-foot three point jumper (Jessica Shepard assists) (PHX 21-35 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:04",
+    "text": "Kahleah Copper makes 3-foot layup (Alyssa Thomas assists) (PHX 23-35 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:04",
+    "text": "Aziaha James shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:04",
+    "text": "Arike Ogunbowale enters the game for Aziaha James",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:04",
+    "text": "Kahleah Copper makes free throw 1 of 1 (PHX 24-35 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:51",
+    "text": "Maddy Siegrist misses 23-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:49",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:43",
+    "text": "Marta Suarez misses 26-foot running jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:41",
+    "text": "Wings defensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:41",
+    "text": "Kara Dunn enters the game for Noemie Brochant",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:23",
+    "text": "Maddy Siegrist misses 25-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:19",
+    "text": "Maddy Siegrist offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:13",
+    "text": "Paige Bueckers misses 19-foot step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:11",
+    "text": "Mercury defensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:01",
+    "text": "Marta Suarez misses layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:01",
+    "text": "Marta Suarez offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:01",
+    "text": "Marta Suarez misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:01",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 6:01",
+    "text": "Marta Suarez personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:01",
+    "text": "Maddy Westbeld enters the game for Marta Suarez",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 6:01",
+    "text": "Awak Kuier enters the game for Kitija Laksa",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:46",
+    "text": "Jessica Shepard misses 8-foot turnaround jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:43",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:35",
+    "text": "Kara Dunn makes 24-foot three point jumper (Lexi Held assists) (PHX 27-35 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:24",
+    "text": "Maddy Siegrist bad pass turnover (Lexi Held steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:20",
+    "text": "Lexi Held misses running layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:17",
+    "text": "Paige Bueckers defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:05",
+    "text": "Jessica Shepard makes layup (Paige Bueckers assists) (PHX 27-37 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:47",
+    "text": "Maddy Westbeld misses 27-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:43",
+    "text": "Kara Dunn offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:38",
+    "text": "Maddy Westbeld misses 5-foot reverse layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:35",
+    "text": "Paige Bueckers defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:32",
+    "text": "Paige Bueckers lost ball turnover (Maddy Westbeld steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:23",
+    "text": "Kahleah Copper makes 5-foot layup (Lexi Held assists) (PHX 29-37 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:20",
+    "text": "Wings Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:02",
+    "text": "Paige Bueckers makes 17-foot jumper (PHX 29-39 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:46",
+    "text": "Awak Kuier shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:46",
+    "text": "Kahleah Copper makes free throw 1 of 2 (PHX 30-39 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:46",
+    "text": "Kahleah Copper makes free throw 2 of 2 (PHX 31-39 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:21",
+    "text": "Arike Ogunbowale misses 27-foot three point step back jumpshot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:17",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:14",
+    "text": "Arike Ogunbowale shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:14",
+    "text": "Maddy Westbeld makes free throw 1 of 2 (PHX 32-39 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:14",
+    "text": "Sami Whitcomb enters the game for Lexi Held",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:14",
+    "text": "Maddy Westbeld makes free throw 2 of 2 (PHX 33-39 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:58",
+    "text": "Maddy Westbeld personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:58",
+    "text": "Maddy Siegrist misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:58",
+    "text": "Wings offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:58",
+    "text": "Maddy Siegrist makes free throw 2 of 2 (PHX 33-40 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:45",
+    "text": "Alyssa Thomas makes 11-foot driving floating jump shot (PHX 35-40 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:30",
+    "text": "Alyssa Thomas kicked ball violation",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:20",
+    "text": "Maddy Siegrist makes 24-foot three point jumper (Paige Bueckers assists) (PHX 35-43 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 2:05",
+    "text": "Sami Whitcomb makes 20-foot pullup jump shot (Alyssa Thomas assists) (PHX 37-43 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:43",
+    "text": "Paige Bueckers makes 14-foot pullup jump shot (Jessica Shepard assists) (PHX 37-45 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:32",
+    "text": "Kara Dunn makes 24-foot three point jumper (Alyssa Thomas assists) (PHX 40-45 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:17",
+    "text": "Arike Ogunbowale offensive foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:17",
+    "text": "Arike Ogunbowale offensive foul turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:17",
+    "text": "Odyssey Sims enters the game for Arike Ogunbowale",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:03",
+    "text": "Kara Dunn makes 22-foot three point jumper (Alyssa Thomas assists) (PHX 43-45 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 47.7",
+    "text": "Paige Bueckers misses 11-foot fade away jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 46.0",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 42.4",
+    "text": "Kahleah Copper misses 26-foot running jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 39.7",
+    "text": "Awak Kuier defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 34.2",
+    "text": "Kahleah Copper shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 34.2",
+    "text": "Jessica Shepard makes free throw 1 of 2 (PHX 43-46 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 34.2",
+    "text": "Jessica Shepard makes free throw 2 of 2 (PHX 43-47 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 19.9",
+    "text": "Alyssa Thomas misses 7-foot two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 17.5",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 0.3",
+    "text": "Maddy Siegrist misses 23-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 0.3",
+    "text": "Wings offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 0.0",
+    "text": "End of the 2nd Quarter"
+   },
+   {
+    "minute": "Q3 10:00",
+    "text": "Noemie Brochant enters the game for Kara Dunn",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:00",
+    "text": "Natasha Mack enters the game for Maddy Westbeld",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:00",
+    "text": "Lexi Held enters the game for Sami Whitcomb",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 10:00",
+    "text": "Arike Ogunbowale enters the game for Odyssey Sims",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:40",
+    "text": "Paige Bueckers makes 8-foot pullup jump shot (PHX 43-49 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:28",
+    "text": "Alyssa Thomas out of bounds bad pass turnover",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 9:03",
+    "text": "Natasha Mack blocks Jessica Shepard 's 5-foot driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:02",
+    "text": "Natasha Mack defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:58",
+    "text": "Kahleah Copper makes running layup (Alyssa Thomas assists) (PHX 45-49 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:34",
+    "text": "Paige Bueckers misses 12-foot two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 8:32",
+    "text": "Maddy Siegrist offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 8:28",
+    "text": "Lexi Held blocks Maddy Siegrist's driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 8:28",
+    "text": "Natasha Mack defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:20",
+    "text": "Kahleah Copper makes 25-foot three point jumper (Lexi Held assists) (PHX 48-49 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:58",
+    "text": "Jessica Shepard misses driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:58",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:36",
+    "text": "Maddy Siegrist shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:36",
+    "text": "Natasha Mack makes free throw 1 of 2 (PHX 49-49 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:36",
+    "text": "Li Yueru enters the game for Maddy Siegrist",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:36",
+    "text": "Natasha Mack makes free throw 2 of 2 (PHX 50-49 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:17",
+    "text": "Paige Bueckers makes 9-foot two point shot (Jessica Shepard assists) (PHX 50-51 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:58",
+    "text": "Li Yueru personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:52",
+    "text": "Noemie Brochant makes 16-foot pullup jump shot (Alyssa Thomas assists) (PHX 52-51 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:34",
+    "text": "Paige Bueckers makes 23-foot three point jumper (Arike Ogunbowale assists) (PHX 52-54 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:23",
+    "text": "Awak Kuier personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:07",
+    "text": "Kahleah Copper misses driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:05",
+    "text": "Paige Bueckers defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:59",
+    "text": "Jessica Shepard makes running layup (Paige Bueckers assists) (PHX 52-56 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:49",
+    "text": "Natasha Mack makes 12-foot jumper (Alyssa Thomas assists) (PHX 54-56 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:35",
+    "text": "Arike Ogunbowale makes 23-foot three point jumper (Li Yueru assists) (PHX 54-59 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:35",
+    "text": "Mercury Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:35",
+    "text": "Sami Whitcomb enters the game for Kahleah Copper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:35",
+    "text": "Odyssey Sims enters the game for Awak Kuier",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:21",
+    "text": "Alyssa Thomas misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:19",
+    "text": "Li Yueru defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 5:02",
+    "text": "Kara Dunn enters the game for Noemie Brochant",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:02",
+    "text": "Maddy Westbeld enters the game for Natasha Mack",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:58",
+    "text": "Jessica Shepard makes driving layup (Odyssey Sims assists) (PHX 54-61 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:40",
+    "text": "Sami Whitcomb misses driving floating jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:38",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:33",
+    "text": "Li Yueru makes 2-foot layup (Jessica Shepard assists) (PHX 54-63 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:33",
+    "text": "Maddy Westbeld shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:33",
+    "text": "Li Yueru makes free throw 1 of 1 (PHX 54-64 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:19",
+    "text": "Alyssa Thomas bad pass turnover (Paige Bueckers steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:14",
+    "text": "Arike Ogunbowale misses 23-foot running jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:10",
+    "text": "Li Yueru offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:08",
+    "text": "Li Yueru misses two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:07",
+    "text": "Mercury defensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:06",
+    "text": "Li Yueru vs. Kara Dunn (Lexi Held gains possession)",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:00",
+    "text": "Li Yueru shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:00",
+    "text": "Alyssa Thomas makes free throw 1 of 2 (PHX 55-64 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:00",
+    "text": "Shay Ciezki enters the game for Lexi Held",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 4:00",
+    "text": "Alyssa Thomas misses free throw 2 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:58",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:54",
+    "text": "Alyssa Thomas kicked ball violation",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:43",
+    "text": "Jessica Shepard misses 10-foot two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:40",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:35",
+    "text": "Sami Whitcomb misses running pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 3:35",
+    "text": "Wings defensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:15",
+    "text": "Paige Bueckers makes 26-foot three pointer (PHX 55-67 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:01",
+    "text": "Alyssa Thomas misses driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:59",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:56",
+    "text": "Kara Dunn shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:56",
+    "text": "Jessica Shepard misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:56",
+    "text": "Wings offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:56",
+    "text": "Aziaha James enters the game for Paige Bueckers",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:56",
+    "text": "Kitija Laksa enters the game for Arike Ogunbowale",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:56",
+    "text": "Jessica Shepard makes free throw 2 of 2 (PHX 55-68 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:43",
+    "text": "Sami Whitcomb misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:41",
+    "text": "Wings defensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:27",
+    "text": "Kitija Laksa back court turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:27",
+    "text": "Kahleah Copper enters the game for Kara Dunn",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:27",
+    "text": "Natasha Mack enters the game for Alyssa Thomas",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:20",
+    "text": "Kitija Laksa personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:20",
+    "text": "Kahleah Copper makes free throw 1 of 2 (PHX 56-68 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:20",
+    "text": "Kahleah Copper misses free throw 2 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 2:17",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:13",
+    "text": "Kitija Laksa misses 24-foot running jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:11",
+    "text": "Jessica Shepard offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:06",
+    "text": "Kitija Laksa misses 24-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:02",
+    "text": "Jessica Shepard offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:01",
+    "text": "Kahleah Copper blocks Jessica Shepard's two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:57",
+    "text": "Jessica Shepard offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:55",
+    "text": "Maddy Westbeld personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:55",
+    "text": "Marta Suarez enters the game for Maddy Westbeld",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:46",
+    "text": "Aziaha James misses 14-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:43",
+    "text": "Kahleah Copper defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:31",
+    "text": "Sami Whitcomb misses 25-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:28",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:20",
+    "text": "Odyssey Sims misses 22-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:19",
+    "text": "Mercury defensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:19",
+    "text": "Li Yueru loose ball foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:19",
+    "text": "Natasha Mack makes free throw 1 of 2 (PHX 57-68 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:19",
+    "text": "Natasha Mack makes free throw 2 of 2 (PHX 58-68 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:05",
+    "text": "Jessica Shepard misses 14-foot jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:02",
+    "text": "Kahleah Copper defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 55.6",
+    "text": "Marta Suarez misses 26-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 53.4",
+    "text": "Natasha Mack offensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 51.6",
+    "text": "Natasha Mack misses two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 48.0",
+    "text": "Li Yueru defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 44.1",
+    "text": "Aziaha James misses running pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 41.1",
+    "text": "Marta Suarez defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 29.0",
+    "text": "Sami Whitcomb makes 22-foot three point jumper (Shay Ciezki assists) (PHX 61-68 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5.9",
+    "text": "Kitija Laksa misses 15-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2.3",
+    "text": "Jessica Shepard offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 0.0",
+    "text": "(00:00) [Wings] REF-INITIATED REVIEW (REPLAY SUPPORTS CALL)"
+   },
+   {
+    "minute": "Q3 0.0",
+    "text": "End of the 3rd Quarter"
+   },
+   {
+    "minute": "Q4 10:00",
+    "text": "Paige Bueckers enters the game for Aziaha James",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:00",
+    "text": "Awak Kuier enters the game for Li Yueru",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 10:00",
+    "text": "Arike Ogunbowale enters the game for Kitija Laksa",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:45",
+    "text": "Kahleah Copper makes 7-foot two point shot (Sami Whitcomb assists) (PHX 63-68 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:30",
+    "text": "Paige Bueckers makes 13-foot pullup jump shot (Jessica Shepard assists) (PHX 63-70 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 9:18",
+    "text": "Sami Whitcomb bad pass turnover (Odyssey Sims steals)",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 9:13",
+    "text": "Jessica Shepard makes running layup (Odyssey Sims assists) (PHX 63-72 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:57",
+    "text": "Sami Whitcomb misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:54",
+    "text": "Odyssey Sims defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:48",
+    "text": "Awak Kuier makes 6-foot two point shot (Arike Ogunbowale assists) (PHX 63-74 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:47",
+    "text": "Mercury Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:47",
+    "text": "Noemie Brochant enters the game for Sami Whitcomb",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:32",
+    "text": "Kahleah Copper misses 21-foot pullup jump shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:31",
+    "text": "Paige Bueckers defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:21",
+    "text": "Kahleah Copper personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:21",
+    "text": "Alyssa Thomas enters the game for Natasha Mack",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:06",
+    "text": "Paige Bueckers misses 21-foot fade away jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:04",
+    "text": "Marta Suarez defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:53",
+    "text": "Jessica Shepard shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:53",
+    "text": "Marta Suarez makes free throw 1 of 2 (PHX 64-74 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:53",
+    "text": "Marta Suarez makes free throw 2 of 2 (PHX 65-74 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:37",
+    "text": "Awak Kuier traveling turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:21",
+    "text": "Marta Suarez misses driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:20",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:05",
+    "text": "Paige Bueckers misses 8-foot two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:04",
+    "text": "Wings offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:04",
+    "text": "Mercury delay of game violation",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:56",
+    "text": "Odyssey Sims traveling turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 6:44",
+    "text": "Shay Ciezki makes 10-foot turnaround jump shot (PHX 67-74 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:22",
+    "text": "Arike Ogunbowale misses 25-foot three point jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 6:19",
+    "text": "Marta Suarez defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:10",
+    "text": "Awak Kuier blocks Kahleah Copper 's 8-foot driving layup",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 6:08",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:50",
+    "text": "Paige Bueckers makes 15-foot pullup jump shot (Odyssey Sims assists) (PHX 67-76 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:33",
+    "text": "Paige Bueckers shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:33",
+    "text": "Kahleah Copper misses free throw 1 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:33",
+    "text": "Mercury offensive team rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:33",
+    "text": "Kara Dunn enters the game for Marta Suarez",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:33",
+    "text": "Kahleah Copper makes free throw 2 of 2 (PHX 68-76 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:18",
+    "text": "Noemie Brochant personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:11",
+    "text": "Paige Bueckers misses 12-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 5:09",
+    "text": "Kahleah Copper defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 5:00",
+    "text": "Awak Kuier blocks Alyssa Thomas 's 8-foot two point shot",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:57",
+    "text": "Awak Kuier defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:47",
+    "text": "Jessica Shepard out of bounds lost ball turnover",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:31",
+    "text": "Kahleah Copper makes 4-foot layup (Alyssa Thomas assists) (PHX 70-76 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:22",
+    "text": "Wings Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:10",
+    "text": "Kahleah Copper shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 4:10",
+    "text": "Jessica Shepard makes free throw 1 of 2 (PHX 70-77 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:10",
+    "text": "Jessica Shepard misses free throw 2 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 4:07",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:49",
+    "text": "Kahleah Copper makes driving layup (PHX 72-77 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:31",
+    "text": "Jessica Shepard misses driving layup",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:29",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:27",
+    "text": "Paige Bueckers personal foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:27",
+    "text": "Mercury Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:27",
+    "text": "Maddy Siegrist enters the game for Odyssey Sims",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:18",
+    "text": "Paige Bueckers shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:18",
+    "text": "Kahleah Copper makes free throw 1 of 2 (PHX 73-77 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:18",
+    "text": "Natasha Mack enters the game for Kara Dunn",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:18",
+    "text": "Kahleah Copper misses free throw 2 of 2",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:16",
+    "text": "Awak Kuier defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:06",
+    "text": "Noemie Brochant shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:06",
+    "text": "Jessica Shepard makes free throw 1 of 2 (PHX 73-78 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 3:06",
+    "text": "Kara Dunn enters the game for Shay Ciezki",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 3:06",
+    "text": "Jessica Shepard makes free throw 2 of 2 (PHX 73-79 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:54",
+    "text": "Kara Dunn misses 23-foot three point jumper",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:49",
+    "text": "Jessica Shepard defensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:48",
+    "text": "Jessica Shepard lost ball turnover (Kara Dunn steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:48",
+    "text": "Jessica Shepard shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:48",
+    "text": "Kara Dunn makes free throw 1 of 2 (PHX 74-79 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:48",
+    "text": "Kara Dunn makes free throw 2 of 2 (PHX 75-79 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:35",
+    "text": "Natasha Mack shooting foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:35",
+    "text": "Jessica Shepard misses free throw 1 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:35",
+    "text": "Wings offensive team rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:35",
+    "text": "Jessica Shepard misses free throw 2 of 2",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2:32",
+    "text": "Kahleah Copper defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:23",
+    "text": "Kahleah Copper makes 2-foot reverse layup (Alyssa Thomas assists) (PHX 77-79 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2:01",
+    "text": "Paige Bueckers misses 16-foot pullup jump shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:57",
+    "text": "Maddy Siegrist offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:56",
+    "text": "Maddy Siegrist misses two point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:53",
+    "text": "Arike Ogunbowale offensive rebound",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:43",
+    "text": "Arike Ogunbowale makes 15-foot step back jumpshot (PHX 77-81 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:23",
+    "text": "Alyssa Thomas makes driving layup (PHX 79-81 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 1:12",
+    "text": "Wings Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:05",
+    "text": "Jessica Shepard misses 11-foot jumper",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1:02",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 49.6",
+    "text": "Arike Ogunbowale shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 49.6",
+    "text": "Kahleah Copper makes free throw 1 of 2 (PHX 80-81 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 49.6",
+    "text": "Kahleah Copper makes free throw 2 of 2 (PHX 81-81 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 33.3",
+    "text": "Paige Bueckers makes 28-foot three point jumper (Awak Kuier assists) (PHX 81-84 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 32.6",
+    "text": "Mercury Reset Timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 27.7",
+    "text": "Arike Ogunbowale shooting foul",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 27.7",
+    "text": "Kahleah Copper makes free throw 1 of 2 (PHX 82-84 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 27.7",
+    "text": "Kahleah Copper makes free throw 2 of 2 (PHX 83-84 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 16.9",
+    "text": "Kahleah Copper personal foul",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 16.9",
+    "text": "Arike Ogunbowale makes free throw 1 of 2 (PHX 83-85 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 16.9",
+    "text": "Arike Ogunbowale makes free throw 2 of 2 (PHX 83-86 DAL)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 16.9",
+    "text": "Mercury Full timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 16.9",
+    "text": "Odyssey Sims enters the game for Maddy Siegrist",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 15.7",
+    "text": "Natasha Mack makes 6-foot layup (Alyssa Thomas assists) (PHX 85-86 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 15.7",
+    "text": "Wings Reset Timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 13.3",
+    "text": "Mercury Coach's Challenge",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 13.3",
+    "text": "(00:13.3) [Mercury] COACH'S CHALLENGE (CALL OVERTURNED) [Mercury] retain their timeout",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 13.3",
+    "text": "Lexi Held enters the game for Kara Dunn",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 13.3",
+    "text": "Arike Ogunbowale vs. Kahleah Copper (Lexi Held gains possession)",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 10.7",
+    "text": "Arike Ogunbowale lost ball turnover (Kahleah Copper steals)",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2.4",
+    "text": "Kahleah Copper makes 4-foot layup (Alyssa Thomas assists) (PHX 87-86 DAL)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 2.4",
+    "text": "Wings Full timeout",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 2.0",
+    "text": "Paige Bueckers misses 23-foot three point shot",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 1.0",
+    "text": "Alyssa Thomas defensive rebound",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 0.0",
+    "text": "End of the 4th Quarter"
+   },
+   {
+    "minute": "Q4 0.0",
+    "text": "End of Game"
+   }
+  ],
+  "leaders": [
+   {
+    "name": "Kahleah Copper",
+    "side": "home",
+    "line": "31",
+    "note": "POINTS"
+   },
+   {
+    "name": "Alyssa Thomas",
+    "side": "home",
+    "line": "12",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Alyssa Thomas",
+    "side": "home",
+    "line": "11",
+    "note": "REBOUNDS"
+   },
+   {
+    "name": "Paige Bueckers",
+    "side": "away",
+    "line": "30",
+    "note": "POINTS"
+   },
+   {
+    "name": "Paige Bueckers",
+    "side": "away",
+    "line": "7",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Jessica Shepard",
+    "side": "away",
+    "line": "19",
+    "note": "REBOUNDS"
+   }
+  ],
+  "boxScore": {
+   "columns": [
+    "MIN",
+    "PTS",
+    "FG",
+    "3PT",
+    "FT",
+    "REB",
+    "AST",
+    "TO",
+    "STL",
+    "BLK",
+    "+/-"
+   ],
+   "rows": [
+    {
+     "name": "Jessica Shepard",
+     "side": "away",
+     "values": [
+      "36",
+      "17",
+      "5-15",
+      "0-0",
+      "7-12",
+      "19",
+      "6",
+      "2",
+      "0",
+      "0",
+      "-7"
+     ]
+    },
+    {
+     "name": "Maddy Siegrist",
+     "side": "away",
+     "values": [
+      "19",
+      "9",
+      "3-9",
+      "2-5",
+      "1-2",
+      "3",
+      "0",
+      "1",
+      "0",
+      "0",
+      "-8"
+     ]
+    },
+    {
+     "name": "Awak Kuier",
+     "side": "away",
+     "values": [
+      "28",
+      "8",
+      "3-4",
+      "2-2",
+      "0-0",
+      "5",
+      "1",
+      "1",
+      "1",
+      "5",
+      "-8"
+     ]
+    },
+    {
+     "name": "Arike Ogunbowale",
+     "side": "away",
+     "values": [
+      "31",
+      "7",
+      "2-8",
+      "1-6",
+      "2-2",
+      "1",
+      "2",
+      "2",
+      "0",
+      "0",
+      "+1"
+     ]
+    },
+    {
+     "name": "Paige Bueckers",
+     "side": "away",
+     "values": [
+      "33",
+      "30",
+      "12-22",
+      "4-5",
+      "2-2",
+      "5",
+      "7",
+      "1",
+      "1",
+      "0",
+      "-1"
+     ]
+    },
+    {
+     "name": "Alysha Clark",
+     "side": "away",
+     "values": [
+      "3",
+      "4",
+      "1-1",
+      "1-1",
+      "1-2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "+4"
+     ]
+    },
+    {
+     "name": "Li Yueru",
+     "side": "away",
+     "values": [
+      "11",
+      "5",
+      "2-3",
+      "0-0",
+      "1-1",
+      "3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "+14"
+     ]
+    },
+    {
+     "name": "Odyssey Sims",
+     "side": "away",
+     "values": [
+      "21",
+      "2",
+      "1-4",
+      "0-1",
+      "0-0",
+      "3",
+      "5",
+      "1",
+      "1",
+      "0",
+      "+2"
+     ]
+    },
+    {
+     "name": "Kitija Laksa",
+     "side": "away",
+     "values": [
+      "9",
+      "0",
+      "0-4",
+      "0-2",
+      "0-0",
+      "1",
+      "0",
+      "1",
+      "0",
+      "0",
+      "-1"
+     ]
+    },
+    {
+     "name": "Aziaha James",
+     "side": "away",
+     "values": [
+      "8",
+      "4",
+      "2-4",
+      "0-1",
+      "0-0",
+      "2",
+      "2",
+      "0",
+      "0",
+      "0",
+      "-1"
+     ]
+    },
+    {
+     "name": "Alanna Smith",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Christyn Williams",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Haley Jones",
+     "side": "away",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Alyssa Thomas",
+     "side": "home",
+     "values": [
+      "32",
+      "15",
+      "7-12",
+      "0-0",
+      "1-2",
+      "11",
+      "12",
+      "3",
+      "0",
+      "1",
+      "+5"
+     ]
+    },
+    {
+     "name": "Natasha Mack",
+     "side": "home",
+     "values": [
+      "22",
+      "12",
+      "4-6",
+      "0-0",
+      "4-4",
+      "4",
+      "0",
+      "0",
+      "0",
+      "2",
+      "-5"
+     ]
+    },
+    {
+     "name": "Noemie Brochant",
+     "side": "home",
+     "values": [
+      "22",
+      "2",
+      "1-4",
+      "0-2",
+      "0-0",
+      "2",
+      "1",
+      "1",
+      "0",
+      "0",
+      "+2"
+     ]
+    },
+    {
+     "name": "Kahleah Copper",
+     "side": "home",
+     "values": [
+      "34",
+      "31",
+      "10-17",
+      "1-3",
+      "10-13",
+      "5",
+      "1",
+      "0",
+      "1",
+      "1",
+      "+10"
+     ]
+    },
+    {
+     "name": "Lexi Held",
+     "side": "home",
+     "values": [
+      "19",
+      "0",
+      "0-4",
+      "0-3",
+      "0-0",
+      "1",
+      "5",
+      "0",
+      "1",
+      "1",
+      "-3"
+     ]
+    },
+    {
+     "name": "Maddy Westbeld",
+     "side": "home",
+     "values": [
+      "14",
+      "2",
+      "0-4",
+      "0-1",
+      "2-2",
+      "1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "-2"
+     ]
+    },
+    {
+     "name": "Marta Suarez",
+     "side": "home",
+     "values": [
+      "10",
+      "2",
+      "0-5",
+      "0-2",
+      "2-2",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "Sami Whitcomb",
+     "side": "home",
+     "values": [
+      "15",
+      "8",
+      "2-9",
+      "1-5",
+      "3-3",
+      "2",
+      "2",
+      "1",
+      "0",
+      "0",
+      "-6"
+     ]
+    },
+    {
+     "name": "Shay Ciezki",
+     "side": "home",
+     "values": [
+      "15",
+      "4",
+      "1-2",
+      "0-1",
+      "2-2",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "-3"
+     ]
+    },
+    {
+     "name": "Kara Dunn",
+     "side": "home",
+     "values": [
+      "17",
+      "11",
+      "3-4",
+      "3-4",
+      "2-2",
+      "2",
+      "0",
+      "0",
+      "1",
+      "0",
+      "+7"
+     ]
+    },
+    {
+     "name": "Valeriane Ayayi",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Kyara Linskens",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Kelsey Plum",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Saylor Poffenbarger",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    }
+   ]
+  },
+  "homeLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Alyssa Thomas",
+     "shortName": "A. Thomas",
+     "number": 25,
+     "role": "F"
+    },
+    {
+     "name": "Natasha Mack",
+     "shortName": "N. Mack",
+     "number": 4,
+     "role": "F"
+    },
+    {
+     "name": "Noemie Brochant",
+     "shortName": "N. Brochant",
+     "number": 1,
+     "role": "F"
+    },
+    {
+     "name": "Kahleah Copper",
+     "shortName": "K. Copper",
+     "number": 2,
+     "role": "G"
+    },
+    {
+     "name": "Lexi Held",
+     "shortName": "L. Held",
+     "number": 10,
+     "role": "G"
+    }
+   ],
+   "substitutes": [
+    {
+     "name": "Maddy Westbeld",
+     "shortName": "M. Westbeld",
+     "number": 21,
+     "role": "F"
+    },
+    {
+     "name": "Marta Suarez",
+     "shortName": "M. Suarez",
+     "number": 77,
+     "role": "F"
+    },
+    {
+     "name": "Sami Whitcomb",
+     "shortName": "S. Whitcomb",
+     "number": 33,
+     "role": "G"
+    },
+    {
+     "name": "Shay Ciezki",
+     "shortName": "S. Ciezki",
+     "number": 5,
+     "role": "G"
+    },
+    {
+     "name": "Kara Dunn",
+     "shortName": "K. Dunn",
+     "number": 12,
+     "role": "G"
+    },
+    {
+     "name": "Valeriane Ayayi",
+     "shortName": "V. Ayayi",
+     "number": 11,
+     "role": "DNP"
+    },
+    {
+     "name": "Kyara Linskens",
+     "shortName": "K. Linskens",
+     "number": 31,
+     "role": "DNP"
+    },
+    {
+     "name": "Kelsey Plum",
+     "shortName": "K. Plum",
+     "number": 0,
+     "role": "DNP"
+    },
+    {
+     "name": "Saylor Poffenbarger",
+     "shortName": "S. Poffenbarger",
+     "number": 6,
+     "role": "DNP"
+    }
+   ]
+  },
+  "awayLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Jessica Shepard",
+     "shortName": "J. Shepard",
+     "number": 32,
+     "role": "F"
+    },
+    {
+     "name": "Maddy Siegrist",
+     "shortName": "M. Siegrist",
+     "number": 20,
+     "role": "F"
+    },
+    {
+     "name": "Awak Kuier",
+     "shortName": "A. Kuier",
+     "number": 34,
+     "role": "F"
+    },
+    {
+     "name": "Arike Ogunbowale",
+     "shortName": "A. Ogunbowale",
+     "number": 24,
+     "role": "G"
+    },
+    {
+     "name": "Paige Bueckers",
+     "shortName": "P. Bueckers",
+     "number": 5,
+     "role": "G"
+    }
+   ],
+   "substitutes": [
+    {
+     "name": "Alysha Clark",
+     "shortName": "A. Clark",
+     "number": 7,
+     "role": "F"
+    },
+    {
+     "name": "Li Yueru",
+     "shortName": "L. Yueru",
+     "number": 28,
+     "role": "C"
+    },
+    {
+     "name": "Odyssey Sims",
+     "shortName": "O. Sims",
+     "number": 1,
+     "role": "G"
+    },
+    {
+     "name": "Kitija Laksa",
+     "shortName": "K. Laksa",
+     "number": 33,
+     "role": "G"
+    },
+    {
+     "name": "Aziaha James",
+     "shortName": "A. James",
+     "number": 10,
+     "role": "G"
+    },
+    {
+     "name": "Alanna Smith",
+     "shortName": "A. Smith",
+     "number": 8,
+     "role": "DNP"
+    },
+    {
+     "name": "Christyn Williams",
+     "shortName": "C. Williams",
+     "number": 31,
+     "role": "DNP"
+    },
+    {
+     "name": "Haley Jones",
+     "shortName": "H. Jones",
+     "number": 30,
+     "role": "DNP"
+    }
+   ]
+  },
+  "flow": {
+   "t": [
+    0,
+    53,
+    78,
+    124,
+    164,
+    191,
+    203,
+    223,
+    235,
+    266,
+    330,
+    330,
+    330,
+    346,
+    420,
+    434,
+    473,
+    473,
+    515,
+    527,
+    543,
+    559,
+    568,
+    571,
+    571,
+    620,
+    647,
+    690,
+    734,
+    748,
+    759,
+    776,
+    776,
+    865,
+    895,
+    937,
+    958,
+    974,
+    974,
+    1006,
+    1006,
+    1022,
+    1035,
+    1060,
+    1075,
+    1097,
+    1108,
+    1137,
+    1166,
+    1166,
+    1220,
+    1262,
+    1300,
+    1344,
+    1344,
+    1363,
+    1388,
+    1406,
+    1441,
+    1451,
+    1465,
+    1502,
+    1527,
+    1527,
+    1560,
+    1605,
+    1624,
+    1660,
+    1721,
+    1721,
+    1771,
+    1815,
+    1830,
+    1847,
+    1872,
+    1927,
+    1927,
+    1996,
+    2050,
+    2067,
+    2129,
+    2150,
+    2171,
+    2202,
+    2214,
+    2214,
+    2232,
+    2232,
+    2257,
+    2297,
+    2317,
+    2350,
+    2350,
+    2367,
+    2372,
+    2372,
+    2383,
+    2383,
+    2384,
+    2398
+   ],
+   "home": [
+    0,
+    0,
+    2,
+    2,
+    4,
+    6,
+    6,
+    8,
+    8,
+    8,
+    9,
+    10,
+    11,
+    11,
+    11,
+    13,
+    13,
+    13,
+    13,
+    15,
+    15,
+    17,
+    17,
+    18,
+    19,
+    19,
+    19,
+    19,
+    19,
+    21,
+    21,
+    23,
+    24,
+    27,
+    27,
+    29,
+    29,
+    30,
+    31,
+    32,
+    33,
+    33,
+    35,
+    35,
+    37,
+    37,
+    40,
+    43,
+    43,
+    43,
+    43,
+    45,
+    48,
+    49,
+    50,
+    50,
+    52,
+    52,
+    52,
+    54,
+    54,
+    54,
+    54,
+    54,
+    55,
+    55,
+    55,
+    56,
+    57,
+    58,
+    61,
+    63,
+    63,
+    63,
+    63,
+    64,
+    65,
+    67,
+    67,
+    68,
+    70,
+    70,
+    72,
+    73,
+    73,
+    73,
+    74,
+    75,
+    77,
+    77,
+    79,
+    80,
+    81,
+    81,
+    82,
+    83,
+    83,
+    83,
+    85,
+    87
+   ],
+   "away": [
+    0,
+    3,
+    3,
+    5,
+    5,
+    5,
+    7,
+    7,
+    10,
+    13,
+    13,
+    13,
+    13,
+    15,
+    17,
+    17,
+    18,
+    19,
+    21,
+    21,
+    24,
+    24,
+    26,
+    26,
+    26,
+    27,
+    29,
+    31,
+    32,
+    32,
+    35,
+    35,
+    35,
+    35,
+    37,
+    37,
+    39,
+    39,
+    39,
+    39,
+    39,
+    40,
+    40,
+    43,
+    43,
+    45,
+    45,
+    45,
+    46,
+    47,
+    49,
+    49,
+    49,
+    49,
+    49,
+    51,
+    51,
+    54,
+    56,
+    56,
+    59,
+    61,
+    63,
+    64,
+    64,
+    67,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    70,
+    72,
+    74,
+    74,
+    74,
+    74,
+    76,
+    76,
+    76,
+    77,
+    77,
+    77,
+    78,
+    79,
+    79,
+    79,
+    79,
+    81,
+    81,
+    81,
+    81,
+    84,
+    84,
+    84,
+    85,
+    86,
+    86,
+    86
+   ],
+   "periods": [
+    {
+     "label": "Q1",
+     "start": 0,
+     "end": 600
+    },
+    {
+     "label": "Q2",
+     "start": 600,
+     "end": 1200
+    },
+    {
+     "label": "Q3",
+     "start": 1200,
+     "end": 1800
+    },
+    {
+     "label": "Q4",
+     "start": 1800,
+     "end": 2400
+    }
+   ],
+   "regulation": 2400,
+   "runs": [
+    {
+     "side": "away",
+     "points": 8,
+     "start": 1451,
+     "end": 1527
+    },
+    {
+     "side": "home",
+     "points": 8,
+     "start": 1624,
+     "end": 1815
+    }
+   ],
+   "largestLead": {
+    "home": 1,
+    "away": 14
+   },
+   "leadChanges": 9,
+   "ties": 2
+  },
+  "statGroups": [
+   {
+    "title": "Top stats",
+    "stats": [
+     {
+      "label": "Field goal %",
+      "home": "42%",
+      "away": "42%",
+      "homeValue": 42,
+      "awayValue": 42
+     },
+     {
+      "label": "3-point %",
+      "home": "24%",
+      "away": "43%",
+      "homeValue": 24,
+      "awayValue": 43
+     },
+     {
+      "label": "Rebounds",
+      "home": "32",
+      "away": "42",
+      "homeValue": 32,
+      "awayValue": 42
+     },
+     {
+      "label": "Assists",
+      "home": "22",
+      "away": "24",
+      "homeValue": 22,
+      "awayValue": 24
+     }
+    ]
+   },
+   {
+    "title": "Shooting",
+    "stats": [
+     {
+      "label": "Field goals",
+      "home": "28-67",
+      "away": "31-74",
+      "homeValue": 28,
+      "awayValue": 31
+     },
+     {
+      "label": "3-pointers",
+      "home": "5-21",
+      "away": "10-23",
+      "homeValue": 5,
+      "awayValue": 10
+     },
+     {
+      "label": "Free throws",
+      "home": "26-30",
+      "away": "14-21",
+      "homeValue": 26,
+      "awayValue": 14
+     },
+     {
+      "label": "Free throw %",
+      "home": "87%",
+      "away": "67%",
+      "homeValue": 87,
+      "awayValue": 67
+     }
+    ]
+   },
+   {
+    "title": "Rebounding",
+    "stats": [
+     {
+      "label": "Offensive rebounds",
+      "home": "6",
+      "away": "11",
+      "homeValue": 6,
+      "awayValue": 11
+     },
+     {
+      "label": "Defensive rebounds",
+      "home": "26",
+      "away": "31",
+      "homeValue": 26,
+      "awayValue": 31
+     }
+    ]
+   },
+   {
+    "title": "Ball control",
+    "stats": [
+     {
+      "label": "Turnovers",
+      "home": "5",
+      "away": "9",
+      "homeValue": 5,
+      "awayValue": 9
+     },
+     {
+      "label": "Points off turnovers",
+      "home": "6",
+      "away": "14",
+      "homeValue": 6,
+      "awayValue": 14
+     },
+     {
+      "label": "Steals",
+      "home": "4",
+      "away": "3",
+      "homeValue": 4,
+      "awayValue": 3
+     },
+     {
+      "label": "Blocks",
+      "home": "5",
+      "away": "6",
+      "homeValue": 5,
+      "awayValue": 6
+     }
+    ]
+   },
+   {
+    "title": "Scoring",
+    "stats": [
+     {
+      "label": "Points in the paint",
+      "home": "40",
+      "away": "22",
+      "homeValue": 40,
+      "awayValue": 22
+     },
+     {
+      "label": "Fast break points",
+      "home": "5",
+      "away": "9",
+      "homeValue": 5,
+      "awayValue": 9
+     },
+     {
+      "label": "Largest lead",
+      "home": "1",
+      "away": "14",
+      "homeValue": 1,
+      "awayValue": 14
+     }
+    ]
+   },
+   {
+    "title": "Fouls",
+    "stats": [
+     {
+      "label": "Fouls",
+      "home": "17",
+      "away": "21",
+      "homeValue": 17,
+      "awayValue": 21
+     },
+     {
+      "label": "Technical fouls",
+      "home": "0",
+      "away": "0",
+      "homeValue": 0,
+      "awayValue": 0
+     },
+     {
+      "label": "Flagrant fouls",
+      "home": "0",
+      "away": "0",
+      "homeValue": 0,
+      "awayValue": 0
+     }
+    ]
+   }
+  ],
+  "topStats": [
+   {
+    "label": "Field goal %",
+    "home": "42%",
+    "away": "42%",
+    "homeValue": 42,
+    "awayValue": 42
+   },
+   {
+    "label": "3-point %",
+    "home": "24%",
+    "away": "43%",
+    "homeValue": 24,
+    "awayValue": 43
+   },
+   {
+    "label": "Rebounds",
+    "home": "32",
+    "away": "42",
+    "homeValue": 32,
+    "awayValue": 42
+   },
+   {
+    "label": "Assists",
+    "home": "22",
+    "away": "24",
+    "homeValue": 22,
+    "awayValue": 24
+   }
+  ],
+  "form": {
+   "home": [
+    {
+     "result": "L",
+     "score": "82-87",
+     "opponent": "DAL",
+     "opponentName": "Dallas Wings",
+     "venue": "away",
+     "date": "2026-09-19T17:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "94-91",
+     "opponent": "POR",
+     "opponentName": "Portland Fire",
+     "venue": "away",
+     "date": "2026-09-18T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "101-69",
+     "opponent": "TOR",
+     "opponentName": "Toronto Tempo",
+     "venue": "home",
+     "date": "2026-08-30T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "73-80",
+     "opponent": "WSH",
+     "opponentName": "Washington Mystics",
+     "venue": "home",
+     "date": "2026-08-28T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "84-94",
+     "opponent": "WSH",
+     "opponentName": "Washington Mystics",
+     "venue": "home",
+     "date": "2026-08-26T02:00Z",
+     "competition": "Regular Season"
+    }
+   ],
+   "away": [
+    {
+     "result": "W",
+     "score": "87-82",
+     "opponent": "PHX",
+     "opponentName": "Phoenix Mercury",
+     "venue": "home",
+     "date": "2026-09-19T17:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "97-77",
+     "opponent": "LA",
+     "opponentName": "Los Angeles Sparks",
+     "venue": "home",
+     "date": "2026-09-18T00:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "97-71",
+     "opponent": "CON",
+     "opponentName": "Connecticut Sun",
+     "venue": "home",
+     "date": "2026-08-31T00:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "96-78",
+     "opponent": "POR",
+     "opponentName": "Portland Fire",
+     "venue": "home",
+     "date": "2026-08-26T00:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "92-70",
+     "opponent": "SEA",
+     "opponentName": "Seattle Storm",
+     "venue": "home",
+     "date": "2026-08-23T20:00Z",
+     "competition": "Regular Season"
+    }
+   ]
+  },
+  "headToHead": {
+   "homeWins": 0,
+   "draws": 0,
+   "awayWins": 2,
+   "meetings": [
+    {
+     "date": "2026-09-19T17:00:00Z",
+     "competition": "Women's National Basketball Association",
+     "host": "away",
+     "homeGoals": 82,
+     "awayGoals": 87,
+     "winner": "away"
+    },
+    {
+     "date": "2026-06-12T01:00:00Z",
+     "competition": "Women's National Basketball Association",
+     "host": "away",
+     "homeGoals": 70,
+     "awayGoals": 85,
+     "winner": "away"
+    }
+   ]
+  },
+  "table": {
+   "groups": [
+    {
+     "title": "Western Conference",
+     "total": 8,
+     "columns": [
+      "W",
+      "L",
+      "PCT",
+      "GB"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "8",
+       "name": "Minnesota",
+       "values": [
+        "33",
+        "11",
+        ".750",
+        "-"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "129689",
+       "name": "Golden State",
+       "values": [
+        "32",
+        "12",
+        ".727",
+        "1"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "17",
+       "name": "Las Vegas",
+       "values": [
+        "31",
+        "13",
+        ".705",
+        "2"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "3",
+       "name": "Dallas",
+       "values": [
+        "27",
+        "17",
+        ".614",
+        "6"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "132052",
+       "name": "Portland",
+       "values": [
+        "17",
+        "27",
+        ".386",
+        "16"
+       ]
+      },
+      {
+       "position": 6,
+       "teamId": "6",
+       "name": "Los Angeles",
+       "values": [
+        "16",
+        "28",
+        ".364",
+        "17"
+       ]
+      },
+      {
+       "position": 7,
+       "teamId": "11",
+       "name": "Phoenix",
+       "values": [
+        "16",
+        "28",
+        ".364",
+        "17"
+       ]
+      },
+      {
+       "position": 8,
+       "teamId": "14",
+       "name": "Seattle",
+       "values": [
+        "8",
+        "36",
+        ".182",
+        "25"
+       ]
+      }
+     ]
+    }
+   ],
+   "asOf": "2026-12-06T19:23:04.720Z"
+  },
+  "basketballShots": [
+   {
+    "id": "4018572077",
+    "period": 1,
+    "clock": "9:42",
+    "side": "home",
+    "player": "Noemie Brochant",
+    "text": "Noemie Brochant misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 23,
+    "y": 25
+   },
+   {
+    "id": "40185720712",
+    "period": 1,
+    "clock": "9:16",
+    "side": "away",
+    "player": "Arike Ogunbowale",
+    "text": "Alyssa Thomas blocks Arike Ogunbowale 's 9-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 8
+   },
+   {
+    "id": "40185720718",
+    "period": 1,
+    "clock": "9:07",
+    "side": "away",
+    "player": "Awak Kuier",
+    "text": "Awak Kuier makes 25-foot three point jumper (Paige Bueckers assists)",
+    "made": true,
+    "points": 3,
+    "x": 4,
+    "y": 13
+   },
+   {
+    "id": "40185720721",
+    "period": 1,
+    "clock": "8:42",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas makes driving layup (Noemie Brochant assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 8
+   },
+   {
+    "id": "40185720723",
+    "period": 1,
+    "clock": "8:25",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 13-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 13
+   },
+   {
+    "id": "40185720728",
+    "period": 1,
+    "clock": "8:13",
+    "side": "away",
+    "player": "Maddy Siegrist",
+    "text": "Maddy Siegrist misses 15-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 15
+   },
+   {
+    "id": "40185720732",
+    "period": 1,
+    "clock": "7:56",
+    "side": "away",
+    "player": "Maddy Siegrist",
+    "text": "Maddy Siegrist makes running layup (Paige Bueckers assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "40185720734",
+    "period": 1,
+    "clock": "7:38",
+    "side": "home",
+    "player": "Noemie Brochant",
+    "text": "Noemie Brochant misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 49,
+    "y": 0
+   },
+   {
+    "id": "40185720736",
+    "period": 1,
+    "clock": "7:33",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 31,
+    "y": 23
+   },
+   {
+    "id": "40185720738",
+    "period": 1,
+    "clock": "7:24",
+    "side": "away",
+    "player": "Awak Kuier",
+    "text": "Awak Kuier misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 5
+   },
+   {
+    "id": "40185720740",
+    "period": 1,
+    "clock": "7:16",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas makes 8-foot driving floating jump shot (Lexi Held assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 8
+   },
+   {
+    "id": "40185720742",
+    "period": 1,
+    "clock": "6:59",
+    "side": "away",
+    "player": "Arike Ogunbowale",
+    "text": "Arike Ogunbowale misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 11,
+    "y": 22
+   },
+   {
+    "id": "40185720744",
+    "period": 1,
+    "clock": "6:49",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas makes 18-foot jumper (Kahleah Copper assists)",
+    "made": true,
+    "points": 2,
+    "x": 37,
+    "y": 14
+   },
+   {
+    "id": "40185720746",
+    "period": 1,
+    "clock": "6:37",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 13-foot fade away jump shot",
+    "made": true,
+    "points": 2,
+    "x": 38,
+    "y": 3
+   },
+   {
+    "id": "40185720747",
+    "period": 1,
+    "clock": "6:17",
+    "side": "home",
+    "player": "Natasha Mack",
+    "text": "Natasha Mack makes 4-foot layup (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 1
+   },
+   {
+    "id": "40185720749",
+    "period": 1,
+    "clock": "6:05",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 26-foot three point jumper (Jessica Shepard assists)",
+    "made": true,
+    "points": 3,
+    "x": 34,
+    "y": 25
+   },
+   {
+    "id": "40185720751",
+    "period": 1,
+    "clock": "5:48",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper misses 18-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 18
+   },
+   {
+    "id": "40185720753",
+    "period": 1,
+    "clock": "5:45",
+    "side": "home",
+    "player": "Lexi Held",
+    "text": "Lexi Held misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 37,
+    "y": 23
+   },
+   {
+    "id": "40185720755",
+    "period": 1,
+    "clock": "5:34",
+    "side": "away",
+    "player": "Awak Kuier",
+    "text": "Awak Kuier makes 23-foot three point jumper (Paige Bueckers assists)",
+    "made": true,
+    "points": 3,
+    "x": 48,
+    "y": 5
+   },
+   {
+    "id": "40185720757",
+    "period": 1,
+    "clock": "5:12",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 5
+   },
+   {
+    "id": "40185720764",
+    "period": 1,
+    "clock": "5:01",
+    "side": "home",
+    "player": "Sami Whitcomb",
+    "text": "Awak Kuier blocks Sami Whitcomb 's 6-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 5
+   },
+   {
+    "id": "40185720767",
+    "period": 1,
+    "clock": "4:49",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 31,
+    "y": 3
+   },
+   {
+    "id": "40185720775",
+    "period": 1,
+    "clock": "4:33",
+    "side": "home",
+    "player": "Sami Whitcomb",
+    "text": "Awak Kuier blocks Sami Whitcomb 's 7-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 6
+   },
+   {
+    "id": "40185720786",
+    "period": 1,
+    "clock": "4:14",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 17-foot pullup jump shot (Odyssey Sims assists)",
+    "made": true,
+    "points": 2,
+    "x": 33,
+    "y": 15
+   },
+   {
+    "id": "40185720787",
+    "period": 1,
+    "clock": "3:52",
+    "side": "home",
+    "player": "Maddy Westbeld",
+    "text": "Maddy Westbeld misses 11-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 10
+   },
+   {
+    "id": "40185720789",
+    "period": 1,
+    "clock": "3:34",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 17-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 17
+   },
+   {
+    "id": "40185720791",
+    "period": 1,
+    "clock": "3:26",
+    "side": "home",
+    "player": "Lexi Held",
+    "text": "Lexi Held misses 24-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 9,
+    "y": 19
+   },
+   {
+    "id": "40185720793",
+    "period": 1,
+    "clock": "3:00",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard makes 16-foot jumper (Paige Bueckers assists)",
+    "made": true,
+    "points": 2,
+    "x": 9,
+    "y": 6
+   },
+   {
+    "id": "40185720795",
+    "period": 1,
+    "clock": "2:46",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 4
+   },
+   {
+    "id": "40185720796",
+    "period": 1,
+    "clock": "2:35",
+    "side": "away",
+    "player": "Arike Ogunbowale",
+    "text": "Arike Ogunbowale misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 42,
+    "y": 19
+   },
+   {
+    "id": "40185720798",
+    "period": 1,
+    "clock": "2:29",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 1
+   },
+   {
+    "id": "401857207138",
+    "period": 1,
+    "clock": "2:15",
+    "side": "home",
+    "player": "Lexi Held",
+    "text": "Awak Kuier blocks Lexi Held 's 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": -1
+   },
+   {
+    "id": "401857207115",
+    "period": 1,
+    "clock": "1:55",
+    "side": "home",
+    "player": "Shay Ciezki",
+    "text": "Shay Ciezki misses 27-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 41,
+    "y": 22
+   },
+   {
+    "id": "401857207123",
+    "period": 1,
+    "clock": "1:38",
+    "side": "home",
+    "player": "Maddy Westbeld",
+    "text": "Maddy Westbeld misses 7-foot jumper",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 7
+   },
+   {
+    "id": "401857207125",
+    "period": 1,
+    "clock": "1:25",
+    "side": "away",
+    "player": "Li Yueru",
+    "text": "Li Yueru makes 4-foot two point shot (Aziaha James assists)",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 2
+   },
+   {
+    "id": "401857207126",
+    "period": 1,
+    "clock": "1:13",
+    "side": "home",
+    "player": "Natasha Mack",
+    "text": "Natasha Mack makes 2-foot layup (Sami Whitcomb assists)",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "401857207128",
+    "period": 1,
+    "clock": "56.7",
+    "side": "away",
+    "player": "Alysha Clark",
+    "text": "Alysha Clark makes 25-foot three point jumper (Aziaha James assists)",
+    "made": true,
+    "points": 3,
+    "x": 38,
+    "y": 22
+   },
+   {
+    "id": "401857207132",
+    "period": 1,
+    "clock": "41.3",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 2
+   },
+   {
+    "id": "401857207145",
+    "period": 1,
+    "clock": "34.9",
+    "side": "away",
+    "player": "Odyssey Sims",
+    "text": "Natasha Mack blocks Odyssey Sims 's 8-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 19,
+    "y": 6
+   },
+   {
+    "id": "401857207133",
+    "period": 1,
+    "clock": "31.9",
+    "side": "away",
+    "player": "Odyssey Sims",
+    "text": "Odyssey Sims makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 1
+   },
+   {
+    "id": "401857207142",
+    "period": 1,
+    "clock": "1.5",
+    "side": "away",
+    "player": "Kitija Laksa",
+    "text": "Kitija Laksa misses 20-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 45,
+    "y": 6
+   },
+   {
+    "id": "401857207159",
+    "period": 2,
+    "clock": "9:21",
+    "side": "home",
+    "player": "Noemie Brochant",
+    "text": "Noemie Brochant misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 3
+   },
+   {
+    "id": "401857207162",
+    "period": 2,
+    "clock": "9:13",
+    "side": "away",
+    "player": "Aziaha James",
+    "text": "Aziaha James makes 17-foot step back jumpshot",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 18
+   },
+   {
+    "id": "401857207163",
+    "period": 2,
+    "clock": "8:51",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Alysha Clark blocks Kahleah Copper 's 6-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 6
+   },
+   {
+    "id": "401857207166",
+    "period": 2,
+    "clock": "8:46",
+    "side": "away",
+    "player": "Odyssey Sims",
+    "text": "Odyssey Sims misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 20,
+    "y": 6
+   },
+   {
+    "id": "401857207173",
+    "period": 2,
+    "clock": "8:30",
+    "side": "away",
+    "player": "Aziaha James",
+    "text": "Aziaha James makes 15-foot pullup jump shot (Odyssey Sims assists)",
+    "made": true,
+    "points": 2,
+    "x": 12,
+    "y": 9
+   },
+   {
+    "id": "401857207176",
+    "period": 2,
+    "clock": "8:00",
+    "side": "home",
+    "player": "Natasha Mack",
+    "text": "Natasha Mack misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 33,
+    "y": 7
+   },
+   {
+    "id": "401857207193",
+    "period": 2,
+    "clock": "7:32",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas makes 3-foot layup (Lexi Held assists)",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 3
+   },
+   {
+    "id": "401857207195",
+    "period": 2,
+    "clock": "7:21",
+    "side": "away",
+    "player": "Maddy Siegrist",
+    "text": "Maddy Siegrist makes 26-foot three point jumper (Jessica Shepard assists)",
+    "made": true,
+    "points": 3,
+    "x": 13,
+    "y": 23
+   },
+   {
+    "id": "401857207197",
+    "period": 2,
+    "clock": "7:04",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes 3-foot layup (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 1
+   },
+   {
+    "id": "401857207204",
+    "period": 2,
+    "clock": "6:51",
+    "side": "away",
+    "player": "Maddy Siegrist",
+    "text": "Maddy Siegrist misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 4
+   },
+   {
+    "id": "401857207206",
+    "period": 2,
+    "clock": "6:43",
+    "side": "home",
+    "player": "Marta Suarez",
+    "text": "Marta Suarez misses 26-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 41,
+    "y": 21
+   },
+   {
+    "id": "401857207211",
+    "period": 2,
+    "clock": "6:23",
+    "side": "away",
+    "player": "Maddy Siegrist",
+    "text": "Maddy Siegrist misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 15,
+    "y": 23
+   },
+   {
+    "id": "401857207213",
+    "period": 2,
+    "clock": "6:13",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 19-foot step back jumpshot",
+    "made": false,
+    "points": 2,
+    "x": 41,
+    "y": 11
+   },
+   {
+    "id": "401857207216",
+    "period": 2,
+    "clock": "6:01",
+    "side": "home",
+    "player": "Marta Suarez",
+    "text": "Marta Suarez misses layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 4
+   },
+   {
+    "id": "401857207218",
+    "period": 2,
+    "clock": "6:01",
+    "side": "home",
+    "player": "Marta Suarez",
+    "text": "Marta Suarez misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "401857207224",
+    "period": 2,
+    "clock": "5:46",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard misses 8-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 8
+   },
+   {
+    "id": "401857207226",
+    "period": 2,
+    "clock": "5:35",
+    "side": "home",
+    "player": "Kara Dunn",
+    "text": "Kara Dunn makes 24-foot three point jumper (Lexi Held assists)",
+    "made": true,
+    "points": 3,
+    "x": 49,
+    "y": 2
+   },
+   {
+    "id": "401857207230",
+    "period": 2,
+    "clock": "5:20",
+    "side": "home",
+    "player": "Lexi Held",
+    "text": "Lexi Held misses running layup",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 2
+   },
+   {
+    "id": "401857207232",
+    "period": 2,
+    "clock": "5:05",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard makes layup (Paige Bueckers assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 2
+   },
+   {
+    "id": "401857207236",
+    "period": 2,
+    "clock": "4:47",
+    "side": "home",
+    "player": "Maddy Westbeld",
+    "text": "Maddy Westbeld misses 27-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 40,
+    "y": 22
+   },
+   {
+    "id": "401857207238",
+    "period": 2,
+    "clock": "4:38",
+    "side": "home",
+    "player": "Maddy Westbeld",
+    "text": "Maddy Westbeld misses 5-foot reverse layup",
+    "made": false,
+    "points": 2,
+    "x": 31,
+    "y": 0
+   },
+   {
+    "id": "401857207242",
+    "period": 2,
+    "clock": "4:23",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes 5-foot layup (Lexi Held assists)",
+    "made": true,
+    "points": 2,
+    "x": 20,
+    "y": 0
+   },
+   {
+    "id": "401857207246",
+    "period": 2,
+    "clock": "4:02",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 17-foot jumper",
+    "made": true,
+    "points": 2,
+    "x": 33,
+    "y": 16
+   },
+   {
+    "id": "401857207251",
+    "period": 2,
+    "clock": "3:21",
+    "side": "away",
+    "player": "Arike Ogunbowale",
+    "text": "Arike Ogunbowale misses 27-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 11,
+    "y": 23
+   },
+   {
+    "id": "401857207264",
+    "period": 2,
+    "clock": "2:45",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas makes 11-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 11
+   },
+   {
+    "id": "401857207266",
+    "period": 2,
+    "clock": "2:20",
+    "side": "away",
+    "player": "Maddy Siegrist",
+    "text": "Maddy Siegrist makes 24-foot three point jumper (Paige Bueckers assists)",
+    "made": true,
+    "points": 3,
+    "x": 45,
+    "y": 14
+   },
+   {
+    "id": "401857207268",
+    "period": 2,
+    "clock": "2:05",
+    "side": "home",
+    "player": "Sami Whitcomb",
+    "text": "Sami Whitcomb makes 20-foot pullup jump shot (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 20
+   },
+   {
+    "id": "401857207270",
+    "period": 2,
+    "clock": "1:43",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 14-foot pullup jump shot (Jessica Shepard assists)",
+    "made": true,
+    "points": 2,
+    "x": 32,
+    "y": 12
+   },
+   {
+    "id": "401857207271",
+    "period": 2,
+    "clock": "1:32",
+    "side": "home",
+    "player": "Kara Dunn",
+    "text": "Kara Dunn makes 24-foot three point jumper (Alyssa Thomas assists)",
+    "made": true,
+    "points": 3,
+    "x": 48,
+    "y": 8
+   },
+   {
+    "id": "401857207279",
+    "period": 2,
+    "clock": "1:03",
+    "side": "home",
+    "player": "Kara Dunn",
+    "text": "Kara Dunn makes 22-foot three point jumper (Alyssa Thomas assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 0
+   },
+   {
+    "id": "401857207281",
+    "period": 2,
+    "clock": "47.7",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 11-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 19,
+    "y": 9
+   },
+   {
+    "id": "401857207283",
+    "period": 2,
+    "clock": "42.4",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper misses 26-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 42,
+    "y": 19
+   },
+   {
+    "id": "401857207289",
+    "period": 2,
+    "clock": "19.9",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas misses 7-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 7
+   },
+   {
+    "id": "401857207291",
+    "period": 2,
+    "clock": "0.3",
+    "side": "away",
+    "player": "Maddy Siegrist",
+    "text": "Maddy Siegrist misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 6
+   },
+   {
+    "id": "401857207303",
+    "period": 3,
+    "clock": "9:40",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 8-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 8
+   },
+   {
+    "id": "401857207305",
+    "period": 3,
+    "clock": "9:03",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Natasha Mack blocks Jessica Shepard 's 5-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 4
+   },
+   {
+    "id": "401857207308",
+    "period": 3,
+    "clock": "8:58",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes running layup (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 4
+   },
+   {
+    "id": "401857207310",
+    "period": 3,
+    "clock": "8:34",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 12-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 15,
+    "y": 7
+   },
+   {
+    "id": "401857207312",
+    "period": 3,
+    "clock": "8:28",
+    "side": "away",
+    "player": "Maddy Siegrist",
+    "text": "Lexi Held blocks Maddy Siegrist's driving layup",
+    "made": false,
+    "points": 2,
+    "x": 19,
+    "y": 0
+   },
+   {
+    "id": "401857207314",
+    "period": 3,
+    "clock": "8:20",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes 25-foot three point jumper (Lexi Held assists)",
+    "made": true,
+    "points": 3,
+    "x": 46,
+    "y": 15
+   },
+   {
+    "id": "401857207316",
+    "period": 3,
+    "clock": "7:58",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 30,
+    "y": 3
+   },
+   {
+    "id": "401857207324",
+    "period": 3,
+    "clock": "7:17",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 9-foot two point shot (Jessica Shepard assists)",
+    "made": true,
+    "points": 2,
+    "x": 34,
+    "y": 3
+   },
+   {
+    "id": "401857207328",
+    "period": 3,
+    "clock": "6:52",
+    "side": "home",
+    "player": "Noemie Brochant",
+    "text": "Noemie Brochant makes 16-foot pullup jump shot (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 10,
+    "y": 5
+   },
+   {
+    "id": "401857207330",
+    "period": 3,
+    "clock": "6:34",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 23-foot three point jumper (Arike Ogunbowale assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 1
+   },
+   {
+    "id": "401857207334",
+    "period": 3,
+    "clock": "6:07",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 7
+   },
+   {
+    "id": "401857207336",
+    "period": 3,
+    "clock": "5:59",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard makes running layup (Paige Bueckers assists)",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 3
+   },
+   {
+    "id": "401857207338",
+    "period": 3,
+    "clock": "5:49",
+    "side": "home",
+    "player": "Natasha Mack",
+    "text": "Natasha Mack makes 12-foot jumper (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 12
+   },
+   {
+    "id": "401857207340",
+    "period": 3,
+    "clock": "5:35",
+    "side": "away",
+    "player": "Arike Ogunbowale",
+    "text": "Arike Ogunbowale makes 23-foot three point jumper (Li Yueru assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 3
+   },
+   {
+    "id": "401857207348",
+    "period": 3,
+    "clock": "5:21",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 7
+   },
+   {
+    "id": "401857207355",
+    "period": 3,
+    "clock": "4:58",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard makes driving layup (Odyssey Sims assists)",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 2
+   },
+   {
+    "id": "401857207357",
+    "period": 3,
+    "clock": "4:40",
+    "side": "home",
+    "player": "Sami Whitcomb",
+    "text": "Sami Whitcomb misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 31,
+    "y": 7
+   },
+   {
+    "id": "401857207359",
+    "period": 3,
+    "clock": "4:33",
+    "side": "away",
+    "player": "Li Yueru",
+    "text": "Li Yueru makes 2-foot layup (Jessica Shepard assists)",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 2
+   },
+   {
+    "id": "401857207366",
+    "period": 3,
+    "clock": "4:14",
+    "side": "away",
+    "player": "Arike Ogunbowale",
+    "text": "Arike Ogunbowale misses 23-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 4,
+    "y": 9
+   },
+   {
+    "id": "401857207368",
+    "period": 3,
+    "clock": "4:08",
+    "side": "away",
+    "player": "Li Yueru",
+    "text": "Li Yueru misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 2
+   },
+   {
+    "id": "401857207383",
+    "period": 3,
+    "clock": "3:43",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard misses 10-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 14,
+    "y": 0
+   },
+   {
+    "id": "401857207385",
+    "period": 3,
+    "clock": "3:35",
+    "side": "home",
+    "player": "Sami Whitcomb",
+    "text": "Sami Whitcomb misses running pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 18,
+    "y": 25
+   },
+   {
+    "id": "401857207388",
+    "period": 3,
+    "clock": "3:15",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 26-foot three pointer",
+    "made": true,
+    "points": 3,
+    "x": 34,
+    "y": 25
+   },
+   {
+    "id": "401857207389",
+    "period": 3,
+    "clock": "3:01",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 4
+   },
+   {
+    "id": "401857207401",
+    "period": 3,
+    "clock": "2:43",
+    "side": "home",
+    "player": "Sami Whitcomb",
+    "text": "Sami Whitcomb misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 14,
+    "y": 23
+   },
+   {
+    "id": "401857207414",
+    "period": 3,
+    "clock": "2:13",
+    "side": "away",
+    "player": "Kitija Laksa",
+    "text": "Kitija Laksa misses 24-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 9,
+    "y": 18
+   },
+   {
+    "id": "401857207416",
+    "period": 3,
+    "clock": "2:06",
+    "side": "away",
+    "player": "Kitija Laksa",
+    "text": "Kitija Laksa misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 6
+   },
+   {
+    "id": "401857207418",
+    "period": 3,
+    "clock": "2:01",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Kahleah Copper blocks Jessica Shepard's two point shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 2
+   },
+   {
+    "id": "401857207425",
+    "period": 3,
+    "clock": "1:46",
+    "side": "away",
+    "player": "Aziaha James",
+    "text": "Aziaha James misses 14-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 14
+   },
+   {
+    "id": "401857207427",
+    "period": 3,
+    "clock": "1:31",
+    "side": "home",
+    "player": "Sami Whitcomb",
+    "text": "Sami Whitcomb misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 32,
+    "y": 24
+   },
+   {
+    "id": "401857207429",
+    "period": 3,
+    "clock": "1:20",
+    "side": "away",
+    "player": "Odyssey Sims",
+    "text": "Odyssey Sims misses 22-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 0
+   },
+   {
+    "id": "401857207435",
+    "period": 3,
+    "clock": "1:05",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard misses 14-foot jumper",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 13
+   },
+   {
+    "id": "401857207437",
+    "period": 3,
+    "clock": "55.6",
+    "side": "home",
+    "player": "Marta Suarez",
+    "text": "Marta Suarez misses 26-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 10,
+    "y": 21
+   },
+   {
+    "id": "401857207439",
+    "period": 3,
+    "clock": "51.6",
+    "side": "home",
+    "player": "Natasha Mack",
+    "text": "Natasha Mack misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 30,
+    "y": 2
+   },
+   {
+    "id": "401857207441",
+    "period": 3,
+    "clock": "44.1",
+    "side": "away",
+    "player": "Aziaha James",
+    "text": "Aziaha James misses running pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 18,
+    "y": 23
+   },
+   {
+    "id": "401857207444",
+    "period": 3,
+    "clock": "29.0",
+    "side": "home",
+    "player": "Sami Whitcomb",
+    "text": "Sami Whitcomb makes 22-foot three point jumper (Shay Ciezki assists)",
+    "made": true,
+    "points": 3,
+    "x": 47,
+    "y": 4
+   },
+   {
+    "id": "401857207446",
+    "period": 3,
+    "clock": "5.9",
+    "side": "away",
+    "player": "Kitija Laksa",
+    "text": "Kitija Laksa misses 15-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 15
+   },
+   {
+    "id": "401857207457",
+    "period": 4,
+    "clock": "9:45",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes 7-foot two point shot (Sami Whitcomb assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 6
+   },
+   {
+    "id": "401857207458",
+    "period": 4,
+    "clock": "9:30",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 13-foot pullup jump shot (Jessica Shepard assists)",
+    "made": true,
+    "points": 2,
+    "x": 35,
+    "y": 10
+   },
+   {
+    "id": "401857207463",
+    "period": 4,
+    "clock": "9:13",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard makes running layup (Odyssey Sims assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": -1
+   },
+   {
+    "id": "401857207465",
+    "period": 4,
+    "clock": "8:57",
+    "side": "home",
+    "player": "Sami Whitcomb",
+    "text": "Sami Whitcomb misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 1
+   },
+   {
+    "id": "401857207467",
+    "period": 4,
+    "clock": "8:48",
+    "side": "away",
+    "player": "Awak Kuier",
+    "text": "Awak Kuier makes 6-foot two point shot (Arike Ogunbowale assists)",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 5
+   },
+   {
+    "id": "401857207472",
+    "period": 4,
+    "clock": "8:32",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper misses 21-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 21
+   },
+   {
+    "id": "401857207478",
+    "period": 4,
+    "clock": "8:06",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 21-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 17,
+    "y": 20
+   },
+   {
+    "id": "401857207485",
+    "period": 4,
+    "clock": "7:21",
+    "side": "home",
+    "player": "Marta Suarez",
+    "text": "Marta Suarez misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 3
+   },
+   {
+    "id": "401857207487",
+    "period": 4,
+    "clock": "7:05",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 8-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 20,
+    "y": 6
+   },
+   {
+    "id": "401857207492",
+    "period": 4,
+    "clock": "6:44",
+    "side": "home",
+    "player": "Shay Ciezki",
+    "text": "Shay Ciezki makes 10-foot turnaround jump shot",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 9
+   },
+   {
+    "id": "401857207493",
+    "period": 4,
+    "clock": "6:22",
+    "side": "away",
+    "player": "Arike Ogunbowale",
+    "text": "Arike Ogunbowale misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 45,
+    "y": 15
+   },
+   {
+    "id": "401857207495",
+    "period": 4,
+    "clock": "6:10",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Awak Kuier blocks Kahleah Copper 's 8-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 8
+   },
+   {
+    "id": "401857207498",
+    "period": 4,
+    "clock": "5:50",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 15-foot pullup jump shot (Odyssey Sims assists)",
+    "made": true,
+    "points": 2,
+    "x": 14,
+    "y": 10
+   },
+   {
+    "id": "401857207509",
+    "period": 4,
+    "clock": "5:11",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 12-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 33,
+    "y": 10
+   },
+   {
+    "id": "401857207511",
+    "period": 4,
+    "clock": "5:00",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Awak Kuier blocks Alyssa Thomas 's 8-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 24,
+    "y": 8
+   },
+   {
+    "id": "401857207515",
+    "period": 4,
+    "clock": "4:31",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes 4-foot layup (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 1
+   },
+   {
+    "id": "401857207523",
+    "period": 4,
+    "clock": "3:49",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 4
+   },
+   {
+    "id": "401857207524",
+    "period": 4,
+    "clock": "3:31",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 3
+   },
+   {
+    "id": "401857207545",
+    "period": 4,
+    "clock": "2:54",
+    "side": "home",
+    "player": "Kara Dunn",
+    "text": "Kara Dunn misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 47,
+    "y": 7
+   },
+   {
+    "id": "401857207560",
+    "period": 4,
+    "clock": "2:23",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes 2-foot reverse layup (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 26,
+    "y": 2
+   },
+   {
+    "id": "401857207562",
+    "period": 4,
+    "clock": "2:01",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 16-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 38,
+    "y": 10
+   },
+   {
+    "id": "401857207564",
+    "period": 4,
+    "clock": "1:56",
+    "side": "away",
+    "player": "Maddy Siegrist",
+    "text": "Maddy Siegrist misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 34,
+    "y": 2
+   },
+   {
+    "id": "401857207566",
+    "period": 4,
+    "clock": "1:43",
+    "side": "away",
+    "player": "Arike Ogunbowale",
+    "text": "Arike Ogunbowale makes 15-foot step back jumpshot",
+    "made": true,
+    "points": 2,
+    "x": 9,
+    "y": -1
+   },
+   {
+    "id": "401857207567",
+    "period": 4,
+    "clock": "1:23",
+    "side": "home",
+    "player": "Alyssa Thomas",
+    "text": "Alyssa Thomas makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 5
+   },
+   {
+    "id": "401857207570",
+    "period": 4,
+    "clock": "1:05",
+    "side": "away",
+    "player": "Jessica Shepard",
+    "text": "Jessica Shepard misses 11-foot jumper",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 11
+   },
+   {
+    "id": "401857207576",
+    "period": 4,
+    "clock": "33.3",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers makes 28-foot three point jumper (Awak Kuier assists)",
+    "made": true,
+    "points": 3,
+    "x": 45,
+    "y": 19
+   },
+   {
+    "id": "401857207590",
+    "period": 4,
+    "clock": "15.7",
+    "side": "home",
+    "player": "Natasha Mack",
+    "text": "Natasha Mack makes 6-foot layup (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 5
+   },
+   {
+    "id": "401857207604",
+    "period": 4,
+    "clock": "2.4",
+    "side": "home",
+    "player": "Kahleah Copper",
+    "text": "Kahleah Copper makes 4-foot layup (Alyssa Thomas assists)",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 3
+   },
+   {
+    "id": "401857207607",
+    "period": 4,
+    "clock": "2.0",
+    "side": "away",
+    "player": "Paige Bueckers",
+    "text": "Paige Bueckers misses 23-foot three point shot",
+    "made": false,
+    "points": 3,
+    "x": 3,
+    "y": 8
+   }
+  ],
+  "pulse": {
+   "value": "42%",
+   "label": "PHX SHOOTING",
+   "caption": "FIELD GOAL %",
+   "side": "home",
+   "statusLabel": "FULL TIME",
+   "subtitle": "2026 WNBA season",
+   "metrics": [
+    {
+     "label": "SCORE",
+     "value": "87 - 86"
+    },
+    {
+     "label": "MARGIN",
+     "value": "1 PTS"
+    }
+   ]
+  }
+ },
+ "homeScore": 87,
+ "awayScore": 86,
+ "resultLine": "Phoenix Mercury won 87-86",
+ "home": {
+  "id": "11",
+  "name": "Phoenix Mercury",
+  "shortName": "PHX",
+  "color": "#3c286e",
+  "secondaryColor": "#fa4b0a"
+ },
+ "away": {
+  "id": "3",
+  "name": "Dallas Wings",
+  "shortName": "DAL",
+  "color": "#002b5c",
+  "secondaryColor": "#c4d600"
+ },
+ "attach": true
+}

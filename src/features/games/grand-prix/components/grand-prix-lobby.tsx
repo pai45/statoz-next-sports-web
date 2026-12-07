@@ -119,7 +119,7 @@ export function GrandPrixLobby({
             />
             <span
               className="font-display font-black leading-none"
-              style={{ fontSize: typography.sizeRem.p9, letterSpacing: "2px", color: success }}
+              style={{ fontSize: typography.sizeRem.p10, letterSpacing: "2px", color: success }}
             >
               PIT LANE OPEN
             </span>
@@ -130,7 +130,7 @@ export function GrandPrixLobby({
             />
             <span
               className="font-display font-black leading-none text-muted"
-              style={{ fontSize: typography.sizeRem.p8_5, letterSpacing: "1.2px" }}
+              style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.2px" }}
             >
               SYS://GP_DASH v1.0.0
             </span>
@@ -165,14 +165,14 @@ export function GrandPrixLobby({
               </h1>
               <p
                 className="mt-1.5 font-display font-black leading-tight text-muted"
-                style={{ fontSize: typography.sizeRem.p9, letterSpacing: "2.2px" }}
+                style={{ fontSize: typography.sizeRem.p10, letterSpacing: "2.2px" }}
               >
                 1·3·5 LAPS · 20 CARS · LIGHTS OUT
               </p>
               <span
                 className="mt-2.5 inline-block px-2 py-0.5 font-display font-black leading-none"
                 style={{
-                  fontSize: typography.sizeRem.p8,
+                  fontSize: typography.sizeRem.p10,
                   letterSpacing: "1.2px",
                   color: stats.wins > 0 ? gold : racing,
                   border: `1px solid ${withAlpha(stats.wins > 0 ? gold : racing, 0.5)}`,
@@ -263,7 +263,7 @@ export function GrandPrixLobby({
                     </span>
                     <span
                       className="font-display font-black leading-none text-muted"
-                      style={{ fontSize: typography.sizeRem.p9, letterSpacing: "0.8px" }}
+                      style={{ fontSize: typography.sizeRem.p10, letterSpacing: "0.8px" }}
                     >
                       {option.laps === 1 ? " LAP" : " LAPS"}
                     </span>
@@ -271,7 +271,7 @@ export function GrandPrixLobby({
                   <span
                     className="mt-1 block truncate font-display font-black leading-none"
                     style={{
-                      fontSize: typography.sizeRem.p7,
+                      fontSize: typography.sizeRem.p10,
                       letterSpacing: "1.1px",
                       color: selected
                         ? "var(--ds-color-text-default)"
@@ -283,7 +283,7 @@ export function GrandPrixLobby({
                   <span
                     className="mt-1.75 inline-block px-1.5 py-0.5 font-display font-black leading-none"
                     style={{
-                      fontSize: typography.sizeRem.p8,
+                      fontSize: typography.sizeRem.p10,
                       letterSpacing: "1.2px",
                       color: multiplier > 1 ? gold : "var(--ds-color-text-muted)",
                       border: `1px solid ${withAlpha(
@@ -324,7 +324,7 @@ export function GrandPrixLobby({
             </span>
             <span
               className="mt-1.5 block font-display font-black leading-none text-muted"
-              style={{ fontSize: typography.sizeRem.p8, letterSpacing: "1.2px" }}
+              style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.2px" }}
             >
               {driverReady
                 ? `${circuit.name} · ${stats.lastLaps === 1 ? "1 LAP" : `${stats.lastLaps} LAPS`} · ${liverySpec.name}`
@@ -361,7 +361,7 @@ export function GrandPrixLobby({
           >
             <p
               className="font-display font-black leading-none text-muted"
-              style={{ fontSize: typography.sizeRem.p8, letterSpacing: "1.8px" }}
+              style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.8px" }}
             >
               HOW TO RACE
             </p>
@@ -395,7 +395,7 @@ function SectionLabel({ children }: { children: string }) {
   return (
     <p
       className="font-display font-black leading-none text-muted"
-      style={{ fontSize: typography.sizeRem.p9, letterSpacing: "2px" }}
+      style={{ fontSize: typography.sizeRem.p10, letterSpacing: "2px" }}
     >
       {children}
     </p>
@@ -404,7 +404,7 @@ function SectionLabel({ children }: { children: string }) {
 
 function LobbyLink({ href, onClick, children }: { href?: string; onClick?: () => void; children: string }) {
   const className = "py-2 font-display font-black leading-none text-muted underline-offset-4 hover:underline";
-  const style = { fontSize: typography.sizeRem.p9, letterSpacing: "1.8px" };
+  const style = { fontSize: typography.sizeRem.p10, letterSpacing: "1.8px" };
   if (onClick) return <button type="button" onClick={onClick} className={className} style={style}>{children}</button>;
   if (!href) return null;
   return (
@@ -437,7 +437,7 @@ function RecordStat({
       </span>
       <span
         className="mt-0.75 whitespace-nowrap font-display font-black leading-none text-muted"
-        style={{ fontSize: typography.sizeRem.p7, letterSpacing: "0.8px" }}
+        style={{ fontSize: typography.sizeRem.p10, letterSpacing: "0.8px" }}
       >
         {label}
       </span>
@@ -518,7 +518,7 @@ function CircuitStrip({
             <span
               className="mt-1.5 px-1.5 py-0.5 font-display font-black leading-none"
               style={{
-                fontSize: typography.sizeRem.p8,
+                fontSize: typography.sizeRem.p10,
                 letterSpacing: "1.2px",
                 color: isSelected ? racing : "var(--ds-color-text-muted)",
                 border: `1px solid ${withAlpha(isSelected ? racing : "#90a1b9", 0.5)}`,
@@ -538,7 +538,7 @@ function CircuitStrip({
             <span
               className="font-display font-black leading-none tabular-nums"
               style={{
-                fontSize: typography.sizeRem.p9,
+                fontSize: typography.sizeRem.p10,
                 letterSpacing: "1px",
                 color: best !== null ? cyan : "var(--ds-color-text-muted)",
               }}

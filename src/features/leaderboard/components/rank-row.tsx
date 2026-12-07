@@ -86,7 +86,7 @@ export function RankRow({ entry, accent, meta, avatarSrc, frameColor, onOpen }: 
             {entry.subtitle ? (
               <span
                 className="truncate font-display font-black leading-none text-muted"
-                style={{ fontSize: typography.sizeRem.p9, letterSpacing: "var(--ds-tracking-wide)" }}
+                style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-wide)" }}
               >
                 {entry.subtitle}
               </span>
@@ -104,7 +104,7 @@ export function RankRow({ entry, accent, meta, avatarSrc, frameColor, onOpen }: 
           <span
             className="mt-1 font-display font-extrabold leading-none"
             style={{
-              fontSize: typography.sizeRem.p9,
+              fontSize: typography.sizeRem.p10,
               letterSpacing: "var(--ds-tracking-label)",
               color: withAlpha("var(--ds-color-text-muted)", 0.82),
             }}

@@ -2,6 +2,7 @@
 
 import { CheckIcon, CloseIcon, EditIcon, LockIcon, PaidIcon, ScheduleIcon } from "@statoz/design-system/web";
 import type { SportMatch } from "@/domain/matches";
+import { isQuizSettleable } from "@/domain/predictions";
 import { useAuthSession } from "@/features/auth";
 import { usePicks } from "@/features/picks/state/picks-store";
 import { usePredictions } from "@/features/predictions/state/prediction-store";
@@ -47,6 +48,23 @@ export function MatchActivityStrip({ activity, sessionLabel }: { activity: Match
 }
 
 type ParticipationFixture = { match: SportMatch; label?: string };
+
+/**
+ * Where a fixture card should go when one of the player's quizzes on it has
+ * results ready ("Results ready" in the strip): straight to that quiz, which
+ * opens on the reveal. Null when there is nothing to reveal.
+ */
+export function useRevealQuizHref(match: SportMatch): string | null {
+  const predictions = usePredictions(), session = useAuthSession();
+  if (!session.isAuthenticated || match.status !== "finished") return null;
+  const quizzes = quizzesForMatch(match);
+  for (const prediction of Object.values(predictions.predictions)) {
+    if (prediction.matchId !== match.id || prediction.status === "settled") continue;
+    const quiz = quizzes.find(entry => entry.id === prediction.quizId);
+    if (quiz && quiz.questions.length > 0 && isQuizSettleable(quiz)) return `/matches/${match.id}/predict/${quiz.id}`;
+  }
+  return null;
+}
 
 export function MatchParticipation({ match, sessions }: { match: SportMatch; sessions?: ParticipationFixture[] }) {
   const picks = usePicks(), predictions = usePredictions(), session = useAuthSession();

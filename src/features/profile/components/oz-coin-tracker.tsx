@@ -87,7 +87,7 @@ export function OzCoinTracker() {
               height="11rem"
             />
             <div className="mt-2.5 flex items-center justify-between">
-              <span className="font-display text-micro font-black tracking-ultra text-muted">
+              <span className="font-display text-2xs font-black tracking-ultra text-muted">
                 BALANCE
               </span>
               <strong className="ds-tabular font-display text-lg font-black leading-none text-gold">

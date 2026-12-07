@@ -1,10 +1,11 @@
 /*
  * The QUIZ tab as a games console: a spotlight on today's featured game over
- * its sport's world, a lineup of box-art covers, sport shelves, and the deep
- * content behind them. One accent glows at a time; everything else is glass,
- * hairlines and the sport worlds.
+ * its sport's world, a lineup of box-art covers, the quiz paths, and two
+ * shortcuts. One accent glows at a time; everything else is glass, hairlines
+ * and the sport worlds.
  *
- * Every label on this tab is at least 11px.
+ * Every label on this tab is at least 11px, and none repeats what an icon,
+ * badge or the selected tab already says.
  */
 
 .dashboard {
@@ -88,13 +89,11 @@
 }
 .heroCopy { width: min(58%, 40rem); animation: copy-in 360ms ease-out both; }
 .eyebrow {
-  display: flex; align-items: center; gap: 8px; margin: 0 0 14px;
+  margin: 0 0 14px;
   color: var(--spot);
   font: 800 var(--ds-text-xs) / 1.3 var(--ds-font-display);
   letter-spacing: var(--ds-tracking-ultra);
 }
-.liveDot { width: 6px; height: 6px; background: var(--spot); box-shadow: 0 0 12px var(--spot); animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .35; } }
 .heroTitle {
   margin: 0;
   font: 900 clamp(2.4rem, 6.4vw, 4.6rem) / .98 var(--ds-font-display);
@@ -158,16 +157,6 @@
 .playBars i:nth-child(2) { opacity: .5; }
 .playBars i:nth-child(3) { opacity: .22; }
 
-.browse {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 44px;
-  color: var(--ds-color-text-subtle);
-  font: 700 var(--ds-text-sm) / 1 var(--ds-font-body);
-  text-decoration: none;
-}
-.browse span { color: var(--spot); }
-.browse:hover { color: var(--ds-color-text-default); }
-
 .hud {
   position: absolute; right: var(--gutter); top: 14px;
   display: flex; gap: 8px;
@@ -196,18 +185,6 @@
 }
 .motion:hover { color: var(--spot); border-color: var(--spot); }
 
-.index {
-  position: absolute; right: var(--gutter); bottom: 18px;
-  text-align: right;
-  /* The body face: the display face's slashed zero reads as an icon this big. */
-  font: 800 var(--ds-text-3xl) / 1 var(--ds-font-body);
-  font-variant-numeric: tabular-nums;
-  color: var(--ds-color-text-default);
-}
-.index small { display: block; margin-top: 4px; font: 800 var(--ds-text-xs) / 1 var(--ds-font-display); letter-spacing: var(--ds-tracking-ultra); color: var(--ds-color-text-muted); }
-.indexMeter { display: block; width: 7rem; height: 4px; margin: 8px 0 0 auto; background: var(--ds-color-border-default); }
-.indexMeter span { display: block; height: 100%; background: var(--ds-color-accent-cyan); box-shadow: 0 0 10px var(--ds-color-accent-cyan); transition: width 300ms ease-out; }
-
 /* ---- Lineup strip and shelves ---------------------------------------------- */
 
 .strip { min-width: 0; max-width: var(--max); margin-inline: auto; padding: 4px var(--gutter) 18px; }
@@ -216,19 +193,9 @@
 .content { max-width: var(--max); margin-inline: auto; padding: 28px var(--gutter) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }
 .content > *, .opening, .dashboard > * { min-width: 0; }
 .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 4px; }
-.kicker { display: block; margin-bottom: 6px; font: 800 var(--ds-text-xs) / 1.3 var(--ds-font-display); letter-spacing: var(--ds-tracking-ultra); color: var(--ds-color-text-muted); }
 .headTitle { display: flex; align-items: center; gap: 12px; margin: 0; font: 900 var(--ds-text-xl) / 1.2 var(--ds-font-display); letter-spacing: .02em; }
 .bar { width: 3px; height: 20px; background: var(--shelf, var(--ds-color-accent-cyan)); box-shadow: 0 0 10px var(--shelf, var(--ds-color-accent-cyan)); }
 .count { font: 700 var(--ds-text-xs) / 1.3 var(--ds-font-display); letter-spacing: var(--ds-tracking-wide); color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }
-.textAction {
-  display: inline-flex; align-items: center; gap: 6px; flex: none;
-  min-height: 44px;
-  color: var(--ds-color-text-subtle);
-  font: 700 var(--ds-text-sm) / 1 var(--ds-font-body);
-  text-decoration: none;
-}
-.textAction span { color: var(--ds-color-accent-cyan); }
-.textAction:hover { color: var(--ds-color-accent-cyan); }
 
 .rail {
   display: flex; gap: clamp(10px, 1.6vw, 20px);
@@ -295,20 +262,6 @@
 .statusProgress { background: color-mix(in srgb, var(--ds-color-background-primary) 82%, transparent); color: var(--ds-color-accent-gold); border: 1px solid color-mix(in srgb, var(--ds-color-accent-gold) 65%, transparent); }
 .statusDone { background: var(--ds-color-success); color: var(--ds-color-text-inverse); }
 .statusLocked { background: color-mix(in srgb, var(--ds-color-background-primary) 82%, transparent); color: var(--ds-color-text-subtle); border: 1px solid var(--ds-color-border-default); }
-.coverPlay {
-  position: absolute; right: 8px; bottom: 8px;
-  display: inline-flex; align-items: center; gap: 5px;
-  height: 28px; padding: 0 9px;
-  border: 1px solid color-mix(in srgb, var(--cover) 70%, transparent);
-  background: color-mix(in srgb, var(--ds-color-background-primary) 86%, transparent);
-  backdrop-filter: blur(6px);
-  color: var(--ds-color-text-default);
-  font: 900 var(--ds-text-xs) / 1 var(--ds-font-display);
-  letter-spacing: var(--ds-tracking-wide);
-  opacity: 0; transform: translateY(4px);
-  transition: opacity 160ms, transform 160ms;
-}
-.coverPlay svg { color: var(--cover); }
 .coverCorners {
   position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 170ms;
   background:
@@ -320,14 +273,11 @@
   background: linear-gradient(135deg, var(--ds-color-text-subtle), var(--cover) 25%, color-mix(in srgb, var(--cover) 30%, var(--ds-color-background-primary)) 55%, var(--ds-color-accent-violet));
   filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--cover) 26%, transparent));
 }
-.cover:hover .coverPlay, .cover:focus-visible .coverPlay, .cover[data-active] .coverPlay { opacity: 1; transform: none; }
 .cover:hover .coverCorners, .cover:focus-visible .coverCorners, .cover[data-active] .coverCorners { opacity: .9; }
 .cover:hover .coverScene, .cover[data-active] .coverScene { transform: scale(1.05) translate(-2%, -2%); }
 .cover:focus-visible .coverFrame { outline: 2px solid var(--cover); outline-offset: 2px; }
 .coverDone .coverWorld, .coverDone .coverScene { filter: saturate(.45) brightness(.8); }
-.caption { display: flex; align-items: baseline; gap: 6px; margin-top: 10px; min-width: 0; }
-.captionTitle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 var(--ds-text-sm) / 1.3 var(--ds-font-display); letter-spacing: .03em; }
-.captionSub { display: block; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 var(--ds-text-xs) / 1.4 var(--ds-font-body); color: var(--ds-color-text-muted); }
+.captionSub { display: block; margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 var(--ds-text-xs) / 1.4 var(--ds-font-body); color: var(--ds-color-text-muted); }
 .captionSub b { color: var(--cover); font-weight: 700; }
 
 /* ---- Continue: a save slot ------------------------------------------------ */
@@ -356,7 +306,7 @@
 }
 .slotKicker { display: block; font: 800 var(--ds-text-xs) / 1 var(--ds-font-display); letter-spacing: var(--ds-tracking-ultra); color: var(--slot); }
 .slotTitle { display: block; margin-top: 6px; font: 900 clamp(1.25rem, 3.6vw, 1.75rem) / 1.05 var(--ds-font-display); font-style: italic; letter-spacing: -.01em; }
-.slotSub { display: block; margin-top: 6px; font: 500 var(--ds-text-compact) / 1.4 var(--ds-font-body); color: var(--ds-color-text-muted); }
+.slotSub { display: flex; align-items: center; gap: 10px; margin-top: 6px; font: 600 var(--ds-text-compact) / 1.4 var(--ds-font-body); font-variant-numeric: tabular-nums; color: var(--ds-color-text-muted); }
 .slotMeter { display: block; height: 4px; margin-top: 10px; background: var(--ds-color-border-default); }
 .slotMeter span { display: block; height: 100%; background: var(--slot); box-shadow: 0 0 8px var(--slot); }
 .slotGo {
@@ -369,6 +319,8 @@
 }
 
 /* ---- Quiz paths: level select ---------------------------------------------- */
+
+.paths { display: grid; gap: 12px; margin-top: 12px; }
 
 .levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 900px) { .levels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -393,30 +345,24 @@
 .levelRing svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .levelRing span { position: absolute; inset: 0; display: grid; place-items: center; font: 900 var(--ds-text-xs) / 1 var(--ds-font-display); font-variant-numeric: tabular-nums; }
 .levelName { margin: 0; font: 900 var(--ds-text-xl) / 1 var(--ds-font-display); font-style: italic; letter-spacing: .02em; }
-.levelBlurb { margin: 0; font: 600 var(--ds-text-xs) / 1.3 var(--ds-font-display); letter-spacing: var(--ds-tracking-wide); color: var(--ds-color-text-muted); }
-.levelFoot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; font: 800 var(--ds-text-xs) / 1 var(--ds-font-display); letter-spacing: var(--ds-tracking-wide); font-variant-numeric: tabular-nums; }
-.levelFoot b { color: var(--level); }
+.levelFoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; font: 800 var(--ds-text-xs) / 1 var(--ds-font-display); letter-spacing: var(--ds-tracking-wide); font-variant-numeric: tabular-nums; }
 .stars { display: inline-flex; align-items: center; gap: 4px; color: var(--ds-color-accent-gold); }
 
-/* ---- Beyond the play button ------------------------------------------------- */
+/* ---- More: two quiet links ----------------------------------------------------- */
 
-.shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-@media (min-width: 1000px) { .shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.shortcuts { display: flex; flex-wrap: wrap; gap: 10px; }
 .shortcut {
-  display: flex; align-items: center; gap: 12px;
-  min-height: 96px; padding: 16px;
-  color: var(--ds-color-text-default); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 16px;
+  color: var(--ds-color-text-subtle); text-decoration: none;
+  font: 700 var(--ds-text-sm) / 1 var(--ds-font-body);
   border: 1px solid var(--ds-color-border-default);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--ds-color-accent-violet) 9%, transparent), transparent), var(--ds-color-background-secondary);
-  transition: border-color 160ms, transform 160ms;
+  background: var(--ds-color-background-secondary);
+  transition: border-color 160ms, color 160ms;
 }
 .shortcut > svg { flex-shrink: 0; color: var(--ds-color-accent-violet); }
-.shortcut b { display: block; font: 800 var(--ds-text-md) / 1.2 var(--ds-font-display); letter-spacing: .02em; }
-.shortcut small { display: block; margin-top: 4px; font: 500 var(--ds-text-xs) / 1.4 var(--ds-font-body); color: var(--ds-color-text-muted); }
-.shortcut > span:last-child { margin-left: auto; color: var(--ds-color-text-muted); }
-.shortcut:hover { border-color: var(--ds-color-accent-violet); transform: translateY(-2px); }
-.footer { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 28px; border-top: 1px solid var(--ds-color-border-subtle); color: var(--ds-color-text-muted); font: 700 var(--ds-text-xs) / 1 var(--ds-font-display); letter-spacing: var(--ds-tracking-wide); }
-.footer b { color: var(--ds-color-accent-cyan); }
+.shortcut > span { color: var(--ds-color-text-muted); }
+.shortcut:hover { border-color: var(--ds-color-accent-violet); color: var(--ds-color-text-default); }
 
 /* ---- Motion and small screens ------------------------------------------------ */
 
@@ -433,12 +379,8 @@
   .heroCopy { width: 100%; }
   .heroTitle { font-size: clamp(2.2rem, 11vw, 3rem); }
   .hud { left: var(--gutter); right: auto; top: 10px; }
-  .hudLong { display: none; }
   .heroScene { top: 3.25rem; }
   .hero { padding-top: 9.75rem; }
-  .shortcuts { grid-template-columns: 1fr; }
-  .shortcut { min-height: 72px; }
-  .index { display: none; }
   .play { min-width: 10rem; height: 3rem; }
   .slot { grid-template-columns: auto minmax(0, 1fr); }
   .slotGo { grid-column: 1 / -1; justify-content: center; }
@@ -447,8 +389,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambientGlow, .ambientSweep, .liveDot, .world, .heroScene, .heroCopy { animation: none; }
-  .cover, .coverScene, .coverPlay, .slot, .level, .shortcut, .play { transition: none; }
-  .cover:hover, .cover[data-active], .cover:focus-visible, .slot:hover, .level:hover, .shortcut:hover { transform: none; }
+  .ambientGlow, .ambientSweep, .world, .heroScene, .heroCopy { animation: none; }
+  .cover, .coverScene, .slot, .level, .shortcut, .play { transition: none; }
+  .cover:hover, .cover[data-active], .cover:focus-visible, .slot:hover, .level:hover { transform: none; }
   .cover:hover .coverScene, .cover[data-active] .coverScene { transform: none; }
 }

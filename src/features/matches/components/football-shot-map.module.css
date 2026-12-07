@@ -18,7 +18,7 @@
   letter-spacing: var(--ds-tracking-wide);
 }
 .header h3 { margin: 0; color: var(--ds-color-accent-cyan); font-size: var(--ds-text-2xs); }
-.header span { color: var(--ds-color-text-muted); font-size: var(--ds-text-micro); }
+.header span { color: var(--ds-color-text-muted); font-size: var(--ds-text-2xs); }
 
 .filters {
   display: grid;
@@ -83,10 +83,10 @@
   margin: 0;
   place-items: center;
   color: var(--ds-color-text-muted);
-  font-size: var(--ds-text-nano);
+  font-size: var(--ds-text-2xs);
 }
 
-.outcomes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-8) var(--ds-space-14); color: var(--ds-color-text-muted); font-size: var(--ds-text-nano); }
+.outcomes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-8) var(--ds-space-14); color: var(--ds-color-text-muted); font-size: var(--ds-text-2xs); }
 .outcomes span { display: inline-flex; align-items: center; gap: var(--ds-space-4); }
 .outcomes i { display: block; width: 8px; height: 8px; border: 1px solid currentcolor; border-radius: 50%; }
 .outcomes span[data-outcome="goal"] i { width: 10px; height: 10px; border: 0; background: currentcolor; box-shadow: 0 0 6px currentcolor; }
@@ -95,11 +95,11 @@
 
 .detail { grid-template-columns: minmax(0, 1fr) minmax(112px, 34%); align-items: start; gap: var(--ds-space-12); }
 .detailCopy { min-width: 0; }
-.detail header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-8); color: var(--row-accent); font-size: var(--ds-text-micro); }
+.detail header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-8); color: var(--row-accent); font-size: var(--ds-text-2xs); }
 .detail h4 { margin: var(--ds-space-8) 0 var(--ds-space-4); color: var(--ds-color-text-default); font-family: var(--ds-font-display); font-size: var(--ds-text-sm); }
 .detail p { margin: 0; color: var(--ds-color-text-muted); font-size: var(--ds-text-xs); line-height: var(--ds-leading-body); }
 
-.caption { margin: 0; color: var(--ds-color-text-muted); text-align: center; font-size: var(--ds-text-nano); line-height: var(--ds-leading-body); }
+.caption { margin: 0; color: var(--ds-color-text-muted); text-align: center; font-size: var(--ds-text-2xs); line-height: var(--ds-leading-body); }
 
 @media (width < 27rem) {
   .pitch { margin-inline: 0; }

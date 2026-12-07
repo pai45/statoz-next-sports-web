@@ -56,6 +56,96 @@ export type MatchTrace = {
   }>;
 };
 
+/**
+ * Football momentum, minute by minute: which side was pressing. Positive is
+ * the home side on top, negative the away side, scaled to the match's peak.
+ */
+export type MatchMomentum = {
+  /** One value per minute (stoppage time included), -100 to 100. */
+  values: number[];
+  /** The minute each value belongs to: "1'", "45'+3'", "90'+6'". */
+  labels: string[];
+  /** Where the second half starts in `values`. */
+  halfIndex: number;
+  events: Array<{ index: number; side: "home" | "away"; kind: "goal" | "red"; minute: string; label: string }>;
+  /** How the values were derived, for the chart's footnote. */
+  method: string;
+};
+
+export type FormResult = {
+  result: "W" | "D" | "L";
+  /** The side's own goals first: "2-1". */
+  score: string;
+  opponent: string;
+  opponentName: string;
+  venue: "home" | "away";
+  date: string;
+  competition?: string;
+};
+
+/** Each side's last five results before the match, most recent first. */
+export type MatchFormGuide = { home: FormResult[]; away: FormResult[] };
+
+/** A previous meeting, scored from this fixture's home side ("home") and away side ("away"). */
+export type HeadToHeadMeeting = {
+  date: string;
+  competition: string;
+  /** Which of this fixture's two sides hosted it. */
+  host: "home" | "away";
+  homeGoals: number;
+  awayGoals: number;
+  winner?: "home" | "away";
+  /** "pens" when a level score was settled by a shootout. */
+  note?: string;
+};
+
+export type MatchHeadToHead = { homeWins: number; draws: number; awayWins: number; meetings: HeadToHeadMeeting[] };
+
+/** One side's row: its position, and one value per column of its table. */
+export type LeagueTableRow = { position: number; teamId: string; name: string; values: string[] };
+
+/**
+ * The rows around both sides, per table (two divisions give two). Columns are
+ * the sport's own: P / GD / Pts, W / L / PCT / GB, M / W / L / NRR / Pts.
+ */
+export type LeagueTableExcerpt = {
+  groups: Array<{ title: string; total: number; columns: string[]; rows: LeagueTableRow[] }>;
+  /** When the table was read. */
+  asOf: string;
+};
+
+/** A run of unanswered points, in game seconds. */
+export type ScoringRun = { side: "home" | "away"; points: number; start: number; end: number };
+
+/** Basketball's game flow: the score after every basket against game time. */
+export type MatchScoreFlow = {
+  /** Game seconds of each sample; the first is the tip-off at 0-0. */
+  t: number[];
+  home: number[];
+  away: number[];
+  /** The periods played so far, in game seconds. */
+  periods: Array<{ label: string; start: number; end: number }>;
+  /** Length of regulation, so a live game keeps room for what is left. */
+  regulation: number;
+  runs: ScoringRun[];
+  largestLead: { home: number; away: number };
+  leadChanges: number;
+  ties: number;
+};
+
+/** Cricket's worm: each innings' runs after every legal ball, with its wickets. */
+export type CricketWorm = {
+  /** Balls in a full innings: 120 for T20. */
+  maxBalls: number;
+  innings: Array<{
+    side: "home" | "away";
+    team: string;
+    runs: number[];
+    wickets: Array<{ ball: number; score: string; player: string; over: string }>;
+    target?: number;
+  }>;
+};
+
 export type MatchScorer = {
   minute: string;
   player: string;

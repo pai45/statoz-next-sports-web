@@ -125,7 +125,7 @@ export function GrandPrixResultOverlay({
               </h2>
               <p
                 className="mt-1 font-display font-black leading-none text-muted"
-                style={{ fontSize: typography.sizeRem.p9, letterSpacing: "2px" }}
+                style={{ fontSize: typography.sizeRem.p10, letterSpacing: "2px" }}
               >
                 {circuitLabel}
               </p>
@@ -273,7 +273,7 @@ function StatRow({
     <div className="flex items-center gap-2">
       <span
         className="font-display font-black leading-none text-muted"
-        style={{ fontSize: typography.sizeRem.p9, letterSpacing: "1.6px" }}
+        style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.6px" }}
       >
         {label}
       </span>
@@ -288,7 +288,7 @@ function Chip({ label, color }: { label: string; color: string }) {
     <span
       className="px-1.5 py-0.5 font-display font-black leading-none"
       style={{
-        fontSize: typography.sizeRem.p8,
+        fontSize: typography.sizeRem.p10,
         letterSpacing: "1.2px",
         color,
         border: `1px solid ${withAlpha(color, 0.5)}`,
@@ -337,7 +337,7 @@ function XpPanel({
       />
       <p
         className="mt-2 font-display font-black leading-none text-muted tabular-nums"
-        style={{ fontSize: typography.sizeRem.p9, letterSpacing: "0.5px" }}
+        style={{ fontSize: typography.sizeRem.p10, letterSpacing: "0.5px" }}
       >
         {band.intoLevel} / {band.levelSpan} XP · LEVEL {band.level}
       </p>

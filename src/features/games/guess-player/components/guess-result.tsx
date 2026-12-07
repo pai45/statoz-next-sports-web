@@ -1,15 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { LoginNudge, ShareButton } from "../../daily/components/daily-kit";
+import { dailyNumberFor } from "../../daily/day";
+import { sportEmojiFor } from "../../daily/share";
+import { useDailyCountdown } from "../../daily/use-countdown";
 
 import type { PlayerCard } from "@/domain/cards";
 import { levelProgress } from "@/domain/progression";
 import { accentVar, Glyph, Progress, withAlpha } from "@statoz/design-system/web";
 import { Button } from "@/design-system/components/actions/button/button";
 import { RevealCardFace } from "@/features/packs";
+import { publicAsset } from "@/shared/config/base-path";
 import { useCountUp } from "@/shared/hooks";
 
-import { noticeMs } from "../constants";
 import { effectiveWon, solveStreak } from "../engine/archive";
 import type {
   GuessPlayerArchive,
@@ -18,7 +21,6 @@ import type {
 } from "../types";
 
 import {
-  Chip,
   enterAfter,
   GuessHeader,
   Label,
@@ -54,12 +56,12 @@ export type GuessResultProps = {
 };
 
 const titles: Record<GuessPlayerDayRecord["status"], string> = {
-  won: "IDENTITY CONFIRMED",
-  gaveUp: "PLAYER DECLASSIFIED",
-  lost: "SIGNAL LOST",
+  won: "SOLVED",
+  gaveUp: "REVEALED",
+  lost: "OUT OF GUESSES",
   legacy: "ARCHIVED RESULT",
-  expired: "INTEL EXPIRED",
-  inProgress: "SCAN IN PROGRESS",
+  expired: "MISSED",
+  inProgress: "IN PROGRESS",
 };
 
 export function GuessResult({
@@ -75,31 +77,16 @@ export function GuessResult({
 }: GuessResultProps) {
   const won = effectiveWon(record);
   const accent = won ? "var(--ds-color-success)" : "var(--ds-color-danger)";
-  const [copied, setCopied] = useState(false);
-
-  const share = async () => {
-    const text = buildShareText(record, puzzle);
-    try {
-      if (typeof navigator.share === "function") {
-        await navigator.share({ title: "StatOz · Guess the Player", text });
-        return;
-      }
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), noticeMs);
-    } catch {
-      // The viewer dismissed the sheet, or the clipboard is unavailable.
-    }
-  };
+  const today = record.dayKey === currentDayKey;
+  const { countdown } = useDailyCountdown();
 
   return (
     <div className="flex min-h-dvh flex-col">
       <GuessHeader
-        eyebrow="INTEL DEBRIEF"
-        title={record.dayKey}
+        eyebrow={`${puzzle.sport.toUpperCase()} · DAILY #${dailyNumberFor(record.dayKey)}`}
+        title="Guess the Player"
         onBack={onBack}
-        backLabel="Back to mystery home"
-        right={<Chip accent="var(--ds-color-text-muted)">REVIEW</Chip>}
+        backLabel="Back to Guess the Player"
       />
 
       <div className="flex-1 overflow-y-auto px-4 pb-7 pt-5">
@@ -126,10 +113,10 @@ export function GuessResult({
                     style={{ fontSize: "var(--ds-text-xs)" }}
                   >
                     {won
-                      ? "Career signature decoded."
+                      ? "You named the player."
                       : record.status === "gaveUp"
-                        ? "The remaining intel has been unlocked."
-                        : "No attempts remain. Study the debrief and return tomorrow."}
+                        ? "Every clue is open below."
+                        : "Every clue is open below. A new player arrives tomorrow."}
                   </p>
                 </Panel>
               </div>
@@ -204,7 +191,7 @@ export function GuessResult({
                     ? `SOLVE STREAK · ${solveStreak(archive, currentDayKey)} ${
                         solveStreak(archive, currentDayKey) === 1 ? "DAY" : "DAYS"
                       }`
-                    : "DAILY GAME STREAK · ACTIVITY RECORDED"}
+                    : "DAILY STREAK KEPT"}
                 </Label>
               </div>
             </div>
@@ -233,28 +220,20 @@ export function GuessResult({
           {/* The card and the route already fill the width; the way out does
               not need to, so it keeps the phone column's measure. */}
           <div className="mx-auto mt-5.5 w-full max-w-107.5">
-            <Button
-              accent={won ? "var(--ds-color-success)" : accentVar("cyan")}
-              variant="solid"
-              size="lg"
-              fullWidth
-              onClick={onBack}
-            >
-              RETURN TO INTEL HUB
-            </Button>
-            <button
-              type="button"
-              onClick={share}
-              aria-label="Share spoiler free result"
-              className={`${styles.link} mt-1 flex w-full cursor-pointer items-center justify-center gap-2 py-3`}
-            >
-              <span style={{ color: accentVar("pink") }}>
-                <Glyph name="ios_share" size={17} />
-              </span>
-              <Label color={accentVar("pink")} tracking="var(--ds-tracking-mega)">
-                {copied ? "RESULT COPIED" : "SHARE SPOILER-FREE RESULT"}
-              </Label>
-            </button>
+            {/* The daily family's close: share first, the countdown, and the
+                guest nudge to keep a streak. */}
+            <div className="grid gap-3">
+              {today && countdown ? (
+                <p className={styles.next}>
+                  Next player in <strong>{countdown}</strong>
+                </p>
+              ) : null}
+              <ShareButton text={buildShareText(record, puzzle)} />
+              <Button accent="var(--arena-accent)" variant="tonal" size="lg" fullWidth onClick={onBack}>
+                Back to Guess the Player
+              </Button>
+              {today ? <LoginNudge sport={puzzle.sport} /> : null}
+            </div>
           </div>
         </div>
       </div>
@@ -285,12 +264,7 @@ export function buildShareText(
     return `${clue}${guess}`;
   }).join("\n");
 
-  return (
-    `STATOZ · ${puzzle.sport.toUpperCase()} · ${record.dayKey}\n` +
-    `GUESS THE PLAYER ${verdict}\n` +
-    `${grid}\n` +
-    `SCORE ${record.score} · +${record.xpEarned} XP`
-  );
+  return `StatOz Guess the Player ${sportEmojiFor(puzzle.sport)} #${dailyNumberFor(record.dayKey)} ${verdict}\n${grid}`;
 }
 
 function Metric({
@@ -375,7 +349,7 @@ function XpPanel({
 }
 
 function ClueDebrief({ puzzle }: { puzzle: GuessPlayerPuzzle }) {
-  const pink = accentVar("pink");
+  const pink = "var(--arena-accent)";
 
   return (
     <Panel accent={withAlpha(pink, 0.55)}>
@@ -387,7 +361,7 @@ function ClueDebrief({ puzzle }: { puzzle: GuessPlayerPuzzle }) {
           letterSpacing: "var(--ds-tracking-ultra)",
         }}
       >
-        FULL CAREER INTEL
+        FULL CAREER ROUTE
       </h3>
       <ul className="mt-2.5">
         {puzzle.clues.map((clue, index) => (
@@ -410,6 +384,24 @@ function ClueDebrief({ puzzle }: { puzzle: GuessPlayerPuzzle }) {
             <Label className="min-w-0 flex-1 truncate" tracking="var(--ds-tracking-mega)">
               {clue.label}
             </Label>
+            {clue.logo ? (
+              <span
+                aria-hidden
+                className="grid size-6 shrink-0 place-items-center rounded-full"
+                style={{ background: "var(--ds-color-accent-white)" }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, local asset */}
+                <img
+                  src={publicAsset(clue.logo)}
+                  alt=""
+                  width={18}
+                  height={18}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-[18px] object-contain"
+                />
+              </span>
+            ) : null}
             <p
               className="shrink-0 text-right font-display font-black leading-compact"
               style={{ fontSize: "var(--ds-text-xs)" }}

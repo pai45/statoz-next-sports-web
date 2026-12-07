@@ -4,16 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
-import {
-  accentVar,
-  FlameIcon,
-  GameIcon,
-  MenuBookIcon,
-  ShopIcon,
-  TimerIcon,
-  TrophyIcon,
-} from "@statoz/design-system/web";
-import { sportModuleFor, sportOrder, type Sport } from "@/domain/sports";
+import { accentVar, FlameIcon, MenuBookIcon, TimerIcon } from "@statoz/design-system/web";
+import { sportOrder, type Sport } from "@/domain/sports";
 import { AdSlot } from "@/features/ads";
 import { AllSportsSelector, type SportSelectorCount } from "@/features/matches/components/all-sports-selector";
 import { SportHubTabs } from "@/features/matches/components/sport-hub-tabs";
@@ -39,8 +31,12 @@ import { hubHref } from "./links";
  * A spotlight shows one of today's games over its sport's world, with the
  * day's lineup of covers beneath it; hovering or focusing a cover previews it
  * there, and the spotlight moves on by itself while nobody is browsing. Below,
- * ALL lays every sport out as a shelf, and a sport's page adds its save slot
+ * ALL offers each sport's quiz paths, and a sport's page adds its save slot
  * and level select.
+ *
+ * Copy is kept to what the UI cannot say itself: the selected tab names the
+ * sport, the badges carry status, and the covers carry the titles, so none of
+ * those are repeated in words.
  */
 
 const rotateMs = 9000;
@@ -87,15 +83,9 @@ export function QuizHub({ sport }: { sport: Sport | null }) {
         onTogglePause={() => setPaused((value) => !value)}
       />
       <div className={styles.content}>
-        {sport === null ? <AllShelves board={board} /> : <SportSections sport={sport} />}
-        <Shortcuts sport={sport} />
+        {sport === null ? <AllPaths /> : <SportSections sport={sport} />}
+        <Shortcuts />
         <AdSlot placement="home-feed" />
-        <footer className={styles.footer}>
-          <span>
-            STATOZ <b>QUIZ</b>
-          </span>
-          <span>Play. Share. Come back tomorrow.</span>
-        </footer>
       </div>
       <AllSportsSelector
         open={selectorOpen}
@@ -213,17 +203,17 @@ function Spotlight({
       </div>
 
       <div className={styles.hero}>
+        {/* Icon and number only: a flame with a count reads as a streak and a
+            timer with hh:mm:ss as a countdown, so neither is spelled out. */}
         <div className={styles.hud}>
-          {streak !== null ? (
+          {streak ? (
             <span className={styles.hudChip} title="Daily streak" aria-label={`${streak} day streak`}>
               <FlameIcon size={15} className={styles.flame} /> <strong>{streak}</strong>
-              <span className={styles.hudLong}> DAY STREAK</span>
             </span>
           ) : null}
           {countdown ? (
             <span className={styles.hudChip} title="Time until tomorrow's games" aria-label={`New games in ${countdown}`}>
               <TimerIcon size={15} />
-              <span className={styles.hudLong}>NEW IN </span>
               <strong>{countdown}</strong>
             </span>
           ) : null}
@@ -240,16 +230,15 @@ function Spotlight({
           ) : null}
         </div>
 
+        {/* The status chip and the button carry where you stand today, and on a
+            sport's page the selected tab names the sport. */}
         <div key={active} className={styles.heroCopy}>
-          <p className={styles.eyebrow}>
-            <span className={styles.liveDot} aria-hidden />
-            {eyebrowFor(status, dayKey, gameSport)}
-          </p>
+          <p className={styles.eyebrow}>{dayKey ? `DAILY #${dailyNumberFor(dayKey)}` : "DAILY"}</p>
           <h1 className={styles.heroTitle}>{entry.title}</h1>
           <ul className={styles.heroMeta} aria-label="About this game">
-            <li data-tone="sport">{sportNames[gameSport]}</li>
+            {sport === null ? <li data-tone="sport">{sportNames[gameSport]}</li> : null}
             {entry.meta ? <li>{entry.meta}</li> : null}
-            {status.state === "done" ? <li data-tone="done">✓ {status.label}</li> : status.state === "in-progress" ? <li data-tone="progress">{status.label}</li> : <li>FREE · NEW TODAY</li>}
+            {status.state === "done" ? <li data-tone="done">✓ {status.label}</li> : status.state === "in-progress" ? <li data-tone="progress">{status.label}</li> : null}
           </ul>
           <div className={styles.heroActions}>
             <Link href={entry.href} className={styles.play} aria-label={`${playLabel(status)} ${entry.title}`}>
@@ -261,35 +250,15 @@ function Spotlight({
                 <i />
               </span>
             </Link>
-            {sport === null ? (
-              <Link href={hubHref(gameSport)} className={styles.browse}>
-                Explore {titleCase(sportNames[gameSport])} <span aria-hidden>↗</span>
-              </Link>
-            ) : (
-              <a href="#quiz-paths" className={styles.browse}>
-                Quiz paths <span aria-hidden>↓</span>
-              </a>
-            )}
           </div>
-        </div>
-
-        <div className={styles.index} aria-label={`${totals.done} of ${totals.total} daily games played today`}>
-          {totals.done}
-          <small>/ {totals.total} TODAY</small>
-          <span className={styles.indexMeter}>
-            <span style={{ width: `${totals.total ? (totals.done / totals.total) * 100 : 0}%` }} />
-          </span>
         </div>
       </div>
 
       <section className={styles.strip} aria-labelledby="lineup-title">
         <div className={styles.head}>
-          <div>
-            {sport && <span className={styles.kicker}>{sportNames[sport]} · TODAY</span>}
-            <h2 id="lineup-title" className={styles.headTitle}>
-              Today&apos;s lineup <span className={styles.count}>{totals.done}/{totals.total} PLAYED</span>
-            </h2>
-          </div>
+          <h2 id="lineup-title" className={styles.headTitle}>
+            Today&apos;s lineup <span className={styles.count}>{totals.done}/{totals.total} PLAYED</span>
+          </h2>
         </div>
         {/* Keyed on the order: the lineup reorders once the day is known and
             as games finish, and a snapping rail would otherwise follow the cover
@@ -302,6 +271,7 @@ function Spotlight({
                 entry={gameRegistry[game]}
                 sport={sportForGame(game)}
                 status={board.statusOf(game)}
+                showSport={sport === null}
                 active={game === active}
                 onPreview={setSelected}
               />
@@ -313,133 +283,70 @@ function Spotlight({
   );
 }
 
-function titleCase(value: string): string {
-  return value.charAt(0) + value.slice(1).toLowerCase();
-}
-
 function playLabel(status: DailyCardStatus): string {
   return status.state === "done" ? "RESULT" : status.state === "in-progress" ? "RESUME" : "PLAY";
 }
 
-function eyebrowFor(status: DailyCardStatus, dayKey: string | null, sport: Sport): string {
-  if (status.state === "in-progress") return "PICK UP WHERE YOU LEFT OFF";
-  if (status.state === "done") return "DONE TODAY · SEE HOW YOU DID";
-  return `${dayKey ? `DAILY #${dailyNumberFor(dayKey)} · ` : ""}${sportNames[sport]} · NEW TODAY`;
-}
+/* ---- ALL: every sport's quiz paths ---------------------------------------------------- */
 
-/* ---- ALL: a shelf per sport --------------------------------------------------------- */
-
-function AllShelves({ board }: { board: DailyBoard }) {
+/**
+ * Every daily is already in today's lineup, so ALL adds only what the lineup
+ * lacks: one quiz-paths cover per sport. A sport's own page has the level
+ * select.
+ */
+function AllPaths() {
+  const games = sportOrder.flatMap((sport) => quizPathsGameFor(sport) ?? []);
+  if (games.length === 0) return null;
   return (
-    <>
-      {sportOrder.map((sport) => {
-        const dailies = dailyGamesFor(sport);
-        const paths = quizPathsGameFor(sport);
-        const games = paths ? [...dailies, paths] : dailies;
-        if (games.length === 0) return null;
-        const { done, total } = board.progressFor(sport);
-        return (
-          <section
-            key={sport}
-            aria-labelledby={`shelf-${sport}`}
-            style={{ "--shelf": accentVar(sportModuleFor(sport).accent) } as CSSProperties}
-          >
-            <div className={styles.head}>
-              <h2 id={`shelf-${sport}`} className={styles.headTitle}>
-                <span className={styles.bar} aria-hidden />
-                {sportNames[sport]}
-                <span className={styles.count}>
-                  {done}/{total} TODAY
-                </span>
-              </h2>
-              <Link href={hubHref(sport)} className={styles.textAction}>
-                View all <span aria-hidden>↗</span>
-              </Link>
-            </div>
-            <ul className={styles.rail}>
-              {games.map((game) => (
-                <li key={game}>
-                  <QuizCover game={game} entry={gameRegistry[game]} sport={sport} status={gameRegistry[game].daily ? board.statusOf(game) : undefined} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
-    </>
+    <section aria-labelledby="paths-title" style={{ "--shelf": accentVar("violet") } as CSSProperties}>
+      <div className={styles.head}>
+        <h2 id="paths-title" className={styles.headTitle}>
+          <span className={styles.bar} aria-hidden /> Quiz paths
+        </h2>
+      </div>
+      <ul className={styles.rail}>
+        {games.map((game) => (
+          <li key={game}>
+            <QuizCover game={game} entry={gameRegistry[game]} sport={sportForGame(game)} />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
 /* ---- One sport: save slot and level select ------------------------------------------- */
 
+/** The save slot names its own path and set, so it sits under the paths heading. */
 function SportSections({ sport }: { sport: Sport }) {
   if (!quizPathsGameFor(sport)) return null;
   return (
-    <>
-      <section aria-labelledby="continue-title" style={{ "--shelf": accentVar("lime") } as CSSProperties}>
-        <div className={styles.head}>
-          <div>
-            <span className={styles.kicker}>THE DEEP END · 200 SETS</span>
-            <h2 id="continue-title" className={styles.headTitle}>
-              <span className={styles.bar} aria-hidden /> Continue
-            </h2>
-          </div>
-        </div>
-        <div className="mt-3">
-          <QuizContinue sport={sport} />
-        </div>
-      </section>
-
-      <section id="quiz-paths" aria-labelledby="paths-title" className="scroll-mt-6" style={{ "--shelf": accentVar("violet") } as CSSProperties}>
-        <div className={styles.head}>
-          <div>
-            <span className={styles.kicker}>CHOOSE YOUR LEVEL</span>
-            <h2 id="paths-title" className={styles.headTitle}>
-              <span className={styles.bar} aria-hidden /> Quiz paths <span className={styles.count}>4 × 50 SETS</span>
-            </h2>
-          </div>
-        </div>
-        <div className="mt-3">
-          <QuizPaths sport={sport} />
-        </div>
-      </section>
-    </>
+    <section id="quiz-paths" aria-labelledby="paths-title" className="scroll-mt-6" style={{ "--shelf": accentVar("violet") } as CSSProperties}>
+      <div className={styles.head}>
+        <h2 id="paths-title" className={styles.headTitle}>
+          <span className={styles.bar} aria-hidden /> Quiz paths
+        </h2>
+      </div>
+      <div className={styles.paths}>
+        <QuizContinue sport={sport} />
+        <QuizPaths sport={sport} />
+      </div>
+    </section>
   );
 }
 
-/* ---- Beyond the play button ------------------------------------------------------------ */
+/* ---- More --------------------------------------------------------------------------- */
 
-function Shortcuts({ sport }: { sport: Sport | null }) {
-  const leaderboard = sport ? `/leaderboard?type=games&sport=${sport}&mode=${sport}-quiz` : "/leaderboard";
-  const items = [
-    { href: leaderboard, icon: <TrophyIcon size={28} />, title: "Leaderboard", body: "See where you stand." },
-    { href: "/streaks", icon: <FlameIcon size={28} />, title: "Streak calendar", body: "Every day you kept it alive." },
-    { href: "/how-to-play", icon: <MenuBookIcon size={28} />, title: "How to play", body: "Rules for every game here." },
-    { href: "/shop", icon: <ShopIcon size={28} />, title: "StatOz Shop", body: "Spend the Oz you have earned." },
-  ];
+/** Leaderboard and Shop are in the main navigation; these two are not. */
+function Shortcuts() {
   return (
-    <section aria-labelledby="more-title">
-      <div className={styles.head}>
-        <div>
-          <span className={styles.kicker}>THERE&apos;S MORE TO YOUR GAME</span>
-          <h2 id="more-title" className={styles.headTitle}>
-            <span className={styles.bar} aria-hidden /> Beyond the play button
-          </h2>
-        </div>
-        <GameIcon size={22} className="hidden text-muted sm:block" aria-hidden />
-      </div>
-      <div className={`${styles.shortcuts} mt-3`}>
-        {items.map((item) => (
-          <Link key={item.title} href={item.href} className={styles.shortcut}>
-            {item.icon}
-            <span>
-              <b>{item.title}</b>
-              <small>{item.body}</small>
-            </span>
-            <span aria-hidden>↗</span>
-          </Link>
-        ))}
-      </div>
-    </section>
+    <nav aria-label="More from Quiz" className={styles.shortcuts}>
+      <Link href="/streaks" className={styles.shortcut}>
+        <FlameIcon size={18} /> Streak calendar <span aria-hidden>↗</span>
+      </Link>
+      <Link href="/how-to-play" className={styles.shortcut}>
+        <MenuBookIcon size={18} /> How to play <span aria-hidden>↗</span>
+      </Link>
+    </nav>
   );
 }

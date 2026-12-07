@@ -263,14 +263,14 @@ function MasteryStrip({
     <div>
       <p
         className="font-display font-black leading-none text-muted"
-        style={{ fontSize: typography.sizeRem.p9, letterSpacing: "var(--ds-tracking-ultra)" }}
+        style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-ultra)" }}
       >
         MASTERY
       </p>
       {tracks.length === 0 ? (
         <p
           className="mt-2 font-display font-black leading-none text-muted"
-          style={{ fontSize: typography.sizeRem.p9, letterSpacing: "var(--ds-tracking-wide)" }}
+          style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-wide)" }}
         >
           PLAY A MODE TO START A TRACK
         </p>
@@ -321,7 +321,7 @@ function MasteryChip({ label, level }: { label: string; level: number }) {
       <span className="relative flex items-baseline gap-1.5 px-2.5 py-1.5">
         <span
           className="font-display font-black leading-none text-muted"
-          style={{ fontSize: typography.sizeRem.p8, letterSpacing: "var(--ds-tracking-wide)" }}
+          style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-wide)" }}
         >
           {label}
         </span>
@@ -464,7 +464,7 @@ function PlayerTagPill({ tag }: { tag: string | null }) {
           role="status"
           className={`${styles.copied} font-display font-black leading-none`}
           style={{
-            fontSize: typography.sizeRem.p8,
+            fontSize: typography.sizeRem.p10,
             letterSpacing: "var(--ds-tracking-wide)",
             color: cyan,
           }}

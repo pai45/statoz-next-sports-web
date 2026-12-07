@@ -45,7 +45,7 @@
   overflow: hidden;
   color: color-mix(in srgb, var(--ds-color-accent-gold) 90%, transparent);
   font-family: var(--ds-font-display);
-  font-size: var(--ds-text-nano);
+  font-size: var(--ds-text-2xs);
   font-weight:var(--ds-weight-black);
   letter-spacing: var(--ds-tracking-wide);
   text-overflow: ellipsis;

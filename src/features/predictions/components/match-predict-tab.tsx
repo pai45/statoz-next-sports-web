@@ -157,12 +157,15 @@ export function PredictionQuizScreen({
   match,
   quiz,
   showAllQuizzes,
+  autoReveal = false,
   onBackToHub,
   onOpenPicks,
 }: {
   match: SportMatch;
   quiz: PredictionQuiz;
   showAllQuizzes: boolean;
+  /** Start the results reveal on open when the card is ready to settle. */
+  autoReveal?: boolean;
   onBackToHub: () => void;
   onOpenPicks?: () => void;
 }) {
@@ -208,6 +211,19 @@ export function PredictionQuizScreen({
     if (outcome) setSettlement(outcome);
     else settling.current = false;
   }, [canSettle, match, quiz]);
+
+  /*
+   * Opening a card whose results are in goes straight into the reveal — the
+   * card the player tapped was already the "reveal" action. It fires once, as
+   * soon as the store has hydrated and any kickoff auto-lock has sealed the
+   * draft, and never over the lock moment.
+   */
+  const autoRevealed = useRef(false);
+  useEffect(() => {
+    if (!autoReveal || autoRevealed.current || !canSettle || lockOverlay) return;
+    autoRevealed.current = true;
+    reveal();
+  }, [autoReveal, canSettle, lockOverlay, reveal]);
 
   const toggle = (questionId: string) =>
     setExpanded((previous) => {

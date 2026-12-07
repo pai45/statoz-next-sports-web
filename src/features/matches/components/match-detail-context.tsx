@@ -22,7 +22,7 @@ export function MatchDetailContext({ match }: { match: SportMatch }) {
         <h2>{match.leagueLabel}</h2>
         <dl className={styles.contextFacts}>
           <div><dt>STATUS</dt><dd>{status}</dd></div>
-          <div><dt>START</dt><dd>{formatKickoffDate(match.kickoff)} · {formatKickoffTime(match.kickoff)}</dd></div>
+          <div><dt>{match.playedAt ? "PLAYED" : "START"}</dt><dd>{formatKickoffDate(match.playedAt ?? match.kickoff)} · {formatKickoffTime(match.playedAt ?? match.kickoff)}</dd></div>
           <div><dt>REWARD</dt><dd>UP TO {match.rewardXp} XP</dd></div>
           <div><dt>VOLUME</dt><dd>{formatOzCompact(match.volumeOz)} OZ</dd></div>
         </dl>

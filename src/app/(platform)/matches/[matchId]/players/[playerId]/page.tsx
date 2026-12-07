@@ -2,13 +2,10 @@ import { notFound } from "next/navigation";
 
 import { MatchPlayerDossierScreen } from "@/features/matches";
 import { matchById, matchDetailFor } from "@/mocks/matches";
-import { cricketSnapshotPlayerIds, footballSnapshotPlayerIds } from "@/mocks/matches/details";
+import { espnPackPlayerParams } from "@/mocks/matches/espn";
 
 export function generateStaticParams() {
-  return [
-    ...footballSnapshotPlayerIds.map((playerId) => ({ matchId: "401879318", playerId })),
-    ...cricketSnapshotPlayerIds.map((playerId) => ({ matchId: "1535465", playerId })),
-  ];
+  return espnPackPlayerParams;
 }
 
 export default async function MatchPlayerPage({ params }: { params: Promise<{ matchId: string; playerId: string }> }) {

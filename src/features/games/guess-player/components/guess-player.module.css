@@ -158,3 +158,36 @@
     transform: scale(0.92);
   }
 }
+
+/* ---- The daily family's frame -------------------------------------------- */
+
+/* The sport's world behind every screen; --arena-accent comes from arenaTheme. */
+.arena {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background: var(--ds-gradient-arena-backdrop);
+  color: var(--ds-color-text-default);
+}
+.arena :focus-visible { outline: 2px solid var(--arena-accent); outline-offset: 3px; }
+
+/* A cut-corner plate: the edge is one layer, the fill another, so the clip
+   never shaves the border off the corners. */
+.panel {
+  --panel-edge: var(--ds-color-border-default);
+  position: relative;
+  isolation: isolate;
+}
+.panel::before, .panel::after { position: absolute; inset: 0; z-index: -1; content: ""; clip-path: var(--ds-clip-panel); pointer-events: none; }
+.panel::before { background: var(--panel-edge); }
+.panel::after { inset: 1px; background: color-mix(in srgb, var(--ds-color-background-secondary) 88%, transparent); }
+
+.next {
+  margin: 0;
+  text-align: center;
+  color: var(--ds-color-text-muted);
+  font: var(--ds-weight-bold) var(--ds-size-p11)/1.4 var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+}
+.next strong { color: var(--ds-color-text-default); font-variant-numeric: tabular-nums; }

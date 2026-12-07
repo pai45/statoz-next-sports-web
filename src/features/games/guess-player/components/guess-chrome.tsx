@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
 
+import type { Sport } from "@/domain/sports";
+
 import {
   accentVar,
   ArrowLeftIcon,
@@ -11,13 +13,25 @@ import {
   type GlyphName,
 } from "@statoz/design-system/web";
 
+import { ArenaBackdrop, arenaTheme } from "../../quiz/components/arena-shell";
+import round from "../../quiz/components/quiz-round.module.css";
 import styles from "./guess-player.module.css";
 
 /**
- * The pieces every Guess The Player screen wears — the app's `GameScaffold`
- * header, its `CyberPanel` and `CyberChip`, and the confirmation dialog it puts
- * in front of anything that spends coins or ends a run.
+ * The pieces every Guess The Player screen wears: the sport's arena behind it,
+ * the quiz round system's header, cut-corner panels and chips, and the
+ * confirmation dialog in front of anything that spends Oz or ends a run.
  */
+
+/** The sport's world and accent behind every screen, as the other dailies have. */
+export function GuessArena({ sport, children }: { sport: Sport; children: ReactNode }) {
+  return (
+    <div className={styles.arena} style={arenaTheme(sport)}>
+      <ArenaBackdrop sport={sport} />
+      {children}
+    </div>
+  );
+}
 
 /** Staggers a `CyberSlideUpFadeIn`. */
 export function enterAfter(delayMs: number, offset = 18): CSSProperties {
@@ -51,7 +65,7 @@ export function Label({
   );
 }
 
-/** `CyberPanel`: a flat plate with a one-pixel accent edge. */
+/** A cut-corner plate with a one-pixel accent edge. */
 export function Panel({
   children,
   accent = "var(--ds-color-border-default)",
@@ -65,19 +79,15 @@ export function Panel({
 }) {
   return (
     <div
-      className={["p-3.5", className ?? ""].filter(Boolean).join(" ")}
-      style={{
-        background: withAlpha("var(--ds-color-background-secondary)", 0.88),
-        border: `1px solid ${accent}`,
-        ...style,
-      }}
+      className={[styles.panel, "p-3.5", className ?? ""].filter(Boolean).join(" ")}
+      style={{ "--panel-edge": accent, ...style } as CSSProperties}
     >
       {children}
     </div>
   );
 }
 
-/** `CyberChip`: a tinted capsule of label type. */
+/** A tinted chip of label type. */
 export function Chip({
   children,
   accent,
@@ -102,8 +112,9 @@ export function Chip({
 }
 
 /**
- * The app's `GameScaffold` bar: a way back, a two-line title, and the mode's
- * mark or a status chip on the right.
+ * The header every daily wears (the quiz round system's): a way back, the
+ * sport-coloured caption, a focusable title, and an optional status on the
+ * right.
  */
 export function GuessHeader({
   eyebrow,
@@ -122,48 +133,29 @@ export function GuessHeader({
   backLabel: string;
   right?: ReactNode;
 }) {
-  const backClass = `${styles.link} grid size-11 shrink-0 cursor-pointer place-items-center`;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, [title]);
 
   return (
-    <header
-      className="flex h-16.5 shrink-0 items-center gap-1.5 px-3.5"
-      style={{ borderBottom: "1px solid var(--ds-color-border-muted)" }}
-    >
-      {backHref === undefined ? (
-        <button
-          type="button"
-          onClick={onBack}
-          aria-label={backLabel}
-          className={backClass}
-          style={{ color: accentVar("cyan") }}
-        >
-          <ArrowLeftIcon size={22} />
-        </button>
-      ) : (
-        <Link
-          href={backHref}
-          aria-label={backLabel}
-          className={backClass}
-          style={{ color: accentVar("cyan") }}
-        >
-          <ArrowLeftIcon size={22} />
-        </Link>
-      )}
-
-      <div className="min-w-0 flex-1">
-        <Label color="var(--ds-color-text-default)">{eyebrow}</Label>
-        <h1
-          className="mt-1.5 truncate font-display font-black leading-compact"
-          style={{
-            fontSize: "var(--ds-text-lg)",
-            letterSpacing: "var(--ds-tracking-display)",
-          }}
-        >
-          {title}
-        </h1>
+    <header className={`${round.header} shrink-0`}>
+      <div className={round.headerInner}>
+        {backHref === undefined ? (
+          <button type="button" onClick={onBack} aria-label={backLabel} className={round.exit}>
+            <ArrowLeftIcon size={20} />
+          </button>
+        ) : (
+          <Link href={backHref} aria-label={backLabel} className={round.exit}>
+            <ArrowLeftIcon size={20} />
+          </Link>
+        )}
+        <div className={round.identity}>
+          <p>{eyebrow}</p>
+          <h1 ref={heading} tabIndex={-1}>{title}</h1>
+        </div>
+        {right}
       </div>
-
-      {right}
     </header>
   );
 }
@@ -171,7 +163,7 @@ export function GuessHeader({
 /** The mode's mark, for the right of the header. */
 export function HeaderMark({ name = "person_search" }: { name?: GlyphName }) {
   return (
-    <span className="shrink-0" style={{ color: accentVar("pink") }}>
+    <span className="shrink-0" style={{ color: "var(--arena-accent)" }} aria-hidden>
       <Glyph name={name} size={22} />
     </span>
   );

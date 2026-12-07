@@ -117,7 +117,7 @@
 
 .rarity {
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p8);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-black);
   letter-spacing: 1.4px;
   opacity: 0.9;
@@ -132,7 +132,7 @@
   background: color-mix(in srgb, var(--shop-accent) 18%, transparent);
   color: var(--shop-accent);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p8);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-black);
   letter-spacing: 1px;
   white-space: nowrap;

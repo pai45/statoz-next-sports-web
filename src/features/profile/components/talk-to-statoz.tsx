@@ -41,7 +41,7 @@ export function TalkToStatoz() {
           </h1>
           <p
             className="mt-1 font-display font-black leading-none text-muted"
-            style={{ fontSize: typography.sizeRem.p9, letterSpacing: "var(--ds-tracking-ultra)" }}
+            style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-ultra)" }}
           >
             {"// 1:1 DIRECT LINE"}
           </p>

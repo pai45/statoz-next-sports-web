@@ -53,7 +53,7 @@ export function GuessLogs({
   return (
     <div className="flex min-h-dvh flex-col">
       <GuessHeader
-        eyebrow="30-DAY INTEL ARCHIVE"
+        eyebrow="LAST 30 DAYS"
         title={`${solvedCount(archive)} ALL-TIME SOLVES`}
         onBack={onBack}
         backLabel="Back to mystery home"
@@ -64,7 +64,7 @@ export function GuessLogs({
           large monitor, where the row reads as a gap rather than a grid. */}
       <div className="mx-auto flex w-full max-w-300 flex-1 flex-col">
         <div className="px-4 pb-3 pt-4">
-          <Panel accent={withAlpha(accentVar("pink"), 0.55)} className="mx-auto max-w-150">
+          <Panel accent={withAlpha("var(--arena-accent)", 0.55)} className="mx-auto max-w-150">
             <div className="flex">
               <Metric label="SOLVED" value={String(solved)} accent="var(--ds-color-success)" />
               <Divider />
@@ -159,7 +159,7 @@ function tileLabel(status: ArchiveTileStatus, isToday: boolean): string {
     case "live":
       return isToday ? "TODAY · LIVE" : "IN PROGRESS";
     case "missed":
-      return "NO SIGNAL";
+      return "NOT PLAYED";
   }
 }
 
@@ -204,7 +204,7 @@ function ArchiveTile({
       }`}
       style={{
         border: `1px solid ${
-          isToday ? withAlpha(accentVar("pink"), 0.65) : "var(--ds-color-border-default)"
+          isToday ? withAlpha("var(--arena-accent)", 0.65) : "var(--ds-color-border-default)"
         }`,
       }}
     >
@@ -222,7 +222,7 @@ function ArchiveTile({
           </span>
           <span className="flex-1" />
           {isToday ? (
-            <Label color={accentVar("pink")} tracking="var(--ds-tracking-mega)">
+            <Label color={"var(--arena-accent)"} tracking="var(--ds-tracking-mega)">
               TODAY
             </Label>
           ) : null}

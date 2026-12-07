@@ -3,6 +3,7 @@ import type { Sport } from "@/domain/sports";
 
 import { minimumDeckSize, scheduleEpochUtc, scheduleVersion } from "../constants";
 import { compareStrings } from "./compare";
+import { guessPlayerClubLogos } from "../data/club-logos.generated";
 import type { GuessPlayerTimeline } from "../data/timelines";
 import type {
   GuessPlayerClue,
@@ -34,6 +35,15 @@ export function stableHash(value: string): number {
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
   return hash;
+}
+
+/** A club's crest, keyed on the name exactly as the route table writes it. */
+function clubLogoFor(sport: Sport, clubName: string): string | null {
+  const table =
+    sport === "football" || sport === "cricket" || sport === "basketball"
+      ? guessPlayerClubLogos[sport]
+      : undefined;
+  return table?.[clubName] ?? null;
 }
 
 function difficultyFor(index: number): GuessPlayerDifficulty {
@@ -75,20 +85,24 @@ function puzzleFor(
     const nextStart = stop + 1 < career.length ? career[stop + 1].startYear : null;
     add({
       kind: "career",
-      label: stop === 0 ? "CAREER ORIGIN" : `CAREER MOVE ${stop + 1}`,
+      label: stop === 0 ? "FIRST CLUB" : `MOVE ${stop + 1}`,
       value: spell.clubName.toUpperCase(),
       year: spell.startYear,
       endYear: nextStart === null ? null : Math.max(spell.startYear, nextStart - 1),
+      logo: clubLogoFor(sport, spell.clubName),
     });
   }
 
+  // Padding is pushed directly, not through `add`: the markers are identical,
+  // so `add` would drop all but the first. `validateDeck` skips them too.
   while (clues.length < 6) {
     clues.push({
       kind: "career",
-      label: `CAREER ARCHIVE ${clues.length + 1}`,
-      value: `ROUTE COMPLETE // ${clues.length + 1}`,
+      label: `STOP ${clues.length + 1}`,
+      value: "NO MORE MOVES",
       year: null,
       endYear: null,
+      logo: null,
     });
   }
 
@@ -234,12 +248,16 @@ export function validateDeck(
       issues.push(`${puzzle.id} contains non-career route intel.`);
     }
 
+    // Only real stops count: the "NO MORE MOVES" padding markers carry no year
+    // and are identical by design, so comparing them would fail every player
+    // with a career shorter than six stops.
+    const stops = puzzle.clues.filter((clue) => clue.year !== null);
     const clueKeys = new Set(
-      puzzle.clues.map(
+      stops.map(
         (clue) => `${clue.kind}:${clue.value.toLowerCase()}:${clue.year}`,
       ),
     );
-    if (clueKeys.size !== puzzle.clues.length) {
+    if (clueKeys.size !== stops.length) {
       issues.push(`${puzzle.id} contains a repeated clue.`);
     }
 

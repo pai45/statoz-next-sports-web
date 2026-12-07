@@ -68,7 +68,7 @@ export function GrandPrixHud({ view, laps, onExit }: GrandPrixHudProps) {
       <div className="mt-1 flex items-center gap-2 pl-3">
         <span
           className="shrink-0 font-display font-black leading-none tabular-nums text-muted"
-          style={{ fontSize: typography.sizeRem.p8, letterSpacing: "1.6px" }}
+          style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.6px" }}
         >
           {laps === 1 ? "LAP" : `LAP ${view.currentLap}/${laps}`}
         </span>
@@ -95,7 +95,7 @@ export function GrandPrixHud({ view, laps, onExit }: GrandPrixHudProps) {
         <span
           className="shrink-0 px-1.5 py-0.5 font-display font-black leading-none transition-opacity duration-150"
           style={{
-            fontSize: typography.sizeRem.p8,
+            fontSize: typography.sizeRem.p10,
             letterSpacing: "1.2px",
             color: cyan,
             border: `1px solid ${withAlpha(cyan, 0.5)}`,

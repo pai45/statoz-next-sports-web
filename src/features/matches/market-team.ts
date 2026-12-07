@@ -21,3 +21,14 @@ export function teamForMarketOutcome(market: PickMarket, outcome: PickOutcome): 
   if (!club && !palette) return undefined;
   return { id: club?.id ?? outcome.id, name: club?.name ?? outcome.label, shortName: club?.shortName ?? outcome.id.toUpperCase(), color: palette?.primaryColor ?? outcome.color ?? "var(--ds-color-accent-cyan)", secondaryColor: palette?.secondaryColor, badgeTextColor: palette?.textColor, crest: crestForSport(market.sport) };
 }
+
+/** A "Draw" outcome in a sport whose team outcomes carry crests. */
+export function isDrawOutcome(market: PickMarket, outcome: PickOutcome): boolean {
+  return ["football", "cricket", "basketball"].includes(market.sport) && [outcome.id, outcome.label].some(value => normalize(value) === "draw");
+}
+
+/** The two sides a draw sits between, in the market's own order, so the draw crest can wear both colours. */
+export function drawTeamsForMarket(market: PickMarket): [SportTeam, SportTeam] | undefined {
+  const teams = market.outcomes.flatMap(outcome => teamForMarketOutcome(market, outcome) ?? []);
+  return teams.length >= 2 ? [teams[0], teams[1]] : undefined;
+}

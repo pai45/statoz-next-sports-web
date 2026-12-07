@@ -203,7 +203,7 @@ function SearchingStatus({
       <p
         className="mt-2.5 font-display font-black leading-compact text-muted"
         style={{
-          fontSize: "var(--ds-text-nano)",
+          fontSize: "var(--ds-text-2xs)",
           letterSpacing: "var(--ds-tracking-ultra)",
         }}
       >

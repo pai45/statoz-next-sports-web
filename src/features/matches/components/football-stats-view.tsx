@@ -6,30 +6,31 @@ import { useState } from "react";
 import { BoltIcon, ShowChartIcon, accentVar } from "@statoz/design-system/web";
 import type { MatchDetailScoreboard, SportMatch } from "@/domain/matches";
 
-import { CommentaryView, TimelineList } from "./match-report-parts";
+import { CommentaryView } from "./match-report-parts";
 import { MatchPitchView } from "./match-pitch-view";
 import {
   EmptyPanel,
-  MatchIntelPanel,
   SectionHeading,
-  StatComparisonRow,
   StatsRow,
-  TeamLegendRow,
 } from "./match-stats-shell";
 import { MatchTraceChart } from "./match-trace-chart";
+import { FootballMomentumChart } from "./football-momentum-chart";
+import { FootballOverview } from "./football-overview";
+import { TeamStatGroups } from "./report-overview";
 import { FootballShotMap } from "./football-shot-map";
 import styles from "./match-stats.module.css";
 import { MatchStatsLayout } from "./match-stats-layout";
 
 /**
- * The football report — the app's five sections, in its order.
+ * The football report.
  *
- * OVERVIEW leads with territorial control, MOMENTUM is the two-sided pressure
- * trace with the goals riding it, EVENTS is the log, LINEUPS the pitch, and
+ * OVERVIEW tells the match the way a match centre does (report, momentum and
+ * top stats, events, then form, meetings and the table), TEAM STATS holds every
+ * figure with the full momentum chart and shot map, LINEUPS the pitch, and
  * COMMENTARY the play-by-play.
  */
 
-const tabs = ["OVERVIEW", "MOMENTUM", "LINEUPS", "COMMENTARY"];
+const tabs = ["OVERVIEW", "TEAM STATS", "LINEUPS", "COMMENTARY"];
 
 export function FootballStatsView({
   match,
@@ -42,47 +43,31 @@ export function FootballStatsView({
 
   return (
     <MatchStatsLayout match={match} sections={tabs} selected={tab} onSelect={setTab}>
-        {tab === "OVERVIEW" ? <Overview match={match} scoreboard={scoreboard} /> : null}
-        {tab === "MOMENTUM" ? <Momentum match={match} scoreboard={scoreboard} /> : null}
+        {tab === "OVERVIEW" ? <FootballOverview match={match} scoreboard={scoreboard} onAllStats={() => setTab("TEAM STATS")} /> : null}
+        {tab === "TEAM STATS" ? <TeamStats match={match} scoreboard={scoreboard} /> : null}
         {tab === "LINEUPS" ? <MatchPitchView match={match} scoreboard={scoreboard} /> : null}
         {tab === "COMMENTARY" ? <CommentaryView match={match} commentary={scoreboard.commentary} /> : null}
     </MatchStatsLayout>
   );
 }
 
-function Overview({ match, scoreboard }: { match: SportMatch; scoreboard: MatchDetailScoreboard }) {
-  const [held, setHeld] = useState<string | null>(null);
+function TeamStats({ match, scoreboard }: { match: SportMatch; scoreboard: MatchDetailScoreboard }) {
+  const figures = scoreboard.statGroups?.length || scoreboard.stats.length;
   return (
     <div className={styles.stack}>
-      <section className={styles.tight}>
-        <SectionHeading label="MATCH INTEL" />
-        <MatchIntelPanel match={match} intel={scoreboard.intel} />
-      </section>
-
-      <section className={styles.tight}>
-        <SectionHeading label="TEAM CONTROL" />
-        <TeamLegendRow match={match} />
-        {scoreboard.stats.map((stat) => (
-          <StatComparisonRow
-            key={stat.label}
-            stat={stat}
-            homeColor={match.home.secondaryTextColor ?? match.home.color}
-            awayColor={match.away.secondaryTextColor ?? match.away.color}
-            selected={held === stat.label}
-            onSelect={() => setHeld((current) => (current === stat.label ? null : stat.label))}
-          />
-        ))}
-      </section>
-
-      <section className={`${styles.tight} spanFull`}>
-        <TimelineList match={match} events={scoreboard.timeline} />
-      </section>
+      {figures ? (
+        <section className={`${styles.tight} spanFull`}>
+          <SectionHeading label="TEAM STATS" />
+          <TeamStatGroups match={match} scoreboard={scoreboard} />
+        </section>
+      ) : null}
+      <Momentum match={match} scoreboard={scoreboard} />
     </div>
   );
 }
 
 function Momentum({ match, scoreboard }: { match: SportMatch; scoreboard: MatchDetailScoreboard }) {
-  if (!scoreboard.trace) {
+  if (!scoreboard.trace && !scoreboard.momentum) {
     return (
       <EmptyPanel
         icon={ShowChartIcon}
@@ -93,22 +78,24 @@ function Momentum({ match, scoreboard }: { match: SportMatch; scoreboard: MatchD
     );
   }
   return (
-    <div className={styles.stack}>
+    <>
       <div className="spanFull">
-        <MatchTraceChart match={match} trace={scoreboard.trace} />
+        {scoreboard.momentum ? <FootballMomentumChart match={match} momentum={scoreboard.momentum} /> : scoreboard.trace ? <MatchTraceChart match={match} trace={scoreboard.trace} /> : null}
       </div>
       <div className="spanFull">
         <FootballShotMap match={match} shots={scoreboard.shots ?? []} />
       </div>
-      <section className={`${styles.tight} spanFull`}>
-        <SectionHeading label="PRESSURE READ" />
-        <StatsRow accent={accentVar("cyan")}>
-          <p style={{ margin: 0, color: "var(--ds-color-text-muted)", fontSize: typography.sizeRem.p12 }}>
-            Drag the trace to read either side&rsquo;s pressure at any point. Goals ride the plot as
-            markers, and the one that decided it carries the halo.
-          </p>
-        </StatsRow>
-      </section>
-    </div>
+      {scoreboard.momentum ? null : (
+        <section className={`${styles.tight} spanFull`}>
+          <SectionHeading label="PRESSURE READ" />
+          <StatsRow accent={accentVar("cyan")}>
+            <p style={{ margin: 0, color: "var(--ds-color-text-muted)", fontSize: typography.sizeRem.p12 }}>
+              Drag the trace to read either side&rsquo;s pressure at any point. Goals ride the plot as
+              markers, and the one that decided it carries the halo.
+            </p>
+          </StatsRow>
+        </section>
+      )}
+    </>
   );
 }

@@ -46,7 +46,6 @@ export function QuizHubCard({ match, quiz, index, prediction, coins, now, onOpen
         <span className={styles.hubCopy}>
           <i className={styles.hubSignal} aria-hidden="true"/>
           <span className={styles.hubTitle}>{quiz.title}</span>
-          {quiz.subtitle && <span className={styles.hubSubtitle}>{quiz.subtitle}</span>}
           {match.sport !== "motorsport" && <span className={styles.hubFixture}>
             <span className={styles.hubTeam}><TeamBadge team={match.home} size={30}/><strong>{match.home.shortName}</strong></span>
             <span className={styles.hubVersus}>vs</span>

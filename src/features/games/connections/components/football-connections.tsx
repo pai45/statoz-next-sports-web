@@ -1,25 +1,17 @@
 "use client";
-import { typography } from "@statoz/design-system/web/tokens/typography";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import {
-  accentVar,
-  CloseIcon,
-  FlameIcon,
-  ShareIcon,
-  feedbackVar,
-  withAlpha,
-} from "@statoz/design-system/web";
+import { SyncAltIcon } from "@statoz/design-system/web";
 import { Button } from "@/design-system/components/actions/button/button";
-import { useAuthSession, useRequireAuth } from "@/features/auth";
+import type { Sport } from "@/domain/sports";
+import { usePrefersReducedMotion } from "@/shared/hooks";
 
+import { DailyFrame, DailyIntro, DailyNotice, DailyResult, DailyStats } from "../../daily/components/daily-kit";
 import { dailyNumberFor, todayKey } from "../../daily/day";
-import { shareResult, type ShareOutcome } from "../../daily/share";
 import { seededRandom } from "../../daily/seeded";
-import { useDailyCountdown } from "../../daily/use-countdown";
+import { RoundMetric } from "../../quiz/components/quiz-round";
+import round from "../../quiz/components/quiz-round.module.css";
 import { levelEmoji, maxMistakes } from "../constants";
 import { dailyConnections, groupOf, judge, playerName, type ConnectionGroup, type ConnectionsPuzzle } from "../engine/connections";
 import {
@@ -28,35 +20,76 @@ import {
   isConnectionsDone,
   submitConnectionsGuess,
   useConnectionsRecord,
+  type ConnectionsDay,
 } from "../state/connections-store";
+import styles from "./football-connections.module.css";
 
 /**
  * Football Connections: sixteen players, four hidden clubs. Pick four who
  * played for the same club; four wrong guesses end the day.
+ *
+ * A wrong four stays selected and shakes, so it can be adjusted rather than
+ * rebuilt; a right four leaves the board as its club's coloured bar.
  */
 
-const gold = accentVar("gold");
-const levelColors = [accentVar("gold"), accentVar("lime"), accentVar("cyan"), accentVar("violet")];
+const sport: Sport = "football";
+const title = "Connections";
+
+type Message = { kind: "correct" | "away" | "wrong" | "repeat"; text: string };
 
 export function FootballConnections() {
-  const router = useRouter();
   const record = useConnectionsRecord();
+  const reduced = usePrefersReducedMotion();
   const [dayKey] = useState(() => todayKey());
   const puzzle = useMemo(() => dailyConnections(dayKey), [dayKey]);
   const day = connectionsDayFor(record, dayKey);
+  const [started, setStarted] = useState(false);
   const [picks, setPicks] = useState<string[]>([]);
   const [order, setOrder] = useState<string[] | null>(null);
-  const [message, setMessage] = useState<{ text: string; good: boolean } | null>(null);
+  const [message, setMessage] = useState<Message | null>(null);
+  // Bumped on each wrong guess so the same four can shake again.
+  const [shake, setShake] = useState(0);
+  // The board stays up after the last guess so its bar lands before the result.
+  const [lingering, setLingering] = useState(false);
 
-  const leave = useCallback(() => {
-    if (window.history.length > 1) router.back();
-    else router.push("/quiz/football");
-  }, [router]);
+  useEffect(() => {
+    if (!lingering) return;
+    const id = window.setTimeout(() => setLingering(false), reduced ? 400 : 1400);
+    return () => window.clearTimeout(id);
+  }, [lingering, reduced]);
 
-  if (!puzzle) return <p className="p-8 text-center text-sm text-muted">No puzzle today.</p>;
+  if (!puzzle) {
+    return (
+      <DailyFrame sport={sport} title={title} dayKey={dayKey}>
+        <DailyNotice sport={sport}>No puzzle today.</DailyNotice>
+      </DailyFrame>
+    );
+  }
 
-  const solved = (day?.solved ?? []).map((clubId) => puzzle.groups.find((group) => group.clubId === clubId)!).filter(Boolean);
   const done = isConnectionsDone(day);
+
+  if (done && day && !lingering) return <Result dayKey={dayKey} puzzle={puzzle} day={day} />;
+
+  if (!day && !started) {
+    return (
+      <DailyFrame sport={sport} title={title} dayKey={dayKey}>
+        <DailyIntro
+          game="football-connections"
+          heading="Find the four clubs"
+          rule="Sixteen players, four hidden clubs. Pick four who played for the same one."
+          facts={[
+            { label: "Groups", value: 4 },
+            { label: "Mistakes", value: maxMistakes },
+            { label: "Entry", value: "Free" },
+          ]}
+          startLabel="Start puzzle"
+          onStart={() => setStarted(true)}
+        />
+      </DailyFrame>
+    );
+  }
+
+  const solved = (day?.solved ?? []).map((clubId) => puzzle.groups.find((group) => group.clubId === clubId)).filter((group): group is ConnectionGroup => Boolean(group));
   const mistakes = day?.mistakes ?? 0;
   const solvedIds = new Set(solved.flatMap((group) => group.playerIds));
   const remaining = (order ?? puzzle.tiles).filter((id) => !solvedIds.has(id));
@@ -72,94 +105,88 @@ export function FootballConnections() {
     if (!puzzle || picks.length !== 4) return;
     const already = day?.guesses.some((guess) => guess.length === 4 && guess.every((id) => picks.includes(id)));
     if (already) {
-      setMessage({ text: "ALREADY TRIED THAT FOUR", good: false });
+      setMessage({ kind: "repeat", text: "Already tried that four" });
+      setShake((value) => value + 1);
       return;
     }
     const { group, bestOverlap } = judge(puzzle, picks);
     submitConnectionsGuess(dayKey, picks, group?.clubId ?? null);
-    setMessage(group ? { text: `✓ ${group.label.toUpperCase()}`, good: true } : { text: bestOverlap === 3 ? "ONE AWAY…" : "NOT A GROUP", good: false });
-    setPicks([]);
+    const finished = group ? (day?.solved.length ?? 0) + 1 === puzzle.groups.length : mistakes + 1 >= maxMistakes;
+    if (finished) setLingering(true);
+    if (group) {
+      setMessage({ kind: "correct", text: `Played for ${group.label}` });
+      setPicks([]);
+    } else {
+      setMessage(bestOverlap === 3 ? { kind: "away", text: "One away" } : { kind: "wrong", text: "Not a group" });
+      setShake((value) => value + 1);
+    }
   }
 
   return (
-    <div className="relative flex min-h-dvh flex-col">
-      <header className="flex shrink-0 items-center gap-2 px-2 py-2.5" style={{ borderBottom: `1px solid ${withAlpha(gold, 0.2)}` }}>
-        <button type="button" onClick={leave} aria-label="Leave Football Connections" className="grid size-11 shrink-0 cursor-pointer place-items-center text-subtle">
-          <CloseIcon size={20} />
-        </button>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p15, letterSpacing: "var(--ds-tracking-ultra)" }}>
-            CONNECTIONS #{dailyNumberFor(dayKey)}
-          </h1>
-          <p className="mt-1 truncate font-display font-black leading-none text-muted" style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}>
-            ⚽ FIND FOUR PLAYERS FROM THE SAME CLUB
-          </p>
-        </div>
-      </header>
-
-      <div className="mx-auto w-full max-w-120 px-4 pb-10 pt-4">
-        <div className="flex flex-col gap-2">
-          {[...solved, ...revealed].map((group) => (
-            <GroupBar key={group.clubId} group={group} missed={revealed.includes(group)} />
-          ))}
-        </div>
+    <DailyFrame sport={sport} title={title} dayKey={dayKey} live>
+      <div className={styles.board}>
+        {solved.length + revealed.length > 0 ? (
+          <ol className={styles.groups} aria-label="Groups found">
+            {[...solved, ...revealed].map((group) => (
+              <GroupBar key={group.clubId} group={group} missed={revealed.includes(group)} />
+            ))}
+          </ol>
+        ) : null}
 
         {!done ? (
-          <>
-            <ul className="mt-2 grid grid-cols-4 gap-1.5" aria-label="Players">
-              {remaining.map((id) => {
-                const picked = picks.includes(id);
-                return (
-                  <li key={id}>
-                    <button
-                      type="button"
-                      aria-pressed={picked}
-                      onClick={() => toggle(id)}
-                      className="flex h-17 w-full cursor-pointer items-center justify-center border px-1 text-center font-display font-black leading-tight"
-                      style={{
-                        fontSize: typography.sizeRem.p11,
-                        background: picked ? gold : "var(--ds-color-background-elevated)",
-                        color: picked ? "var(--ds-color-text-inverse)" : "var(--ds-color-text-default)",
-                        borderColor: picked ? gold : "var(--ds-color-border-default)",
-                      }}
-                    >
-                      <span className="line-clamp-3 [overflow-wrap:anywhere]">{playerName(id).toUpperCase()}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+          <ul className={styles.grid} aria-label="Players">
+            {remaining.map((id) => {
+              const picked = picks.includes(id);
+              return (
+                <li key={id}>
+                  <button
+                    // Re-keyed on a miss so the shake replays for the same four.
+                    key={picked ? `${id}-${shake}` : id}
+                    type="button"
+                    className={styles.tile}
+                    aria-pressed={picked}
+                    data-shake={picked && shake > 0 && message !== null && message.kind !== "correct" ? true : undefined}
+                    disabled={!picked && picks.length === 4}
+                    onClick={() => toggle(id)}
+                  >
+                    {playerName(id)}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
 
-            <p role="status" className="mt-3 min-h-5 text-center font-display font-black" style={{ fontSize: typography.sizeRem.p12, color: message?.good ? feedbackVar("success") : feedbackVar("danger") }}>
-              {message?.text ?? ""}
-            </p>
-
-            <div className="mt-1 flex items-center justify-center gap-2" aria-label={`${maxMistakes - mistakes} mistakes left`}>
-              <span className="font-display font-black text-muted" style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}>
-                MISTAKES LEFT
-              </span>
-              {Array.from({ length: maxMistakes }, (_, index) => (
-                <span key={index} aria-hidden className="size-3 rounded-full" style={{ background: index < maxMistakes - mistakes ? gold : "var(--ds-color-border-default)" }} />
-              ))}
+        <div className={styles.dock}>
+          <div className={styles.status} role="status" aria-atomic="true">
+            {message ? (
+              <p className={styles.message} data-kind={message.kind}>
+                {message.text}
+              </p>
+            ) : null}
+          </div>
+          <div className={styles.mistakes} role="img" aria-label={`${maxMistakes - mistakes} of ${maxMistakes} mistakes left`}>
+            <span aria-hidden>Mistakes</span>
+            {Array.from({ length: maxMistakes }, (_, index) => (
+              <i key={index} aria-hidden data-spent={index >= maxMistakes - mistakes || undefined} />
+            ))}
+          </div>
+          {!done ? (
+            <div className={styles.actions}>
+              <button type="button" className={styles.iconAction} aria-label="Shuffle players" title="Shuffle" onClick={() => setOrder(reshuffle(remaining))}>
+                <SyncAltIcon size={20} aria-hidden />
+              </button>
+              <button type="button" className={styles.textAction} disabled={picks.length === 0} onClick={() => { setPicks([]); setMessage(null); }}>
+                Deselect
+              </button>
+              <Button accent="var(--arena-accent)" disabled={picks.length !== 4} onClick={submit}>
+                Submit
+              </Button>
             </div>
-
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              <Button accent={gold} variant="tonal" fullWidth onClick={() => setOrder(reshuffle(remaining))}>
-                SHUFFLE
-              </Button>
-              <Button accent={gold} variant="tonal" fullWidth disabled={picks.length === 0} onClick={() => setPicks([])}>
-                CLEAR
-              </Button>
-              <Button accent={gold} glow fullWidth disabled={picks.length !== 4} onClick={submit}>
-                SUBMIT
-              </Button>
-            </div>
-          </>
-        ) : (
-          <Result dayKey={dayKey} puzzle={puzzle} />
-        )}
+          ) : null}
+        </div>
       </div>
-    </div>
+    </DailyFrame>
   );
 }
 
@@ -174,61 +201,54 @@ function reshuffle(ids: string[]): string[] {
 }
 
 function GroupBar({ group, missed }: { group: ConnectionGroup; missed: boolean }) {
-  const color = levelColors[group.level];
   return (
-    <div className="px-3 py-3 text-center" style={{ background: missed ? withAlpha(color, 0.35) : color, color: "var(--ds-color-text-inverse)", clipPath: "var(--ds-clip-hud)" }}>
-      <p className="font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p13, letterSpacing: "var(--ds-tracking-wide)" }}>
-        PLAYED FOR {group.label.toUpperCase()}
-      </p>
-      <p className="mt-1.5 text-xs font-semibold leading-snug">{group.playerIds.map(playerName).join(" · ")}</p>
-    </div>
+    <li className={styles.group} data-level={group.level} data-missed={missed || undefined}>
+      <strong>{group.label}</strong>
+      <span>{group.playerIds.map(playerName).join(" · ")}</span>
+    </li>
   );
 }
 
-function Result({ dayKey, puzzle }: { dayKey: string; puzzle: ConnectionsPuzzle }) {
-  const record = useConnectionsRecord();
-  const day = connectionsDayFor(record, dayKey)!;
-  const session = useAuthSession();
-  const requireAuth = useRequireAuth();
-  const { countdown } = useDailyCountdown();
-  const [shared, setShared] = useState<ShareOutcome | null>(null);
-  const won = day.solved.length === 4;
+function Result({ dayKey, puzzle, day }: { dayKey: string; puzzle: ConnectionsPuzzle; day: ConnectionsDay }) {
+  const won = day.solved.length === puzzle.groups.length;
+  const perfect = won && day.mistakes === 0;
   const rows = day.guesses.map((guess) => guess.map((id) => levelEmoji[groupOf(puzzle, id)?.level ?? 0]).join(""));
-  const text = [`StatOz Connections ⚽ #${dailyNumberFor(dayKey)} ${won ? `${day.mistakes} mistake${day.mistakes === 1 ? "" : "s"}` : "X"}`, ...rows].join("\n");
+  const shareText = [`StatOz Connections ⚽ #${dailyNumberFor(dayKey)} ${won ? `${day.mistakes} mistake${day.mistakes === 1 ? "" : "s"}` : "X"}`, ...rows].join("\n");
+  const ordered = [...puzzle.groups].sort((a, b) => a.level - b.level);
 
   return (
-    <div className="mt-5 flex flex-col gap-2.5">
-      <p className="text-center font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p22, color: won ? gold : feedbackVar("danger") }}>
-        {won ? (day.mistakes === 0 ? "PERFECT" : "SOLVED") : "OUT OF MISTAKES"}
-      </p>
-      <p className="ds-tabular text-center font-display font-black" style={{ fontSize: typography.sizeRem.p13, color: gold }}>
-        +{connectionsXp(day)} XP
-      </p>
-      <Button accent={gold} glow fullWidth leadingIcon={<ShareIcon size={18} />} onClick={async () => setShared(await shareResult(text))}>
-        {shared === "copied" ? "COPIED TO CLIPBOARD" : shared === "shared" ? "SHARED" : "SHARE RESULT"}
-      </Button>
-      <Link href="/quiz/football" className="flex h-12 items-center justify-center border font-display text-xs font-black tracking-wide" style={{ color: gold, borderColor: withAlpha(gold, 0.5) }}>
-        BACK TO TODAY&apos;S GAMES
-      </Link>
-      {session.status === "guest" ? (
-        <div className="flex items-center gap-3 border p-3.5" style={{ borderColor: withAlpha(gold, 0.45), background: withAlpha(gold, 0.06) }}>
-          <FlameIcon size={20} style={{ color: gold }} />
-          <p className="min-w-0 flex-1 text-xs leading-snug text-muted">Log in to keep your streak and climb the leaderboard.</p>
-          <button
-            type="button"
-            onClick={() => requireAuth({ intent: "keep your streak", message: "Log in to keep your daily streak.", returnTo: "/quiz/football" })}
-            className="shrink-0 cursor-pointer px-3 py-2 font-display text-xs font-black tracking-wide text-inverse"
-            style={{ background: gold }}
-          >
-            LOG IN
-          </button>
-        </div>
-      ) : null}
-      {countdown ? (
-        <p className="ds-tabular text-center font-display font-black leading-none text-muted" style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}>
-          NEXT PUZZLE IN {countdown}
-        </p>
-      ) : null}
-    </div>
+    <DailyFrame sport={sport} title={title} dayKey={dayKey}>
+      <DailyResult
+        sport={sport}
+        heading={perfect ? "Perfect" : won ? "All four found" : "Out of mistakes"}
+        nextLabel="Next puzzle in"
+        shareText={shareText}
+        score={
+          <div className={round.scoreCard} data-perfect={perfect}>
+            <p className={round.scoreCaption}>Today’s clubs</p>
+            <ol className={styles.groups}>
+              {ordered.map((group) => (
+                <GroupBar key={group.clubId} group={group} missed={!day.solved.includes(group.clubId)} />
+              ))}
+            </ol>
+            <div className={styles.recap} aria-label="Your guesses">
+              {day.guesses.map((guess, index) => (
+                <span key={index} role="img" aria-label={`Guess ${index + 1}`}>
+                  {guess.map((id, tile) => (
+                    <i key={tile} data-level={groupOf(puzzle, id)?.level ?? 0} />
+                  ))}
+                </span>
+              ))}
+            </div>
+            <DailyStats>
+              <RoundMetric label="Mistakes">{day.mistakes}</RoundMetric>
+              <RoundMetric label="XP earned" tone="gold">
+                +{connectionsXp(day)}
+              </RoundMetric>
+            </DailyStats>
+          </div>
+        }
+      />
+    </DailyFrame>
   );
 }

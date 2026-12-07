@@ -40,8 +40,8 @@ function renderWeekend(overrides: Partial<MotorsportWeekend> = {}, compact = fal
 test("motorsport discovery counts and selects weekends once without merging their fixture IDs", () => {
   const fixtures = sportFixtures.filter(match => match.sport === "motorsport");
   const grouped = groupMotorsportFixtures(fixtures);
-  assert.equal(grouped.length, 4);
-  assert.deepEqual(fixtureCountsBySport().motorsport, { total: 4, live: 1 });
+  assert.equal(grouped.length, 7);
+  assert.deepEqual(fixtureCountsBySport().motorsport, { total: 7, live: 1 });
   assert.ok(grouped.some(match => match.id === "indy_gateway_500"));
   assert.equal(grouped.filter(match => match.id === dutchRace.id).length, 1);
   const [cycle] = selectEditorialCycles(fixtures, [], undefined, match => motorsportWeekendFor(match)?.id ?? match.id);

@@ -31,8 +31,15 @@ import styles from "./prediction-overlays.module.css";
 const flipMs = 320;
 const lockLeadMs = 180;
 const lockHoldMs = 1250;
-const verdictLeadMs = 120;
-const verdictHoldMs = 510;
+/*
+ * The results reveal is read, not glanced at: each card carries the question,
+ * the pick and the official answer. A slower turn and a long hold give the
+ * player time to take every verdict in; "Skip to summary" stays for anyone
+ * who wants to move faster.
+ */
+const verdictLeadMs = 450;
+const verdictFlipMs = 700;
+const verdictHoldMs = 3200;
 
 type MomentProps = {
   restoreFocus: RefObject<HTMLParagraphElement | null>;
@@ -114,12 +121,14 @@ function Fixture({ match }: { match: SportMatch }) {
 
 function FlipCard({
   leadMs,
+  durationMs = flipMs,
   revealed,
   tone,
   before,
   after,
 }: {
   leadMs: number;
+  durationMs?: number;
   revealed: boolean;
   tone: "seal" | "correct" | "wrong" | "neutral";
   before: ReactNode;
@@ -130,7 +139,7 @@ function FlipCard({
       className={styles.cardStage}
       data-tone={tone}
       data-revealed={revealed}
-      style={{ "--flip-lead": `${leadMs}ms`, "--flip-duration": `${flipMs}ms` } as CSSProperties}
+      style={{ "--flip-lead": `${leadMs}ms`, "--flip-duration": `${durationMs}ms` } as CSSProperties}
     >
       <div className={styles.card}>
         <div className={`${styles.face} ${styles.cardBack}`} aria-hidden={revealed}>{before}</div>
@@ -228,8 +237,8 @@ export function SettlementRevealOverlay({
 
   useEffect(() => {
     if (onSummary) return;
-    const showFace = window.setTimeout(() => setRevealedCount(index + 1), verdictLeadMs + flipMs / 2);
-    const nextCard = window.setTimeout(() => setIndex(index + 1), verdictLeadMs + flipMs + verdictHoldMs);
+    const showFace = window.setTimeout(() => setRevealedCount(index + 1), verdictLeadMs + verdictFlipMs / 2);
+    const nextCard = window.setTimeout(() => setIndex(index + 1), verdictLeadMs + verdictFlipMs + verdictHoldMs);
     return () => {
       window.clearTimeout(showFace);
       window.clearTimeout(nextCard);
@@ -267,6 +276,7 @@ export function SettlementRevealOverlay({
           <FlipCard
             key={question.id}
             leadMs={verdictLeadMs}
+            durationMs={verdictFlipMs}
             revealed={revealedCount > index}
             tone={verdict === "correct" || verdict === "wrong" ? verdict : "neutral"}
             before={

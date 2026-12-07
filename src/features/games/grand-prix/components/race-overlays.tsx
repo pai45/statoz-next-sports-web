@@ -210,7 +210,7 @@ export function OvertakeToast({
       >
         <span
           className="font-display font-black leading-none"
-          style={{ fontSize: typography.sizeRem.p9, letterSpacing: "1.4px", color: cyan }}
+          style={{ fontSize: typography.sizeRem.p10, letterSpacing: "1.4px", color: cyan }}
         >
           P{overtake.overtakenPosition} ▲ PASSED{" "}
           {overtake.overtakenName.toUpperCase()}

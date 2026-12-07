@@ -36,12 +36,14 @@ export function QuizContinue({ sport }: { sport: Sport }) {
   const ladder = modeProgressOf(progress, target.mode);
   const set = setProgressOf(ladder, target.set);
   const cleared = completedCount(ladder);
-  const sub =
-    set.attempts > 0
-      ? `Best ${set.bestCorrect}/${questionsPerSet} · ${starsFor(set.bestCorrect)}/3 stars · replay for more`
-      : target.started
-        ? `${cleared}/${setCount} sets cleared · first play of every set is free`
-        : `Your first set · ${questionsPerSet} questions · free`;
+  const played = set.attempts > 0;
+  // On screen only the best score, when there is one: the bar shows the climb
+  // and the button says PLAY or REPLAY. The accessible name keeps the rest.
+  const sub = played
+    ? `Best ${set.bestCorrect}/${questionsPerSet}, ${starsFor(set.bestCorrect)} of 3 stars`
+    : target.started
+      ? `${cleared} of ${setCount} sets cleared`
+      : `Your first set, ${questionsPerSet} questions`;
 
   return (
     <Link
@@ -56,19 +58,30 @@ export function QuizContinue({ sport }: { sport: Sport }) {
       <span className="min-w-0">
         <span className={styles.slotKicker}>{target.started ? "CONTINUE" : "START HERE"} · {modeLabels[target.mode]} PATH</span>
         <span className={styles.slotTitle}>SET {target.set}</span>
-        <span className={styles.slotSub}>{sub}</span>
+        {played ? (
+          <span className={styles.slotSub} aria-hidden>
+            Best {set.bestCorrect}/{questionsPerSet}
+            <span className={styles.stars}>
+              <StarIcon size={12} /> {starsFor(set.bestCorrect)}/3
+            </span>
+          </span>
+        ) : null}
         <span className={styles.slotMeter} aria-hidden>
           <span style={{ width: `${(cleared / setCount) * 100}%` }} />
         </span>
       </span>
       <span className={styles.slotGo} aria-hidden>
-        <PlayMark size={14} /> {set.attempts > 0 ? "REPLAY" : "PLAY"}
+        <PlayMark size={14} /> {played ? "REPLAY" : "PLAY"}
       </span>
     </Link>
   );
 }
 
-/** The four paths as a level select. */
+/**
+ * The four paths as a level select. Colour and glyph rank the difficulty and
+ * the ring shows the climb, so a card carries only its name and stars; the
+ * topic line and set count live in the accessible name.
+ */
 export function QuizPaths({ sport }: { sport: Sport }) {
   const progress = progressForSport(useQuizRecord(), sport);
   return (
@@ -84,7 +97,7 @@ export function QuizPaths({ sport }: { sport: Sport }) {
               href={quizHref(sport, mode)}
               className={styles.level}
               style={{ "--level": accent } as CSSProperties}
-              aria-label={`${modeLabels[mode]} path: ${cleared} of ${setCount} sets cleared, ${stars} of ${maxStars} stars`}
+              aria-label={`${modeLabels[mode]} path, ${modeBlurb(mode, sport).toLowerCase()}: ${cleared} of ${setCount} sets cleared, ${stars} of ${maxStars} stars`}
             >
               <span className={styles.levelTop}>
                 <span className={styles.levelGlyph} aria-hidden>
@@ -92,12 +105,8 @@ export function QuizPaths({ sport }: { sport: Sport }) {
                 </span>
                 <Ring fraction={cleared / setCount} color={accent} label={`${Math.round((cleared / setCount) * 100)}%`} />
               </span>
-              <p className={styles.levelName}>{modeLabels[mode]}</p>
-              <p className={styles.levelBlurb}>{modeBlurb(mode, sport)}</p>
               <span className={styles.levelFoot}>
-                <span>
-                  <b>{cleared}</b>/{setCount} SETS
-                </span>
+                <span className={styles.levelName}>{modeLabels[mode]}</span>
                 <span className={styles.stars}>
                   <StarIcon size={12} /> {stars}
                 </span>

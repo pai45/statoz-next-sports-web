@@ -1,28 +1,18 @@
 "use client";
-import { typography } from "@statoz/design-system/web/tokens/typography";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
-import {
-  accentVar,
-  CloseIcon,
-  FlameIcon,
-  GroupsIcon,
-  PersonSearchIcon,
-  PlusIcon,
-  ShareIcon,
-  feedbackVar,
-  withAlpha,
-} from "@statoz/design-system/web";
+import { CalendarIcon, GroupsIcon, Monogram, PlusIcon, ShieldIcon, UnderlineTabs } from "@statoz/design-system/web";
 import { Button } from "@/design-system/components/actions/button/button";
-import { useAuthSession, useRequireAuth } from "@/features/auth";
+import type { Sport } from "@/domain/sports";
 
+import { DailyFrame, DailyIntro, DailyNotice, DailyResult, DailyScore, DailyStats } from "../../daily/components/daily-kit";
 import { dailyNumberFor, todayKey } from "../../daily/day";
-import { shareResult, type ShareOutcome } from "../../daily/share";
-import { useDailyCountdown } from "../../daily/use-countdown";
-import { normalizeGuessPlayerSearch } from "../../guess-player/engine/normalize";
+import { clubAccent } from "../../football-bingo/data/club-colours";
+import { ArenaDialog } from "../../quiz/components/arena-shell";
+import arena from "../../quiz/components/arena.module.css";
+import { RoundMetric, RoundVerdict } from "../../quiz/components/quiz-round";
+import { PlayerCombobox } from "../../shared/components/player-combobox";
 import { cpuAccuracy, cpuThinkMs, gridGuesses } from "../constants";
 import {
   careerName,
@@ -33,10 +23,12 @@ import {
   gridSearchPool,
   isValidAnswer,
   winnerOf,
+  type GridClub,
   type GridPuzzle,
   type Mark,
 } from "../engine/grid";
 import { finishGridDay, gridDayFor, gridXp, spendGridGuess, useGridRecord } from "../state/grid-store";
+import styles from "./football-grid.module.css";
 
 /**
  * Football Grid. Three clubs across, three down: name a player who played for
@@ -45,82 +37,77 @@ import { finishGridDay, gridDayFor, gridXp, spendGridGuess, useGridRecord } from
  * DAILY is the same grid for everyone, nine guesses, shareable. VERSUS is
  * tic-tac-toe on a fresh grid, against the computer or a friend on the same
  * device: name a player to claim a cell, miss and the turn passes.
+ *
+ * Clubs are badges, cells are plates, and the search opens under the board
+ * for the cell picked, so the board itself carries no instructions.
  */
 
-const violet = accentVar("violet");
-const gold = accentVar("gold");
+const sport: Sport = "football";
+const title = "Football Grid";
 
 type Mode = { name: "daily" } | { name: "versus"; opponent: "cpu" | "friend"; seed: string };
+type Verdict = { good: boolean; text: string } | null;
+
+const freshSeed = () => `grid:versus:${Date.now()}`;
 
 export function FootballGrid() {
-  const router = useRouter();
+  const [dayKey] = useState(() => todayKey());
   const [mode, setMode] = useState<Mode>({ name: "daily" });
-  const leave = useCallback(() => {
-    if (window.history.length > 1) router.back();
-    else router.push("/quiz/football");
-  }, [router]);
+  // A versus game in progress is lost on leaving it, so that asks first.
+  const [versusLive, setVersusLive] = useState(false);
+  const [pending, setPending] = useState<Mode | null>(null);
+  const tabIndex = mode.name === "daily" ? 0 : mode.opponent === "cpu" ? 1 : 2;
+
+  const go = (next: Mode) => {
+    if (mode.name === "versus" && versusLive) setPending(next);
+    else setMode(next);
+  };
 
   return (
-    <div className="relative flex min-h-dvh flex-col">
-      <header className="flex shrink-0 items-center gap-2 px-2 py-2.5" style={{ borderBottom: `1px solid ${withAlpha(violet, 0.2)}` }}>
-        <button type="button" onClick={leave} aria-label="Leave Football Grid" className="grid size-11 shrink-0 cursor-pointer place-items-center text-subtle">
-          <CloseIcon size={20} />
-        </button>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p15, letterSpacing: "var(--ds-tracking-ultra)" }}>
-            FOOTBALL GRID
-          </h1>
-          <p className="mt-1 truncate font-display font-black leading-none text-muted" style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}>
-            ⚽ NAME A PLAYER FOR BOTH CLUBS
-          </p>
-        </div>
-      </header>
-
-      <nav aria-label="Grid mode" className="mx-auto mt-3 grid w-full max-w-120 grid-cols-3 gap-1.5 px-4">
-        <ModeTab active={mode.name === "daily"} label="DAILY" onSelect={() => setMode({ name: "daily" })} />
-        <ModeTab
-          active={mode.name === "versus" && mode.opponent === "cpu"}
-          label="VS CPU"
-          onSelect={() => setMode({ name: "versus", opponent: "cpu", seed: `grid:versus:${Date.now()}` })}
+    <DailyFrame sport={sport} title={title} dayKey={mode.name === "daily" ? dayKey : null}>
+      <div className={styles.tabs}>
+        <UnderlineTabs
+          label="Mode"
+          accent="var(--arena-accent)"
+          activeIndex={tabIndex}
+          onChange={(index) => {
+            if (index === tabIndex) return;
+            go(index === 0 ? { name: "daily" } : { name: "versus", opponent: index === 1 ? "cpu" : "friend", seed: freshSeed() });
+          }}
+          tabs={[
+            { id: "daily", label: "Daily", icon: <CalendarIcon size={18} />, showLabel: true },
+            { id: "cpu", label: "vs CPU", icon: <ShieldIcon size={18} />, showLabel: true },
+            { id: "friend", label: "vs Friend", icon: <GroupsIcon size={18} />, showLabel: true },
+          ]}
         />
-        <ModeTab
-          active={mode.name === "versus" && mode.opponent === "friend"}
-          label="VS FRIEND"
-          onSelect={() => setMode({ name: "versus", opponent: "friend", seed: `grid:versus:${Date.now()}` })}
-        />
-      </nav>
+      </div>
 
       {mode.name === "daily" ? (
-        <DailyGrid />
+        <DailyGrid dayKey={dayKey} onVersus={() => setMode({ name: "versus", opponent: "cpu", seed: freshSeed() })} />
       ) : (
-        <Versus
-          key={mode.seed}
-          seed={mode.seed}
-          opponent={mode.opponent}
-          onRematch={() => setMode({ ...mode, seed: `grid:versus:${Date.now()}` })}
-        />
+        <Versus key={mode.seed} seed={mode.seed} opponent={mode.opponent} onLiveChange={setVersusLive} onRematch={() => setMode({ ...mode, seed: freshSeed() })} />
       )}
-    </div>
-  );
-}
 
-function ModeTab({ active, label, onSelect }: { active: boolean; label: string; onSelect: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onSelect}
-      className="h-11 cursor-pointer border font-display font-black"
-      style={{
-        fontSize: typography.sizeRem.p11,
-        letterSpacing: "var(--ds-tracking-wide)",
-        color: active ? "var(--ds-color-text-inverse)" : violet,
-        background: active ? violet : "transparent",
-        borderColor: withAlpha(violet, 0.6),
-      }}
-    >
-      {label}
-    </button>
+      {pending ? (
+        <ArenaDialog title="Leave this game?" onClose={() => setPending(null)}>
+          <p className={arena.bodyCopy}>This versus grid ends here and won’t be saved.</p>
+          <Button size="lg" fullWidth accent="var(--arena-accent)" onClick={() => setPending(null)}>
+            Keep playing
+          </Button>
+          <button
+            type="button"
+            className={arena.secondary}
+            onClick={() => {
+              setVersusLive(false);
+              setMode(pending);
+              setPending(null);
+            }}
+          >
+            Leave game
+          </button>
+        </ArenaDialog>
+      ) : null}
+    </DailyFrame>
   );
 }
 
@@ -136,6 +123,7 @@ function Board({
   puzzle,
   cells,
   selected,
+  fresh,
   disabled,
   onSelect,
   corner,
@@ -143,205 +131,116 @@ function Board({
   puzzle: GridPuzzle;
   cells: CellView[];
   selected: number | null;
+  /** The cell just claimed, which pops in. */
+  fresh: number | null;
   disabled: (cell: number) => boolean;
   onSelect: (cell: number) => void;
-  corner: React.ReactNode;
+  corner: ReactNode;
 }) {
   return (
-    <div className="mx-auto mt-4 grid w-full max-w-120 grid-cols-[minmax(0,0.9fr)_repeat(3,minmax(0,1fr))] gap-1.5 px-4">
-      <div className="grid place-items-center text-center">{corner}</div>
+    <div className={styles.grid} role="group" aria-label="Grid">
+      <div className={styles.corner}>{corner}</div>
       {puzzle.cols.map((club) => (
-        <ClubHeader key={club.id} code={club.code} label={club.label} />
+        <ClubHeader key={club.id} club={club} />
       ))}
-      {puzzle.rows.map((row, r) => (
-        <RowCells key={row.id}>
-          <ClubHeader code={row.code} label={row.label} />
-          {puzzle.cols.map((col, c) => {
-            const index = r * 3 + c;
-            const view = cells[index];
-            return (
-              <CellButton
-                key={col.id}
-                index={index}
-                row={row.label}
-                col={col.label}
-                view={view}
-                selected={selected === index}
-                disabled={disabled(index)}
-                onSelect={() => onSelect(index)}
-              />
-            );
-          })}
-        </RowCells>
-      ))}
+      {puzzle.rows.map((row, r) => [
+        <ClubHeader key={row.id} club={row} />,
+        ...puzzle.cols.map((col, c) => {
+          const index = r * 3 + c;
+          const view = cells[index];
+          const blocked = disabled(index);
+          return (
+            <button
+              key={`${row.id}-${col.id}`}
+              type="button"
+              className={styles.cell}
+              data-tone={view.tone}
+              data-fresh={fresh === index || undefined}
+              aria-pressed={selected === index}
+              disabled={blocked}
+              onClick={() => onSelect(index)}
+              aria-label={`${row.label} and ${col.label}${view.label ? `: ${view.label}` : view.hint ? `: unfilled, for example ${view.hint}` : ", empty"}`}
+            >
+              {view.label ? (
+                <span className={styles.cellName}>{view.label}</span>
+              ) : view.hint ? (
+                <span className={styles.cellHint}>{view.hint}</span>
+              ) : blocked ? null : (
+                <PlusIcon size={20} aria-hidden />
+              )}
+            </button>
+          );
+        }),
+      ])}
     </div>
   );
 }
 
-function RowCells({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
-}
-
-function ClubHeader({ code, label }: { code: string; label: string }) {
+function ClubHeader({ club }: { club: GridClub }) {
   return (
-    <div className="flex min-h-14 flex-col items-center justify-center border px-1 py-2 text-center" style={{ borderColor: withAlpha(violet, 0.35), background: withAlpha(violet, 0.08) }}>
-      <span className="font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p14, color: violet }}>
-        {code}
-      </span>
-      <span className="mt-1 line-clamp-2 font-display font-black leading-tight text-muted" style={{ fontSize: typography.sizeRem.p11 }}>
-        {label}
-      </span>
+    <div className={styles.club} title={club.label}>
+      <Monogram name={club.label} initials={club.code} accent={clubAccent(club.id)} size={38} />
+      <span>{club.label}</span>
     </div>
   );
 }
 
-function CellButton({
-  index,
-  row,
-  col,
-  view,
-  selected,
-  disabled,
-  onSelect,
-}: {
-  index: number;
-  row: string;
-  col: string;
-  view: CellView;
-  selected: boolean;
-  disabled: boolean;
-  onSelect: () => void;
-}) {
-  const color =
-    view.tone === "filled" ? feedbackVar("success") : view.tone === "x" ? accentVar("cyan") : view.tone === "o" ? accentVar("orange") : view.tone === "missed" ? "var(--ds-color-border-default)" : violet;
-  const solid = view.tone === "filled" || view.tone === "x" || view.tone === "o";
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onSelect}
-      aria-label={`${row} and ${col}${view.label ? `: ${view.label}` : view.hint ? `: unfilled, for example ${view.hint}` : ", empty"}`}
-      aria-pressed={selected}
-      data-cell={index}
-      className="flex aspect-square min-h-16 flex-col items-center justify-center border p-1 text-center"
-      style={{
-        cursor: disabled ? "default" : "pointer",
-        borderColor: selected ? gold : withAlpha(color, solid ? 1 : 0.45),
-        borderWidth: selected ? 2 : 1,
-        background: solid ? withAlpha(color, 0.9) : "var(--ds-color-background-elevated)",
-        color: solid ? "var(--ds-color-text-inverse)" : "var(--ds-color-text-muted)",
-      }}
-    >
-      {view.label ? (
-        <span className="line-clamp-3 font-display font-black leading-tight" style={{ fontSize: typography.sizeRem.p11 }}>
-          {view.label}
-        </span>
-      ) : view.hint ? (
-        <span className="line-clamp-3 font-display font-black leading-tight opacity-70" style={{ fontSize: typography.sizeRem.p11 }}>
-          e.g. {view.hint}
-        </span>
-      ) : disabled ? null : (
-        <PlusIcon size={20} style={{ color: violet }} />
-      )}
-    </button>
-  );
-}
-
-/* ---- Search sheet -------------------------------------------------------------- */
-
-function PlayerSearch({
-  heading,
+/** The search for the picked cell, docked under the board. */
+function CellSearch({
+  puzzle,
+  cell,
+  prefix,
   excluded,
   onPick,
   onCancel,
 }: {
-  heading: string;
-  excluded: Set<string>;
+  puzzle: GridPuzzle;
+  cell: number;
+  prefix?: string;
+  excluded: ReadonlySet<string>;
   onPick: (careerId: string) => void;
   onCancel: () => void;
 }) {
-  const [query, setQuery] = useState("");
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => input.current?.focus(), []);
-  const needle = normalizeGuessPlayerSearch(query);
-  const matches = needle.length < 2 ? [] : gridSearchPool.filter((player) => !excluded.has(player.id) && normalizeGuessPlayerSearch(player.name).includes(needle)).slice(0, 6);
-
+  const row = puzzle.rows[Math.floor(cell / 3)];
+  const col = puzzle.cols[cell % 3];
   return (
-    <div className="mx-auto mt-4 w-full max-w-120 px-4">
-      <div className="border p-3" style={{ borderColor: gold, background: "var(--ds-color-background-elevated)" }}>
-        <div className="flex items-center gap-2">
-          <p className="min-w-0 flex-1 font-display font-black leading-snug" style={{ fontSize: typography.sizeRem.p12, letterSpacing: "var(--ds-tracking-wide)", color: gold }}>
-            {heading}
-          </p>
-          <button type="button" onClick={onCancel} aria-label="Cancel" className="grid size-9 cursor-pointer place-items-center text-muted">
-            <CloseIcon size={18} />
-          </button>
-        </div>
-        <label className="relative mt-2 block">
-          <span className="sr-only">Search for a player</span>
-          <PersonSearchIcon size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" style={{ color: violet }} />
-          <input
-            ref={input}
-            type="search"
-            autoComplete="off"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && matches[0]) onPick(matches[0].id);
-              if (event.key === "Escape") onCancel();
-            }}
-            placeholder="Type at least two letters"
-            className="h-11 w-full border bg-transparent pl-9 pr-3 text-sm outline-none"
-            style={{ borderColor: "var(--ds-color-border-default)" }}
-          />
-        </label>
-        {matches.length > 0 ? (
-          <ul className="mt-1.5" role="listbox" aria-label="Matching players">
-            {matches.map((player) => (
-              <li key={player.id}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={false}
-                  onClick={() => onPick(player.id)}
-                  className="flex min-h-11 w-full cursor-pointer items-center px-2.5 text-left text-sm hover:bg-[color-mix(in_srgb,var(--ds-color-accent-violet)_12%,transparent)]"
-                >
-                  {player.name}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : needle.length >= 2 ? (
-          <p className="mt-2 text-xs text-muted">No player on record matches that name.</p>
-        ) : null}
+    <div className={styles.search}>
+      <div className={styles.searchHead}>
+        <p>
+          {prefix ? <b>{prefix} · </b> : null}
+          {row.label} <span aria-hidden>×</span>
+          <span className="sr-only">and</span> {col.label}
+        </p>
+        <button type="button" className={styles.cancel} onClick={onCancel}>
+          Cancel
+        </button>
       </div>
+      <PlayerCombobox players={gridSearchPool} excluded={excluded} autoFocus label={`A player for ${row.label} and ${col.label}`} onPick={(player) => onPick(player.id)} />
     </div>
   );
 }
 
-function Flash({ message }: { message: { text: string; good: boolean } | null }) {
+function Status({ verdict, children }: { verdict: Verdict; children?: ReactNode }) {
   return (
-    <p
-      role="status"
-      className="mx-auto mt-3 min-h-5 w-full max-w-120 px-4 text-center font-display font-black"
-      style={{ fontSize: typography.sizeRem.p12, letterSpacing: "var(--ds-tracking-wide)", color: message?.good ? feedbackVar("success") : feedbackVar("danger") }}
-    >
-      {message?.text ?? ""}
-    </p>
+    <div className={styles.status} role="status" aria-atomic="true">
+      {verdict ? <RoundVerdict kind={verdict.good ? "correct" : "incorrect"}>{verdict.text}</RoundVerdict> : children}
+    </div>
   );
 }
 
 /* ---- Daily ------------------------------------------------------------------------ */
 
-function DailyGrid() {
+function DailyGrid({ dayKey, onVersus }: { dayKey: string; onVersus: () => void }) {
   const record = useGridRecord();
-  const [dayKey] = useState(() => todayKey());
   const puzzle = useMemo(() => dailyGrid(dayKey), [dayKey]);
   const day = gridDayFor(record, dayKey);
+  const [started, setStarted] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
-  const [flash, setFlash] = useState<{ text: string; good: boolean } | null>(null);
+  const [fresh, setFresh] = useState<number | null>(null);
+  const [verdict, setVerdict] = useState<Verdict>(null);
+  const [confirmFinish, setConfirmFinish] = useState(false);
 
-  if (!puzzle) return <p className="p-8 text-center text-sm text-muted">No grid today.</p>;
+  if (!puzzle) return <DailyNotice sport={sport}>No grid today.</DailyNotice>;
 
   const placed = day?.cells ?? {};
   const used = new Set(Object.values(placed));
@@ -359,101 +258,132 @@ function DailyGrid() {
     return { label: null, tone: "empty" };
   });
 
-  return (
-    <>
-      <Board
-        puzzle={puzzle}
-        cells={cells}
-        selected={selected}
-        disabled={(cell) => done || placed[cell] !== undefined}
-        onSelect={(cell) => {
-          setSelected(cell);
-          setFlash(null);
-        }}
-        corner={
-          <span className="font-display font-black leading-tight" style={{ fontSize: typography.sizeRem.p11, color: done ? "var(--ds-color-text-muted)" : gold }}>
-            {done ? `#${dailyNumberFor(dayKey)}` : (
-              <>
-                <span className="ds-tabular block" style={{ fontSize: typography.sizeRem.p20 }}>{left}</span>
-                GUESSES
-              </>
-            )}
-          </span>
-        }
+  if (!day && !started) {
+    return (
+      <DailyIntro
+        game="football-grid"
+        heading="Fill the grid"
+        rule="Name a player who played for both clubs to fill each cell. Every guess counts, right or wrong."
+        facts={[
+          { label: "Cells", value: 9 },
+          { label: "Guesses", value: gridGuesses },
+          { label: "Entry", value: "Free" },
+        ]}
+        startLabel="Start today’s grid"
+        onStart={() => setStarted(true)}
       />
+    );
+  }
 
-      <Flash message={flash} />
+  const board = (
+    <Board
+      puzzle={puzzle}
+      cells={cells}
+      selected={selected}
+      fresh={fresh}
+      disabled={(cell) => done || placed[cell] !== undefined}
+      onSelect={(cell) => {
+        setSelected(cell);
+        setVerdict(null);
+      }}
+      corner={
+        done ? (
+          <span className={styles.cornerLabel}>#{dailyNumberFor(dayKey)}</span>
+        ) : (
+          <span className={styles.cornerCount} aria-label={`${left} guesses left`}>
+            <b>{left}</b>
+            <small>left</small>
+          </span>
+        )
+      }
+    />
+  );
 
-      {!done && selected !== null ? (
-        <PlayerSearch
-          heading={`${puzzle.rows[Math.floor(selected / 3)].label.toUpperCase()} × ${puzzle.cols[selected % 3].label.toUpperCase()}`}
+  if (done) {
+    const squares = [0, 1, 2].map((row) => cells.slice(row * 3, row * 3 + 3).map((cell) => (cell.tone === "filled" ? "🟩" : "⬛")).join("")).join("\n");
+    return (
+      <DailyResult
+        sport={sport}
+        heading={filled === 9 ? "Full grid" : "Grid complete"}
+        nextLabel="Next grid in"
+        shareText={`StatOz Football Grid ⚽ #${dailyNumberFor(dayKey)} ${filled}/9\n${squares}`}
+        score={
+          <DailyScore value={filled} total={9} caption="Cells filled" label={`${filled} of 9 cells filled`} perfect={filled === 9}>
+            <div className={styles.mini} aria-hidden>
+              {cells.map((cell, index) => (
+                <i key={index} data-filled={cell.tone === "filled" || undefined} />
+              ))}
+            </div>
+            <DailyStats>
+              <RoundMetric label="Guesses used">{day?.guessesUsed ?? 0}</RoundMetric>
+              <RoundMetric label="XP earned" tone="gold">
+                +{gridXp(filled)}
+              </RoundMetric>
+            </DailyStats>
+          </DailyScore>
+        }
+        actions={
+          <button type="button" className={arena.secondary} onClick={onVersus}>
+            <ShieldIcon size={18} aria-hidden /> Play vs CPU
+          </button>
+        }
+      >
+        <details className={styles.review}>
+          <summary>Review grid</summary>
+          {board}
+        </details>
+      </DailyResult>
+    );
+  }
+
+  return (
+    <div className={styles.board}>
+      {board}
+      {selected !== null ? (
+        <CellSearch
+          puzzle={puzzle}
+          cell={selected}
           excluded={used}
           onCancel={() => setSelected(null)}
           onPick={(careerId) => {
             const correct = isValidAnswer(puzzle, selected, careerId);
             spendGridGuess(dayKey, selected, careerId, correct);
-            setFlash(correct ? { text: `✓ ${careerName(careerId).toUpperCase()}`, good: true } : { text: `✗ ${careerName(careerId).toUpperCase()} DOESN'T FIT`, good: false });
+            setVerdict(correct ? { good: true, text: careerName(careerId) } : { good: false, text: `${careerName(careerId)} doesn’t fit` });
+            setFresh(correct ? selected : null);
             setSelected(null);
           }}
         />
-      ) : null}
-
-      {!done && selected === null ? (
-        <p className="mx-auto mt-1 w-full max-w-120 px-4 text-center text-xs leading-snug text-muted">
-          Tap a cell, then name a player who played for both clubs. Every guess counts, right or wrong.
+      ) : (
+        <>
+          <Status verdict={verdict}>
+            <p className={styles.hint}>Pick a cell to name a player.</p>
+          </Status>
           {filled > 0 ? (
-            <button type="button" onClick={() => finishGridDay(dayKey)} className="ml-1 cursor-pointer underline">
+            <button type="button" className={styles.finish} onClick={() => setConfirmFinish(true)}>
               Finish now
             </button>
           ) : null}
-        </p>
-      ) : null}
-
-      {done ? <DailyResult dayKey={dayKey} cells={cells} filled={filled} /> : null}
-    </>
-  );
-}
-
-function DailyResult({ dayKey, cells, filled }: { dayKey: string; cells: CellView[]; filled: number }) {
-  const session = useAuthSession();
-  const requireAuth = useRequireAuth();
-  const { countdown } = useDailyCountdown();
-  const [shared, setShared] = useState<ShareOutcome | null>(null);
-  const squares = [0, 1, 2].map((row) => cells.slice(row * 3, row * 3 + 3).map((cell) => (cell.tone === "filled" ? "🟩" : "⬛")).join("")).join("\n");
-  const text = `StatOz Football Grid ⚽ #${dailyNumberFor(dayKey)} ${filled}/9\n${squares}`;
-
-  return (
-    <div className="mx-auto mt-4 flex w-full max-w-120 flex-col gap-2.5 px-4 pb-10">
-      <p className="text-center font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p27 }}>
-        {filled}/9
-      </p>
-      <p className="ds-tabular text-center font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p13, color: gold }}>
-        +{gridXp(filled)} XP
-      </p>
-      <Button accent={violet} glow fullWidth leadingIcon={<ShareIcon size={18} />} onClick={async () => setShared(await shareResult(text))}>
-        {shared === "copied" ? "COPIED TO CLIPBOARD" : shared === "shared" ? "SHARED" : "SHARE RESULT"}
-      </Button>
-      <Link href="/quiz/football" className="flex h-12 items-center justify-center border font-display text-xs font-black tracking-wide" style={{ color: violet, borderColor: withAlpha(violet, 0.5) }}>
-        BACK TO TODAY&apos;S GAMES
-      </Link>
-      {session.status === "guest" ? (
-        <div className="flex items-center gap-3 border p-3.5" style={{ borderColor: withAlpha(gold, 0.45), background: withAlpha(gold, 0.06) }}>
-          <FlameIcon size={20} style={{ color: gold }} />
-          <p className="min-w-0 flex-1 text-xs leading-snug text-muted">Log in to keep your streak and climb the leaderboard.</p>
+        </>
+      )}
+      {confirmFinish ? (
+        <ArenaDialog title="Finish today’s grid?" onClose={() => setConfirmFinish(false)}>
+          <p className={arena.bodyCopy}>
+            Your {left} remaining {left === 1 ? "guess is" : "guesses are"} given up and today’s grid is scored as it stands.
+          </p>
+          <Button size="lg" fullWidth accent="var(--arena-accent)" onClick={() => setConfirmFinish(false)}>
+            Keep playing
+          </Button>
           <button
             type="button"
-            onClick={() => requireAuth({ intent: "keep your streak", message: "Log in to keep your daily streak.", returnTo: "/quiz/football" })}
-            className="shrink-0 cursor-pointer px-3 py-2 font-display text-xs font-black tracking-wide text-inverse"
-            style={{ background: gold }}
+            className={arena.secondary}
+            onClick={() => {
+              setConfirmFinish(false);
+              finishGridDay(dayKey);
+            }}
           >
-            LOG IN
+            Finish with {filled}/9
           </button>
-        </div>
-      ) : null}
-      {countdown ? (
-        <p className="ds-tabular text-center font-display font-black leading-none text-muted" style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}>
-          NEXT GRID IN {countdown} · OR PLAY VS CPU ABOVE
-        </p>
+        </ArenaDialog>
       ) : null}
     </div>
   );
@@ -461,13 +391,24 @@ function DailyResult({ dayKey, cells, filled }: { dayKey: string; cells: CellVie
 
 /* ---- Versus ----------------------------------------------------------------------- */
 
-function Versus({ seed, opponent, onRematch }: { seed: string; opponent: "cpu" | "friend"; onRematch: () => void }) {
+function Versus({
+  seed,
+  opponent,
+  onLiveChange,
+  onRematch,
+}: {
+  seed: string;
+  opponent: "cpu" | "friend";
+  onLiveChange: (live: boolean) => void;
+  onRematch: () => void;
+}) {
   const puzzle = useMemo(() => gridFromSeed(seed), [seed]);
   const [marks, setMarks] = useState<(Mark | null)[]>(() => Array(9).fill(null));
   const [names, setNames] = useState<(string | null)[]>(() => Array(9).fill(null));
   const [turn, setTurn] = useState<Mark>("X");
   const [selected, setSelected] = useState<number | null>(null);
-  const [flash, setFlash] = useState<{ text: string; good: boolean } | null>(null);
+  const [fresh, setFresh] = useState<number | null>(null);
+  const [verdict, setVerdict] = useState<Verdict>(null);
 
   const used = useMemo(() => new Set(names.filter((name): name is string => name !== null)), [names]);
   const playable = useCallback(
@@ -477,12 +418,16 @@ function Versus({ seed, opponent, onRematch }: { seed: string; opponent: "cpu" |
   const winner = winnerOf(marks);
   const stuck = !winner && marks.every((mark, cell) => mark !== null || !playable(cell));
   const over = Boolean(winner) || stuck;
-  const label = (mark: Mark) => (mark === "X" ? "YOU" : opponent === "cpu" ? "CPU" : "FRIEND");
-  const playerLabel = (mark: Mark) => (opponent === "friend" ? (mark === "X" ? "PLAYER 1" : "PLAYER 2") : label(mark));
+  const playerLabel = (mark: Mark) => (opponent === "friend" ? (mark === "X" ? "Player 1" : "Player 2") : mark === "X" ? "You" : "CPU");
+
+  const anyMarks = marks.some((mark) => mark !== null);
+  useEffect(() => onLiveChange(anyMarks && !over), [anyMarks, over, onLiveChange]);
+  useEffect(() => () => onLiveChange(false), [onLiveChange]);
 
   const claim = useCallback((cell: number, careerId: string, mark: Mark) => {
     setMarks((current) => current.map((value, index) => (index === cell ? mark : value)));
     setNames((current) => current.map((value, index) => (index === cell ? careerId : value)));
+    setFresh(cell);
   }, []);
 
   // The computer's turn.
@@ -498,85 +443,93 @@ function Versus({ seed, opponent, onRematch }: { seed: string; opponent: "cpu" |
       if (Math.random() < cpuAccuracy && options.length > 0) {
         const pick = options[Math.floor(Math.random() * options.length)];
         claim(cell, pick, "O");
-        setFlash({ text: `CPU NAMED ${careerName(pick).toUpperCase()}`, good: false });
+        setVerdict({ good: false, text: `CPU named ${careerName(pick)}` });
       } else {
-        setFlash({ text: "CPU MISSED · YOUR TURN", good: true });
+        setVerdict({ good: true, text: "CPU missed. Your turn." });
       }
       setTurn("X");
     }, cpuThinkMs);
     return () => window.clearTimeout(id);
   }, [opponent, turn, over, puzzle, marks, playable, used, claim]);
 
-  if (!puzzle) return <p className="p-8 text-center text-sm text-muted">Could not deal a grid. Try a rematch.</p>;
+  if (!puzzle) {
+    return (
+      <div className={styles.board}>
+        <Status verdict={null}>
+          <p className={styles.hint}>Couldn’t deal a grid.</p>
+        </Status>
+        <Button fullWidth accent="var(--arena-accent)" onClick={onRematch}>
+          Deal a new grid
+        </Button>
+      </div>
+    );
+  }
 
   const cells: CellView[] = marks.map((mark, index) => ({
-    label: names[index] ? `${mark} · ${careerShortName(names[index]!)}` : null,
+    label: names[index] ? careerShortName(names[index]!) : null,
     tone: mark === "X" ? "x" : mark === "O" ? "o" : "empty",
   }));
   const humanTurn = opponent === "friend" || turn === "X";
 
   return (
-    <>
+    <div className={styles.board}>
       <Board
         puzzle={puzzle}
         cells={cells}
         selected={selected}
+        fresh={fresh}
         disabled={(cell) => over || !humanTurn || !playable(cell)}
         onSelect={(cell) => {
           setSelected(cell);
-          setFlash(null);
+          setVerdict(null);
         }}
         corner={
-          <span className="font-display font-black leading-tight" style={{ fontSize: typography.sizeRem.p11, color: turn === "X" ? accentVar("cyan") : accentVar("orange") }}>
-            {over ? "END" : (
-              <>
-                <span className="block" style={{ fontSize: typography.sizeRem.p20 }}>{turn}</span>
-                {playerLabel(turn)}
-              </>
-            )}
-          </span>
+          over ? (
+            <span className={styles.cornerLabel}>End</span>
+          ) : (
+            <span className={styles.cornerTurn} data-mark={turn}>
+              <b>{turn}</b>
+              <small>{playerLabel(turn)}</small>
+            </span>
+          )
         }
       />
 
-      <Flash message={flash} />
-
-      {!over && humanTurn && selected !== null ? (
-        <PlayerSearch
-          heading={`${playerLabel(turn)}: ${puzzle.rows[Math.floor(selected / 3)].label.toUpperCase()} × ${puzzle.cols[selected % 3].label.toUpperCase()}`}
+      {over ? (
+        <div className={styles.versusEnd}>
+          <h2 data-mark={winner ?? undefined}>{winner ? (playerLabel(winner) === "You" ? "You win" : `${playerLabel(winner)} wins`) : "Draw"}</h2>
+          <Button size="lg" fullWidth accent="var(--arena-accent)" leadingIcon={<GroupsIcon size={18} />} onClick={onRematch}>
+            Rematch on a new grid
+          </Button>
+        </div>
+      ) : humanTurn && selected !== null ? (
+        <CellSearch
+          puzzle={puzzle}
+          cell={selected}
+          prefix={opponent === "friend" ? playerLabel(turn) : undefined}
           excluded={used}
           onCancel={() => setSelected(null)}
           onPick={(careerId) => {
             const correct = isValidAnswer(puzzle, selected, careerId);
             if (correct) {
               claim(selected, careerId, turn);
-              setFlash({ text: `✓ ${careerName(careerId).toUpperCase()}`, good: true });
+              setVerdict({ good: true, text: careerName(careerId) });
             } else {
-              setFlash({ text: `✗ ${careerName(careerId).toUpperCase()} DOESN'T FIT · TURN PASSES`, good: false });
+              setVerdict({ good: false, text: `${careerName(careerId)} doesn’t fit. Turn passes.` });
             }
             setSelected(null);
             setTurn((current) => (current === "X" ? "O" : "X"));
           }}
         />
-      ) : null}
-
-      {!over && selected === null ? (
-        <p className="mx-auto mt-1 w-full max-w-120 px-4 text-center text-xs leading-snug text-muted">
-          {humanTurn
-            ? `${playerLabel(turn)}: pick a cell and name a player. Three in a row wins; a miss passes the turn.`
-            : "The computer is thinking…"}
-        </p>
-      ) : null}
-
-      {over ? (
-        <div className="mx-auto mt-4 flex w-full max-w-120 flex-col gap-2.5 px-4 pb-10">
-          <p className="text-center font-display font-black leading-tight" style={{ fontSize: typography.sizeRem.p22, color: winner === "X" ? accentVar("cyan") : winner === "O" ? accentVar("orange") : "var(--ds-color-text-default)" }}>
-            {winner ? `${playerLabel(winner)} WIN${playerLabel(winner) === "YOU" ? "" : "S"}` : "DRAW"}
-          </p>
-          <Button accent={violet} glow fullWidth leadingIcon={<GroupsIcon size={18} />} onClick={onRematch}>
-            REMATCH ON A NEW GRID
-          </Button>
-        </div>
-      ) : null}
-    </>
+      ) : (
+        <>
+          {/* Your last call stays up while the CPU thinks; its own move replaces it. */}
+          <Status verdict={verdict}>
+            {humanTurn ? <p className={styles.hint}>{opponent === "friend" ? `${playerLabel(turn)}: pick a cell. Three in a row wins.` : "Pick a cell. Three in a row wins."}</p> : null}
+          </Status>
+          {!humanTurn ? <p className={styles.thinking}>CPU is thinking</p> : null}
+        </>
+      )}
+    </div>
   );
 }

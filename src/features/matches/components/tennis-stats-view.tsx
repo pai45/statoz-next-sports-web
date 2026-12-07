@@ -17,7 +17,7 @@ export function TennisStatsView({ match, scoreboard }: { match: SportMatch; scor
   return <MatchStatsLayout match={match} sections={sections} selected={selected} onSelect={setSelected}>
     {selected === "OVERVIEW" && <div className={styles.stack}>
       <ReportPanel title="SET BY SET" full><TennisSets match={match} scoreboard={scoreboard} /></ReportPanel>
-      <ReportPanel title="SERVE & RETURN"><TeamLegendRow match={match} />
+      <ReportPanel title={scoreboard.statsTitle ?? "SERVE & RETURN"}><TeamLegendRow match={match} />
         {scoreboard.stats.length ? scoreboard.stats.map(stat => <StatComparisonRow key={stat.label} stat={stat} homeColor={match.home.color} awayColor={match.away.color} />)
           : <EmptyPanel title="Statistics unavailable" message="Serve and return statistics have not been published." />}
       </ReportPanel>

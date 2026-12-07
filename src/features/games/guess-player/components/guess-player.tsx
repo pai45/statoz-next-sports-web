@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 import type { PlayerCard } from "@/domain/cards";
-import { accentVar, Button, Glyph } from "@statoz/design-system/web";
+import { Glyph } from "@statoz/design-system/web";
+import { Button } from "@/design-system/components/actions/button/button";
 import { spendCoins, useEconomy } from "@/features/economy";
 import { sportForGame, type GameEntry } from "@/mocks/games";
 
@@ -45,7 +46,7 @@ import type {
   GuessPlayerHintType,
 } from "../types";
 
-import { Label, Panel } from "./guess-chrome";
+import { GuessArena, Panel } from "./guess-chrome";
 import { GuessHome } from "./guess-home";
 import { GuessLogs } from "./guess-logs";
 import { GuessPlay } from "./guess-play";
@@ -201,7 +202,7 @@ export function GuessPlayer({ game }: GuessPlayerProps) {
       const paid = spendCoins({
         id: `guess-player-hint-${deck.sport}-${record.dayKey}-${type}`,
         coins: hintCost,
-        title: "CAREER INTEL HINT",
+        title: "GUESS THE PLAYER HINT",
         subtitle: type === "position" ? "POSITION" : "AFFILIATION",
       });
       if (!paid.ok) return;
@@ -232,12 +233,13 @@ export function GuessPlayer({ game }: GuessPlayerProps) {
 
   /* ---- Which screen --------------------------------------------------- */
 
-  if (deck === null) return <Unsupported />;
-  if (deck.issues.length > 0) return <IntelLinkFailed issue={deck.issues[0]} onBack={goBack} />;
-  if (!hydrated || now === null || todayKey === null) return <Opening />;
+  if (deck === null) return <GuessArena sport={sport}><Unsupported /></GuessArena>;
+  if (deck.issues.length > 0) return <GuessArena sport={sport}><LoadFailed issue={deck.issues[0]} onBack={goBack} /></GuessArena>;
+  if (!hydrated || now === null || todayKey === null) return <GuessArena sport={sport}><Opening /></GuessArena>;
 
   if (view === "logs") {
     return (
+      <GuessArena sport={sport}>
       <GuessLogs
         archive={archive}
         currentDayKey={todayKey}
@@ -245,6 +247,7 @@ export function GuessPlayer({ game }: GuessPlayerProps) {
         onOpenDay={openDay}
         onBack={backHome}
       />
+      </GuessArena>
     );
   }
 
@@ -253,6 +256,7 @@ export function GuessPlayer({ game }: GuessPlayerProps) {
 
     if (record.status === "inProgress") {
       return (
+        <GuessArena sport={sport}>
         <GuessPlay
           sport={deck.sport}
           record={record}
@@ -268,10 +272,12 @@ export function GuessPlayer({ game }: GuessPlayerProps) {
           onUnlockHint={onUnlockHint}
           onBack={backHome}
         />
+        </GuessArena>
       );
     }
 
     return (
+      <GuessArena sport={sport}>
       <GuessResult
         record={record}
         puzzle={puzzle}
@@ -283,14 +289,15 @@ export function GuessPlayer({ game }: GuessPlayerProps) {
         fresh={freshDayKey === openDayKey && isSettled(store, deck.sport, openDayKey)}
         onBack={backHome}
       />
+      </GuessArena>
     );
   }
 
   const todayRecord = archive.resultsByDay[todayKey];
-  if (todayRecord === undefined) return <Opening />;
+  if (todayRecord === undefined) return <GuessArena sport={sport}><Opening /></GuessArena>;
 
   return (
-    <>
+    <GuessArena sport={sport}>
       <GuessHome
         sport={deck.sport}
         archive={archive}
@@ -300,10 +307,10 @@ export function GuessPlayer({ game }: GuessPlayerProps) {
         onOpenToday={openToday}
         onOpenLogs={openLogs}
         onBack={goBack}
-        sportLabel={`${deck.sport.toUpperCase()} DECK`}
+        sportLabel={deck.sport.toUpperCase()}
       />
       <GameLandingAd />
-    </>
+    </GuessArena>
   );
 }
 
@@ -318,16 +325,16 @@ function Opening() {
       <h1
         className="font-display font-black leading-tight"
         style={{
-          color: accentVar("pink"),
+          color: "var(--arena-accent)",
           fontSize: "var(--ds-text-2xl)",
           letterSpacing: "var(--ds-tracking-display)",
         }}
       >
         GUESS THE PLAYER
       </h1>
-      <Label className="mt-3" tracking="var(--ds-tracking-ultra)">
-        OPENING...
-      </Label>
+      <p role="status" className="mt-3 text-muted" style={{ fontSize: "var(--ds-text-sm)" }}>
+        Loading today’s player…
+      </p>
     </div>
   );
 }
@@ -340,10 +347,9 @@ function Unsupported() {
   return (
     <div className="grid min-h-dvh place-items-center px-5 text-center">
       <Panel className="max-w-md">
-        <Label>{"// NO ROUTE TABLE"}</Label>
         <h1
           className="mt-3 font-display font-black leading-compact"
-          style={{ color: accentVar("pink"), fontSize: "var(--ds-text-xl)" }}
+          style={{ color: "var(--arena-accent)", fontSize: "var(--ds-text-xl)" }}
         >
           GUESS THE PLAYER
         </h1>
@@ -355,8 +361,8 @@ function Unsupported() {
   );
 }
 
-/** The app's `INTEL LINK FAILED` state, when the deck no longer validates. */
-function IntelLinkFailed({ issue, onBack }: { issue: string; onBack: () => void }) {
+/** When the deck no longer validates. */
+function LoadFailed({ issue, onBack }: { issue: string; onBack: () => void }) {
   return (
     <div className="grid min-h-dvh place-items-center px-5 text-center">
       <Panel accent="var(--ds-color-danger)" className="max-w-md">
@@ -367,14 +373,14 @@ function IntelLinkFailed({ issue, onBack }: { issue: string; onBack: () => void 
           className="mt-3 font-display font-black leading-compact"
           style={{ color: "var(--ds-color-danger)", fontSize: "var(--ds-text-xl)" }}
         >
-          INTEL LINK FAILED
+          COULDN’T LOAD TODAY’S PLAYER
         </h1>
         <p className="mt-3 leading-body text-muted" style={{ fontSize: "var(--ds-text-xs)" }}>
           {issue}
         </p>
         <div className="mt-5">
-          <Button accent={accentVar("cyan")} variant="tonal" size="md" fullWidth onClick={onBack}>
-            BACK TO GAMES
+          <Button accent="var(--arena-accent)" size="md" fullWidth onClick={onBack}>
+            Back to games
           </Button>
         </div>
       </Panel>

@@ -7,6 +7,7 @@ import { footballFixtures } from "./football";
 import { motorsportFixtures, motorsportWeekends } from "./motorsport";
 import { tennisFixtures } from "./tennis";
 import { matchLeagues } from "./definitions";
+import { espnFixturesFor, withEspnResult } from "./espn";
 
 export { fixture, matchLeagues, team } from "./definitions";
 
@@ -14,7 +15,7 @@ export { fixture, matchLeagues, team } from "./definitions";
 export const matchDemoAnchor = "2026-08-25T00:00:00.000Z";
 
 /** Stable reading order for the sport feed and static match routes. */
-export const sportFixtures: SportMatch[] = [...footballFixtures, ...cricketFixtures, ...basketballFixtures, ...motorsportFixtures, ...tennisFixtures];
+export const sportFixtures: SportMatch[] = [...footballFixtures, ...espnFixturesFor("football"), ...cricketFixtures, ...espnFixturesFor("cricket"), ...basketballFixtures, ...espnFixturesFor("basketball"), ...motorsportFixtures, ...tennisFixtures].map(withEspnResult);
 
 const matchIndex = new Map(sportFixtures.map((match) => [match.id, match]));
 const leagueIndex = new Map(matchLeagues.map((league) => [league.id, league]));

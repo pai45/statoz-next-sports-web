@@ -412,6 +412,32 @@
   gap: 16px;
 }
 
+/* Trending matches and events, two-up; a lone card spans the row. */
+.pairGrid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--ed-gridGap,16px);
+  align-items: stretch;
+}
+
+.pairGrid>* {
+  min-width: 0;
+}
+
+.pairGrid>:only-child {
+  grid-column: 1/-1;
+}
+
+.pairGrid[data-single="true"] {
+  grid-template-columns: minmax(0,1fr);
+}
+
+@media (max-width:599px) {
+  .pairGrid {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(min(100%,max(8.6rem,calc((100% - var(--ed-gridGap,16px))/2))),1fr));

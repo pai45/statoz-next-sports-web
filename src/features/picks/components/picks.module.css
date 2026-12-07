@@ -20,7 +20,7 @@
 .clearAction {
   display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 8px;
   border:0; background:none; color:var(--ds-color-accent-cyan);
-  font-family:var(--ds-font-display); font-size:var(--ds-size-p9); font-weight:var(--ds-weight-black); letter-spacing:.12em; cursor:pointer;
+  font-family:var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); letter-spacing:.12em; cursor:pointer;
 }
 .clearAction:hover { filter:brightness(1.15); }
 .clearAction:focus-visible { outline:2px solid var(--ds-color-accent-cyan); outline-offset:2px; }
@@ -37,7 +37,7 @@
 .settingsBody { display:grid; gap:16px; padding:16px 16px 18px; }
 .settingsTitle { color:var(--ds-color-accent-cyan); font-family:var(--ds-font-display); font-size:var(--ds-size-p12); font-weight:var(--ds-weight-black); letter-spacing:.15em; }
 .settingsGroup { display:grid; min-width:0; gap:8px; }
-.settingsLabel { margin:0; color:var(--ds-color-text-muted); font-family:var(--ds-font-display); font-size:var(--ds-size-p8); font-weight:var(--ds-weight-black); letter-spacing:.17em; }
+.settingsLabel { margin:0; color:var(--ds-color-text-muted); font-family:var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); letter-spacing:.17em; }
 .marketFilterChips { width:100%; gap:var(--ds-space-4); padding:0; }
 
 /* ---- Market card ----------------------------------------------------------- */
@@ -63,7 +63,7 @@
   border:1px solid color-mix(in srgb,var(--ds-color-border-default) 78%,transparent);
   background:var(--ds-color-fixture-strip);
   color:color-mix(in srgb,var(--ds-color-text-muted) 90%,transparent);
-  font-family:var(--ds-font-display); font-size:var(--ds-size-p8_5); font-weight:var(--ds-weight-black); letter-spacing:.13em;
+  font-family:var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); letter-spacing:.13em;
 }
 
 /* The tag inside the top notch reads against the page, not the card. */
@@ -119,21 +119,21 @@
 .outcome:focus-visible { outline:2px solid var(--ds-color-text-default); outline-offset:2px; }
 .outcomeCode { max-width:100%; overflow:hidden; font-family:var(--ds-font-display); font-size:var(--ds-text-badge); font-weight:var(--ds-weight-black); letter-spacing:.03em; line-height:1; text-overflow:ellipsis; white-space:nowrap; }
 .outcomePrice { display:inline-flex; align-items:center; gap:var(--ds-space-4); font-family:var(--ds-font-display); font-size:var(--ds-text-badge); font-weight:var(--ds-weight-black); font-variant-numeric:tabular-nums; line-height:1; }
-.outcomeDelta { font-size:var(--ds-size-p8); font-style:normal; opacity:.9; }
+.outcomeDelta { font-size:var(--ds-size-p10); font-style:normal; opacity:.9; }
 @container (width < 72px) {
   .outcomeFace { gap:var(--ds-space-2); }
   .outcomeCode { font-size:var(--ds-text-base); }
   .outcomePrice { font-size:var(--ds-text-lg); }
-  .outcomeDelta { font-size:var(--ds-size-p7); }
+  .outcomeDelta { font-size:var(--ds-size-p10); }
 }
 
 /* The outcomes' shares, as one hairline across the card's foot. */
 .shareBar { display:flex; gap:7px; height:3px; flex:none; }
 .shareBar i { display:block; }
 
-.stripClaim { color:var(--ds-color-accent-gold); font-family:var(--ds-font-display); font-size:var(--ds-size-p9); font-weight:var(--ds-weight-black); letter-spacing:.11em; }
-.stripHeld { min-width:0; overflow:hidden; color:var(--ds-color-accent-cyan); font-family:var(--ds-font-display); font-size:var(--ds-size-p8_5); font-weight:var(--ds-weight-black); font-variant-numeric:tabular-nums; letter-spacing:.09em; text-overflow:ellipsis; white-space:nowrap; }
-.stripVolume { margin-left:auto; color:color-mix(in srgb,var(--ds-color-text-muted) 70%,transparent); font-family:var(--ds-font-display); font-size:var(--ds-size-p8); font-weight:var(--ds-weight-black); font-variant-numeric:tabular-nums; letter-spacing:.09em; white-space:nowrap; }
+.stripClaim { color:var(--ds-color-accent-gold); font-family:var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); letter-spacing:.11em; }
+.stripHeld { min-width:0; overflow:hidden; color:var(--ds-color-accent-cyan); font-family:var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); font-variant-numeric:tabular-nums; letter-spacing:.09em; text-overflow:ellipsis; white-space:nowrap; }
+.stripVolume { margin-left:auto; color:color-mix(in srgb,var(--ds-color-text-muted) 70%,transparent); font-family:var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); font-variant-numeric:tabular-nums; letter-spacing:.09em; white-space:nowrap; }
 
 /* ---- Market detail --------------------------------------------------------- */
 

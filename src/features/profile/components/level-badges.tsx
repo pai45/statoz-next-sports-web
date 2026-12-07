@@ -43,7 +43,7 @@ export function LevelChip({ level }: { level: number }) {
         <span
           className="font-display font-black leading-none"
           style={{
-            fontSize: typography.sizeRem.p9,
+            fontSize: typography.sizeRem.p10,
             letterSpacing: "var(--ds-tracking-ultra)",
             color: withAlpha(cyan, 0.85),
           }}

@@ -3,20 +3,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import {
-  accentVar,
-  FlameIcon,
-  QuizIcon,
-  ShareIcon,
-} from "@statoz/design-system/web";
+import { FlameIcon, QuizIcon } from "@statoz/design-system/web";
 import { Button } from "@/design-system/components/actions/button/button";
 import type { Sport } from "@/domain/sports";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
+import { DailyIntro, ShareButton } from "../../daily/components/daily-kit";
 import { useFullScreenMoment, usePrefersReducedMotion } from "@/shared/hooks";
 
 import type { GameLauncherProps } from "../../components/game-launcher";
 import { dailyNumberFor, todayKey } from "../../daily/day";
-import { shareResult, shareTextFor, sportNames, type ShareOutcome } from "../../daily/share";
+import { shareTextFor, sportNames } from "../../daily/share";
 import { useDailyCountdown } from "../../daily/use-countdown";
 import { ensureLoaded, labelFor, poolFor } from "../../quiz/state/question-bank";
 import type { TriviaQuestion } from "../../quiz/types";
@@ -45,7 +41,6 @@ import {
  * followed by a fresh clock would be free.
  */
 
-const cyan = accentVar("cyan");
 const verdictHoldMs = 1100;
 
 type Loaded = { dayKey: string; questions: TriviaQuestion[] };
@@ -98,7 +93,8 @@ export function DailyQuiz({ game }: GameLauncherProps) {
   const resuming = Boolean(day && !day.completed && day.answers.length > 0);
   if (!playing && !resuming) {
     return (
-      <DailyIntro
+      <DailyQuizIntro
+        game={game}
         sport={sport}
         dayKey={dayKey}
         onStart={() => {
@@ -151,18 +147,20 @@ function Unavailable({ sport }: { sport: Sport }) {
   </div></Frame>;
 }
 
-function DailyIntro({ sport, dayKey, onStart }: { sport: Sport; dayKey: string; onStart: () => void }) {
+function DailyQuizIntro({ game, sport, dayKey, onStart }: { game: GameLauncherProps["game"]; sport: Sport; dayKey: string; onStart: () => void }) {
   return <Frame sport={sport} dayKey={dayKey}>
-    <div className={styles.intro}>
-      <h2>Beat the clock</h2>
-      <p>Tap an answer to lock it in. Get it right within {speedBonusWindowSeconds} seconds for bonus XP.</p>
-      <dl className={styles.introStats}>
-        <RoundMetric label="Questions">{dailyQuizLength}</RoundMetric>
-        <RoundMetric label="Per question">{secondsPerQuestion}s</RoundMetric>
-        <RoundMetric label="Entry">Free</RoundMetric>
-      </dl>
-      <Button size="lg" fullWidth accent="var(--arena-accent)" onClick={onStart}>Start daily quiz</Button>
-    </div>
+    <DailyIntro
+      game={game}
+      heading="Beat the clock"
+      rule={`Tap an answer to lock it in. Get it right within ${speedBonusWindowSeconds} seconds for bonus XP.`}
+      facts={[
+        { label: "Questions", value: dailyQuizLength },
+        { label: "Per question", value: `${secondsPerQuestion}s` },
+        { label: "Entry", value: "Free" },
+      ]}
+      startLabel="Start daily quiz"
+      onStart={onStart}
+    />
   </Frame>;
 }
 
@@ -304,7 +302,6 @@ function DailyResult({
   const session = useAuthSession();
   const requireAuth = useRequireAuth();
   const { countdown } = useDailyCountdown();
-  const [shared, setShared] = useState<ShareOutcome | null>(null);
 
   const correct = day.answers.filter((answer) => answer.correct).length;
   const xp = day.answers.reduce((sum, answer) => sum + answer.xp, 0);
@@ -331,9 +328,7 @@ function DailyResult({
         <div className={styles.resultActions}>
           <h2>{perfect ? "Perfect run" : "Daily quiz complete"}</h2>
           {countdown && <p className={arena.bodyCopy}>Next quiz in {countdown}</p>}
-          <Button accent={cyan} fullWidth leadingIcon={<ShareIcon size={18} />} onClick={async () => setShared(await shareResult(text))}>
-            {shared === "copied" ? "Copied to clipboard" : shared === "shared" ? "Shared" : "Share result"}
-          </Button>
+          <ShareButton text={text} />
           <Link href={`/play/quiz/${sport}`} className={arena.secondary}>Play quiz sets <QuizIcon size={16} aria-hidden /></Link>
           <Link href={`/quiz/${sport}`} className={arena.secondary}>Back to today’s games</Link>
           {session.status === "guest" && <div className={styles.login}>

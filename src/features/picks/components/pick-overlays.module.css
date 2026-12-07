@@ -85,7 +85,7 @@
   background: color-mix(in srgb, var(--ds-color-accent-gold) 12%, transparent);
   color: var(--ds-color-accent-gold);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p9);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-black);
   font-variant-numeric: tabular-nums;
   letter-spacing: .11em;
@@ -155,13 +155,13 @@
   background: var(--ds-color-background-data);
   text-align: left;
 }
-.summaryTile small { color: color-mix(in srgb, var(--ds-color-text-muted) 72%, transparent); font-family: var(--ds-font-display); font-size:var(--ds-size-p8); font-weight:var(--ds-weight-black); letter-spacing: .12em; }
+.summaryTile small { color: color-mix(in srgb, var(--ds-color-text-muted) 72%, transparent); font-family: var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); letter-spacing: .12em; }
 .summaryTile b { overflow: hidden; color: var(--ds-color-text-default); font-family: var(--ds-font-display); font-size:var(--ds-size-p13); font-weight:var(--ds-weight-black); font-variant-numeric: tabular-nums; letter-spacing: .03em; text-overflow: ellipsis; white-space: nowrap; }
 
 .streakSlot { display: grid; height: 56px; place-items: center; }
 .revealStreak { box-shadow: 0 0 16px color-mix(in srgb, var(--ds-color-accent-gold) 40%, transparent); font-size:var(--ds-size-p11); animation: stampIn 620ms 2180ms cubic-bezier(.2, 1.6, .4, 1) both; }
 
-.hint { margin: 0; color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size:var(--ds-size-p9); font-weight:var(--ds-weight-black); letter-spacing: .16em; animation: fadeUp 280ms 2520ms both; }
+.hint { margin: 0; color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size:var(--ds-size-p10); font-weight:var(--ds-weight-black); letter-spacing: .16em; animation: fadeUp 280ms 2520ms both; }
 
 /* Tapping once lands every beat at its end state. */
 .revealStill .revealTop,

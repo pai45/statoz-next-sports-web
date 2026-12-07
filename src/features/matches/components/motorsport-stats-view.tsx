@@ -33,7 +33,7 @@ function RaceView({ report, finished }: { report: F1RaceReport; finished: boolea
         </Link>
         <dl className={styles.metrics}><div><dt>LAPS</dt><dd>{statText(report.circuit.laps)}</dd></div><div><dt>LAP</dt><dd>{statText(report.circuit.lengthKm)} KM</dd></div><div><dt>TURNS</dt><dd>{statText(report.circuit.turns)}</dd></div></dl>
         <p className={styles.record}>LAP RECORD <b>{statText(report.circuit.lapRecord)}</b> · {statText(report.circuit.lapRecordDriver)}</p>
-        {finished && <div className={styles.winner}><span>RACE WINNER</span><strong>{report.winner.name}</strong><b>FROM P{report.winner.grid}</b></div>}
+        {finished && report.winner && <div className={styles.winner}><span>RACE WINNER</span><strong>{report.winner.name}</strong><b>FROM P{report.winner.grid}</b></div>}
       </div>
     </ReportPanel>
     <ReportPanel title={finished ? "RACE CLASSIFICATION" : "PUBLISHED RACE POSITIONS"}>

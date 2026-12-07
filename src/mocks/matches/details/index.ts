@@ -6,21 +6,19 @@ import { footballDetail } from "./football";
 import { motorsportDetail } from "./motorsport";
 import { buildMatchDetail } from "./shared";
 import { tennisDetail } from "./tennis";
-import { italianGpReport } from "./f1";
-import { applyFootballSnapshot } from "./football-snapshot";
-import { applyCricketSnapshot } from "./cricket-snapshot";
-import { applyBasketballSnapshot } from "./basketball-snapshot";
-export { footballSnapshotPlayerIds } from "./football-snapshot";
-export { cricketSnapshotPlayerIds } from "./cricket-snapshot";
+import { f1RaceReports, f1ScoreboardFor } from "./f1";
+import { applyEspnPack } from "./espn";
 
 const detailBySport = { football: footballDetail, cricket: cricketDetail, basketball: basketballDetail, tennis: tennisDetail, motorsport: motorsportDetail };
 export function matchDetailFor(match: SportMatch): MatchDetailData {
   const detail = buildMatchDetail(match, detailBySport[match.sport]);
-  applyFootballSnapshot(match, detail.scoreboard);
-  applyCricketSnapshot(match, detail.scoreboard);
-  applyBasketballSnapshot(match, detail.scoreboard);
-  if (match.id === italianGpReport.id) detail.scoreboard.race = italianGpReport;
+  applyEspnPack(match, detail.scoreboard);
+  const race = f1RaceReports.find((report) => report.id === match.id);
+  if (race) {
+    detail.scoreboard.race = race;
+    Object.assign(detail.scoreboard, f1ScoreboardFor(race));
+  }
   return detail;
 }
 
-export { italianGpReport } from "./f1";
+export { belgianGpReport, italianGpReport, qatarGpReport, abuDhabiGpReport, bahrainGp2027Report, f1RaceReports } from "./f1";

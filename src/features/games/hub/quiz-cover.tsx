@@ -18,8 +18,11 @@ import styles from "./hub.module.css";
 /**
  * A game as box art: the sport's world behind the game's own scene, the title
  * set as a logo, and where you stand today in the corner. Hover or focus lifts
- * it, lights its frame and offers PLAY; on the hub that also previews it in the
- * spotlight.
+ * it and lights its frame; on the hub that also previews it in the spotlight.
+ *
+ * The logo is the title, so the caption under the art carries only what the
+ * art cannot: how long the game is, and the sport where covers of several
+ * sports sit side by side.
  */
 
 export function worldUrl(sport: Sport | "trending"): string {
@@ -31,19 +34,20 @@ export type QuizCoverProps = {
   entry: GameEntry;
   sport: Sport;
   status?: DailyCardStatus;
+  /** Name the sport under the art; only where covers of several sports mix. */
+  showSport?: boolean;
   active?: boolean;
   /** Called on hover and focus, for the spotlight preview. */
   onPreview?: (game: GameId) => void;
 };
 
-export function QuizCover({ game, entry, sport, status, active = false, onPreview }: QuizCoverProps) {
+export function QuizCover({ game, entry, sport, status, showSport = false, active = false, onPreview }: QuizCoverProps) {
   const session = useAuthSession();
   const requireAuth = useRequireAuth();
   const locked = !entry.guestPlayable && session.status === "guest";
   const state = status?.state ?? null;
   const done = state === "done";
   const accent = accentVar(entry.accent);
-  const action = locked ? "LOG IN" : done ? "RESULT" : state === "in-progress" ? "RESUME" : "PLAY";
   const statusText = locked
     ? "Log in to play"
     : !status
@@ -53,7 +57,7 @@ export function QuizCover({ game, entry, sport, status, active = false, onPrevie
         : status.state === "in-progress"
           ? `In progress, ${status.label}`
           : "New today";
-  const label = `${entry.title}, ${sportNames[sport].toLowerCase()}. ${statusText}`;
+  const label = `${entry.title}, ${sportNames[sport].toLowerCase()}, ${(entry.meta ?? entry.subtitle).toLowerCase()}. ${statusText}`;
 
   const body = (
     <>
@@ -68,17 +72,16 @@ export function QuizCover({ game, entry, sport, status, active = false, onPrevie
             {entry.title}
           </span>
           <StatusBadge status={status} locked={locked} />
-          <span className={styles.coverPlay} aria-hidden>
-            {locked ? <LockIcon size={12} /> : <PlayMark />} {action}
-          </span>
           <span className={styles.coverCorners} aria-hidden />
         </span>
       </span>
-      <span className={styles.caption}>
-        <span className={styles.captionTitle}>{entry.title}</span>
-      </span>
-      <span className={styles.captionSub}>
-        <b>{sportNames[sport]}</b> · {entry.meta ?? entry.subtitle}
+      <span className={styles.captionSub} aria-hidden>
+        {showSport ? (
+          <>
+            <b>{sportNames[sport]}</b> ·{" "}
+          </>
+        ) : null}
+        {entry.meta ?? entry.subtitle}
       </span>
     </>
   );
@@ -115,10 +118,11 @@ export function QuizCover({ game, entry, sport, status, active = false, onPrevie
 }
 
 function StatusBadge({ status, locked }: { status?: DailyCardStatus; locked: boolean }) {
+  // A lock says "log in" on its own, and leaves the logo room to breathe.
   if (locked) {
     return (
-      <span className={`${styles.coverStatus} ${styles.statusLocked}`}>
-        <LockIcon size={11} /> LOG IN
+      <span className={`${styles.coverStatus} ${styles.statusLocked}`} title="Log in to play">
+        <LockIcon size={13} />
       </span>
     );
   }

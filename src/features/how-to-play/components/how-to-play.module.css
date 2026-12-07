@@ -147,7 +147,7 @@
   margin: 0;
   color: var(--ds-color-text-default);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p9);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-black);
   letter-spacing: var(--ds-tracking-wide);
 }
@@ -155,7 +155,7 @@
 .statSub {
   margin: 0;
   color: var(--ds-color-text-muted);
-  font-size:var(--ds-size-p9);
+  font-size:var(--ds-size-p10);
   line-height: var(--ds-leading-tight);
 }
 

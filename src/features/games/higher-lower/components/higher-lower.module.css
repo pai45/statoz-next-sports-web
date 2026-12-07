@@ -1,0 +1,153 @@
+/*
+ * Higher or Lower: two portrait cards face off over a rating. Built on the quiz
+ * round system's arena frame (--arena-accent, --quiz-gutter, --quiz-ease), with
+ * the same two-layer cut-corner plates. Tokens only.
+ */
+
+.tabs {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+  padding: var(--ds-space-8) var(--quiz-gutter) 0;
+}
+
+.board {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--ds-space-16);
+  padding: clamp(1rem, 4vh, 2.25rem) var(--quiz-gutter) max(var(--ds-space-24), env(safe-area-inset-bottom));
+}
+.board > h2:focus { outline: none; }
+
+.endlessTrack { justify-content: flex-start; }
+.endlessTrack > div:first-child { border-inline-start: 0; padding-inline-start: 0; }
+
+/* ---- Duel ------------------------------------------------------------------ */
+
+.duel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.4rem, 2vw, 1.25rem);
+}
+.vs {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--ds-color-border-default);
+  background: var(--ds-color-background-secondary);
+  clip-path: var(--ds-clip-octagon);
+  color: var(--ds-color-text-muted);
+  font: var(--ds-weight-bold) var(--ds-size-p11)/1 var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-label);
+}
+
+.card {
+  --card-cut: 14px;
+  --card-edge: color-mix(in srgb, var(--arena-accent) 52%, var(--ds-color-border-default));
+  --card-shape: polygon(var(--card-cut) 0, 100% 0, 100% calc(100% - var(--card-cut)), calc(100% - var(--card-cut)) 100%, 0 100%, 0 var(--card-cut));
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin: 0;
+  padding: 1px;
+}
+.card::before, .card::after { position: absolute; inset: 0; z-index: -1; content: ""; clip-path: var(--card-shape); }
+.card::before { background: var(--card-edge); }
+.card::after { inset: 1px; background: var(--ds-gradient-fixture-card); }
+.card[data-tone="hidden"] { --card-edge: var(--ds-color-border-strong); }
+.card[data-tone="right"] { --card-edge: var(--ds-color-success); }
+.card[data-tone="wrong"] { --card-edge: var(--ds-color-danger); }
+
+.portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--arena-accent) 22%, transparent), transparent 70%),
+    var(--ds-color-background-secondary);
+  clip-path: polygon(var(--card-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--card-cut));
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.portrait::after {
+  position: absolute;
+  inset: 45% 0 0;
+  content: "";
+  background: linear-gradient(0deg, color-mix(in srgb, var(--ds-color-background-primary) 92%, transparent), transparent);
+}
+.rating {
+  position: absolute;
+  right: var(--ds-space-10);
+  bottom: var(--ds-space-8);
+  z-index: 1;
+  font: var(--ds-weight-bold) clamp(2.1rem, 8vw, 3.4rem)/1 var(--ds-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+  color: var(--ds-color-text-default);
+}
+.card[data-tone="known"] .rating { color: var(--arena-accent); }
+.card[data-tone="hidden"] .rating { color: var(--ds-color-text-muted); }
+.card[data-tone="right"] .rating { color: var(--ds-color-success); }
+.card[data-tone="wrong"] .rating { color: var(--ds-color-danger); }
+
+.card figcaption { display: grid; gap: 2px; padding: var(--ds-space-10) var(--ds-space-12) var(--ds-space-12); min-width: 0; }
+.card figcaption strong {
+  font: var(--ds-weight-bold) clamp(.9rem, 2.4vw, 1.1rem)/1.25 var(--ds-font-body);
+  overflow-wrap: anywhere;
+}
+.card figcaption span { color: var(--ds-color-text-muted); font-size: var(--ds-size-p12); }
+
+/* ---- The call ---------------------------------------------------------------- */
+
+.calls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-10); }
+.call {
+  --call-ink: var(--arena-accent);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-10);
+  min-height: 58px;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-text-default);
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+}
+/* Two classes deep: the arena resets every button's font to inherit. */
+.calls .call { font: var(--ds-weight-bold) var(--ds-size-p15)/1 var(--ds-font-display); }
+.call::before, .call::after { position: absolute; inset: 0; z-index: -1; content: ""; clip-path: var(--ds-clip-field); }
+.call::before { background: color-mix(in srgb, var(--call-ink) 62%, var(--ds-color-border-default)); }
+.call::after { inset: 1px; background: color-mix(in srgb, var(--call-ink) 12%, var(--ds-color-background-primary)); }
+.call svg { color: var(--call-ink); }
+.call[data-call="higher"] svg { transform: rotate(-90deg); }
+.call[data-call="lower"] svg { transform: rotate(90deg); }
+.call:not(:disabled):hover::after { background: color-mix(in srgb, var(--call-ink) 22%, var(--ds-color-background-primary)); }
+.call:disabled { opacity: .5; }
+
+.status { min-height: 3rem; }
+
+@media (width >= 48rem) {
+  .portrait { aspect-ratio: 1; }
+}
+@media (width < 30rem) {
+  .vs { width: 1.75rem; height: 1.75rem; font-size: var(--ds-size-p10); }
+  .card { --card-cut: 10px; }
+  .card figcaption { padding: var(--ds-space-8) var(--ds-space-8) var(--ds-space-10); }
+}
+@media (orientation: landscape) and (height < 32rem) {
+  .portrait { aspect-ratio: 16 / 9; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duel { animation: deal-in 220ms var(--quiz-ease) both; }
+  .card[data-tone="right"], .card[data-tone="wrong"] { animation: verdict-flash 420ms var(--quiz-ease); }
+  .call { transition: transform 130ms var(--quiz-ease); }
+  .call:not(:disabled):active { transform: scale(.98); }
+}
+@keyframes deal-in { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes verdict-flash { from { filter: brightness(1.5); transform: scale(1.02); } to { filter: none; transform: none; } }

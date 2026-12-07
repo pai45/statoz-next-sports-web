@@ -191,7 +191,7 @@ button.row:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outli
   border: 1px solid color-mix(in srgb, var(--tag-color) 50%, transparent);
   background: color-mix(in srgb, var(--tag-color) 16%, transparent);
   color: var(--tag-color);
-  font-size:var(--ds-size-p9);
+  font-size:var(--ds-size-p10);
   letter-spacing: .12em;
 }
 
@@ -280,10 +280,10 @@ button.row:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outli
   background: color-mix(in srgb, var(--ds-color-accent-gold) 14%, transparent);
   color: var(--ds-color-accent-gold);
   font-family: var(--ds-font-display);
-  font-size:var(--ds-size-p8);
+  font-size:var(--ds-size-p10);
   font-weight:var(--ds-weight-black);
 }
-.stepLabel { color: var(--ds-color-text-default); text-align: center; font-size:var(--ds-size-p8_5); letter-spacing: .05em; }
+.stepLabel { color: var(--ds-color-text-default); text-align: center; font-size:var(--ds-size-p10); letter-spacing: .05em; }
 .stepJoin { width: 26px; height: 1px; margin-top: 22px; background: color-mix(in srgb, var(--ds-color-accent-cyan) 18%, transparent); }
 
 .linkRow {
@@ -348,7 +348,7 @@ button.row:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outli
 .totals { display: flex; align-items: stretch; }
 .total { display: grid; flex: 1; justify-items: center; gap: 5px; padding: 3px 0; }
 .statValue { color: var(--stat-color); font-size:var(--ds-size-p19); letter-spacing: 0; }
-.statLabel { overflow: hidden; color: var(--ds-color-text-muted); font-size:var(--ds-size-p8); letter-spacing: .07em; text-overflow: ellipsis; white-space: nowrap; }
+.statLabel { overflow: hidden; color: var(--ds-color-text-muted); font-size:var(--ds-size-p10); letter-spacing: .07em; text-overflow: ellipsis; white-space: nowrap; }
 .totalRule { width: 1px; align-self: center; height: 34px; background: color-mix(in srgb, var(--ds-color-text-default) 7%, transparent); }
 
 .referralRow { display: flex; align-items: center; gap: 11px; }
@@ -365,14 +365,14 @@ button.row:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outli
   font-size:var(--ds-size-p13);
   font-weight:var(--ds-weight-black);
 }
-.rowDate { margin-top: 4px; color: var(--ds-color-text-muted); font-size:var(--ds-size-p9); letter-spacing: .06em; }
+.rowDate { margin-top: 4px; color: var(--ds-color-text-muted); font-size:var(--ds-size-p10); letter-spacing: .06em; }
 .statusTag {
   flex: none;
   padding: 6px 9px;
   border: 1px solid color-mix(in srgb, var(--status-color) 24%, transparent);
   background: color-mix(in srgb, var(--status-color) 8%, transparent);
   color: var(--status-color);
-  font-size:var(--ds-size-p8);
+  font-size:var(--ds-size-p10);
   letter-spacing: .06em;
 }
 .referralRule { height: 1px; margin: 8px 0; background: color-mix(in srgb, var(--ds-color-text-default) 6%, transparent); }

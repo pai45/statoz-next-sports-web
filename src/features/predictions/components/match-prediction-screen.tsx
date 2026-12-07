@@ -52,6 +52,7 @@ export function MatchPredictionScreen({
             match={match}
             quiz={quiz}
             showAllQuizzes={false}
+            autoReveal
             onBackToHub={() => router.push(`/matches/${match.id}`)}
             onOpenPicks={() => router.push(`/matches/${match.id}#picks`)}
           />

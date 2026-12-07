@@ -1,0 +1,4658 @@
+{
+ "id": "1557460",
+ "sport": "cricket",
+ "leagueId": "ilt20",
+ "status": "live",
+ "kickoff": "2026-08-25T08:00:00.000Z",
+ "rewardXp": 120,
+ "volumeOz": 33600,
+ "source": {
+  "provider": "ESPN",
+  "eventId": "1557460",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/cricket/20921/summary?event=1557460",
+  "date": "2026-12-04T14:30Z",
+  "fetchedAt": "2026-12-06T19:22:38.704Z",
+  "freeze": {
+   "innings": 2,
+   "balls": 90
+  },
+  "freezeNote": "Sharjah Warriorz 106/4 after 15 overs"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "LIVE"
+   },
+   {
+    "label": "PLAYED",
+    "value": "4 Dec 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Sharjah Cricket Stadium"
+   }
+  ],
+  "intel": {
+   "competition": "International League T20 // 18th Match",
+   "season": "ILT20 2026/27",
+   "venue": "Sharjah Cricket Stadium // United Arab Emirates",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "4 Dec 2026"
+    },
+    {
+     "label": "TOSS",
+     "value": "Sharjah Warriorz, elected to field first"
+    },
+    {
+     "label": "FORMAT",
+     "value": "Twenty20"
+    }
+   ],
+   "resultNote": "Sharjah Warriorz need 59 from 30 balls"
+  },
+  "innings": [
+   {
+    "team": "Desert Vipers",
+    "side": "away",
+    "score": "164/7",
+    "overs": "20 ov",
+    "runRate": "8.20",
+    "topBat": "Andries Gous 36 (19)",
+    "topBowl": "Adil Rashid 1/18",
+    "batting": [
+     {
+      "name": "Andries Gous",
+      "dismissal": "c Walter b van Beek",
+      "runs": 36,
+      "balls": 19,
+      "fours": 4,
+      "sixes": 3
+     },
+     {
+      "name": "Babar Azam",
+      "dismissal": "run out",
+      "runs": 21,
+      "balls": 16,
+      "fours": 3,
+      "sixes": 0
+     },
+     {
+      "name": "Joe Clarke",
+      "dismissal": "c Sikandar Raza b Waqar Salamkheil",
+      "runs": 11,
+      "balls": 8,
+      "fours": 2,
+      "sixes": 0
+     },
+     {
+      "name": "Hasan Nawaz",
+      "dismissal": "c van Beek b Milne",
+      "runs": 27,
+      "balls": 32,
+      "fours": 1,
+      "sixes": 0
+     },
+     {
+      "name": "Shimron Hetmyer",
+      "dismissal": "c Waqar Salamkheil b Sikandar Raza",
+      "runs": 8,
+      "balls": 6,
+      "fours": 1,
+      "sixes": 0
+     },
+     {
+      "name": "Shadab Khan",
+      "dismissal": "c Sikandar Raza b Rashid",
+      "runs": 20,
+      "balls": 22,
+      "fours": 2,
+      "sixes": 0
+     },
+     {
+      "name": "Nangeyalia Khan",
+      "dismissal": "retired out",
+      "runs": 2,
+      "balls": 2,
+      "fours": 0,
+      "sixes": 0
+     },
+     {
+      "name": "Tom Curran",
+      "runs": 6,
+      "balls": 4,
+      "fours": 1,
+      "sixes": 0
+     },
+     {
+      "name": "Sanjay Pahal",
+      "runs": 27,
+      "balls": 11,
+      "fours": 1,
+      "sixes": 3
+     }
+    ],
+    "bowling": [
+     {
+      "name": "Sikandar Raza",
+      "overs": "4",
+      "maidens": 0,
+      "runs": 28,
+      "wickets": 1
+     },
+     {
+      "name": "Adam Milne",
+      "overs": "4",
+      "maidens": 0,
+      "runs": 49,
+      "wickets": 1
+     },
+     {
+      "name": "Mohammad Nabi",
+      "overs": "1",
+      "maidens": 0,
+      "runs": 10,
+      "wickets": 0
+     },
+     {
+      "name": "Logan van Beek",
+      "overs": "3",
+      "maidens": 0,
+      "runs": 38,
+      "wickets": 1
+     },
+     {
+      "name": "Waqar Salamkheil",
+      "overs": "4",
+      "maidens": 0,
+      "runs": 20,
+      "wickets": 1
+     },
+     {
+      "name": "Adil Rashid",
+      "overs": "4",
+      "maidens": 0,
+      "runs": 18,
+      "wickets": 1
+     }
+    ]
+   },
+   {
+    "team": "Sharjah Warriorz",
+    "side": "home",
+    "score": "106/4",
+    "overs": "15 ov",
+    "runRate": "7.07",
+    "topBat": "Paul Walter 52 (45)",
+    "topBowl": "Tom Curran 2/10",
+    "batting": [
+     {
+      "name": "Tim Seifert",
+      "dismissal": "b Mujeeb Ur Rahman",
+      "runs": 1,
+      "balls": 2,
+      "fours": 0,
+      "sixes": 0
+     },
+     {
+      "name": "Paul Walter",
+      "runs": 52,
+      "balls": 45,
+      "fours": 4,
+      "sixes": 3
+     },
+     {
+      "name": "James Vince",
+      "dismissal": "b Curran",
+      "runs": 1,
+      "balls": 3,
+      "fours": 0,
+      "sixes": 0
+     },
+     {
+      "name": "Tom Banton",
+      "dismissal": "c Hasan Nawaz b Mujeeb Ur Rahman",
+      "runs": 16,
+      "balls": 12,
+      "fours": 2,
+      "sixes": 1
+     },
+     {
+      "name": "Harshit Kaushik",
+      "dismissal": "b Curran",
+      "runs": 2,
+      "balls": 5,
+      "fours": 0,
+      "sixes": 0
+     },
+     {
+      "name": "Sikandar Raza",
+      "runs": 26,
+      "balls": 23,
+      "fours": 2,
+      "sixes": 1
+     }
+    ],
+    "bowling": [
+     {
+      "name": "Mujeeb Ur Rahman",
+      "overs": "4",
+      "maidens": 0,
+      "runs": 16,
+      "wickets": 2
+     },
+     {
+      "name": "Tom Curran",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 10,
+      "wickets": 2
+     },
+     {
+      "name": "Hunain Shah",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 24,
+      "wickets": 0
+     },
+     {
+      "name": "Hasan Nawaz",
+      "overs": "1",
+      "maidens": 0,
+      "runs": 15,
+      "wickets": 0
+     },
+     {
+      "name": "Shadab Khan",
+      "overs": "3",
+      "maidens": 0,
+      "runs": 17,
+      "wickets": 0
+     },
+     {
+      "name": "Nangeyalia Khan",
+      "overs": "3",
+      "maidens": 0,
+      "runs": 19,
+      "wickets": 0
+     }
+    ],
+    "target": 165
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "1ST INNINGS",
+    "home": "—",
+    "away": "164/7 (20)"
+   },
+   {
+    "label": "2ND INNINGS",
+    "home": "106/4 (15)",
+    "away": "—"
+   }
+  ],
+  "stats": [
+   {
+    "label": "RUNS",
+    "home": "106",
+    "away": "164",
+    "homeValue": 106,
+    "awayValue": 164
+   },
+   {
+    "label": "WICKETS LOST",
+    "home": "4",
+    "away": "7",
+    "homeValue": 4,
+    "awayValue": 7
+   },
+   {
+    "label": "RUN RATE",
+    "home": "7.07",
+    "away": "8.20",
+    "homeValue": 7.07,
+    "awayValue": 8.2
+   },
+   {
+    "label": "FOURS",
+    "home": "8",
+    "away": "15",
+    "homeValue": 8,
+    "awayValue": 15
+   },
+   {
+    "label": "SIXES",
+    "home": "5",
+    "away": "6",
+    "homeValue": 5,
+    "awayValue": 6
+   },
+   {
+    "label": "DOT BALLS",
+    "home": "40",
+    "away": "44",
+    "homeValue": 40,
+    "awayValue": 44
+   },
+   {
+    "label": "EXTRAS",
+    "home": "8",
+    "away": "6",
+    "homeValue": 8,
+    "awayValue": 6
+   }
+  ],
+  "trace": {
+   "title": "INNINGS RACE",
+   "unit": "RUNS",
+   "ticks": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "home": [
+    3,
+    13,
+    15,
+    29,
+    35,
+    50,
+    54,
+    55,
+    63,
+    70,
+    72,
+    78,
+    87,
+    97,
+    106,
+    106,
+    106,
+    106,
+    106,
+    106
+   ],
+   "away": [
+    10,
+    19,
+    29,
+    40,
+    51,
+    66,
+    71,
+    78,
+    82,
+    85,
+    87,
+    93,
+    97,
+    101,
+    108,
+    120,
+    126,
+    134,
+    145,
+    164
+   ],
+   "markers": [
+    {
+     "index": 5,
+     "label": "DV wicket 5.3",
+     "side": "away"
+    },
+    {
+     "index": 6,
+     "label": "DV wicket 6.2",
+     "side": "away"
+    },
+    {
+     "index": 7,
+     "label": "DV wicket 7.2",
+     "side": "away"
+    },
+    {
+     "index": 8,
+     "label": "DV wicket 8.5",
+     "side": "away"
+    },
+    {
+     "index": 16,
+     "label": "DV wicket 16.2",
+     "side": "away"
+    },
+    {
+     "index": 17,
+     "label": "DV wicket 17.2",
+     "side": "away"
+    },
+    {
+     "index": 17,
+     "label": "DV wicket 17.3",
+     "side": "away"
+    },
+    {
+     "index": 0,
+     "label": "SW wicket 0.4",
+     "side": "home"
+    },
+    {
+     "index": 1,
+     "label": "SW wicket 1.1",
+     "side": "home"
+    },
+    {
+     "index": 4,
+     "label": "SW wicket 4.5",
+     "side": "home"
+    },
+    {
+     "index": 7,
+     "label": "SW wicket 7.5",
+     "side": "home"
+    }
+   ]
+  },
+  "runRate": [
+   {
+    "innings": 1,
+    "teamId": "1346066",
+    "points": [
+     {
+      "over": 0.167,
+      "actual": 6
+     },
+     {
+      "over": 0.333,
+      "actual": 3
+     },
+     {
+      "over": 0.5,
+      "actual": 2
+     },
+     {
+      "over": 0.667,
+      "actual": 4.5
+     },
+     {
+      "over": 0.833,
+      "actual": 8.4,
+      "boundary": 4
+     },
+     {
+      "over": 1,
+      "actual": 10
+     },
+     {
+      "over": 1.167,
+      "actual": 9.43
+     },
+     {
+      "over": 1.333,
+      "actual": 8.25
+     },
+     {
+      "over": 1.5,
+      "actual": 10,
+      "boundary": 4
+     },
+     {
+      "over": 1.667,
+      "actual": 9
+     },
+     {
+      "over": 1.833,
+      "actual": 8.18
+     },
+     {
+      "over": 2,
+      "actual": 9.5,
+      "boundary": 4
+     },
+     {
+      "over": 2.167,
+      "actual": 8.77
+     },
+     {
+      "over": 2.333,
+      "actual": 8.14
+     },
+     {
+      "over": 2.5,
+      "actual": 9.2,
+      "boundary": 4
+     },
+     {
+      "over": 2.667,
+      "actual": 8.63
+     },
+     {
+      "over": 2.833,
+      "actual": 8.12
+     },
+     {
+      "over": 3,
+      "actual": 9.67,
+      "boundary": 6
+     },
+     {
+      "over": 3.167,
+      "actual": 9.47
+     },
+     {
+      "over": 3.333,
+      "actual": 9
+     },
+     {
+      "over": 3.5,
+      "actual": 10.29,
+      "boundary": 6
+     },
+     {
+      "over": 3.667,
+      "actual": 9.82
+     },
+     {
+      "over": 3.833,
+      "actual": 9.39
+     },
+     {
+      "over": 4,
+      "actual": 10,
+      "boundary": 4
+     },
+     {
+      "over": 4.167,
+      "actual": 9.6
+     },
+     {
+      "over": 4.333,
+      "actual": 9.46
+     },
+     {
+      "over": 4.5,
+      "actual": 10.44,
+      "boundary": 6
+     },
+     {
+      "over": 4.667,
+      "actual": 10.07
+     },
+     {
+      "over": 4.833,
+      "actual": 10.55,
+      "boundary": 4
+     },
+     {
+      "over": 5,
+      "actual": 10.2
+     },
+     {
+      "over": 5.167,
+      "actual": 10.06
+     },
+     {
+      "over": 5.333,
+      "actual": 10.5,
+      "boundary": 4
+     },
+     {
+      "over": 5.5,
+      "actual": 10.18,
+      "wicket": true
+     },
+     {
+      "over": 5.667,
+      "actual": 10.24
+     },
+     {
+      "over": 5.833,
+      "actual": 10.63,
+      "boundary": 4
+     },
+     {
+      "over": 6,
+      "actual": 11,
+      "boundary": 4
+     },
+     {
+      "over": 6.167,
+      "actual": 11.03
+     },
+     {
+      "over": 6.333,
+      "actual": 10.89,
+      "wicket": true
+     },
+     {
+      "over": 6.5,
+      "actual": 10.77
+     },
+     {
+      "over": 6.667,
+      "actual": 10.5
+     },
+     {
+      "over": 6.833,
+      "actual": 10.24
+     },
+     {
+      "over": 7,
+      "actual": 10.14
+     },
+     {
+      "over": 7.167,
+      "actual": 9.91
+     },
+     {
+      "over": 7.333,
+      "actual": 9.68,
+      "wicket": true
+     },
+     {
+      "over": 7.5,
+      "actual": 10,
+      "boundary": 4
+     },
+     {
+      "over": 7.667,
+      "actual": 9.91
+     },
+     {
+      "over": 7.833,
+      "actual": 9.7
+     },
+     {
+      "over": 8,
+      "actual": 9.75
+     },
+     {
+      "over": 8.167,
+      "actual": 9.8
+     },
+     {
+      "over": 8.333,
+      "actual": 9.72
+     },
+     {
+      "over": 8.5,
+      "actual": 9.65
+     },
+     {
+      "over": 8.667,
+      "actual": 9.46
+     },
+     {
+      "over": 8.833,
+      "actual": 9.28,
+      "wicket": true
+     },
+     {
+      "over": 9,
+      "actual": 9.11
+     },
+     {
+      "over": 9.167,
+      "actual": 9.16
+     },
+     {
+      "over": 9.333,
+      "actual": 9
+     },
+     {
+      "over": 9.5,
+      "actual": 8.84
+     },
+     {
+      "over": 9.667,
+      "actual": 8.69
+     },
+     {
+      "over": 9.833,
+      "actual": 8.64
+     },
+     {
+      "over": 10,
+      "actual": 8.5
+     },
+     {
+      "over": 10.167,
+      "actual": 8.36
+     },
+     {
+      "over": 10.333,
+      "actual": 8.23
+     },
+     {
+      "over": 10.5,
+      "actual": 8.19
+     },
+     {
+      "over": 10.667,
+      "actual": 8.06
+     },
+     {
+      "over": 10.833,
+      "actual": 7.94
+     },
+     {
+      "over": 11,
+      "actual": 7.91
+     },
+     {
+      "over": 11.167,
+      "actual": 7.88
+     },
+     {
+      "over": 11.333,
+      "actual": 7.85
+     },
+     {
+      "over": 11.5,
+      "actual": 7.91
+     },
+     {
+      "over": 11.667,
+      "actual": 7.89
+     },
+     {
+      "over": 11.833,
+      "actual": 7.77
+     },
+     {
+      "over": 12,
+      "actual": 7.75
+     },
+     {
+      "over": 12.167,
+      "actual": 7.64
+     },
+     {
+      "over": 12.333,
+      "actual": 7.62
+     },
+     {
+      "over": 12.5,
+      "actual": 7.6
+     },
+     {
+      "over": 12.667,
+      "actual": 7.58
+     },
+     {
+      "over": 12.833,
+      "actual": 7.48
+     },
+     {
+      "over": 13,
+      "actual": 7.46
+     },
+     {
+      "over": 13.167,
+      "actual": 7.37
+     },
+     {
+      "over": 13.333,
+      "actual": 7.35
+     },
+     {
+      "over": 13.5,
+      "actual": 7.33
+     },
+     {
+      "over": 13.667,
+      "actual": 7.24
+     },
+     {
+      "over": 13.833,
+      "actual": 7.23
+     },
+     {
+      "over": 14,
+      "actual": 7.21
+     },
+     {
+      "over": 14.167,
+      "actual": 7.2
+     },
+     {
+      "over": 14.333,
+      "actual": 7.19
+     },
+     {
+      "over": 14.5,
+      "actual": 7.24
+     },
+     {
+      "over": 14.667,
+      "actual": 7.23
+     },
+     {
+      "over": 14.833,
+      "actual": 7.21
+     },
+     {
+      "over": 15,
+      "actual": 7.2
+     },
+     {
+      "over": 15.167,
+      "actual": 7.19
+     },
+     {
+      "over": 15.333,
+      "actual": 7.17
+     },
+     {
+      "over": 15.5,
+      "actual": 7.16
+     },
+     {
+      "over": 15.667,
+      "actual": 7.34,
+      "boundary": 4
+     },
+     {
+      "over": 15.833,
+      "actual": 7.33
+     },
+     {
+      "over": 16,
+      "actual": 7.5,
+      "boundary": 4
+     },
+     {
+      "over": 16.167,
+      "actual": 7.67,
+      "boundary": 4
+     },
+     {
+      "over": 16.333,
+      "actual": 7.59,
+      "wicket": true
+     },
+     {
+      "over": 16.5,
+      "actual": 7.58
+     },
+     {
+      "over": 16.667,
+      "actual": 7.5
+     },
+     {
+      "over": 16.833,
+      "actual": 7.43
+     },
+     {
+      "over": 17,
+      "actual": 7.41
+     },
+     {
+      "over": 17.167,
+      "actual": 7.4
+     },
+     {
+      "over": 17.333,
+      "actual": 7.44
+     },
+     {
+      "over": 17.5,
+      "actual": 7.37,
+      "wicket": true
+     },
+     {
+      "over": 17.667,
+      "actual": 7.53,
+      "boundary": 4
+     },
+     {
+      "over": 17.833,
+      "actual": 7.51
+     },
+     {
+      "over": 18,
+      "actual": 7.44
+     },
+     {
+      "over": 18.167,
+      "actual": 7.43
+     },
+     {
+      "over": 18.333,
+      "actual": 7.42
+     },
+     {
+      "over": 18.5,
+      "actual": 7.41
+     },
+     {
+      "over": 18.667,
+      "actual": 7.39
+     },
+     {
+      "over": 18.833,
+      "actual": 7.65,
+      "boundary": 6
+     },
+     {
+      "over": 19,
+      "actual": 7.63
+     },
+     {
+      "over": 19.167,
+      "actual": 7.57
+     },
+     {
+      "over": 19.333,
+      "actual": 7.86
+     },
+     {
+      "over": 19.5,
+      "actual": 7.85
+     },
+     {
+      "over": 19.667,
+      "actual": 8.08,
+      "boundary": 6
+     },
+     {
+      "over": 19.833,
+      "actual": 8.07
+     },
+     {
+      "over": 20,
+      "actual": 8.2,
+      "boundary": 4
+     }
+    ]
+   },
+   {
+    "innings": 2,
+    "teamId": "1133698",
+    "points": [
+     {
+      "over": 0.167,
+      "actual": 6,
+      "required": 8.27
+     },
+     {
+      "over": 0.333,
+      "actual": 3,
+      "required": 8.34
+     },
+     {
+      "over": 0.5,
+      "actual": 4,
+      "required": 8.36
+     },
+     {
+      "over": 0.667,
+      "actual": 3,
+      "required": 8.43,
+      "wicket": true
+     },
+     {
+      "over": 0.833,
+      "actual": 2.4,
+      "required": 8.5
+     },
+     {
+      "over": 1,
+      "actual": 3,
+      "required": 8.53
+     },
+     {
+      "over": 1.167,
+      "actual": 2.57,
+      "required": 8.6,
+      "wicket": true
+     },
+     {
+      "over": 1.333,
+      "actual": 2.25,
+      "required": 8.68
+     },
+     {
+      "over": 1.5,
+      "actual": 4.67,
+      "required": 8.54,
+      "boundary": 4
+     },
+     {
+      "over": 1.667,
+      "actual": 4.8,
+      "required": 8.56
+     },
+     {
+      "over": 1.833,
+      "actual": 4.91,
+      "required": 8.59
+     },
+     {
+      "over": 2,
+      "actual": 6.5,
+      "required": 8.44,
+      "boundary": 4
+     },
+     {
+      "over": 2.167,
+      "actual": 6,
+      "required": 8.52
+     },
+     {
+      "over": 2.333,
+      "actual": 5.57,
+      "required": 8.6
+     },
+     {
+      "over": 2.5,
+      "actual": 5.2,
+      "required": 8.69
+     },
+     {
+      "over": 2.667,
+      "actual": 4.88,
+      "required": 8.77
+     },
+     {
+      "over": 2.833,
+      "actual": 4.94,
+      "required": 8.8
+     },
+     {
+      "over": 3,
+      "actual": 5,
+      "required": 8.82
+     },
+     {
+      "over": 3.167,
+      "actual": 4.74,
+      "required": 8.91
+     },
+     {
+      "over": 3.333,
+      "actual": 5.1,
+      "required": 8.88
+     },
+     {
+      "over": 3.5,
+      "actual": 6,
+      "required": 8.73,
+      "boundary": 4
+     },
+     {
+      "over": 3.667,
+      "actual": 6.82,
+      "required": 8.57,
+      "boundary": 4
+     },
+     {
+      "over": 3.833,
+      "actual": 6.52,
+      "required": 8.66
+     },
+     {
+      "over": 4,
+      "actual": 7.25,
+      "required": 8.5,
+      "boundary": 4
+     },
+     {
+      "over": 4.167,
+      "actual": 6.96,
+      "required": 8.59
+     },
+     {
+      "over": 4.333,
+      "actual": 8.08,
+      "required": 8.3,
+      "boundary": 6
+     },
+     {
+      "over": 4.5,
+      "actual": 7.78,
+      "required": 8.39
+     },
+     {
+      "over": 4.667,
+      "actual": 7.5,
+      "required": 8.48
+     },
+     {
+      "over": 4.833,
+      "actual": 7.24,
+      "required": 8.57,
+      "wicket": true
+     },
+     {
+      "over": 5,
+      "actual": 7,
+      "required": 8.67
+     },
+     {
+      "over": 5.167,
+      "actual": 6.77,
+      "required": 8.76
+     },
+     {
+      "over": 5.333,
+      "actual": 6.75,
+      "required": 8.8
+     },
+     {
+      "over": 5.5,
+      "actual": 6.73,
+      "required": 8.83
+     },
+     {
+      "over": 5.667,
+      "actual": 7.59,
+      "required": 8.51,
+      "boundary": 6
+     },
+     {
+      "over": 5.833,
+      "actual": 8.4,
+      "required": 8.19,
+      "boundary": 6
+     },
+     {
+      "over": 6,
+      "actual": 8.33,
+      "required": 8.21
+     },
+     {
+      "over": 6.167,
+      "actual": 8.27,
+      "required": 8.24
+     },
+     {
+      "over": 6.333,
+      "actual": 8.05,
+      "required": 8.34
+     },
+     {
+      "over": 6.5,
+      "actual": 8.15,
+      "required": 8.3
+     },
+     {
+      "over": 6.667,
+      "actual": 7.95,
+      "required": 8.4
+     },
+     {
+      "over": 6.833,
+      "actual": 7.76,
+      "required": 8.51
+     },
+     {
+      "over": 7,
+      "actual": 7.71,
+      "required": 8.54
+     },
+     {
+      "over": 7.167,
+      "actual": 7.53,
+      "required": 8.65
+     },
+     {
+      "over": 7.333,
+      "actual": 7.36,
+      "required": 8.76
+     },
+     {
+      "over": 7.5,
+      "actual": 7.2,
+      "required": 8.88
+     },
+     {
+      "over": 7.667,
+      "actual": 7.17,
+      "required": 8.92
+     },
+     {
+      "over": 7.833,
+      "actual": 7.02,
+      "required": 9.04,
+      "wicket": true
+     },
+     {
+      "over": 8,
+      "actual": 6.88,
+      "required": 9.17
+     },
+     {
+      "over": 8.167,
+      "actual": 7.22,
+      "required": 8.96,
+      "boundary": 4
+     },
+     {
+      "over": 8.333,
+      "actual": 7.08,
+      "required": 9.09
+     },
+     {
+      "over": 8.5,
+      "actual": 7.06,
+      "required": 9.13
+     },
+     {
+      "over": 8.667,
+      "actual": 7.04,
+      "required": 9.18
+     },
+     {
+      "over": 8.833,
+      "actual": 7.02,
+      "required": 9.22
+     },
+     {
+      "over": 9,
+      "actual": 7,
+      "required": 9.27
+     },
+     {
+      "over": 9.167,
+      "actual": 6.98,
+      "required": 9.32
+     },
+     {
+      "over": 9.333,
+      "actual": 6.86,
+      "required": 9.47
+     },
+     {
+      "over": 9.5,
+      "actual": 6.74,
+      "required": 9.62
+     },
+     {
+      "over": 9.667,
+      "actual": 6.62,
+      "required": 9.77
+     },
+     {
+      "over": 9.833,
+      "actual": 7.12,
+      "required": 9.34,
+      "boundary": 6
+     },
+     {
+      "over": 10,
+      "actual": 7,
+      "required": 9.5
+     },
+     {
+      "over": 10.167,
+      "actual": 6.98,
+      "required": 9.56
+     },
+     {
+      "over": 10.333,
+      "actual": 6.87,
+      "required": 9.72
+     },
+     {
+      "over": 10.5,
+      "actual": 6.76,
+      "required": 9.89
+     },
+     {
+      "over": 10.667,
+      "actual": 6.66,
+      "required": 10.07
+     },
+     {
+      "over": 10.833,
+      "actual": 6.65,
+      "required": 10.15
+     },
+     {
+      "over": 11,
+      "actual": 6.55,
+      "required": 10.33
+     },
+     {
+      "over": 11.167,
+      "actual": 6.54,
+      "required": 10.42
+     },
+     {
+      "over": 11.333,
+      "actual": 6.44,
+      "required": 10.62
+     },
+     {
+      "over": 11.5,
+      "actual": 6.35,
+      "required": 10.82
+     },
+     {
+      "over": 11.667,
+      "actual": 6.26,
+      "required": 11.04
+     },
+     {
+      "over": 11.833,
+      "actual": 6.51,
+      "required": 10.78,
+      "boundary": 4
+     },
+     {
+      "over": 12,
+      "actual": 6.5,
+      "required": 10.88
+     },
+     {
+      "over": 12.167,
+      "actual": 6.41,
+      "required": 11.11
+     },
+     {
+      "over": 12.333,
+      "actual": 6.32,
+      "required": 11.35
+     },
+     {
+      "over": 12.5,
+      "actual": 6.32,
+      "required": 11.47
+     },
+     {
+      "over": 12.667,
+      "actual": 6.32,
+      "required": 11.59
+     },
+     {
+      "over": 12.833,
+      "actual": 6.7,
+      "required": 11.02,
+      "boundary": 6
+     },
+     {
+      "over": 13,
+      "actual": 6.69,
+      "required": 11.14
+     },
+     {
+      "over": 13.167,
+      "actual": 6.68,
+      "required": 11.27
+     },
+     {
+      "over": 13.333,
+      "actual": 6.75,
+      "required": 11.25
+     },
+     {
+      "over": 13.5,
+      "actual": 6.96,
+      "required": 10.92,
+      "boundary": 4
+     },
+     {
+      "over": 13.667,
+      "actual": 6.95,
+      "required": 11.05
+     },
+     {
+      "over": 13.833,
+      "actual": 6.94,
+      "required": 11.19
+     },
+     {
+      "over": 14,
+      "actual": 6.93,
+      "required": 11.33
+     },
+     {
+      "over": 14.167,
+      "actual": 6.85,
+      "required": 11.66
+     },
+     {
+      "over": 14.333,
+      "actual": 6.84,
+      "required": 11.82
+     },
+     {
+      "over": 14.5,
+      "actual": 6.9,
+      "required": 11.82
+     },
+     {
+      "over": 14.667,
+      "actual": 7.09,
+      "required": 11.44
+     },
+     {
+      "over": 14.833,
+      "actual": 7.08,
+      "required": 11.61
+     },
+     {
+      "over": 15,
+      "actual": 7.07,
+      "required": 11.8
+     }
+    ]
+   }
+  ],
+  "worm": {
+   "maxBalls": 120,
+   "innings": [
+    {
+     "side": "away",
+     "team": "Desert Vipers",
+     "runs": [
+      1,
+      1,
+      1,
+      3,
+      7,
+      10,
+      11,
+      11,
+      15,
+      15,
+      15,
+      19,
+      19,
+      19,
+      23,
+      23,
+      23,
+      29,
+      30,
+      30,
+      36,
+      36,
+      36,
+      40,
+      40,
+      41,
+      47,
+      47,
+      51,
+      51,
+      52,
+      56,
+      56,
+      58,
+      62,
+      66,
+      68,
+      69,
+      70,
+      70,
+      70,
+      71,
+      71,
+      71,
+      75,
+      76,
+      76,
+      78,
+      80,
+      81,
+      82,
+      82,
+      82,
+      82,
+      84,
+      84,
+      84,
+      84,
+      85,
+      85,
+      85,
+      85,
+      86,
+      86,
+      86,
+      87,
+      88,
+      89,
+      91,
+      92,
+      92,
+      93,
+      93,
+      94,
+      95,
+      96,
+      96,
+      97,
+      97,
+      98,
+      99,
+      99,
+      100,
+      101,
+      102,
+      103,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      115,
+      116,
+      120,
+      124,
+      124,
+      125,
+      125,
+      125,
+      126,
+      127,
+      129,
+      129,
+      133,
+      134,
+      134,
+      135,
+      136,
+      137,
+      138,
+      144,
+      145,
+      145,
+      152,
+      153,
+      159,
+      160,
+      164
+     ],
+     "wickets": [
+      {
+       "ball": 33,
+       "score": "56/1",
+       "player": "Andries Gous",
+       "over": "5.3"
+      },
+      {
+       "ball": 38,
+       "score": "69/2",
+       "player": "Babar Azam",
+       "over": "6.2"
+      },
+      {
+       "ball": 44,
+       "score": "71/3",
+       "player": "Joe Clarke",
+       "over": "7.2"
+      },
+      {
+       "ball": 53,
+       "score": "82/4",
+       "player": "Shimron Hetmyer",
+       "over": "8.5"
+      },
+      {
+       "ball": 98,
+       "score": "124/5",
+       "player": "Shadab Khan",
+       "over": "16.2"
+      },
+      {
+       "ball": 104,
+       "score": "128/6",
+       "player": "Nangeyalia Khan",
+       "over": "17.2"
+      },
+      {
+       "ball": 105,
+       "score": "129/7",
+       "player": "Hasan Nawaz",
+       "over": "17.3"
+      }
+     ]
+    },
+    {
+     "side": "home",
+     "team": "Sharjah Warriorz",
+     "runs": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      7,
+      8,
+      9,
+      13,
+      13,
+      13,
+      13,
+      13,
+      14,
+      15,
+      15,
+      17,
+      21,
+      25,
+      25,
+      29,
+      29,
+      35,
+      35,
+      35,
+      35,
+      35,
+      35,
+      36,
+      37,
+      43,
+      49,
+      50,
+      51,
+      51,
+      53,
+      53,
+      53,
+      54,
+      54,
+      54,
+      54,
+      55,
+      55,
+      55,
+      59,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      64,
+      64,
+      64,
+      70,
+      70,
+      71,
+      71,
+      71,
+      71,
+      72,
+      72,
+      73,
+      73,
+      73,
+      73,
+      77,
+      78,
+      78,
+      78,
+      79,
+      80,
+      86,
+      87,
+      88,
+      90,
+      94,
+      95,
+      96,
+      97,
+      97,
+      98,
+      100,
+      104,
+      105,
+      106
+     ],
+     "wickets": [
+      {
+       "ball": 4,
+       "score": "2/1",
+       "player": "Tim Seifert",
+       "over": "0.4"
+      },
+      {
+       "ball": 7,
+       "score": "3/2",
+       "player": "James Vince",
+       "over": "1.1"
+      },
+      {
+       "ball": 29,
+       "score": "35/3",
+       "player": "Tom Banton",
+       "over": "4.5"
+      },
+      {
+       "ball": 47,
+       "score": "55/4",
+       "player": "Harshit Kaushik",
+       "over": "7.5"
+      }
+     ],
+     "target": 165
+    }
+   ]
+  },
+  "statGroups": [
+   {
+    "title": "Top stats",
+    "stats": [
+     {
+      "label": "Run rate",
+      "home": "7.07",
+      "away": "8.20",
+      "homeValue": 7.07,
+      "awayValue": 8.2
+     },
+     {
+      "label": "Fours",
+      "home": "8",
+      "away": "15",
+      "homeValue": 8,
+      "awayValue": 15
+     },
+     {
+      "label": "Sixes",
+      "home": "5",
+      "away": "6",
+      "homeValue": 5,
+      "awayValue": 6
+     },
+     {
+      "label": "Dot balls faced",
+      "home": "40",
+      "away": "44",
+      "homeValue": 40,
+      "awayValue": 44
+     }
+    ]
+   },
+   {
+    "title": "Batting",
+    "stats": [
+     {
+      "label": "Runs",
+      "home": "106",
+      "away": "164",
+      "homeValue": 106,
+      "awayValue": 164
+     },
+     {
+      "label": "Wickets lost",
+      "home": "4",
+      "away": "7",
+      "homeValue": 4,
+      "awayValue": 7
+     },
+     {
+      "label": "Runs in boundaries",
+      "home": "58%",
+      "away": "59%",
+      "homeValue": 58,
+      "awayValue": 59
+     },
+     {
+      "label": "Extras received",
+      "home": "8",
+      "away": "6",
+      "homeValue": 8,
+      "awayValue": 6
+     }
+    ]
+   },
+   {
+    "title": "Bowling",
+    "stats": [
+     {
+      "label": "Wickets taken",
+      "home": "7",
+      "away": "4",
+      "homeValue": 7,
+      "awayValue": 4
+     },
+     {
+      "label": "Economy rate",
+      "home": "8.20",
+      "away": "7.07",
+      "homeValue": 8.2,
+      "awayValue": 7.07
+     },
+     {
+      "label": "Maidens",
+      "home": "0",
+      "away": "0",
+      "homeValue": 0,
+      "awayValue": 0
+     },
+     {
+      "label": "Extras conceded",
+      "home": "6",
+      "away": "8",
+      "homeValue": 6,
+      "awayValue": 8
+     }
+    ]
+   }
+  ],
+  "topStats": [
+   {
+    "label": "Run rate",
+    "home": "7.07",
+    "away": "8.20",
+    "homeValue": 7.07,
+    "awayValue": 8.2
+   },
+   {
+    "label": "Fours",
+    "home": "8",
+    "away": "15",
+    "homeValue": 8,
+    "awayValue": 15
+   },
+   {
+    "label": "Sixes",
+    "home": "5",
+    "away": "6",
+    "homeValue": 5,
+    "awayValue": 6
+   },
+   {
+    "label": "Dot balls faced",
+    "home": "40",
+    "away": "44",
+    "homeValue": 40,
+    "awayValue": 44
+   }
+  ],
+  "feed": [
+   {
+    "marker": "9.2",
+    "text": "Shadab Khan to Walter, no run // length sliding into the leg side, flicked out towards fine leg, who slides in himself to collect this delivery",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "9.3",
+    "text": "Shadab Khan to Walter, no run // On the backfoot, he drives this out towards mid-off defensively",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "9.4",
+    "text": "Shadab Khan to Walter, no run // Full-ish just outside off, not middled perfectly as he defends this on the front foot and back to the bowler",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "9.5",
+    "text": "Shadab Khan to Walter, SIX // Walter has finally unleashed a big hit against the spin! Was in the slot outside off, he goes down on one knee in a jiffy and absolutely pummels this over cow corner. Where has this come out, cinematic",
+    "kind": "score",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "9.6",
+    "text": "Shadab Khan to Walter, no run // Full again, another thick outside edge as he tries to defensively drive, out towards mid-off",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "10.1",
+    "text": "Nangeyalia Khan to Sikandar Raza, 1 run // Shortish on middle, flicked through midwicket",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "10.2",
+    "text": "Nangeyalia Khan to Walter, no run // Length on off, quick, defended to the bowler",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "10.3",
+    "text": "Nangeyalia Khan to Walter, no run // Length down leg, flicked to short 45",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "10.4",
+    "text": "Nangeyalia Khan to Walter, no run // Good shout for lbw. Did that land down leg or take an edge? Likely the latter. Flat length ball on leg that Walter looked to pull while standing square-on",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "10.5",
+    "text": "Nangeyalia Khan to Walter, 1 run // Bit of width, slapped along the ground wide of long-off",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "10.6",
+    "text": "Nangeyalia Khan to Sikandar Raza, no run // Fullish just outside off, defended towards cover",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "11.1",
+    "text": "Shadab Khan to Walter, 1 run // Pitched up outside off, driven to long-off",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "11.2",
+    "text": "Shadab Khan to Sikandar Raza, no run // Full around off, defended to the bowler",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "11.3",
+    "text": "Shadab Khan to Sikandar Raza, no run // Bit of width on a length, cut to short cover. Good stop",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "11.4",
+    "text": "Shadab Khan to Sikandar Raza, no run // Touch shorter and that rises. Raza carves it while on one leg, gets it to cover point",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "11.5",
+    "text": "Shadab Khan to Sikandar Raza, FOUR // Shortish at the stumps, pulled between deep-mid and square leg. Great shot considering this was off the stumps but the length allowed that",
+    "kind": "score",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "11.6",
+    "text": "Shadab Khan to Sikandar Raza, 1 run // Shortish outside off, cut to deep cover",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "12.1",
+    "text": "Nangeyalia Khan to Sikandar Raza, no run // Knocks it to the off side off the front foot",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "12.2",
+    "text": "Nangeyalia Khan to Sikandar Raza, no run // Length on off, defended to cover",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "12.3",
+    "text": "Nangeyalia Khan to Sikandar Raza, 1 run // Gets on one knee and slog sweeps it along the ground, to deep midwicket",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "12.4",
+    "text": "Nangeyalia Khan to Walter, 1 run // Length on leg, flicked through square leg",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "12.5",
+    "text": "Nangeyalia Khan to Sikandar Raza, SIX // Might be out the ground. It is! Raza showed all stumps, cleared the front leg and launched it over long-on. 95 metres. That ball didn't spin and came off the pitch nicely",
+    "kind": "score",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "12.6",
+    "text": "Nangeyalia Khan to Sikandar Raza, 1 run // Full ball at the stumps, flicked to long-on",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "13.1",
+    "text": "Hunain Shah to Sikandar Raza, 1 run // Short and wide, jumps and cuts to deep point",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "13.2",
+    "text": "Hunain Shah to Walter, 1 run // Goes across and pulls it off a back of length to deep midwicket",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "13.2",
+    "text": "Hunain Shah to Sikandar Raza, 1 wide // Slower bouncer down leg, ducked under",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "13.3",
+    "text": "Hunain Shah to Sikandar Raza, FOUR // To fine leg but is that a dead ball? No, off the glove, not thigh pad. Was a back of lengther on leg that Raza shaped to flick before pulling out, the ball hit him in between the act",
+    "kind": "score",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "13.4",
+    "text": "Hunain Shah to Sikandar Raza, 1 run // Yorker at the stumps, punched to long-on",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "13.5",
+    "text": "Hunain Shah to Walter, 1 run // Walter goes across and Hunain goes middle stump. Missed yorker ends up as a shin-high full toss, flicked to deep square leg",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "13.6",
+    "text": "Hunain Shah to Sikandar Raza, 1 run // Back of length in the channel, deflected with an open face towards deep third",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "14.1",
+    "text": "Mujeeb Ur Rahman to Sikandar Raza, no run // Shortish and wide, there to be hit. He looks to slash it square, misses",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "14.2",
+    "text": "Mujeeb Ur Rahman to Sikandar Raza, 1 run // Shortish on off, driven hard to deep cover while standing mostly upright",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "14.3",
+    "text": "Mujeeb Ur Rahman to Walter, 2 runs // Length on leg, beats the flick and deflects off the pad towards cover. Keeper chases, throws and concedes an overthrow. Hundred up for Warriorz, Walter brings up fifty too.",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "14.4",
+    "text": "Mujeeb Ur Rahman to Walter, 4 leg byes // Down leg, 102ks pace beats bat and the keeper. Fullish ball goes fine, off the pad",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "14.5",
+    "text": "Mujeeb Ur Rahman to Walter, 1 run // Length on leg, flicked through square leg",
+    "kind": "note",
+    "teamId": "1133698"
+   },
+   {
+    "marker": "14.6",
+    "text": "Mujeeb Ur Rahman to Sikandar Raza, 1 run // Full ball is flicked to long-on",
+    "kind": "note",
+    "teamId": "1133698"
+   }
+  ],
+  "commentary": [
+   {
+    "minute": "5.3",
+    "text": "Hasan Nawaz to Kaushik, 1 run - Length outside off, angling in, tucked off the pads and towards square leg",
+    "side": "home"
+   },
+   {
+    "minute": "5.4",
+    "text": "Hasan Nawaz to Walter, SIX - Walter has bashed this over deep square leg! Was a long hop, really. Walter on the backfoot, shovels this by getting completely under the bounce",
+    "side": "home"
+   },
+   {
+    "minute": "5.5",
+    "text": "Hasan Nawaz to Walter, SIX - Now he is having fun here! Tall Paul, wow... Was a little too short, and Walter has bashed this over deep midwicket, over the tent root in that part of the ground. Ninety-four metres, as big as it gets, eh! The ball is lost, too...",
+    "side": "home"
+   },
+   {
+    "minute": "5.6",
+    "text": "Hasan Nawaz to Walter, 1 run - length at the stumps, he drives this aerially and past Nawaz diving to his right, and the ball dribbles down the ground",
+    "side": "home"
+   },
+   {
+    "minute": "6.1",
+    "text": "Shadab Khan to Walter, 1 run - length drifting down leg side, Walter flicks this out towards deep fine leg and takes off for the other end",
+    "side": "home"
+   },
+   {
+    "minute": "6.2",
+    "text": "Shadab Khan to Kaushik, no run - Full-ish and spins away! Harshit tries to lay bat on ball for a late glide but it's the wrong 'un and the late adjustment comes to nil",
+    "side": "home"
+   },
+   {
+    "minute": "6.3",
+    "text": "Shadab Khan to Kaushik, 1 run - Harshit goes down on one knee and counters the spin with a reverse sweep now. Shovels it along the turf towards what is now deep midwicket",
+    "side": "home"
+   },
+   {
+    "minute": "6.3",
+    "text": "Shadab Khan to Walter, 1 wide - Sliding down leg and Shadab has to reload, close call for a wide",
+    "side": "home"
+   },
+   {
+    "minute": "6.4",
+    "text": "Shadab Khan to Walter, no run - Full-ish on the stumps, Walter tries to just flick this, edge flies out behind him",
+    "side": "home"
+   },
+   {
+    "minute": "6.5",
+    "text": "Shadab Khan to Walter, no run - Rapped on the pads but only minor appeals. Pitching outside leg, good speed through the air and thudding into his pads, past the defense",
+    "side": "home"
+   },
+   {
+    "minute": "6.6",
+    "text": "Shadab Khan to Walter, 1 run - Full-ish at the stumps, he drives out towards mid-on",
+    "side": "home"
+   },
+   {
+    "minute": "7.1",
+    "text": "Curran to Walter, no run - Full-ish, change of pace to send it through slower, on the wide marker. 121.8 kph. Past Walter's attempt at a thrash through covers",
+    "side": "home"
+   },
+   {
+    "minute": "7.2",
+    "text": "Curran to Walter, no run - It keeps low again! Great slower 'un, again, 121.9 kph, quite wide and Walter tries to cross-bat this slog until he realises he's too quick on the shot",
+    "side": "home"
+   },
+   {
+    "minute": "7.3",
+    "text": "Curran to Walter, no run - Low full toss outside off! Walter thrashes this one towards extra cover",
+    "side": "home"
+   },
+   {
+    "minute": "7.4",
+    "text": "Curran to Walter, 1 run - Walter gets off strike! Tries to pull, under-edges it into his pads",
+    "side": "home"
+   },
+   {
+    "minute": "7.5",
+    "text": "Curran to Kaushik, OUT - Cinematic catch from Tom Curran! Was anoooother slower 'un from the back of his hand, took forever to reach Harshit's pads. He looks for a flick, his top-edge flies in the air to Tom Curran's left, in the middle of the pitch. The bowler dives across to the middle and nabs the ball with both hands well under the ball. Catch of the game!",
+    "side": "home"
+   },
+   {
+    "minute": "7.6",
+    "text": "Curran to Sikandar Raza, no run - Full-ish at the stumps, he drives it out towards mid-off",
+    "side": "home"
+   },
+   {
+    "minute": "8.1",
+    "text": "Nangeyalia Khan to Walter, FOUR - length pushed in just outside off, a thick bottom edge as he tries to back away and cut this, the edge will fly down to deep third",
+    "side": "home"
+   },
+   {
+    "minute": "8.2",
+    "text": "Nangeyalia Khan to Walter, no run - on a length, spinning into his pads, he goes on the backfoot, the ball balloons in the air but falls safely",
+    "side": "home"
+   },
+   {
+    "minute": "8.3",
+    "text": "Nangeyalia Khan to Walter, 1 run - A little shorter now. The ball is outside leg and he will drive this away more comfortably",
+    "side": "home"
+   },
+   {
+    "minute": "8.4",
+    "text": "Nangeyalia Khan to Sikandar Raza, 1 run - Length outside off, Raza down on one knee and sweeps out towards backward square",
+    "side": "home"
+   },
+   {
+    "minute": "8.5",
+    "text": "Nangeyalia Khan to Walter, 1 run - length on a leg-stump line, flicked out towards square leg",
+    "side": "home"
+   },
+   {
+    "minute": "8.6",
+    "text": "Nangeyalia Khan to Sikandar Raza, 1 run - length outside off, Raza shovels this drive out towards mid-off",
+    "side": "home"
+   },
+   {
+    "minute": "9.1",
+    "text": "Shadab Khan to Sikandar Raza, 1 run - full-ish floating up at the stumps, flicked out towards deep midwicket, he jogs through for a single",
+    "side": "home"
+   },
+   {
+    "minute": "9.2",
+    "text": "Shadab Khan to Walter, no run - length sliding into the leg side, flicked out towards fine leg, who slides in himself to collect this delivery",
+    "side": "home"
+   },
+   {
+    "minute": "9.3",
+    "text": "Shadab Khan to Walter, no run - On the backfoot, he drives this out towards mid-off defensively",
+    "side": "home"
+   },
+   {
+    "minute": "9.4",
+    "text": "Shadab Khan to Walter, no run - Full-ish just outside off, not middled perfectly as he defends this on the front foot and back to the bowler",
+    "side": "home"
+   },
+   {
+    "minute": "9.5",
+    "text": "Shadab Khan to Walter, SIX - Walter has finally unleashed a big hit against the spin! Was in the slot outside off, he goes down on one knee in a jiffy and absolutely pummels this over cow corner. Where has this come out, cinematic",
+    "side": "home"
+   },
+   {
+    "minute": "9.6",
+    "text": "Shadab Khan to Walter, no run - Full again, another thick outside edge as he tries to defensively drive, out towards mid-off",
+    "side": "home"
+   },
+   {
+    "minute": "10.1",
+    "text": "Nangeyalia Khan to Sikandar Raza, 1 run - Shortish on middle, flicked through midwicket",
+    "side": "home"
+   },
+   {
+    "minute": "10.2",
+    "text": "Nangeyalia Khan to Walter, no run - Length on off, quick, defended to the bowler",
+    "side": "home"
+   },
+   {
+    "minute": "10.3",
+    "text": "Nangeyalia Khan to Walter, no run - Length down leg, flicked to short 45",
+    "side": "home"
+   },
+   {
+    "minute": "10.4",
+    "text": "Nangeyalia Khan to Walter, no run - Good shout for lbw. Did that land down leg or take an edge? Likely the latter. Flat length ball on leg that Walter looked to pull while standing square-on",
+    "side": "home"
+   },
+   {
+    "minute": "10.5",
+    "text": "Nangeyalia Khan to Walter, 1 run - Bit of width, slapped along the ground wide of long-off",
+    "side": "home"
+   },
+   {
+    "minute": "10.6",
+    "text": "Nangeyalia Khan to Sikandar Raza, no run - Fullish just outside off, defended towards cover",
+    "side": "home"
+   },
+   {
+    "minute": "11.1",
+    "text": "Shadab Khan to Walter, 1 run - Pitched up outside off, driven to long-off",
+    "side": "home"
+   },
+   {
+    "minute": "11.2",
+    "text": "Shadab Khan to Sikandar Raza, no run - Full around off, defended to the bowler",
+    "side": "home"
+   },
+   {
+    "minute": "11.3",
+    "text": "Shadab Khan to Sikandar Raza, no run - Bit of width on a length, cut to short cover. Good stop",
+    "side": "home"
+   },
+   {
+    "minute": "11.4",
+    "text": "Shadab Khan to Sikandar Raza, no run - Touch shorter and that rises. Raza carves it while on one leg, gets it to cover point",
+    "side": "home"
+   },
+   {
+    "minute": "11.5",
+    "text": "Shadab Khan to Sikandar Raza, FOUR - Shortish at the stumps, pulled between deep-mid and square leg. Great shot considering this was off the stumps but the length allowed that",
+    "side": "home"
+   },
+   {
+    "minute": "11.6",
+    "text": "Shadab Khan to Sikandar Raza, 1 run - Shortish outside off, cut to deep cover",
+    "side": "home"
+   },
+   {
+    "minute": "12.1",
+    "text": "Nangeyalia Khan to Sikandar Raza, no run - Knocks it to the off side off the front foot",
+    "side": "home"
+   },
+   {
+    "minute": "12.2",
+    "text": "Nangeyalia Khan to Sikandar Raza, no run - Length on off, defended to cover",
+    "side": "home"
+   },
+   {
+    "minute": "12.3",
+    "text": "Nangeyalia Khan to Sikandar Raza, 1 run - Gets on one knee and slog sweeps it along the ground, to deep midwicket",
+    "side": "home"
+   },
+   {
+    "minute": "12.4",
+    "text": "Nangeyalia Khan to Walter, 1 run - Length on leg, flicked through square leg",
+    "side": "home"
+   },
+   {
+    "minute": "12.5",
+    "text": "Nangeyalia Khan to Sikandar Raza, SIX - Might be out the ground. It is! Raza showed all stumps, cleared the front leg and launched it over long-on. 95 metres. That ball didn't spin and came off the pitch nicely",
+    "side": "home"
+   },
+   {
+    "minute": "12.6",
+    "text": "Nangeyalia Khan to Sikandar Raza, 1 run - Full ball at the stumps, flicked to long-on",
+    "side": "home"
+   },
+   {
+    "minute": "13.1",
+    "text": "Hunain Shah to Sikandar Raza, 1 run - Short and wide, jumps and cuts to deep point",
+    "side": "home"
+   },
+   {
+    "minute": "13.2",
+    "text": "Hunain Shah to Walter, 1 run - Goes across and pulls it off a back of length to deep midwicket",
+    "side": "home"
+   },
+   {
+    "minute": "13.2",
+    "text": "Hunain Shah to Sikandar Raza, 1 wide - Slower bouncer down leg, ducked under",
+    "side": "home"
+   },
+   {
+    "minute": "13.3",
+    "text": "Hunain Shah to Sikandar Raza, FOUR - To fine leg but is that a dead ball? No, off the glove, not thigh pad. Was a back of lengther on leg that Raza shaped to flick before pulling out, the ball hit him in between the act",
+    "side": "home"
+   },
+   {
+    "minute": "13.4",
+    "text": "Hunain Shah to Sikandar Raza, 1 run - Yorker at the stumps, punched to long-on",
+    "side": "home"
+   },
+   {
+    "minute": "13.5",
+    "text": "Hunain Shah to Walter, 1 run - Walter goes across and Hunain goes middle stump. Missed yorker ends up as a shin-high full toss, flicked to deep square leg",
+    "side": "home"
+   },
+   {
+    "minute": "13.6",
+    "text": "Hunain Shah to Sikandar Raza, 1 run - Back of length in the channel, deflected with an open face towards deep third",
+    "side": "home"
+   },
+   {
+    "minute": "14.1",
+    "text": "Mujeeb Ur Rahman to Sikandar Raza, no run - Shortish and wide, there to be hit. He looks to slash it square, misses",
+    "side": "home"
+   },
+   {
+    "minute": "14.2",
+    "text": "Mujeeb Ur Rahman to Sikandar Raza, 1 run - Shortish on off, driven hard to deep cover while standing mostly upright",
+    "side": "home"
+   },
+   {
+    "minute": "14.3",
+    "text": "Mujeeb Ur Rahman to Walter, 2 runs - Length on leg, beats the flick and deflects off the pad towards cover. Keeper chases, throws and concedes an overthrow. Hundred up for Warriorz, Walter brings up fifty too.",
+    "side": "home"
+   },
+   {
+    "minute": "14.4",
+    "text": "Mujeeb Ur Rahman to Walter, 4 leg byes - Down leg, 102ks pace beats bat and the keeper. Fullish ball goes fine, off the pad",
+    "side": "home"
+   },
+   {
+    "minute": "14.5",
+    "text": "Mujeeb Ur Rahman to Walter, 1 run - Length on leg, flicked through square leg",
+    "side": "home"
+   },
+   {
+    "minute": "14.6",
+    "text": "Mujeeb Ur Rahman to Sikandar Raza, 1 run - Full ball is flicked to long-on",
+    "side": "home"
+   }
+  ],
+  "timeline": [
+   {
+    "minute": "5.3",
+    "side": "away",
+    "type": "score",
+    "player": "Andries Gous",
+    "secondary": "c Walter b van Beek",
+    "label": "WICKET",
+    "scoreDisplay": "56/1"
+   },
+   {
+    "minute": "6.2",
+    "side": "away",
+    "type": "score",
+    "player": "Babar Azam",
+    "secondary": "run out",
+    "label": "WICKET",
+    "scoreDisplay": "69/2"
+   },
+   {
+    "minute": "7.2",
+    "side": "away",
+    "type": "score",
+    "player": "Joe Clarke",
+    "secondary": "c Sikandar Raza b Waqar Salamkheil",
+    "label": "WICKET",
+    "scoreDisplay": "71/3"
+   },
+   {
+    "minute": "8.5",
+    "side": "away",
+    "type": "score",
+    "player": "Shimron Hetmyer",
+    "secondary": "c Waqar Salamkheil b Sikandar Raza",
+    "label": "WICKET",
+    "scoreDisplay": "82/4"
+   },
+   {
+    "minute": "16.2",
+    "side": "away",
+    "type": "score",
+    "player": "Shadab Khan",
+    "secondary": "c Sikandar Raza b Rashid",
+    "label": "WICKET",
+    "scoreDisplay": "124/5"
+   },
+   {
+    "minute": "17.2",
+    "side": "away",
+    "type": "score",
+    "player": "Nangeyalia Khan",
+    "secondary": "retired out",
+    "label": "WICKET",
+    "scoreDisplay": "128/6"
+   },
+   {
+    "minute": "17.3",
+    "side": "away",
+    "type": "score",
+    "player": "Hasan Nawaz",
+    "secondary": "c van Beek b Milne",
+    "label": "WICKET",
+    "scoreDisplay": "129/7"
+   },
+   {
+    "minute": "0.4",
+    "side": "home",
+    "type": "score",
+    "player": "Tim Seifert",
+    "secondary": "b Mujeeb Ur Rahman",
+    "label": "WICKET",
+    "scoreDisplay": "2/1"
+   },
+   {
+    "minute": "1.1",
+    "side": "home",
+    "type": "score",
+    "player": "James Vince",
+    "secondary": "b Curran",
+    "label": "WICKET",
+    "scoreDisplay": "3/2"
+   },
+   {
+    "minute": "4.5",
+    "side": "home",
+    "type": "score",
+    "player": "Tom Banton",
+    "secondary": "c Hasan Nawaz b Mujeeb Ur Rahman",
+    "label": "WICKET",
+    "scoreDisplay": "35/3"
+   },
+   {
+    "minute": "7.5",
+    "side": "home",
+    "type": "score",
+    "player": "Harshit Kaushik",
+    "secondary": "b Curran",
+    "label": "WICKET",
+    "scoreDisplay": "55/4"
+   }
+  ],
+  "homeLineup": {
+   "formation": "PLAYING XI",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Tim Seifert",
+     "shortName": "Seifert",
+     "number": 1,
+     "role": "WBT",
+     "captain": false
+    },
+    {
+     "name": "Paul Walter",
+     "shortName": "Walter",
+     "number": 2,
+     "role": "AR",
+     "captain": false
+    },
+    {
+     "name": "James Vince",
+     "shortName": "Vince",
+     "number": 3,
+     "role": "BT",
+     "captain": false
+    },
+    {
+     "name": "Tom Banton",
+     "shortName": "Banton",
+     "number": 4,
+     "role": "WBT",
+     "captain": false
+    },
+    {
+     "name": "Harshit Kaushik",
+     "shortName": "Kaushik",
+     "number": 5,
+     "role": "AR",
+     "captain": false
+    },
+    {
+     "name": "Sikandar Raza",
+     "shortName": "Raza",
+     "number": 6,
+     "role": "BTA",
+     "captain": true
+    },
+    {
+     "name": "Mohammad Nabi",
+     "shortName": "M Nabi",
+     "number": 7,
+     "role": "AR",
+     "captain": false
+    },
+    {
+     "name": "Logan van Beek",
+     "shortName": "van Beek",
+     "number": 8,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "name": "Adil Rashid",
+     "shortName": "Rashid",
+     "number": 9,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "name": "Farhan Khan",
+     "shortName": "",
+     "number": 10,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "name": "Waqar Salamkheil",
+     "shortName": "Waqar",
+     "number": 11,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "name": "Adam Milne",
+     "shortName": "Milne",
+     "number": 12,
+     "role": "BL",
+     "captain": false
+    }
+   ],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "PLAYING XI",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Andries Gous",
+     "shortName": "Gous",
+     "number": 1,
+     "role": "WBT",
+     "captain": false
+    },
+    {
+     "name": "Babar Azam",
+     "shortName": "Babar Azam",
+     "number": 2,
+     "role": "BT",
+     "captain": false
+    },
+    {
+     "name": "Joe Clarke",
+     "shortName": "Clarke",
+     "number": 3,
+     "role": "TBT",
+     "captain": false
+    },
+    {
+     "name": "Hasan Nawaz",
+     "shortName": "",
+     "number": 4,
+     "role": "TBT",
+     "captain": false
+    },
+    {
+     "name": "Shimron Hetmyer",
+     "shortName": "Hetmyer",
+     "number": 5,
+     "role": "MBT",
+     "captain": false
+    },
+    {
+     "name": "Shadab Khan",
+     "shortName": "Shadab",
+     "number": 6,
+     "role": "AR",
+     "captain": true
+    },
+    {
+     "name": "Nangeyalia Khan",
+     "shortName": "Nangeyalia",
+     "number": 7,
+     "role": "AR",
+     "captain": false
+    },
+    {
+     "name": "Tom Curran",
+     "shortName": "Tom Curran",
+     "number": 8,
+     "role": "AR",
+     "captain": false
+    },
+    {
+     "name": "Sanjay Pahal",
+     "shortName": "Pahal",
+     "number": 9,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "name": "Mujeeb Ur Rahman",
+     "shortName": "Mujeeb",
+     "number": 10,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "name": "Ethan D'Souza",
+     "shortName": "D'Souza",
+     "number": 11,
+     "role": "BT",
+     "captain": false
+    },
+    {
+     "name": "Hunain Shah",
+     "shortName": "",
+     "number": 12,
+     "role": "BL",
+     "captain": false
+    }
+   ],
+   "substitutes": []
+  },
+  "players": [
+   {
+    "id": "625964",
+    "name": "Tim Seifert",
+    "shortName": "Seifert",
+    "teamId": "1133698",
+    "role": "Wicketkeeper batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "1"
+     },
+     {
+      "label": "BALLS",
+      "value": "2"
+     },
+     {
+      "label": "FOURS",
+      "value": "0"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "50.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "b Mujeeb Ur Rahman"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "0.1",
+      "text": "Mujeeb Ur Rahman to Seifert, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "0.4",
+      "text": "Mujeeb Ur Rahman to Seifert, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "909225",
+    "name": "Paul Walter",
+    "shortName": "Walter",
+    "teamId": "1133698",
+    "role": "Allrounder",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "52"
+     },
+     {
+      "label": "BALLS",
+      "value": "45"
+     },
+     {
+      "label": "FOURS",
+      "value": "4"
+     },
+     {
+      "label": "SIXES",
+      "value": "3"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "115.6"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "not out"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "9.6",
+      "text": "Shadab Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.2",
+      "text": "Nangeyalia Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.3",
+      "text": "Nangeyalia Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.4",
+      "text": "Nangeyalia Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.5",
+      "text": "Nangeyalia Khan to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.1",
+      "text": "Shadab Khan to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.4",
+      "text": "Nangeyalia Khan to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.2",
+      "text": "Hunain Shah to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.5",
+      "text": "Hunain Shah to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.3",
+      "text": "Mujeeb Ur Rahman to Walter, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "14.4",
+      "text": "Mujeeb Ur Rahman to Walter, 4 leg byes",
+      "kind": "note"
+     },
+     {
+      "marker": "14.5",
+      "text": "Mujeeb Ur Rahman to Walter, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "296597",
+    "name": "James Vince",
+    "shortName": "Vince",
+    "teamId": "1133698",
+    "role": "Batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "1"
+     },
+     {
+      "label": "BALLS",
+      "value": "3"
+     },
+     {
+      "label": "FOURS",
+      "value": "0"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "33.3"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "b Curran"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "0.5",
+      "text": "Mujeeb Ur Rahman to Vince, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "0.6",
+      "text": "Mujeeb Ur Rahman to Vince, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.1",
+      "text": "Curran to Vince, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "877051",
+    "name": "Tom Banton",
+    "shortName": "Banton",
+    "teamId": "1133698",
+    "role": "Wicketkeeper batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "16"
+     },
+     {
+      "label": "BALLS",
+      "value": "12"
+     },
+     {
+      "label": "FOURS",
+      "value": "2"
+     },
+     {
+      "label": "SIXES",
+      "value": "1"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "133.3"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Hasan Nawaz b Mujeeb Ur Rahman"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "1.2",
+      "text": "Curran to Banton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.3",
+      "text": "Curran to Banton, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "1.4",
+      "text": "Curran to Banton, 1 leg bye",
+      "kind": "note"
+     },
+     {
+      "marker": "1.6",
+      "text": "Curran to Banton, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "2.6",
+      "text": "Mujeeb Ur Rahman to Banton, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.1",
+      "text": "Hunain Shah to Banton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.2",
+      "text": "Hunain Shah to Banton, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.1",
+      "text": "Mujeeb Ur Rahman to Banton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.2",
+      "text": "Mujeeb Ur Rahman to Banton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "4.3",
+      "text": "Mujeeb Ur Rahman to Banton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.4",
+      "text": "Mujeeb Ur Rahman to Banton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.5",
+      "text": "Mujeeb Ur Rahman to Banton, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "1500587",
+    "name": "Harshit Kaushik",
+    "shortName": "Kaushik",
+    "teamId": "1133698",
+    "role": "Allrounder",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "2"
+     },
+     {
+      "label": "BALLS",
+      "value": "5"
+     },
+     {
+      "label": "FOURS",
+      "value": "0"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "40.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "b Curran"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "4.6",
+      "text": "Mujeeb Ur Rahman to Kaushik, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.3",
+      "text": "Hasan Nawaz to Kaushik, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.2",
+      "text": "Shadab Khan to Kaushik, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.3",
+      "text": "Shadab Khan to Kaushik, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.5",
+      "text": "Curran to Kaushik, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "299572",
+    "name": "Sikandar Raza",
+    "shortName": "Raza",
+    "teamId": "1133698",
+    "role": "Batting allrounder",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "26"
+     },
+     {
+      "label": "BALLS",
+      "value": "23"
+     },
+     {
+      "label": "FOURS",
+      "value": "2"
+     },
+     {
+      "label": "SIXES",
+      "value": "1"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "113.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "not out"
+     },
+     {
+      "label": "OVERS",
+      "value": "4"
+     },
+     {
+      "label": "WICKETS",
+      "value": "1"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "28"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "7.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "12.2",
+      "text": "Nangeyalia Khan to Sikandar Raza, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.3",
+      "text": "Nangeyalia Khan to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.5",
+      "text": "Nangeyalia Khan to Sikandar Raza, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "12.6",
+      "text": "Nangeyalia Khan to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.1",
+      "text": "Hunain Shah to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.2",
+      "text": "Hunain Shah to Sikandar Raza, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "13.3",
+      "text": "Hunain Shah to Sikandar Raza, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "13.4",
+      "text": "Hunain Shah to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.6",
+      "text": "Hunain Shah to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.1",
+      "text": "Mujeeb Ur Rahman to Sikandar Raza, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.2",
+      "text": "Mujeeb Ur Rahman to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.6",
+      "text": "Mujeeb Ur Rahman to Sikandar Raza, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "25913",
+    "name": "Mohammad Nabi",
+    "shortName": "M Nabi",
+    "teamId": "1133698",
+    "role": "Allrounder",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "1"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "10"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "10.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "2.1",
+      "text": "Mohammad Nabi to Gous, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.2",
+      "text": "Mohammad Nabi to Gous, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.3",
+      "text": "Mohammad Nabi to Gous, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "2.4",
+      "text": "Mohammad Nabi to Gous, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.5",
+      "text": "Mohammad Nabi to Gous, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.6",
+      "text": "Mohammad Nabi to Gous, SIX",
+      "kind": "score"
+     }
+    ]
+   },
+   {
+    "id": "440522",
+    "name": "Logan van Beek",
+    "shortName": "van Beek",
+    "teamId": "1133698",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "3"
+     },
+     {
+      "label": "WICKETS",
+      "value": "1"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "38"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "12.67"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "15.1",
+      "text": "van Beek to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.2",
+      "text": "van Beek to Shadab Khan, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.3",
+      "text": "van Beek to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.4",
+      "text": "van Beek to Shadab Khan, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "15.5",
+      "text": "van Beek to Shadab Khan, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.6",
+      "text": "van Beek to Hasan Nawaz, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "18.1",
+      "text": "van Beek to Pahal, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.2",
+      "text": "van Beek to Curran, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.3",
+      "text": "van Beek to Pahal, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.4",
+      "text": "van Beek to Curran, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.5",
+      "text": "van Beek to Pahal, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "18.6",
+      "text": "van Beek to Pahal, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "244497",
+    "name": "Adil Rashid",
+    "shortName": "Rashid",
+    "teamId": "1133698",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "4"
+     },
+     {
+      "label": "WICKETS",
+      "value": "1"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "18"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "4.50"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "14.1",
+      "text": "Rashid to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.2",
+      "text": "Rashid to Shadab Khan, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.3",
+      "text": "Rashid to Hasan Nawaz, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "14.4",
+      "text": "Rashid to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.5",
+      "text": "Rashid to Shadab Khan, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.6",
+      "text": "Rashid to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.1",
+      "text": "Rashid to Shadab Khan, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "16.2",
+      "text": "Rashid to Shadab Khan, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "16.3",
+      "text": "Rashid to Nangeyalia Khan, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.4",
+      "text": "Rashid to Hasan Nawaz, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.5",
+      "text": "Rashid to Hasan Nawaz, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.6",
+      "text": "Rashid to Hasan Nawaz, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1460534",
+    "name": "Farhan Khan",
+    "shortName": "",
+    "teamId": "1133698",
+    "role": "Bowler",
+    "stats": [],
+    "inningsTape": []
+   },
+   {
+    "id": "1108490",
+    "name": "Waqar Salamkheil",
+    "shortName": "Waqar",
+    "teamId": "1133698",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "4"
+     },
+     {
+      "label": "WICKETS",
+      "value": "1"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "20"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "5.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "11.1",
+      "text": "Waqar Salamkheil to Shadab Khan, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.2",
+      "text": "Waqar Salamkheil to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.3",
+      "text": "Waqar Salamkheil to Shadab Khan, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "11.4",
+      "text": "Waqar Salamkheil to Shadab Khan, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.5",
+      "text": "Waqar Salamkheil to Hasan Nawaz, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.6",
+      "text": "Waqar Salamkheil to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.1",
+      "text": "Waqar Salamkheil to Shadab Khan, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.2",
+      "text": "Waqar Salamkheil to Shadab Khan, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.3",
+      "text": "Waqar Salamkheil to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.4",
+      "text": "Waqar Salamkheil to Shadab Khan, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.5",
+      "text": "Waqar Salamkheil to Shadab Khan, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.6",
+      "text": "Waqar Salamkheil to Hasan Nawaz, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "450860",
+    "name": "Adam Milne",
+    "shortName": "Milne",
+    "teamId": "1133698",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "4"
+     },
+     {
+      "label": "WICKETS",
+      "value": "1"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "49"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "12.25"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "17.3",
+      "text": "Milne to Hasan Nawaz, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "17.4",
+      "text": "Milne to Pahal, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "17.5",
+      "text": "Milne to Pahal, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "17.6",
+      "text": "Milne to Curran, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.1",
+      "text": "Milne to Pahal, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.2",
+      "text": "Milne to Pahal, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "19.2",
+      "text": "Milne to Pahal, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "19.3",
+      "text": "Milne to Pahal, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.3",
+      "text": "Milne to Pahal, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "19.4",
+      "text": "Milne to Pahal, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "19.5",
+      "text": "Milne to Pahal, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.6",
+      "text": "Milne to Curran, FOUR",
+      "kind": "score"
+     }
+    ]
+   },
+   {
+    "id": "485379",
+    "name": "Andries Gous",
+    "shortName": "Gous",
+    "teamId": "1346066",
+    "role": "Wicketkeeper batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "36"
+     },
+     {
+      "label": "BALLS",
+      "value": "19"
+     },
+     {
+      "label": "FOURS",
+      "value": "4"
+     },
+     {
+      "label": "SIXES",
+      "value": "3"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "189.5"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Walter b van Beek"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "2.6",
+      "text": "Mohammad Nabi to Gous, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "3.2",
+      "text": "Milne to Gous, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.3",
+      "text": "Milne to Gous, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "3.4",
+      "text": "Milne to Gous, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.5",
+      "text": "Milne to Gous, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.6",
+      "text": "Milne to Gous, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "4.3",
+      "text": "Sikandar Raza to Gous, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "4.4",
+      "text": "Sikandar Raza to Gous, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.5",
+      "text": "Sikandar Raza to Gous, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "4.6",
+      "text": "Sikandar Raza to Gous, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.2",
+      "text": "van Beek to Gous, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "5.3",
+      "text": "van Beek to Gous, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "348144",
+    "name": "Babar Azam",
+    "shortName": "Babar Azam",
+    "teamId": "1346066",
+    "role": "Batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "21"
+     },
+     {
+      "label": "BALLS",
+      "value": "16"
+     },
+     {
+      "label": "FOURS",
+      "value": "3"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "131.3"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "run out"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "1",
+      "text": "Milne to Babar Azam, 2 wides",
+      "kind": "note"
+     },
+     {
+      "marker": "1.2",
+      "text": "Milne to Babar Azam, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.3",
+      "text": "Milne to Babar Azam, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "1.4",
+      "text": "Milne to Babar Azam, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.5",
+      "text": "Milne to Babar Azam, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.6",
+      "text": "Milne to Babar Azam, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "3.1",
+      "text": "Milne to Babar Azam, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.1",
+      "text": "Sikandar Raza to Babar Azam, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.2",
+      "text": "Sikandar Raza to Babar Azam, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.1",
+      "text": "van Beek to Babar Azam, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.1",
+      "text": "Sikandar Raza to Babar Azam, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "6.2",
+      "text": "Sikandar Raza to Babar Azam, 1 run, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "571911",
+    "name": "Joe Clarke",
+    "shortName": "Clarke",
+    "teamId": "1346066",
+    "role": "Top-order batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "11"
+     },
+     {
+      "label": "BALLS",
+      "value": "8"
+     },
+     {
+      "label": "FOURS",
+      "value": "2"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "137.5"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Sikandar Raza b Waqar Salamkheil"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "5.4",
+      "text": "van Beek to Clarke, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "5.5",
+      "text": "van Beek to Clarke, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "5.6",
+      "text": "van Beek to Clarke, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "6.4",
+      "text": "Sikandar Raza to Clarke, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.5",
+      "text": "Sikandar Raza to Clarke, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.6",
+      "text": "Sikandar Raza to Clarke, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.1",
+      "text": "Waqar Salamkheil to Clarke, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.2",
+      "text": "Waqar Salamkheil to Clarke, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "1398125",
+    "name": "Hasan Nawaz",
+    "shortName": "",
+    "teamId": "1346066",
+    "role": "Top-order batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "27"
+     },
+     {
+      "label": "BALLS",
+      "value": "32"
+     },
+     {
+      "label": "FOURS",
+      "value": "1"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "84.4"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c van Beek b Milne"
+     },
+     {
+      "label": "OVERS",
+      "value": "1"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "15"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "15.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "16.4",
+      "text": "Rashid to Hasan Nawaz, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.5",
+      "text": "Rashid to Hasan Nawaz, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.6",
+      "text": "Rashid to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "17.1",
+      "text": "Milne to Hasan Nawaz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "17.2",
+      "text": "Milne to Hasan Nawaz, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "17.3",
+      "text": "Milne to Hasan Nawaz, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "5.1",
+      "text": "Hasan Nawaz to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.2",
+      "text": "Hasan Nawaz to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.3",
+      "text": "Hasan Nawaz to Kaushik, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.4",
+      "text": "Hasan Nawaz to Walter, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "5.5",
+      "text": "Hasan Nawaz to Walter, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "5.6",
+      "text": "Hasan Nawaz to Walter, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "670025",
+    "name": "Shimron Hetmyer",
+    "shortName": "Hetmyer",
+    "teamId": "1346066",
+    "role": "Middle-order batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "8"
+     },
+     {
+      "label": "BALLS",
+      "value": "6"
+     },
+     {
+      "label": "FOURS",
+      "value": "1"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "133.3"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Waqar Salamkheil b Sikandar Raza"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "7.3",
+      "text": "Waqar Salamkheil to Hetmyer, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "7.4",
+      "text": "Waqar Salamkheil to Hetmyer, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.1",
+      "text": "Sikandar Raza to Hetmyer, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "8.2",
+      "text": "Sikandar Raza to Hetmyer, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.4",
+      "text": "Sikandar Raza to Hetmyer, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.5",
+      "text": "Sikandar Raza to Hetmyer, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "922943",
+    "name": "Shadab Khan",
+    "shortName": "Shadab",
+    "teamId": "1346066",
+    "role": "Allrounder",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "20"
+     },
+     {
+      "label": "BALLS",
+      "value": "22"
+     },
+     {
+      "label": "FOURS",
+      "value": "2"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "90.9"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Sikandar Raza b Rashid"
+     },
+     {
+      "label": "OVERS",
+      "value": "3"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "17"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "5.67"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "9.1",
+      "text": "Shadab Khan to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.2",
+      "text": "Shadab Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.3",
+      "text": "Shadab Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.4",
+      "text": "Shadab Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.5",
+      "text": "Shadab Khan to Walter, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "9.6",
+      "text": "Shadab Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.1",
+      "text": "Shadab Khan to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.2",
+      "text": "Shadab Khan to Sikandar Raza, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.3",
+      "text": "Shadab Khan to Sikandar Raza, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.4",
+      "text": "Shadab Khan to Sikandar Raza, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.5",
+      "text": "Shadab Khan to Sikandar Raza, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "11.6",
+      "text": "Shadab Khan to Sikandar Raza, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1199434",
+    "name": "Nangeyalia Khan",
+    "shortName": "Nangeyalia",
+    "teamId": "1346066",
+    "role": "Allrounder",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "2"
+     },
+     {
+      "label": "BALLS",
+      "value": "2"
+     },
+     {
+      "label": "FOURS",
+      "value": "0"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "100.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "retired out"
+     },
+     {
+      "label": "OVERS",
+      "value": "3"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "19"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "6.33"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "10.1",
+      "text": "Nangeyalia Khan to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.2",
+      "text": "Nangeyalia Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.3",
+      "text": "Nangeyalia Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.4",
+      "text": "Nangeyalia Khan to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.5",
+      "text": "Nangeyalia Khan to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.6",
+      "text": "Nangeyalia Khan to Sikandar Raza, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.1",
+      "text": "Nangeyalia Khan to Sikandar Raza, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.2",
+      "text": "Nangeyalia Khan to Sikandar Raza, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.3",
+      "text": "Nangeyalia Khan to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.4",
+      "text": "Nangeyalia Khan to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.5",
+      "text": "Nangeyalia Khan to Sikandar Raza, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "12.6",
+      "text": "Nangeyalia Khan to Sikandar Raza, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "550235",
+    "name": "Tom Curran",
+    "shortName": "Tom Curran",
+    "teamId": "1346066",
+    "role": "Allrounder",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "6"
+     },
+     {
+      "label": "BALLS",
+      "value": "4"
+     },
+     {
+      "label": "FOURS",
+      "value": "1"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "150.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "not out"
+     },
+     {
+      "label": "OVERS",
+      "value": "2"
+     },
+     {
+      "label": "WICKETS",
+      "value": "2"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "10"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "5.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "1.1",
+      "text": "Curran to Vince, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "1.2",
+      "text": "Curran to Banton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.3",
+      "text": "Curran to Banton, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "1.4",
+      "text": "Curran to Banton, 1 leg bye",
+      "kind": "note"
+     },
+     {
+      "marker": "1.5",
+      "text": "Curran to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.6",
+      "text": "Curran to Banton, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "7.1",
+      "text": "Curran to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.2",
+      "text": "Curran to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.3",
+      "text": "Curran to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.4",
+      "text": "Curran to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.5",
+      "text": "Curran to Kaushik, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "7.6",
+      "text": "Curran to Sikandar Raza, no run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "924007",
+    "name": "Sanjay Pahal",
+    "shortName": "Pahal",
+    "teamId": "1346066",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "27"
+     },
+     {
+      "label": "BALLS",
+      "value": "11"
+     },
+     {
+      "label": "FOURS",
+      "value": "1"
+     },
+     {
+      "label": "SIXES",
+      "value": "3"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "245.5"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "not out"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "17.5",
+      "text": "Milne to Pahal, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.1",
+      "text": "van Beek to Pahal, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.3",
+      "text": "van Beek to Pahal, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.5",
+      "text": "van Beek to Pahal, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "18.6",
+      "text": "van Beek to Pahal, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.1",
+      "text": "Milne to Pahal, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.2",
+      "text": "Milne to Pahal, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "19.2",
+      "text": "Milne to Pahal, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "19.3",
+      "text": "Milne to Pahal, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.3",
+      "text": "Milne to Pahal, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "19.4",
+      "text": "Milne to Pahal, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "19.5",
+      "text": "Milne to Pahal, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "974109",
+    "name": "Mujeeb Ur Rahman",
+    "shortName": "Mujeeb",
+    "teamId": "1346066",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "4"
+     },
+     {
+      "label": "WICKETS",
+      "value": "2"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "16"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "4.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "4.1",
+      "text": "Mujeeb Ur Rahman to Banton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.2",
+      "text": "Mujeeb Ur Rahman to Banton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "4.3",
+      "text": "Mujeeb Ur Rahman to Banton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.4",
+      "text": "Mujeeb Ur Rahman to Banton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.5",
+      "text": "Mujeeb Ur Rahman to Banton, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "4.6",
+      "text": "Mujeeb Ur Rahman to Kaushik, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.1",
+      "text": "Mujeeb Ur Rahman to Sikandar Raza, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.2",
+      "text": "Mujeeb Ur Rahman to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.3",
+      "text": "Mujeeb Ur Rahman to Walter, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "14.4",
+      "text": "Mujeeb Ur Rahman to Walter, 4 leg byes",
+      "kind": "note"
+     },
+     {
+      "marker": "14.5",
+      "text": "Mujeeb Ur Rahman to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.6",
+      "text": "Mujeeb Ur Rahman to Sikandar Raza, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1345983",
+    "name": "Ethan D'Souza",
+    "shortName": "D'Souza",
+    "teamId": "1346066",
+    "role": "Batter",
+    "stats": [],
+    "inningsTape": []
+   },
+   {
+    "id": "1331347",
+    "name": "Hunain Shah",
+    "shortName": "",
+    "teamId": "1346066",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "2"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "24"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "12.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "3.2",
+      "text": "Hunain Shah to Walter, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "3.3",
+      "text": "Hunain Shah to Walter, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "3.4",
+      "text": "Hunain Shah to Walter, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "3.5",
+      "text": "Hunain Shah to Walter, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.6",
+      "text": "Hunain Shah to Walter, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "13.1",
+      "text": "Hunain Shah to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.2",
+      "text": "Hunain Shah to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.2",
+      "text": "Hunain Shah to Sikandar Raza, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "13.3",
+      "text": "Hunain Shah to Sikandar Raza, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "13.4",
+      "text": "Hunain Shah to Sikandar Raza, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.5",
+      "text": "Hunain Shah to Walter, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.6",
+      "text": "Hunain Shah to Sikandar Raza, 1 run",
+      "kind": "note"
+     }
+    ]
+   }
+  ],
+  "pulse": {
+   "value": "106/4",
+   "label": "SW INNINGS",
+   "caption": "NEED 59 FROM 30",
+   "side": "home",
+   "statusLabel": "LIVE · 15 OV",
+   "delta": 7.07,
+   "deltaSuffix": "RUN RATE",
+   "deltaDecimals": 2,
+   "subtitle": "ILT20 2026/27",
+   "metrics": [
+    {
+     "label": "OVERS",
+     "value": "15"
+    },
+    {
+     "label": "REQUIRED RATE",
+     "value": "11.80",
+     "gold": true
+    }
+   ]
+  }
+ },
+ "awayScore": "164/7 (20 ov)",
+ "homeScore": "106/4 (15/20 ov, target 165)",
+ "liveMinute": 15,
+ "home": {
+  "id": "1133698",
+  "name": "Sharjah Warriorz",
+  "shortName": "SW",
+  "color": "#d71920",
+  "secondaryColor": "#111111"
+ },
+ "away": {
+  "id": "1346066",
+  "name": "Desert Vipers",
+  "shortName": "DV",
+  "color": "#7a1f2b",
+  "secondaryColor": "#e0b04a"
+ }
+}

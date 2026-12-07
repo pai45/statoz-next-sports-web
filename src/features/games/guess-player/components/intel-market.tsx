@@ -29,7 +29,7 @@ export function hintValue(
   type: GuessPlayerHintType,
   player: PlayerCard | null,
 ): string {
-  if (player === null) return "INTEL UNAVAILABLE";
+  if (player === null) return "UNAVAILABLE";
   return type === "position"
     ? player.position.toUpperCase()
     : player.country.toUpperCase();
@@ -59,7 +59,7 @@ export function IntelMarket({
 
   return (
     <div>
-      <Label tracking="var(--ds-tracking-mega)">INTEL // {hintCost} COINS EACH</Label>
+      <Label tracking="var(--ds-tracking-mega)">HINTS · {hintCost} OZ EACH</Label>
       <div className="mt-2 flex gap-1.5">
         {types.map((type) => (
           <CoinHint
@@ -98,7 +98,7 @@ function CoinHint({
     : affordable
       ? "var(--ds-color-text-muted)"
       : "var(--ds-color-danger)";
-  const status = revealed ? "DECRYPTED" : `${hintCost} COINS`;
+  const status = revealed ? "REVEALED" : `${hintCost} OZ`;
   const locked = revealed || !live;
 
   return (

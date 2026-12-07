@@ -73,21 +73,21 @@ export function AllSportsSelector({
               <h2 id="all-sports-title" className="font-display text-base font-black tracking-mega">
                 ALL SPORTS
               </h2>
-              <p className="mt-0.5 font-display text-2xs font-extrabold tracking-ultra text-muted">
-                {mode === "matches" ? "MATCH CENTRE" : "GAME ARCADE"}
-              </p>
+              {mode === "matches" ? (
+                <p className="mt-0.5 font-display text-2xs font-extrabold tracking-ultra text-muted">MATCH CENTRE</p>
+              ) : null}
             </div>
           </div>
         </header>
 
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-6 sm:px-6">
-          <p className="mb-3 font-display text-2xs font-black tracking-max text-muted">
-            SELECT DESTINATION
-          </p>
+          {mode === "matches" ? (
+            <p className="mb-3 font-display text-2xs font-black tracking-max text-muted">SELECT DESTINATION</p>
+          ) : null}
           <div className="flex flex-col gap-3">
             <SelectorRow
               label="TRENDING"
-              detail={mode === "matches" ? "THE BIGGEST FIXTURES NOW" : "QUICK PLAY ACROSS SPORTS"}
+              detail={mode === "matches" ? "THE BIGGEST FIXTURES NOW" : undefined}
               count={mode === "matches" && live > 0 ? `${live} LIVE · ${total}` : `${total} GAMES`}
               accent={accentVar("cyan")}
               selected={selected === null}
@@ -106,7 +106,7 @@ export function AllSportsSelector({
                 <SelectorRow
                   key={sport}
                   label={sport === "basketball" ? "BASKETBALL" : sportModule.label.toUpperCase()}
-                  detail={mode === "matches" ? "FIXTURES & RESULTS" : "SPORT GAME DECK"}
+                  detail={mode === "matches" ? "FIXTURES & RESULTS" : undefined}
                   count={countLabel}
                   accent={accentVar(sportModule.accent)}
                   selected={selected === sport}
@@ -134,7 +134,8 @@ function SelectorRow({
   onClick,
 }: {
   label: string;
-  detail: string;
+  /** A second line; the games list leaves it out, the name says enough. */
+  detail?: string;
   count: string;
   accent: string;
   selected: boolean;
@@ -157,9 +158,11 @@ function SelectorRow({
           <span className="block truncate font-display text-sm font-black tracking-display">
             {label}
           </span>
-          <span className="mt-1 block truncate font-display text-2xs font-bold tracking-ultra text-muted">
-            {detail}
-          </span>
+          {detail ? (
+            <span className="mt-1 block truncate font-display text-2xs font-bold tracking-ultra text-muted">
+              {detail}
+            </span>
+          ) : null}
         </span>
         <span className="flex shrink-0 items-center gap-2">
           {live ? <span className={styles.liveDot} aria-hidden /> : null}

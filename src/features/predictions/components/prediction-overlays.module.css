@@ -115,7 +115,7 @@
   block-size: 100%;
   background: var(--ds-color-accent-gold);
   transform-origin: left center;
-  transition: transform 140ms ease-out;
+  transition: transform 420ms ease-out;
 }
 
 .cardStage {

@@ -60,13 +60,16 @@ export function RivalAvatar({
   className,
 }: RivalAvatarProps) {
   if (team) {
+    // Monogram sizes its code from the badge (0.26 of the size for 3+ letters,
+    // else 0.36); small crests would drop below the 10px text floor.
+    const codePx = Math.round(size * (team.shortName.length > 2 ? 0.26 : 0.36));
     return (
       <Monogram
         name={team.name}
         initials={team.shortName}
         accent={team.color}
         size={size}
-        className={className}
+        className={[className, codePx < 10 ? "text-2xs!" : ""].filter(Boolean).join(" ")}
       />
     );
   }
@@ -99,7 +102,7 @@ export function RankTag({ label, color }: { label: string; color: string }) {
       <span
         className="block px-1.5 py-px font-display font-black leading-normal"
         style={{
-          fontSize: typography.sizeRem.p9,
+          fontSize: typography.sizeRem.p10,
           letterSpacing: "var(--ds-tracking-wide)",
           color,
         }}

@@ -301,7 +301,7 @@ function ProChip() {
     <span
       className="shrink-0 rounded-sm border px-1.75 py-0.75 font-display font-black leading-none"
       style={{
-        fontSize: typography.sizeRem.p9,
+        fontSize: typography.sizeRem.p10,
         letterSpacing: "var(--ds-tracking-ultra)",
         color: violet,
         background: withAlpha(violet, 0.16),
@@ -345,7 +345,7 @@ function VsYouCard({ rows }: { rows: VsRow[] }) {
           <span
             className="font-display font-black leading-none text-muted"
             style={{
-              fontSize: typography.sizeRem.p9,
+              fontSize: typography.sizeRem.p10,
               letterSpacing: "var(--ds-tracking-ultra)",
             }}
           >

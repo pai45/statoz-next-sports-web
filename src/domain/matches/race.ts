@@ -44,9 +44,11 @@ export type F1RaceReport = {
     lapRecord: string;
     lapRecordDriver: string;
   };
-  winner: F1ClassificationRow;
-  pole: F1ClassificationRow;
-  biggestGain: F1ClassificationRow;
+  /** Absent until the race has run. */
+  winner?: F1ClassificationRow;
+  /** Absent until qualifying has run. */
+  pole?: F1ClassificationRow;
+  biggestGain?: F1ClassificationRow;
   race: F1ClassificationRow[];
   sessions: F1SessionResult[];
   weekendTicks: string[];

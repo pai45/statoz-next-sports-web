@@ -1,30 +1,24 @@
 "use client";
-import { typography } from "@statoz/design-system/web/tokens/typography";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import {
-  accentVar,
-  CloseIcon,
-  FlameIcon,
-  ReplayIcon,
-  ShareIcon,
-  feedbackVar,
-  withAlpha,
-} from "@statoz/design-system/web";
+import { ArrowRightIcon, CalendarIcon, InfinityIcon, Monogram, ReplayIcon, UnderlineTabs } from "@statoz/design-system/web";
 import { Button } from "@/design-system/components/actions/button/button";
 import type { PlayerCard } from "@/domain/cards";
 import type { Sport } from "@/domain/sports";
-import { useAuthSession, useRequireAuth } from "@/features/auth";
-import { usePrefersReducedMotion } from "@/shared/hooks";
+import { portraitForCard } from "@/features/packs/data/portraits";
+import { publicAsset } from "@/shared/config";
+import { useCountUp, usePrefersReducedMotion } from "@/shared/hooks";
 import { sportForGame } from "@/mocks/games";
 
 import type { GameLauncherProps } from "../../components/game-launcher";
+import { DailyFrame, DailyIntro, DailyNotice, DailyResult, DailyScore, DailyStats } from "../../daily/components/daily-kit";
 import { dailyNumberFor, todayKey } from "../../daily/day";
-import { shareResult, shareTextFor, sportEmojiFor, sportNames, type ShareOutcome } from "../../daily/share";
-import { useDailyCountdown } from "../../daily/use-countdown";
+import { shareTextFor } from "../../daily/share";
+import { ArenaDialog } from "../../quiz/components/arena-shell";
+import arena from "../../quiz/components/arena.module.css";
+import { RoundMetric, RoundProgress, RoundVerdict } from "../../quiz/components/quiz-round";
+import round from "../../quiz/components/quiz-round.module.css";
 import { dailyRounds, higherLowerXp } from "../constants";
 import { chainFromSeed, dailyChain, isRightCall, type Call } from "../engine/chain";
 import {
@@ -33,160 +27,93 @@ import {
   recordHigherLowerCall,
   useHigherLowerRecord,
 } from "../state/higher-lower-store";
+import styles from "./higher-lower.module.css";
 
 /**
  * Higher or Lower on StatOz card ratings. DAILY is a fixed chain of ten calls,
  * the same for everyone; ENDLESS keeps going until the first wrong call.
+ *
+ * Two cards face off: the known rating on the left, a "?" on the right. The
+ * buttons say the rest, so the board carries no instructions; the question
+ * is spoken to screen readers and focused each round.
  */
 
-const lime = accentVar("lime");
-const gold = accentVar("gold");
+const title = "Higher or Lower";
 const revealMs = 1100;
+type Mode = "daily" | "endless";
+type Reveal = { right: boolean };
 
 export function HigherLower({ game }: GameLauncherProps) {
   const sport = sportForGame(game);
-  const router = useRouter();
-  const [mode, setMode] = useState<"daily" | "endless">("daily");
-  const leave = useCallback(() => {
-    if (window.history.length > 1) router.back();
-    else router.push(`/quiz/${sport}`);
-  }, [router, sport]);
+  const [dayKey] = useState(() => todayKey());
+  const [mode, setMode] = useState<Mode>("daily");
+  // An endless run in progress is lost on leaving it, so that asks first.
+  const [endlessLive, setEndlessLive] = useState(false);
+  const [confirmSwitch, setConfirmSwitch] = useState(false);
+  const modes: Mode[] = ["daily", "endless"];
+
+  const choose = (next: Mode) => {
+    if (next === mode) return;
+    if (mode === "endless" && endlessLive) {
+      setConfirmSwitch(true);
+      return;
+    }
+    setMode(next);
+  };
 
   return (
-    <div className="relative flex min-h-dvh flex-col">
-      <header className="flex shrink-0 items-center gap-2 px-2 py-2.5" style={{ borderBottom: `1px solid ${withAlpha(lime, 0.2)}` }}>
-        <button type="button" onClick={leave} aria-label="Leave Higher or Lower" className="grid size-11 shrink-0 cursor-pointer place-items-center text-subtle">
-          <CloseIcon size={20} />
-        </button>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p15, letterSpacing: "var(--ds-tracking-ultra)" }}>
-            HIGHER OR LOWER
-          </h1>
-          <p className="mt-1 truncate font-display font-black leading-none text-muted" style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}>
-            {sportEmojiFor(sport)} {sportNames[sport]} · STATOZ CARD RATINGS
-          </p>
-        </div>
-      </header>
-      <nav aria-label="Mode" className="mx-auto mt-3 grid w-full max-w-120 grid-cols-2 gap-1.5 px-4">
-        {(["daily", "endless"] as const).map((value) => (
+    <DailyFrame sport={sport} title={title} dayKey={mode === "daily" ? dayKey : null}>
+      <div className={styles.tabs}>
+        <UnderlineTabs
+          label="Mode"
+          accent="var(--arena-accent)"
+          activeIndex={modes.indexOf(mode)}
+          onChange={(index) => choose(modes[index])}
+          tabs={[
+            { id: "daily", label: "Daily", icon: <CalendarIcon size={18} />, showLabel: true },
+            { id: "endless", label: "Endless", icon: <InfinityIcon size={18} />, showLabel: true },
+          ]}
+        />
+      </div>
+      {mode === "daily" ? (
+        <Daily game={game} sport={sport} dayKey={dayKey} onEndless={() => setMode("endless")} />
+      ) : (
+        <Endless sport={sport} onLiveChange={setEndlessLive} />
+      )}
+      {confirmSwitch ? (
+        <ArenaDialog title="End this run?" onClose={() => setConfirmSwitch(false)}>
+          <p className={arena.bodyCopy}>Your endless streak ends here. Your best is already saved.</p>
+          <Button size="lg" fullWidth accent="var(--arena-accent)" onClick={() => setConfirmSwitch(false)}>
+            Keep going
+          </Button>
           <button
-            key={value}
             type="button"
-            aria-pressed={mode === value}
-            onClick={() => setMode(value)}
-            className="h-11 cursor-pointer border font-display font-black"
-            style={{
-              fontSize: typography.sizeRem.p11,
-              letterSpacing: "var(--ds-tracking-wide)",
-              color: mode === value ? "var(--ds-color-text-inverse)" : lime,
-              background: mode === value ? lime : "transparent",
-              borderColor: withAlpha(lime, 0.6),
+            className={arena.secondary}
+            onClick={() => {
+              setConfirmSwitch(false);
+              setEndlessLive(false);
+              setMode("daily");
             }}
           >
-            {value === "daily" ? `DAILY · ${dailyRounds} CALLS` : "ENDLESS"}
+            Go to daily
           </button>
-        ))}
-      </nav>
-      {mode === "daily" ? <Daily sport={sport} /> : <Endless sport={sport} />}
-    </div>
-  );
-}
-
-/* ---- Cards and the call ---------------------------------------------------- */
-
-function RatingCard({
-  card,
-  rating,
-  tone,
-  label,
-}: {
-  card: PlayerCard;
-  /** Null hides the rating. */
-  rating: number | null;
-  tone: "known" | "hidden" | "right" | "wrong";
-  label: string;
-}) {
-  const color = tone === "right" ? feedbackVar("success") : tone === "wrong" ? feedbackVar("danger") : tone === "known" ? lime : "var(--ds-color-border-default)";
-  return (
-    <div
-      className="flex items-center gap-4 border p-4"
-      style={{ borderColor: withAlpha(color, 0.7), background: "var(--ds-color-background-elevated)", clipPath: "var(--ds-clip-hud)" }}
-    >
-      <div className="min-w-0 flex-1">
-        <p className="font-display font-black leading-none text-muted" style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}>
-          {label}
-        </p>
-        <p className="mt-2 font-display font-black leading-tight" style={{ fontSize: typography.sizeRem.p18, letterSpacing: "var(--ds-tracking-wide)" }}>
-          {card.name.toUpperCase()}
-        </p>
-        <p className="mt-1.5 text-xs leading-snug text-muted">
-          {card.country} · {card.position}
-        </p>
-      </div>
-      <div
-        className="grid size-18 shrink-0 place-items-center border font-display font-black"
-        style={{ borderColor: color, color: tone === "hidden" ? "var(--ds-color-text-muted)" : color, background: withAlpha(color, 0.1), fontSize: typography.sizeRem.p32 }}
-        aria-label={rating === null ? "Rating hidden" : `Rated ${rating}`}
-      >
-        {rating ?? "?"}
-      </div>
-    </div>
-  );
-}
-
-function CallButtons({ disabled, onCall }: { disabled: boolean; onCall: (call: Call) => void }) {
-  return (
-    <div className="grid grid-cols-2 gap-2.5">
-      <Button accent={lime} glow fullWidth disabled={disabled} onClick={() => onCall("higher")}>
-        HIGHER ↑
-      </Button>
-      <Button accent={lime} variant="tonal" fullWidth disabled={disabled} onClick={() => onCall("lower")}>
-        LOWER ↓
-      </Button>
-    </div>
-  );
-}
-
-/** Two players and a call, with the hidden rating revealed after the call. */
-function Round({
-  previous,
-  next,
-  reveal,
-  onCall,
-  step,
-}: {
-  previous: PlayerCard;
-  next: PlayerCard;
-  reveal: { right: boolean } | null;
-  onCall: (call: Call) => void;
-  step: string;
-}) {
-  return (
-    <div className="mx-auto mt-4 flex w-full max-w-120 flex-col gap-3 px-4">
-      <RatingCard card={previous} rating={previous.rating} tone="known" label="RATED" />
-      <p className="text-center font-display font-black" style={{ fontSize: typography.sizeRem.p12, letterSpacing: "var(--ds-tracking-wide)" }}>
-        {step} · IS THIS PLAYER RATED HIGHER OR LOWER?
-      </p>
-      <RatingCard card={next} rating={reveal ? next.rating : null} tone={reveal ? (reveal.right ? "right" : "wrong") : "hidden"} label="MYSTERY RATING" />
-      <CallButtons disabled={reveal !== null} onCall={onCall} />
-      <p role="status" className="min-h-5 text-center font-display font-black" style={{ fontSize: typography.sizeRem.p12, color: reveal?.right ? feedbackVar("success") : feedbackVar("danger") }}>
-        {reveal ? (reveal.right ? "RIGHT CALL" : "WRONG CALL") : ""}
-      </p>
-    </div>
+        </ArenaDialog>
+      ) : null}
+    </DailyFrame>
   );
 }
 
 /* ---- Daily ------------------------------------------------------------------- */
 
-function Daily({ sport }: { sport: Sport }) {
+function Daily({ game, sport, dayKey, onEndless }: { game: GameLauncherProps["game"]; sport: Sport; dayKey: string; onEndless: () => void }) {
   const record = useHigherLowerRecord();
   const reduced = usePrefersReducedMotion();
-  const [dayKey] = useState(() => todayKey());
   const chain = useMemo(() => dailyChain(sport, dayKey), [sport, dayKey]);
   const calls = higherLowerDayFor(record, sport, dayKey)?.calls ?? [];
+  const [started, setStarted] = useState(false);
   // The round on screen. It trails the saved calls while a reveal plays.
   const [shown, setShown] = useState<number | null>(null);
-  const [reveal, setReveal] = useState<{ right: boolean } | null>(null);
+  const [reveal, setReveal] = useState<Reveal | null>(null);
   const index = shown ?? calls.length;
 
   useEffect(() => {
@@ -198,16 +125,66 @@ function Daily({ sport }: { sport: Sport }) {
     return () => window.clearTimeout(id);
   }, [reveal, reduced]);
 
-  if (chain.length < dailyRounds + 1) return <p className="p-8 text-center text-sm text-muted">Not enough players for today&apos;s chain.</p>;
+  if (chain.length < dailyRounds + 1) return <DailyNotice sport={sport}>Today’s chain couldn’t be built.</DailyNotice>;
 
-  if (index >= dailyRounds && !reveal) return <DailyResult sport={sport} dayKey={dayKey} calls={calls} />;
+  if (index >= dailyRounds && !reveal) {
+    const right = calls.filter(Boolean).length;
+    const perfect = right === calls.length;
+    return (
+      <DailyResult
+        sport={sport}
+        heading={perfect ? "Perfect chain" : "Daily chain complete"}
+        nextLabel="Next chain in"
+        shareText={shareTextFor({ game: title, sport, dailyNumber: dailyNumberFor(dayKey), score: `${right}/${calls.length}`, steps: calls })}
+        score={
+          <DailyScore value={right} total={calls.length} caption="Right calls" label={`${right} of ${calls.length} right`} perfect={perfect}>
+            <RoundProgress answers={calls} total={calls.length} />
+            <DailyStats>
+              <RoundMetric label="XP earned" tone="gold">
+                +{higherLowerXp(right, calls.length)}
+              </RoundMetric>
+            </DailyStats>
+          </DailyScore>
+        }
+        actions={
+          <button type="button" className={arena.secondary} onClick={onEndless}>
+            <InfinityIcon size={18} aria-hidden /> Play endless
+          </button>
+        }
+      />
+    );
+  }
+
+  if (calls.length === 0 && !started) {
+    return (
+      <DailyIntro
+        game={game}
+        heading="Higher or lower?"
+        rule={<>Is the next player&apos;s StatOz card rated higher or lower? Same chain for everyone today.</>}
+        facts={[
+          { label: "Calls", value: dailyRounds },
+          { label: "Ratings", value: "Cards" },
+          { label: "Entry", value: "Free" },
+        ]}
+        startLabel="Start today’s chain"
+        onStart={() => setStarted(true)}
+      />
+    );
+  }
 
   return (
-    <Round
+    <Board
       previous={chain[index]}
       next={chain[index + 1]}
       reveal={reveal}
-      step={`CALL ${index + 1} OF ${dailyRounds}`}
+      track={
+        <div className={round.track}>
+          <span>
+            Call <strong>{Math.min(index + 1, dailyRounds)}</strong> / {dailyRounds}
+          </span>
+          <RoundProgress answers={calls} total={dailyRounds} current={index} />
+        </div>
+      }
       onCall={(call) => {
         const right = isRightCall(chain[index], chain[index + 1], call);
         // Saved before the reveal, so a reload cannot take the call back.
@@ -219,67 +196,23 @@ function Daily({ sport }: { sport: Sport }) {
   );
 }
 
-function DailyResult({ sport, dayKey, calls }: { sport: Sport; dayKey: string; calls: boolean[] }) {
-  const session = useAuthSession();
-  const requireAuth = useRequireAuth();
-  const { countdown } = useDailyCountdown();
-  const [shared, setShared] = useState<ShareOutcome | null>(null);
-  const right = calls.filter(Boolean).length;
-  const text = shareTextFor({ game: "Higher or Lower", sport, dailyNumber: dailyNumberFor(dayKey), score: `${right}/${calls.length}`, steps: calls });
-
-  return (
-    <div className="mx-auto mt-6 flex w-full max-w-120 flex-col gap-2.5 px-4 pb-10">
-      <p className="text-center font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p40, color: right === calls.length ? gold : "var(--ds-color-text-default)" }}>
-        {right}/{calls.length}
-      </p>
-      <div className="flex justify-center gap-1" aria-hidden>
-        {calls.map((call, index) => (
-          <span key={index} className="size-5" style={{ background: call ? feedbackVar("success") : feedbackVar("danger"), clipPath: "var(--ds-clip-hud)" }} />
-        ))}
-      </div>
-      <p className="ds-tabular text-center font-display font-black" style={{ fontSize: typography.sizeRem.p13, color: gold }}>
-        +{higherLowerXp(right, calls.length)} XP
-      </p>
-      <Button accent={lime} glow fullWidth leadingIcon={<ShareIcon size={18} />} onClick={async () => setShared(await shareResult(text))}>
-        {shared === "copied" ? "COPIED TO CLIPBOARD" : shared === "shared" ? "SHARED" : "SHARE RESULT"}
-      </Button>
-      <Link href={`/quiz/${sport}`} className="flex h-12 items-center justify-center border font-display text-xs font-black tracking-wide" style={{ color: lime, borderColor: withAlpha(lime, 0.5) }}>
-        BACK TO TODAY&apos;S GAMES
-      </Link>
-      {session.status === "guest" ? (
-        <div className="flex items-center gap-3 border p-3.5" style={{ borderColor: withAlpha(gold, 0.45), background: withAlpha(gold, 0.06) }}>
-          <FlameIcon size={20} style={{ color: gold }} />
-          <p className="min-w-0 flex-1 text-xs leading-snug text-muted">Log in to keep your streak and climb the leaderboard.</p>
-          <button
-            type="button"
-            onClick={() => requireAuth({ intent: "keep your streak", message: "Log in to keep your daily streak.", returnTo: `/quiz/${sport}` })}
-            className="shrink-0 cursor-pointer px-3 py-2 font-display text-xs font-black tracking-wide text-inverse"
-            style={{ background: gold }}
-          >
-            LOG IN
-          </button>
-        </div>
-      ) : null}
-      {countdown ? (
-        <p className="ds-tabular text-center font-display font-black leading-none text-muted" style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-wide)" }}>
-          NEXT CHAIN IN {countdown} · OR TRY ENDLESS
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
 /* ---- Endless ----------------------------------------------------------------- */
 
-function Endless({ sport }: { sport: Sport }) {
+function Endless({ sport, onLiveChange }: { sport: Sport; onLiveChange: (live: boolean) => void }) {
   const record = useHigherLowerRecord();
   const reduced = usePrefersReducedMotion();
   const [seed, setSeed] = useState(() => `higher-lower:endless:${Date.now()}`);
   const chain = useMemo(() => chainFromSeed(sport, seed, 300), [sport, seed]);
   const [index, setIndex] = useState(0);
-  const [reveal, setReveal] = useState<{ right: boolean } | null>(null);
+  const [reveal, setReveal] = useState<Reveal | null>(null);
   const [over, setOver] = useState(false);
   const best = record.bestEndless[sport] ?? 0;
+  // The best as it stood when this run began: the record updates as the run
+  // climbs, so comparing against it live would call a tie a new best.
+  const [bestAtStart, setBestAtStart] = useState(best);
+
+  useEffect(() => onLiveChange(index > 0 && !over), [index, over, onLiveChange]);
+  useEffect(() => () => onLiveChange(false), [onLiveChange]);
 
   useEffect(() => {
     if (!reveal) return;
@@ -291,46 +224,142 @@ function Endless({ sport }: { sport: Sport }) {
     return () => window.clearTimeout(id);
   }, [reveal, reduced]);
 
+  if (chain.length < 2) return <DailyNotice sport={sport}>Not enough players to play endless.</DailyNotice>;
+
   if (over || index + 1 >= chain.length) {
+    const newBest = index > bestAtStart;
     return (
-      <div className="mx-auto mt-6 flex w-full max-w-120 flex-col gap-3 px-4 pb-10 text-center">
-        <p className="font-display font-black leading-none text-muted" style={{ fontSize: typography.sizeRem.p12, letterSpacing: "var(--ds-tracking-ultra)" }}>
-          STREAK
-        </p>
-        <p className="font-display font-black leading-none" style={{ fontSize: typography.sizeRem.p40, color: index >= best ? gold : "var(--ds-color-text-default)" }}>
-          {index}
-        </p>
-        <p className="font-display font-black text-muted" style={{ fontSize: typography.sizeRem.p12 }}>
-          {index >= best && index > 0 ? "NEW BEST" : `BEST ${best}`}
-        </p>
-        <Button
-          accent={lime}
-          glow
-          fullWidth
-          leadingIcon={<ReplayIcon size={18} />}
-          onClick={() => {
-            setSeed(`higher-lower:endless:${Date.now()}`);
-            setIndex(0);
-            setOver(false);
-          }}
-        >
-          PLAY AGAIN
-        </Button>
+      <div className={round.resultLayout}>
+        <DailyScore value={index} caption={newBest ? "New best streak" : `Streak · best ${best}`} label={`Streak of ${index}`} perfect={newBest} />
+        <div className={round.resultActions}>
+          <h2>{newBest ? "New best" : "Run over"}</h2>
+          <Button
+            size="lg"
+            fullWidth
+            accent="var(--arena-accent)"
+            leadingIcon={<ReplayIcon size={18} />}
+            onClick={() => {
+              setBestAtStart(best);
+              setSeed(`higher-lower:endless:${Date.now()}`);
+              setIndex(0);
+              setOver(false);
+            }}
+          >
+            Play again
+          </Button>
+        </div>
       </div>
     );
   }
 
   return (
-    <Round
+    <Board
       previous={chain[index]}
       next={chain[index + 1]}
       reveal={reveal}
-      step={`STREAK ${index} · BEST ${best}`}
+      track={
+        <dl className={`${round.metrics} ${styles.endlessTrack}`}>
+          <RoundMetric label="Streak">{index}</RoundMetric>
+          <RoundMetric label="Best" tone="gold">
+            {Math.max(best, index)}
+          </RoundMetric>
+        </dl>
+      }
       onCall={(call) => {
         const right = isRightCall(chain[index], chain[index + 1], call);
         if (right) recordEndlessStreak(sport, index + 1);
         setReveal({ right });
       }}
     />
+  );
+}
+
+/* ---- The board: two cards and a call ------------------------------------------ */
+
+function Board({
+  previous,
+  next,
+  reveal,
+  track,
+  onCall,
+}: {
+  previous: PlayerCard;
+  next: PlayerCard;
+  reveal: Reveal | null;
+  track: React.ReactNode;
+  onCall: (call: Call) => void;
+}) {
+  const question = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    question.current?.focus({ preventScroll: true });
+  }, [next.id]);
+  const locked = reveal !== null;
+
+  return (
+    <div
+      className={styles.board}
+      onKeyDown={(event) => {
+        if (locked || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+        const call: Call | null = event.key === "ArrowUp" || event.key === "h" ? "higher" : event.key === "ArrowDown" || event.key === "l" ? "lower" : null;
+        if (!call) return;
+        event.preventDefault();
+        onCall(call);
+      }}
+    >
+      {track}
+      <h2 ref={question} tabIndex={-1} className="sr-only">
+        Is {next.name} rated higher or lower than {previous.name}, who is rated {previous.rating}?
+      </h2>
+      <div className={styles.duel} key={next.id}>
+        <RatingCard card={previous} rating={previous.rating} tone="known" />
+        <span className={styles.vs} aria-hidden>
+          VS
+        </span>
+        <RatingCard card={next} rating={reveal ? next.rating : null} tone={reveal ? (reveal.right ? "right" : "wrong") : "hidden"} />
+      </div>
+      <div className={styles.calls} role="group" aria-label="Your call">
+        <button type="button" className={styles.call} data-call="higher" disabled={locked} aria-keyshortcuts="ArrowUp h" onClick={() => onCall("higher")}>
+          <ArrowRightIcon size={20} aria-hidden />
+          Higher
+        </button>
+        <button type="button" className={styles.call} data-call="lower" disabled={locked} aria-keyshortcuts="ArrowDown l" onClick={() => onCall("lower")}>
+          <ArrowRightIcon size={20} aria-hidden />
+          Lower
+        </button>
+      </div>
+      <div className={styles.status} role="status" aria-atomic="true">
+        {reveal ? (
+          <RoundVerdict kind={reveal.right ? "correct" : "incorrect"}>
+            {next.name} is rated {next.rating}
+          </RoundVerdict>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function RatingCard({ card, rating, tone }: { card: PlayerCard; rating: number | null; tone: "known" | "hidden" | "right" | "wrong" }) {
+  const portrait = portraitForCard(card);
+  const shown = useCountUp(rating ?? undefined);
+  return (
+    <figure className={styles.card} data-tone={tone}>
+      <div className={styles.portrait}>
+        {portrait ? (
+          // eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp portraits
+          <img src={publicAsset(portrait)} alt="" loading="eager" decoding="async" />
+        ) : (
+          <Monogram name={card.name} accent="var(--arena-accent)" size={72} />
+        )}
+        <span className={styles.rating} aria-label={rating === null ? "Rating hidden" : `Rated ${rating}`}>
+          {rating === null ? "?" : shown}
+        </span>
+      </div>
+      <figcaption>
+        <strong>{card.name}</strong>
+        <span>
+          {card.position} · {card.countryCode}
+        </span>
+      </figcaption>
+    </figure>
   );
 }

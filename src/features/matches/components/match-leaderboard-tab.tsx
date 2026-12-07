@@ -255,7 +255,7 @@ function UserBar({
 function MetaCell({ label, value, color }: { label: string; value: string; color: string }) {
   return (
     <span className="grid justify-items-end">
-      <small style={{ color: "var(--ds-color-text-muted)", fontSize: typography.sizeRem.p8, letterSpacing: "var(--ds-tracking-ultra)" }}>
+      <small style={{ color: "var(--ds-color-text-muted)", fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-ultra)" }}>
         {label}
       </small>
       <b className="ds-tabular font-display" style={{ color, fontSize: typography.sizeRem.p14, marginTop: "3px" }}>

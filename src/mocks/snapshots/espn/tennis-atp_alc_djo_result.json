@@ -1,0 +1,534 @@
+{
+ "id": "atp_alc_djo_result",
+ "sport": "tennis",
+ "leagueId": "atp",
+ "status": "finished",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "154-2026/168571",
+  "url": "https://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168571",
+  "date": "2026-02-01T08:45Z",
+  "fetchedAt": "2026-12-06T08:48:47.618Z"
+ },
+ "homeScore": 3,
+ "awayScore": 1,
+ "tennisSets": [
+  [
+   2,
+   6
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   7,
+   5
+  ]
+ ],
+ "resultLine": "Alcaraz won 2-6, 6-2, 6-3, 7-5",
+ "scoreboard": {
+  "statsTitle": "MATCH & ROAD TO THE FINAL",
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "FINAL"
+   },
+   {
+    "label": "PLAYED",
+    "value": "1 Feb 2026 (ESPN)"
+   },
+   {
+    "label": "ROUND",
+    "value": "Final"
+   },
+   {
+    "label": "COURT",
+    "value": "Rod Laver Arena"
+   }
+  ],
+  "intel": {
+   "competition": "Australian Open // Men's Singles Final",
+   "season": "2026",
+   "venue": "Rod Laver Arena // Melbourne, Australia",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "1 Feb 2026"
+    },
+    {
+     "label": "SEEDS",
+     "value": "(1) Alcaraz · (4) Djokovic"
+    },
+    {
+     "label": "FORMAT",
+     "value": "Best of 5 sets"
+    }
+   ],
+   "resultNote": "(1) Carlos Alcaraz (ESP) bt (4) Novak Djokovic (SER) 2-6 6-2 6-3 7-5"
+  },
+  "stats": [
+   {
+    "label": "SETS WON",
+    "home": "3",
+    "away": "1",
+    "homeValue": 3,
+    "awayValue": 1
+   },
+   {
+    "label": "GAMES WON",
+    "home": "21",
+    "away": "16",
+    "homeValue": 21,
+    "awayValue": 16
+   },
+   {
+    "label": "TIEBREAKS WON",
+    "home": "0",
+    "away": "0",
+    "homeValue": 0,
+    "awayValue": 0
+   },
+   {
+    "label": "MATCHES WON EN ROUTE",
+    "home": "6",
+    "away": "6",
+    "homeValue": 6,
+    "awayValue": 6
+   },
+   {
+    "label": "SETS DROPPED EN ROUTE",
+    "home": "2",
+    "away": "4",
+    "homeValue": 2,
+    "awayValue": 4
+   },
+   {
+    "label": "GAMES LOST EN ROUTE",
+    "home": "81",
+    "away": "63",
+    "homeValue": 81,
+    "awayValue": 63
+   },
+   {
+    "label": "2026 SINGLES WINS",
+    "home": "49",
+    "away": "21",
+    "homeValue": 49,
+    "awayValue": 21
+   },
+   {
+    "label": "2026 SINGLES TITLES",
+    "home": "6",
+    "away": "1",
+    "homeValue": 6,
+    "awayValue": 1
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "SET 1",
+    "home": "2",
+    "away": "6"
+   },
+   {
+    "label": "SET 2",
+    "home": "6",
+    "away": "2"
+   },
+   {
+    "label": "SET 3",
+    "home": "6",
+    "away": "3"
+   },
+   {
+    "label": "SET 4",
+    "home": "7",
+    "away": "5"
+   }
+  ],
+  "trace": {
+   "title": "GAMES WON BY SET",
+   "unit": "GAMES",
+   "ticks": [
+    "SET 1",
+    "SET 2",
+    "SET 3",
+    "SET 4"
+   ],
+   "home": [
+    2,
+    6,
+    6,
+    7
+   ],
+   "away": [
+    6,
+    2,
+    3,
+    5
+   ]
+  },
+  "timeline": [
+   {
+    "minute": "SET 1",
+    "side": "away",
+    "type": "score",
+    "player": "Djokovic takes it 6-2",
+    "scoreDisplay": "0-1"
+   },
+   {
+    "minute": "SET 2",
+    "side": "home",
+    "type": "score",
+    "player": "Alcaraz takes it 6-2",
+    "scoreDisplay": "1-1"
+   },
+   {
+    "minute": "SET 3",
+    "side": "home",
+    "type": "score",
+    "player": "Alcaraz takes it 6-3",
+    "scoreDisplay": "2-1"
+   },
+   {
+    "minute": "SET 4",
+    "side": "home",
+    "type": "score",
+    "player": "Alcaraz takes it 7-5",
+    "scoreDisplay": "3-1"
+   }
+  ],
+  "commentary": [
+   {
+    "minute": "R1",
+    "side": "home",
+    "text": "Carlos Alcaraz bt Adam Walton 6-3 7-6(2) 6-2"
+   },
+   {
+    "minute": "R2",
+    "side": "home",
+    "text": "Carlos Alcaraz bt Yannick Hanfmann 7-6(4) 6-3 6-2"
+   },
+   {
+    "minute": "R3",
+    "side": "home",
+    "text": "Carlos Alcaraz bt Corentin Moutet 6-2 6-4 6-1"
+   },
+   {
+    "minute": "R4",
+    "side": "home",
+    "text": "Carlos Alcaraz bt Tommy Paul 7-6(6) 6-4 7-5"
+   },
+   {
+    "minute": "QF",
+    "side": "home",
+    "text": "Carlos Alcaraz bt Alex de Minaur 7-5 6-2 6-1"
+   },
+   {
+    "minute": "SF",
+    "side": "home",
+    "text": "Carlos Alcaraz bt Alexander Zverev 6-4 7-6(5) 6-7(3) 6-7(4) 7-5"
+   },
+   {
+    "minute": "R1",
+    "side": "away",
+    "text": "Novak Djokovic bt Pedro Martinez 6-3 6-2 6-2"
+   },
+   {
+    "minute": "R2",
+    "side": "away",
+    "text": "Novak Djokovic bt Francesco Maestrelli 6-3 6-2 6-2"
+   },
+   {
+    "minute": "R3",
+    "side": "away",
+    "text": "Novak Djokovic bt Botic Van De Zandschulp 6-3 6-4 7-6(4)"
+   },
+   {
+    "minute": "R4",
+    "side": "away",
+    "text": "Novak Djokovic bt Jakub Mensik walkover"
+   },
+   {
+    "minute": "QF",
+    "side": "away",
+    "text": "Novak Djokovic bt Lorenzo Musetti 4-6 3-6 3-1 ret."
+   },
+   {
+    "minute": "SF",
+    "side": "away",
+    "text": "Novak Djokovic bt Jannik Sinner 3-6 6-3 4-6 6-4 6-4"
+   },
+   {
+    "minute": "SET 1",
+    "side": "away",
+    "kind": "score",
+    "text": "Djokovic wins set 1 6-2; sets 0-1"
+   },
+   {
+    "minute": "SET 2",
+    "side": "home",
+    "kind": "score",
+    "text": "Alcaraz wins set 2 6-2; sets 1-1"
+   },
+   {
+    "minute": "SET 3",
+    "side": "home",
+    "kind": "score",
+    "text": "Alcaraz wins set 3 6-3; sets 2-1"
+   },
+   {
+    "minute": "SET 4",
+    "side": "home",
+    "kind": "score",
+    "text": "Alcaraz wins set 4 7-5; sets 3-1"
+   },
+   {
+    "minute": "F",
+    "kind": "score",
+    "side": "home",
+    "text": "(1) Carlos Alcaraz (ESP) bt (4) Novak Djokovic (SER) 2-6 6-2 6-3 7-5"
+   }
+  ],
+  "homeLineup": {
+   "formation": "SINGLES",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Carlos Alcaraz",
+     "shortName": "Alcaraz",
+     "number": 1,
+     "role": "SEED 1"
+    }
+   ],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "SINGLES",
+   "confirmed": true,
+   "players": [
+    {
+     "name": "Novak Djokovic",
+     "shortName": "Djokovic",
+     "number": 4,
+     "role": "SEED 4"
+    }
+   ],
+   "substitutes": []
+  },
+  "players": [
+   {
+    "id": "3782",
+    "name": "Carlos Alcaraz",
+    "shortName": "Alcaraz",
+    "teamId": "3782",
+    "role": "Seed 1",
+    "image": "https://a.espncdn.com/i/headshots/tennis/players/full/3782.png",
+    "stats": [
+     {
+      "label": "AGE",
+      "value": "23"
+     },
+     {
+      "label": "COUNTRY",
+      "value": "Spain"
+     },
+     {
+      "label": "BIRTHPLACE",
+      "value": "El Palmar, Murcia, Spain"
+     },
+     {
+      "label": "HEIGHT",
+      "value": "6' 0\""
+     },
+     {
+      "label": "PLAYS",
+      "value": "Right-handed"
+     },
+     {
+      "label": "PRO SINCE",
+      "value": "2018"
+     },
+     {
+      "label": "2026 SINGLES W-L",
+      "value": "49-5"
+     },
+     {
+      "label": "2026 TITLES",
+      "value": "6"
+     },
+     {
+      "label": "2026 PRIZE MONEY",
+      "value": "$12.5M"
+     },
+     {
+      "label": "SETS IN THIS MATCH",
+      "value": "3"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "R1",
+      "text": "bt Adam Walton 6-3 7-6(2) 6-2",
+      "kind": "score"
+     },
+     {
+      "marker": "R2",
+      "text": "bt Yannick Hanfmann 7-6(4) 6-3 6-2",
+      "kind": "score"
+     },
+     {
+      "marker": "R3",
+      "text": "bt Corentin Moutet 6-2 6-4 6-1",
+      "kind": "score"
+     },
+     {
+      "marker": "R4",
+      "text": "bt Tommy Paul 7-6(6) 6-4 7-5",
+      "kind": "score"
+     },
+     {
+      "marker": "QF",
+      "text": "bt Alex de Minaur 7-5 6-2 6-1",
+      "kind": "score"
+     },
+     {
+      "marker": "SF",
+      "text": "bt Alexander Zverev 6-4 7-6(5) 6-7(3) 6-7(4) 7-5",
+      "kind": "score"
+     },
+     {
+      "marker": "F",
+      "text": "bt Novak Djokovic 2-6 6-2 6-3 7-5",
+      "kind": "score"
+     }
+    ]
+   },
+   {
+    "id": "296",
+    "name": "Novak Djokovic",
+    "shortName": "Djokovic",
+    "teamId": "296",
+    "role": "Seed 4",
+    "image": "https://a.espncdn.com/i/headshots/tennis/players/full/296.png",
+    "stats": [
+     {
+      "label": "AGE",
+      "value": "39"
+     },
+     {
+      "label": "COUNTRY",
+      "value": "Serbia"
+     },
+     {
+      "label": "BIRTHPLACE",
+      "value": "Belgrade, Serbia"
+     },
+     {
+      "label": "HEIGHT",
+      "value": "6' 2\""
+     },
+     {
+      "label": "PLAYS",
+      "value": "Right-handed"
+     },
+     {
+      "label": "PRO SINCE",
+      "value": "2003"
+     },
+     {
+      "label": "2026 SINGLES W-L",
+      "value": "21-10"
+     },
+     {
+      "label": "2026 TITLES",
+      "value": "1"
+     },
+     {
+      "label": "2026 PRIZE MONEY",
+      "value": "$4.1M"
+     },
+     {
+      "label": "SETS IN THIS MATCH",
+      "value": "1"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "R1",
+      "text": "bt Pedro Martinez 6-3 6-2 6-2",
+      "kind": "score"
+     },
+     {
+      "marker": "R2",
+      "text": "bt Francesco Maestrelli 6-3 6-2 6-2",
+      "kind": "score"
+     },
+     {
+      "marker": "R3",
+      "text": "bt Botic Van De Zandschulp 6-3 6-4 7-6(4)",
+      "kind": "score"
+     },
+     {
+      "marker": "R4",
+      "text": "bt Jakub Mensik walkover",
+      "kind": "score"
+     },
+     {
+      "marker": "QF",
+      "text": "bt Lorenzo Musetti 4-6 3-6 3-1 ret.",
+      "kind": "score"
+     },
+     {
+      "marker": "SF",
+      "text": "bt Jannik Sinner 3-6 6-3 4-6 6-4 6-4",
+      "kind": "score"
+     },
+     {
+      "marker": "F",
+      "text": "lost to Carlos Alcaraz 6-2 2-6 3-6 5-7",
+      "kind": "wicket"
+     }
+    ]
+   }
+  ],
+  "pulse": {
+   "value": "3-1",
+   "label": "ALCARAZ WINS",
+   "caption": "SETS",
+   "side": "home",
+   "statusLabel": "FULL TIME",
+   "subtitle": "Australian Open Final",
+   "metrics": [
+    {
+     "label": "GAMES",
+     "value": "21 - 16"
+    },
+    {
+     "label": "SEEDS",
+     "value": "1 v 4"
+    }
+   ]
+  }
+ },
+ "home": {
+  "id": "3782",
+  "name": "Carlos Alcaraz",
+  "shortName": "ALC",
+  "color": "#5cdfff",
+  "secondaryColor": "#ffffff"
+ },
+ "away": {
+  "id": "296",
+  "name": "Novak Djokovic",
+  "shortName": "DJO",
+  "color": "#5cdfff",
+  "secondaryColor": "#ffffff"
+ },
+ "attach": true
+}

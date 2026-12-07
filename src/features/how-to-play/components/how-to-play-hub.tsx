@@ -51,7 +51,7 @@ export function HowToPlayHub() {
           </h1>
           <p
             className="mt-1 font-display font-black leading-none text-muted"
-            style={{ fontSize: typography.sizeRem.p9, letterSpacing: "var(--ds-tracking-ultra)" }}
+            style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-ultra)" }}
           >
             {"// PICK A MODE TO LEARN"}
           </p>
@@ -64,8 +64,8 @@ export function HowToPlayHub() {
             {counts[guides.length] ?? guides.length} WAYS TO PLAY STATOZ
           </p>
           <p className={styles.introBody}>
-            Predict fixtures, take market picks, duel with cards, trade spot kicks,
-            or take on the arcade modes. Tap a mode for its quick guide.
+            Predict fixtures, take market picks, play the daily quizzes, or take on
+            the arcade modes. Tap a mode for its quick guide.
           </p>
         </div>
 
