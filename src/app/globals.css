@@ -140,6 +140,16 @@ input[data-ds-input-field]:focus-visible {
   outline: none;
 }
 
+/* SearchField is one box: light its outer border, not the input inside it.
+   The border colour is set inline by the package, hence !important. */
+[style*="--search-accent"] > input[type="search"]:focus-visible {
+  outline: none;
+}
+
+[style*="--search-accent"]:has(> input[type="search"]:focus-visible) {
+  border-color: var(--search-accent) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

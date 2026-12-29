@@ -7,18 +7,20 @@ import { sportModuleFor, sportOrder, type Sport } from "@/domain/sports";
 import { artGameFor } from "@/features/games/components/game-scenes";
 import { SportIcon } from "@/features/matches/components/sport-icon";
 import { gameRegistry, sportGameDecks } from "@/mocks/games";
+import { fantasyLeagues } from "../fantasy-board";
 import { leaderboardLeagues } from "../leagues";
+import { leaderboardTypeOrder } from "../scoring";
 import type { LeaderboardSelection } from "../selection";
 import type { LeaderboardType } from "../types";
 import styles from "./board.module.css";
 
 type Option = { id: string; label: string; mark: ReactNode; markAccent?: string };
 
-const typeOptions = ["MATCHES", "QUIZ"];
+const typeOptions: Record<LeaderboardType, string> = { matches: "MATCHES", fantasy: "FANTASY", games: "QUIZ" };
 
 /**
- * Every board in one list: MATCHES lists each sport's leagues, QUIZ each
- * sport's games, grouped under the sport in its own accent. Sits in the rail
+ * Every board in one list: MATCHES lists each sport's leagues, FANTASY
+ * football's competitions, QUIZ each sport's games, grouped under the sport in its own accent. Sits in the rail
  * on desktop and in a drawer on smaller screens.
  */
 export function BoardPicker({ selection, accent, onType, onSelect }: {
@@ -31,6 +33,7 @@ export function BoardPicker({ selection, accent, onType, onSelect }: {
   const baseId = useId();
   const list = useRef<HTMLDivElement>(null);
   const quiz = selection.type === "games";
+  const fantasy = selection.type === "fantasy";
   const activeKey = `${selection.type}:${selection.sport}:${quiz ? selection.mode : selection.league}`;
 
   /**
@@ -53,8 +56,9 @@ export function BoardPicker({ selection, accent, onType, onSelect }: {
     });
     return () => cancelAnimationFrame(frame);
   }, [activeKey]);
-  const needle = query.trim().toLocaleLowerCase();
-  const groups = sportOrder.map((sport) => {
+  // Fantasy has four boards and no search field, so a search left over from another type must not hide them.
+  const needle = fantasy ? "" : query.trim().toLocaleLowerCase();
+  const groups = (fantasy ? (["football"] as const) : sportOrder).map((sport) => {
     const sportLabel = sportModuleFor(sport).label.toUpperCase();
     const options: Option[] = quiz
       ? sportGameDecks[sport].map((id) => ({
@@ -63,16 +67,16 @@ export function BoardPicker({ selection, accent, onType, onSelect }: {
         mark: <GameMarkIcon game={artGameFor(id)} size={20} aria-hidden="true" />,
         markAccent: accentVar(gameRegistry[id].accent),
       }))
-      : leaderboardLeagues[sport].map((league) => ({ id: league.id, label: league.label, mark: league.short }));
+      : (fantasy ? fantasyLeagues : leaderboardLeagues[sport]).map((league) => ({ id: league.id, label: league.label, mark: league.short }));
     const matchesSport = sportLabel.toLocaleLowerCase().includes(needle);
     return { sport, sportLabel, options: options.filter((option) => !needle || matchesSport || option.label.toLocaleLowerCase().includes(needle)) };
   }).filter((group) => group.options.length > 0);
 
   return <nav aria-label="Leaderboard boards" className={styles.picker}>
-    <FilterChips label="Board type" options={typeOptions} selected={quiz ? "QUIZ" : "MATCHES"} accent={accent}
-      onSelect={(value) => onType(value === "QUIZ" ? "games" : "matches")} className={styles.typeChips} />
-    <SearchField label={quiz ? "Search quiz games" : "Search leagues"} placeholder={quiz ? "Find a game" : "Find a league"}
-      value={query} onChange={(event) => setQuery(event.target.value)} onClear={() => setQuery("")} />
+    <FilterChips label="Board type" options={leaderboardTypeOrder.map((type) => typeOptions[type])} selected={typeOptions[selection.type]} accent={accent}
+      onSelect={(value) => onType(leaderboardTypeOrder.find((type) => typeOptions[type] === value) ?? "matches")} className={styles.typeChips} />
+    {fantasy ? null : <SearchField label={quiz ? "Search quiz games" : "Search leagues"} placeholder={quiz ? "Find a game" : "Find a league"}
+      value={query} onChange={(event) => setQuery(event.target.value)} onClear={() => setQuery("")} />}
     <div ref={list} className={styles.gameList}>
       {groups.map(({ sport, sportLabel, options }) => {
         const headingId = `${baseId}-${sport}`;

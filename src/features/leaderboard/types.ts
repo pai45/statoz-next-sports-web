@@ -2,7 +2,7 @@ import type { SportTeam } from "@/domain/matches";
 import type { GameId } from "@/features/games/types";
 
 /** Which board is on screen. Drives the score unit and the filter row. */
-export type LeaderboardType = "matches" | "games";
+export type LeaderboardType = "matches" | "fantasy" | "games";
 
 /** The tournament board ranks either players or the teams they back. */
 export type MatchesBoard = "teams" | "players";
@@ -59,3 +59,6 @@ export type LeaderboardEntry = {
 
 /** What a board's score column is measured in. */
 export type ScoreMeta = { unit: string };
+
+/** A board that shows changes also says what they are measured against. */
+export type BoardMeta = ScoreMeta & { comparison: string };

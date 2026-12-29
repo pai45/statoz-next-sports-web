@@ -7,6 +7,7 @@ export type XpTransactionSource =
   | "match"
   | "shootout"
   | "prediction"
+  | "fantasy"
   | "pack"
   | "dailyDrop"
   | "streakReward"
@@ -78,7 +79,7 @@ export function matchesXpFilter(
     case "games":
       return gameSources.has(entry.source);
     case "predictions":
-      return entry.source === "prediction";
+      return entry.source === "prediction" || entry.source === "fantasy";
     case "rewards":
       return rewardSources.has(entry.source);
   }

@@ -8,6 +8,7 @@ import {
   isContestQuiz,
   isQuizSettleable,
   predictionStorageKey,
+  scorableCount,
   scorelineContestPrizeFor,
   settleQuiz,
   settledAnswerFor,
@@ -306,6 +307,8 @@ export function lockPrediction(input: SaveDraftInput): boolean {
 export type SettlementOutcome = {
   results: SettlementQuestionResult[];
   correctCount: number;
+  /** What the score is out of; void questions count for nothing. */
+  scorable: number;
   xp: number;
   /** Finish position in a contest's field. Zero on a free quiz. */
   rank: number;
@@ -317,6 +320,32 @@ export type SettlementOutcome = {
    */
   beatenShare: number | null;
 };
+
+/** What a sealed card is worth, without crediting it. */
+export function settlementFor(
+  match: SportMatch,
+  quiz: PredictionQuiz,
+  prediction: UserPrediction,
+): SettlementOutcome {
+  const marked = settleQuiz(quiz, prediction);
+  const rivals = matchBoardRivals(match.id, quiz.id);
+  const scorable = scorableCount(quiz);
+  const ahead = rivals.filter(
+    (rival) => Math.min(rival.correct, scorable) > marked.correctCount,
+  ).length;
+  const rank = ahead + 1;
+  const beaten = rivals.filter(
+    (rival) => marked.correctCount >= Math.min(rival.correct, scorable),
+  ).length;
+  return {
+    ...marked,
+    scorable,
+    rank: isContestQuiz(quiz) ? rank : 0,
+    prizeOz: isContestQuiz(quiz) ? scorelineContestPrizeFor(rank) : 0,
+    fieldSize: rivals.length + 1,
+    beatenShare: rivals.length === 0 ? null : beaten / rivals.length,
+  };
+}
 
 /**
  * Marks a locked entry, credits it, and stores the verdict.
@@ -334,24 +363,7 @@ export function settlePrediction(
   if (!existing) return null;
   if (!isQuizSettleable(quiz)) return null;
 
-  const marked = settleQuiz(quiz, existing);
-  const rivals = matchBoardRivals(match.id, quiz.id);
-  const scorable = quiz.questions.filter((question) => question.forcedVoid !== true).length;
-  const ahead = rivals.filter(
-    (rival) => Math.min(rival.correct, scorable) > marked.correctCount,
-  ).length;
-  const rank = ahead + 1;
-  const beaten = rivals.filter(
-    (rival) => marked.correctCount >= Math.min(rival.correct, scorable),
-  ).length;
-  const prizeOz = isContestQuiz(quiz) ? scorelineContestPrizeFor(rank) : 0;
-  const outcome: SettlementOutcome = {
-    ...marked,
-    rank: isContestQuiz(quiz) ? rank : 0,
-    prizeOz,
-    fieldSize: rivals.length + 1,
-    beatenShare: rivals.length === 0 ? null : beaten / rivals.length,
-  };
+  const outcome = settlementFor(match, quiz, existing);
 
   // Already settled: report the stored verdict, pay nothing.
   if (existing.status === "settled") return outcome;
@@ -361,19 +373,19 @@ export function settlePrediction(
     [key]: {
       ...existing,
       status: "settled",
-      correctCount: marked.correctCount,
-      rewardEarned: marked.xp,
+      correctCount: outcome.correctCount,
+      rewardEarned: outcome.xp,
       contestRank: outcome.rank || undefined,
-      contestPrizeOz: prizeOz,
+      contestPrizeOz: outcome.prizeOz,
     },
   });
 
-  if (prizeOz > 0) {
+  if (outcome.prizeOz > 0) {
     settleCoinReward({
       id: `quiz-prize-${match.id}-${quiz.id}`,
-      coins: prizeOz,
+      coins: outcome.prizeOz,
       title: "SCORELINE QUIZ PRIZE",
-      subtitle: `Finished #${rank}`,
+      subtitle: `Finished #${outcome.rank}`,
     });
   }
   return outcome;

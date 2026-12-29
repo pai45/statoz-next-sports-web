@@ -7,8 +7,7 @@ import { spendCoins, useEconomy } from "@/features/economy";
 import { usePrefersReducedMotion } from "../../shared/state/use-reduced-motion";
 import { gridSize, lifelineCost, placementLockMs } from "../constants";
 import { bingoCareerFor } from "../data/careers";
-import { bingoPuzzleFor } from "../data/puzzles";
-import { applySelection, completedLinesAt, currentCell, grantLifeline, needsLifeline, solvedSet } from "../engine/archive";
+import { applySelection, completedLinesAt, currentCell, grantLifeline, needsLifeline, puzzleFor, solvedSet } from "../engine/archive";
 import { dayKeyFor, formatBingoDate, formatTimer, parseDayKey } from "../engine/day-keys";
 import { getBingoProgress, saveBingoElapsed, saveProgress } from "../state/bingo-archive-store";
 import type { BingoCell, BingoProgress } from "../types";
@@ -43,7 +42,7 @@ export function BingoPlay({ dayKey, progress, now, onBack, backLabel, onComplete
     return { openedAt: Date.now(), elapsed: progress.elapsedSeconds, midnight };
   });
 
-  const puzzle = bingoPuzzleFor(progress.puzzleId);
+  const puzzle = puzzleFor(progress);
   const solved = solvedSet(progress);
   const blocked = needsLifeline(progress);
   const activeCell = currentCell(puzzle, progress, false);
@@ -64,13 +63,21 @@ export function BingoPlay({ dayKey, progress, now, onBack, backLabel, onComplete
     if (dayKeyFor(new Date()) !== dayKey) return;
     const saved = getBingoProgress(dayKey);
     if (!saved || saved.puzzleId !== puzzle.id || saved.solvedCellIds.includes(cell.id)) return;
-    if (currentCell(puzzle, saved, false)?.id !== activeCell?.id) return;
-    const outcome = applySelection(saved, puzzle, cell.id, false);
-    if (!outcome) return;
+    const board = puzzleFor(saved);
+    const target = currentCell(board, saved, false);
+    if (target?.id !== activeCell?.id || target?.playerId !== activeCell?.playerId) return;
+    const result = applySelection(saved, board, cell.id, false);
+    if (!result) return;
 
-    const next = { ...outcome.progress, elapsedSeconds: Math.max(saved.elapsedSeconds, elapsedAt(clock, Date.now())) };
+    const next = { ...result.progress, elapsedSeconds: Math.max(saved.elapsedSeconds, elapsedAt(clock, Date.now())) };
     saveProgress(dayKey, next);
-    if (!outcome.correct) {
+    if (result.outcome === "needed") {
+      setPlacement(undefined);
+      setWrongCellId(undefined);
+      setFeedback((career?.name ?? "This player") + " fits here, but is needed in another square. No lifeline lost.");
+      return;
+    }
+    if (result.outcome === "missed") {
       setPlacement(undefined);
       setWrongCellId(cell.id);
       setFeedback(next.lifelines === 0
@@ -158,7 +165,7 @@ function elapsedAt(clock: { openedAt: number; elapsed: number; midnight: number 
 
 export function BingoReview({ dayKey, progress, onBack, backLabel }: DayProps) {
   const [routeCell, setRouteCell] = useState<BingoCell | null>(null);
-  const puzzle = bingoPuzzleFor(progress.puzzleId);
+  const puzzle = puzzleFor(progress);
   const solved = solvedSet(progress);
 
   return (

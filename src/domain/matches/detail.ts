@@ -85,6 +85,8 @@ export type MatchDetailCommentary = {
 };
 
 export type MatchDetailPlayer = {
+  /** ESPN athlete ID. Demo-only names do not have a dictionary entry. */
+  playerId?: string;
   name: string;
   shortName?: string;
   number: number;

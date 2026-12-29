@@ -11,8 +11,7 @@ import { espnFixturesFor, withEspnResult } from "./espn";
 
 export { fixture, matchLeagues, team } from "./definitions";
 
-/** Fixed timestamp that keeps the demo's relative date labels stable. */
-export const matchDemoAnchor = "2026-08-25T00:00:00.000Z";
+export { matchDemoAnchor } from "./anchor";
 
 /** Stable reading order for the sport feed and static match routes. */
 export const sportFixtures: SportMatch[] = [...footballFixtures, ...espnFixturesFor("football"), ...cricketFixtures, ...espnFixturesFor("cricket"), ...basketballFixtures, ...espnFixturesFor("basketball"), ...motorsportFixtures, ...tennisFixtures].map(withEspnResult);

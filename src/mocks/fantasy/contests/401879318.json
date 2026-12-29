@@ -1,0 +1,921 @@
+{
+ "matchId": "401879318",
+ "source": {
+  "provider": "ESPN",
+  "event": "401879318"
+ },
+ "playedAt": "2026-08-24T19:00Z",
+ "score": {
+  "home": 2,
+  "away": 3
+ },
+ "kits": {
+  "home": [
+   "#ffffff",
+   "#cc0000"
+  ],
+  "away": [
+   "#144992",
+   "#ffffff"
+  ]
+ },
+ "players": [
+  {
+   "id": "153765",
+   "name": "Bernd Leno",
+   "shortName": "B. Leno",
+   "side": "home",
+   "number": "1",
+   "position": "GK",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 90,
+    "pass": 35,
+    "clr": 1,
+    "sav": 3,
+    "gc": 3
+   },
+   "price": 7.5
+  },
+  {
+   "id": "252031",
+   "name": "Jorge Cuenca",
+   "shortName": "J. Cuenca",
+   "side": "home",
+   "number": "4",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 2,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "kp": 2,
+    "pass": 73,
+    "tkl": 1,
+    "int": 1,
+    "clr": 5,
+    "gc": 3
+   },
+   "price": 8
+  },
+  {
+   "id": "263110",
+   "name": "Calvin Bassey",
+   "shortName": "C. Bassey",
+   "side": "home",
+   "number": "3",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 16,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 90,
+    "pass": 76,
+    "tkl": 1,
+    "int": 1,
+    "clr": 3,
+    "blk": 1,
+    "gc": 3,
+    "yc": 1
+   },
+   "price": 8.5
+  },
+  {
+   "id": "222396",
+   "name": "Antonee Robinson",
+   "shortName": "A. Robinson",
+   "side": "home",
+   "number": "33",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 15,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 82,
+    "kp": 1,
+    "pass": 36,
+    "tkl": 3,
+    "int": 1,
+    "clr": 2,
+    "gc": 3
+   },
+   "price": 9.5
+  },
+  {
+   "id": "197163",
+   "name": "Timothy Castagne",
+   "shortName": "T. Castagne",
+   "side": "home",
+   "number": "21",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 14,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 90,
+    "a": 1,
+    "sot": 1,
+    "kp": 2,
+    "pass": 34,
+    "tkl": 1,
+    "int": 1,
+    "clr": 3,
+    "gc": 3,
+    "yc": 1
+   },
+   "price": 9
+  },
+  {
+   "id": "409541",
+   "name": "Josh King",
+   "shortName": "J. King",
+   "side": "home",
+   "number": "24",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 14,
+    "goals": 2,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "g": 1,
+    "sot": 2,
+    "kp": 1,
+    "pass": 27,
+    "tkl": 2,
+    "clr": 2,
+    "gc": 3
+   },
+   "price": 8.5
+  },
+  {
+   "id": "175063",
+   "name": "Alex Iwobi",
+   "shortName": "A. Iwobi",
+   "side": "home",
+   "number": "17",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 1
+   },
+   "line": {
+    "min": 90,
+    "pass": 80,
+    "tkl": 1,
+    "int": 3,
+    "gc": 3
+   },
+   "price": 9
+  },
+  {
+   "id": "218998",
+   "name": "Sander Berge",
+   "shortName": "S. Berge",
+   "side": "home",
+   "number": "16",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 73,
+    "kp": 2,
+    "pass": 57,
+    "tkl": 1,
+    "blk": 1,
+    "gc": 3
+   },
+   "price": 9
+  },
+  {
+   "id": "87297",
+   "name": "Gonzalo García",
+   "shortName": "G. García",
+   "side": "home",
+   "number": "7",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 16,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "g": 1,
+    "sot": 1,
+    "pass": 21,
+    "tkl": 1,
+    "blk": 2,
+    "gc": 3
+   },
+   "price": 6.5
+  },
+  {
+   "id": "12172",
+   "name": "César Palacios",
+   "shortName": "C. Palacios",
+   "side": "home",
+   "number": "8",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 14,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 73,
+    "pass": 32,
+    "tkl": 1,
+    "blk": 1,
+    "gc": 3
+   },
+   "price": 8.5
+  },
+  {
+   "id": "307111",
+   "name": "Oscar Bobb",
+   "shortName": "O. Bobb",
+   "side": "home",
+   "number": "14",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 11,
+    "goals": 1,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 67,
+    "kp": 1,
+    "pass": 23,
+    "tkl": 1,
+    "int": 1,
+    "gc": 3
+   },
+   "price": 9.5
+  },
+  {
+   "id": "190974",
+   "name": "Kenny Tete",
+   "shortName": "K. Tete",
+   "side": "home",
+   "number": "2",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 12,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 8
+  },
+  {
+   "id": "365345",
+   "name": "Luc de Fougerolles",
+   "shortName": "L. de Fougerolles",
+   "side": "home",
+   "number": "44",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 6
+  },
+  {
+   "id": "193246",
+   "name": "Harrison Reed",
+   "shortName": "H. Reed",
+   "side": "home",
+   "number": "6",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 1,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 6
+  },
+  {
+   "id": "324164",
+   "name": "Shea Charles",
+   "shortName": "S. Charles",
+   "side": "home",
+   "number": "19",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 16,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 23,
+    "pass": 25,
+    "tkl": 2
+   },
+   "price": 7
+  },
+  {
+   "id": "330764",
+   "name": "Kevin",
+   "shortName": "Kevin",
+   "side": "home",
+   "number": "11",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 8,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 17,
+    "pass": 9,
+    "tkl": 1
+   },
+   "price": 6.5
+  },
+  {
+   "id": "266697",
+   "name": "Emile Smith Rowe",
+   "shortName": "E. Smith Rowe",
+   "side": "home",
+   "number": "32",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 4,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 6
+  },
+  {
+   "id": "149517",
+   "name": "Benjamin Lecomte",
+   "shortName": "B. Lecomte",
+   "side": "home",
+   "number": "23",
+   "position": "GK",
+   "starter": false,
+   "season": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 6
+  },
+  {
+   "id": "241328",
+   "name": "Ryan Sessegnon",
+   "shortName": "R. Sessegnon",
+   "side": "home",
+   "number": "30",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 10,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 17,
+    "sot": 1,
+    "pass": 4,
+    "int": 1
+   },
+   "price": 7.5
+  },
+  {
+   "id": "301525",
+   "name": "Rodrigo Muniz",
+   "shortName": "R. Muniz",
+   "side": "home",
+   "number": "9",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 15,
+    "goals": 4,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 8,
+    "sot": 1,
+    "kp": 1,
+    "pass": 1,
+    "clr": 1
+   },
+   "price": 7.5
+  },
+  {
+   "id": "108662",
+   "name": "Robert Sánchez",
+   "shortName": "R. Sánchez",
+   "side": "away",
+   "number": "1",
+   "position": "GK",
+   "starter": true,
+   "season": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "pass": 10,
+    "clr": 1,
+    "sav": 4,
+    "gc": 2
+   },
+   "price": 7.5
+  },
+  {
+   "id": "265918",
+   "name": "Maxence Lacroix",
+   "shortName": "M. Lacroix",
+   "side": "away",
+   "number": "5",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 9,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 1
+   },
+   "line": {
+    "min": 90,
+    "a": 1,
+    "kp": 1,
+    "pass": 47,
+    "tkl": 2,
+    "int": 2,
+    "clr": 4,
+    "gc": 2
+   },
+   "price": 9
+  },
+  {
+   "id": "296410",
+   "name": "Levi Colwill",
+   "shortName": "L. Colwill",
+   "side": "away",
+   "number": "6",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 15,
+    "goals": 2,
+    "assists": 0,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 90,
+    "pass": 27,
+    "tkl": 2,
+    "clr": 2,
+    "blk": 1,
+    "gc": 2,
+    "yc": 1
+   },
+   "price": 9.5
+  },
+  {
+   "id": "368317",
+   "name": "Josh Acheampong",
+   "shortName": "J. Acheampong",
+   "side": "away",
+   "number": "34",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 15,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 90,
+    "pass": 38,
+    "tkl": 4,
+    "int": 1,
+    "clr": 7,
+    "gc": 2
+   },
+   "price": 9
+  },
+  {
+   "id": "308217",
+   "name": "Romeo Lavia",
+   "shortName": "R. Lavia",
+   "side": "away",
+   "number": "45",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 15,
+    "goals": 1,
+    "assists": 1,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 65,
+    "sot": 1,
+    "kp": 2,
+    "pass": 21,
+    "tkl": 2,
+    "int": 1,
+    "clr": 1,
+    "gc": 2,
+    "yc": 1
+   },
+   "price": 9
+  },
+  {
+   "id": "189007",
+   "name": "Reece James",
+   "shortName": "R. James",
+   "side": "away",
+   "number": "24",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 4,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "sot": 1,
+    "kp": 1,
+    "pass": 45,
+    "int": 2,
+    "clr": 2,
+    "blk": 1,
+    "gc": 2,
+    "yc": 1
+   },
+   "price": 8
+  },
+  {
+   "id": "353951",
+   "name": "Jorrel Hato",
+   "shortName": "J. Hato",
+   "side": "away",
+   "number": "21",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 6,
+    "goals": 0,
+    "assists": 2,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 65,
+    "kp": 1,
+    "pass": 18,
+    "tkl": 2,
+    "clr": 1,
+    "blk": 1,
+    "gc": 2
+   },
+   "price": 8.5
+  },
+  {
+   "id": "308947",
+   "name": "Malo Gusto",
+   "shortName": "M. Gusto",
+   "side": "away",
+   "number": "27",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 13,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 76,
+    "pass": 19,
+    "tkl": 1,
+    "int": 1,
+    "clr": 1,
+    "gc": 2
+   },
+   "price": 8.5
+  },
+  {
+   "id": "284960",
+   "name": "João Pedro",
+   "shortName": "João Pedro",
+   "side": "away",
+   "number": "9",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 8,
+    "goals": 8,
+    "assists": 3,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "g": 1,
+    "a": 1,
+    "sot": 1,
+    "kp": 2,
+    "pass": 16,
+    "clr": 1,
+    "blk": 1,
+    "gc": 2
+   },
+   "price": 12.5
+  },
+  {
+   "id": "265653",
+   "name": "Morgan Rogers",
+   "shortName": "M. Rogers",
+   "side": "away",
+   "number": "17",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 6,
+    "assists": 3,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 82,
+    "g": 1,
+    "sot": 1,
+    "kp": 5,
+    "pass": 15,
+    "tkl": 1,
+    "blk": 2,
+    "gc": 2
+   },
+   "price": 11.5
+  },
+  {
+   "id": "296395",
+   "name": "Cole Palmer",
+   "shortName": "C. Palmer",
+   "side": "away",
+   "number": "10",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 4,
+    "assists": 4,
+    "cleanSheets": 1
+   },
+   "line": {
+    "min": 83,
+    "g": 1,
+    "a": 1,
+    "sot": 2,
+    "kp": 3,
+    "pass": 28,
+    "tkl": 1,
+    "blk": 1,
+    "gc": 2
+   },
+   "price": 11
+  },
+  {
+   "id": "339879",
+   "name": "Jamie Gittens",
+   "shortName": "J. Gittens",
+   "side": "away",
+   "number": "11",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 6
+  },
+  {
+   "id": "256115",
+   "name": "Pedro Neto",
+   "shortName": "P. Neto",
+   "side": "away",
+   "number": "7",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 17,
+    "goals": 3,
+    "assists": 5,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 14,
+    "pass": 3,
+    "tkl": 1
+   },
+   "price": 9.5
+  },
+  {
+   "id": "285450",
+   "name": "Enzo Fernández",
+   "shortName": "E. Fernández",
+   "side": "away",
+   "number": "8",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 15,
+    "goals": 3,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 25,
+    "kp": 1,
+    "pass": 20
+   },
+   "price": 9
+  },
+  {
+   "id": "115271",
+   "name": "Danny Welbeck",
+   "shortName": "D. Welbeck",
+   "side": "away",
+   "number": "18",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 15,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 5.5
+  },
+  {
+   "id": "376481",
+   "name": "Estêvão",
+   "shortName": "Estêvão",
+   "side": "away",
+   "number": "41",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 13,
+    "goals": 2,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 7,
+    "pass": 3
+   },
+   "price": 9.5
+  },
+  {
+   "id": "300331",
+   "name": "Pep Chavarría",
+   "shortName": "P. Chavarría",
+   "side": "away",
+   "number": "29",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 15,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 1
+   },
+   "line": {
+    "min": 25,
+    "pass": 5,
+    "clr": 1
+   },
+   "price": 7
+  },
+  {
+   "id": "332343",
+   "name": "Mike Penders",
+   "shortName": "M. Penders",
+   "side": "away",
+   "number": "39",
+   "position": "GK",
+   "starter": false,
+   "season": {
+    "games": 4,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 1
+   },
+   "line": null,
+   "price": 6
+  },
+  {
+   "id": "320760",
+   "name": "Valentín Barco",
+   "shortName": "V. Barco",
+   "side": "away",
+   "number": "4",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 8,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 7
+  },
+  {
+   "id": "376274",
+   "name": "Geovany Quenda",
+   "shortName": "G. Quenda",
+   "side": "away",
+   "number": "23",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 9,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 8,
+    "pass": 2,
+    "clr": 1
+   },
+   "price": 5.5
+  }
+ ]
+}

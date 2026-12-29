@@ -34,6 +34,7 @@ export type LeagueStandingGroup = {
 };
 
 export type LeagueLeader = {
+  playerId?: string;
   id: string;
   name: string;
   competitor: SportTeam;

@@ -33,19 +33,19 @@ export const guides: ModeGuide[] = [
       },
       {
         title: "Answer the quiz",
-        body: "One question per page — exact score or multiple choice. NEXT unlocks once you answer the current question.",
+        body: "One question at a time, an exact score or a choice. Tap an answer and the next question opens by itself.",
       },
       {
         title: "Boost your best calls",
-        body: "Place one 2× and one 1.5× booster on answered questions to multiply their XP. Move or remove them until predictions lock.",
+        body: "A 2× and a 1.5× booster are placed for you. To move one, tap it and then tap another answer, any time before kickoff.",
       },
       {
         title: "Lock at kickoff",
-        body: "Answers stay editable until the match starts, then the screen turns read-only and shows crowd vote results.",
+        body: "Answers stay editable until the match starts. Then they lock by themselves.",
       },
       {
         title: "Reveal the results",
-        body: "When the match finishes, tap REVEAL RESULTS for the settlement cinematic. Correct answers credit XP to your progression.",
+        body: "When the match finishes, open your quiz and the answers reveal themselves one by one. Correct answers earn XP.",
       },
     ],
     facts: [
@@ -62,7 +62,7 @@ export const guides: ModeGuide[] = [
       {
         icon: "history",
         label: "Review, not replay",
-        body: "A match you already predicted opens as a review list, not a fresh quiz.",
+        body: "A match you already predicted opens on your card, not a fresh quiz.",
       },
     ],
   },
@@ -119,6 +119,62 @@ export const guides: ModeGuide[] = [
         icon: "trending_up",
         label: "Futures",
         body: "A longer-range outcome with several possible winners.",
+      },
+    ],
+  },
+
+  // ── Fantasy ────────────────────────────────────────────────────────────────
+  {
+    id: "fantasy",
+    title: "FANTASY",
+    tagline: "Pick an XI, score real match points",
+    subtitle: "// FOOTBALL · OZ COINS",
+    purpose:
+      "Build a team of 11 from the players in one football match, then climb the table on what they do in it.",
+    icon: "groups",
+    accent: "cyan",
+    stats: [
+      { icon: "groups", label: "11 PLAYERS", sub: "7 max per team", accent: "cyan" },
+      { icon: "sell", label: "100 CREDITS", sub: "to spend", accent: "lime" },
+      { icon: "paid", label: "50 OZ", sub: "to enter", accent: "gold" },
+    ],
+    steps: [
+      {
+        title: "Open a football match",
+        body: "The FANTASY tab opens for upcoming matches once both teams are announced.",
+      },
+      {
+        title: "Fill the pitch",
+        body: "Choose a formation, then tap each spot to pick a player. Auto-fill completes the rest for you.",
+      },
+      {
+        title: "Name your leaders",
+        body: "Your captain scores 2× and your vice-captain 1.5×.",
+      },
+      {
+        title: "Enter before kick-off",
+        body: "Entry costs 50 Oz once per match. Changing your team afterwards is free until it starts.",
+      },
+      {
+        title: "See your points",
+        body: "At full time every player gets their points and the table is final. Tap any team or player to see why.",
+      },
+    ],
+    facts: [
+      {
+        icon: "paid",
+        label: "Prizes",
+        body: "1st wins 500 Oz, 2nd 300 and 3rd 200. Everyone earns XP equal to their points.",
+      },
+      {
+        icon: "emoji_events",
+        label: "Season boards",
+        body: "Points from every match add up on the FANTASY leaderboards, weekly and by season.",
+      },
+      {
+        icon: "history",
+        label: "On the bench",
+        body: "A player who never comes on scores 0.",
       },
     ],
   },
@@ -264,7 +320,7 @@ export const guides: ModeGuide[] = [
     steps: [
       {
         title: "Read the player",
-        body: "The prompt beside the grid names a player. Find the one cell they belong to.",
+        body: "The prompt beside the grid names a player. Find a cell that fits them.",
       },
       {
         title: "Match the criteria",
@@ -272,11 +328,11 @@ export const guides: ModeGuide[] = [
       },
       {
         title: "Tap to place",
-        body: "Tap the intersecting cell. A correct guess locks the player in and gives you the next one.",
+        body: "Tap a cell where both clubs fit. A correct guess locks the player in and gives you the next one.",
       },
       {
         title: "Watch your lives",
-        body: "You start with 5 lifelines. A wrong guess burns a life and shows a red error.",
+        body: "You start with 5 lifelines. A wrong guess burns a life and shows a red error. If a player fits but is needed in another cell, you lose nothing.",
       },
       {
         title: "Buy a lifeline",

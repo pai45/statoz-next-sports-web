@@ -19,3 +19,13 @@
 .tools { display: flex; flex: none; gap: var(--ds-space-4); }
 .tools button { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--ds-color-text-muted); cursor: pointer; }
 .tools button:hover { color: var(--ds-color-accent-cyan); background: var(--ds-color-background-elevated); }
+
+/* A bar with a search: its icons step aside, left to right, while the field takes their place. */
+.bar[data-search] { position: relative; z-index: 20; }
+.bar[data-search="open"] { position: sticky; top: var(--ds-dashboard-header-height); background: var(--ds-color-background-primary); }
+.bar[data-search] :is(.chip, .tools button) { transition: opacity 240ms ease, transform 320ms cubic-bezier(.22, .9, .24, 1), color 200ms ease; transition-delay: calc(80ms + var(--i, 3) * 28ms); }
+.bar[data-search="open"] :is(.chip, .tools button) { opacity: 0; transform: translateX(-18px); transition-duration: 140ms, 260ms, 0s; transition-delay: calc((5 - var(--i, 5)) * 24ms); }
+/* The travelling magnifier stands in for the button's own. */
+.bar[data-search] .tools button[aria-controls] { transition: none; }
+.bar[data-search] .tools button[aria-controls] svg { transition: opacity 0s 290ms; }
+.bar[data-search="open"] .tools button[aria-controls] svg { opacity: 0; transition-delay: 0s; }

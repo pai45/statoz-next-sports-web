@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { playerPath } from "@/domain/players";
 import { useState, type CSSProperties, type ReactNode } from "react";
 
 import {
@@ -286,12 +288,14 @@ export function LineupsView({
       </header>
       <div className={detail.lineupPitch}>
         <LineupColumn
+          sport={match.sport}
           team={match.home.name}
           shortName={match.home.shortName}
           color={match.home.color}
           lineup={scoreboard.homeLineup}
         />
         <LineupColumn
+          sport={match.sport}
           team={match.away.name}
           shortName={match.away.shortName}
           color={match.away.color}
@@ -304,12 +308,14 @@ export function LineupsView({
 }
 
 function LineupColumn({
+  sport,
   team,
   shortName,
   color,
   lineup,
   alignEnd = false,
 }: {
+  sport: SportMatch["sport"];
   team: string;
   shortName: string;
   color: string;
@@ -326,20 +332,30 @@ function LineupColumn({
         <small>{lineup.formation}</small>
       </header>
       <h2>{team}</h2>
-      <ol>
-        {lineup.players.map((player) => (
-          <li key={`${team}-${player.number}`}>
-            <span>{player.number}</span>
-            <div>
-              <strong>{player.name}</strong>
-              <small>
-                {player.role}
-                {player.captain ? " · C" : ""}
-              </small>
-            </div>
-          </li>
-        ))}
-      </ol>
+      {[lineup.players, lineup.substitutes].map((group, index) => group.length ? (
+        <div key={index}>
+          {index === 1 && <h3 className={detail.benchLabel}>Substitutes</h3>}
+          <ol>
+            {group.map(player => {
+              const label = (
+                <>
+                  <strong>{player.name}</strong>
+                  <small>{player.role}{player.captain ? " · C" : ""}</small>
+                </>
+              );
+              return (
+                <li key={player.playerId ?? player.name}>
+                  <span>{sport === "cricket" && !player.number ? "–" : player.number}</span>
+                  {player.playerId ? (
+                    <Link className={detail.playerLink} href={playerPath(sport,player.playerId)} prefetch={false}
+                      aria-label={`View full profile for ${player.name}`}>{label}</Link>
+                  ) : <div>{label}</div>}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ) : null)}
     </section>
   );
 }

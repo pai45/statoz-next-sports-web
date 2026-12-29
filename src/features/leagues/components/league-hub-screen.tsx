@@ -47,10 +47,12 @@ const f1Tabs: LeagueHubTab[] = ["table", "rounds", "stats", "games", "picks"];
 
 export function LeagueHubScreen({
   snapshot,
+  hasPlayers,
   fixtures,
   markets,
 }: {
   snapshot: LeagueHubSnapshot;
+  hasPlayers?: boolean;
   fixtures: SportMatch[];
   markets: PickMarket[];
 }) {
@@ -82,7 +84,7 @@ export function LeagueHubScreen({
     <div className={styles.page} style={{ "--league-accent": snapshot.accent } as CSSProperties}>
       <div className={styles.chrome}>
         <DetailTopBar title={`${snapshot.shortCode} HUB`} fallback="/" />
-        <LeagueHeader snapshot={snapshot} />
+        <LeagueHeader snapshot={snapshot} hasPlayers={hasPlayers} />
         <UnderlineTabs
           label={`${snapshot.name} sections`}
           tabs={tabs}
@@ -122,7 +124,7 @@ export function DetailTopBar({ title, fallback }: { title: string; fallback: str
   );
 }
 
-function LeagueHeader({ snapshot }: { snapshot: LeagueHubSnapshot }) {
+function LeagueHeader({ snapshot, hasPlayers }: { snapshot: LeagueHubSnapshot; hasPlayers?: boolean }) {
   return (
     <section className={styles.leagueHeader}>
       <span className={styles.leagueMark}>{snapshot.shortCode}</span>
@@ -130,6 +132,7 @@ function LeagueHeader({ snapshot }: { snapshot: LeagueHubSnapshot }) {
         <h1>{snapshot.name}</h1>
         <small>{snapshot.seasonLabel}</small>
       </span>
+      {hasPlayers && <Link className="ml-auto flex min-h-11 items-center font-display text-xs font-black text-cyan" href={"/players?sport="+snapshot.sport+"&league="+snapshot.id}>{snapshot.kind==="f1"?"DRIVERS":"PLAYERS"} ↗</Link>}
     </section>
   );
 }
@@ -173,7 +176,7 @@ function StandingsTable({ snapshot, group }: { snapshot: LeagueHubSnapshot; grou
 function LeagueTableRows({ row, snapshot, groupId, showZone, columnCount }: { row: LeagueStandingRow; snapshot: LeagueHubSnapshot; groupId: string; showZone: boolean; columnCount: number }) {
   const identity = <><TeamBadge team={row.competitor} size={26} /><span>{row.tableName ?? row.competitor.name}</span></>;
   const href = snapshot.kind === "f1" && groupId === "wdc"
-    ? `/leagues/${snapshot.id}/players/${row.competitor.id}`
+    ? `/players/motorsport/${row.competitor.id}`
     : snapshot.kind === "team"
       ? `/leagues/${snapshot.id}/teams/${row.competitor.id}`
       : null;
@@ -202,12 +205,12 @@ function LeadersTab({ snapshot }: { snapshot: LeagueHubSnapshot }) {
   return (
     <section className={styles.leadersTab}>
       <UnderlineTabs label="Leaderboard category" tabs={snapshot.leaderCategories.map((item) => ({ id: item.id, label: item.label }))} activeIndex={categoryIndex} accent={snapshot.accent} minTabWidth={104} onChange={setCategoryIndex} className={styles.categoryTabs} />
-      <StatLeaderboard category={category} leagueAccent={snapshot.accent} />
+      <StatLeaderboard sport={snapshot.sport} category={category} leagueAccent={snapshot.accent} />
     </section>
   );
 }
 
-function StatLeaderboard({ category, leagueAccent }: { category: LeagueLeaderCategory; leagueAccent: string }) {
+function StatLeaderboard({ sport, category, leagueAccent }: { sport:Sport; category: LeagueLeaderCategory; leagueAccent: string }) {
   const accent = category.accent === "league" ? leagueAccent : `var(--ds-color-${category.accent === "orange" ? "accent-orange" : category.accent})`;
   const [champion, ...chasers] = category.leaders;
   if (!champion) return null;
@@ -217,7 +220,7 @@ function StatLeaderboard({ category, leagueAccent }: { category: LeagueLeaderCat
         <div className={styles.championMeta}><span>◉ LEAGUE LEADER</span><span>{category.unitLabel}</span></div>
         <div className={styles.championBody}>
           <TeamBadge team={champion.competitor} size={42} />
-          <span className={styles.championIdentity}><b>{champion.name}</b><small>{champion.competitor.name}</small></span>
+          <span className={styles.championIdentity}><b>{champion.playerId ? <Link href={"/players/"+sport+"/"+champion.playerId} className="text-cyan hover:underline">{champion.name}</Link> : champion.name}</b><small>{champion.competitor.name}</small></span>
           <strong>{champion.displayValue}</strong>
         </div>
         {champion.detail ? <small className={styles.leaderDetail}>{champion.detail}</small> : null}
@@ -226,7 +229,7 @@ function StatLeaderboard({ category, leagueAccent }: { category: LeagueLeaderCat
         {chasers.map((leader, index) => (
           <li key={leader.id} className={styles.chaser} style={{ "--leader-delay": `${(index + 1) * 40}ms` } as CSSProperties}>
             <span className={styles.chaserRank}>{index + 2}</span><TeamBadge team={leader.competitor} size={27} />
-            <span className={styles.chaserIdentity}><b>{leader.name}</b><small>{leader.competitor.shortName}</small></span>
+            <span className={styles.chaserIdentity}><b>{leader.playerId ? <Link href={"/players/"+sport+"/"+leader.playerId} className="text-cyan hover:underline">{leader.name}</Link> : leader.name}</b><small>{leader.competitor.shortName}</small></span>
             <strong>{leader.displayValue}</strong>
           </li>
         ))}

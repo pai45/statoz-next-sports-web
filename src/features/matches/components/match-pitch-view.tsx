@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 import {
   FilterChips,
@@ -41,9 +41,39 @@ export function MatchPitchView({
   scoreboard: MatchDetailScoreboard;
 }) {
   const [showHome, setShowHome] = useState(true);
-  const [selectedPlayer, setSelectedPlayer] = useState<string | null>(null);
+  const [selectedPlayer, setSelectedPlayer] = useState<MatchDetailPlayer | null>(null);
   const home = scoreboard.homeLineup;
   const away = scoreboard.awayLineup;
+
+  // The sheet and the report are two views of one match history entry.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("lineupPlayer");
+    if (!id) return;
+    const isHome = params.get("side") !== "away";
+    const lineup = isHome ? home : away;
+    const selected = [...lineup.players, ...lineup.substitutes].find(p => p.playerId === id);
+    if (!selected) return;
+    const timer = window.setTimeout(() => {
+      setShowHome(isHome);
+      setSelectedPlayer(selected);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [home, away]);
+
+  function rememberPlayer(player?: MatchDetailPlayer) {
+    const url = new URL(window.location.href);
+    if (player?.playerId) {
+      url.searchParams.set("report", "LINEUPS");
+      url.searchParams.set("side", showHome ? "home" : "away");
+      url.searchParams.set("lineupPlayer", player.playerId);
+      url.hash = "stats";
+    } else {
+      url.searchParams.delete("side");
+      url.searchParams.delete("lineupPlayer");
+    }
+    window.history.replaceState(window.history.state, "", url);
+  }
 
   if (home.players.length === 0 && away.players.length === 0) {
     return (
@@ -94,8 +124,12 @@ export function MatchPitchView({
           team={team}
           lineup={lineup}
           dossiers={dossiers}
-          selectedName={selectedPlayer}
-          onClose={() => setSelectedPlayer(null)}
+          selectedPlayer={selectedPlayer}
+          onProfile={rememberPlayer}
+          onClose={() => {
+            rememberPlayer();
+            setSelectedPlayer(null);
+          }}
         />
       ) : null}
     </div>
@@ -145,7 +179,7 @@ function Board({
   lineup: MatchDetailLineup;
   basketball: boolean;
   players: MatchPlayerDossier[];
-  onSelect?: (name: string) => void;
+  onSelect?: (player: MatchDetailPlayer) => void;
 }) {
   const shape = lineup.formation.split("-").map((part) => Number.parseInt(part, 10)).filter(count => count > 0);
   // Basketball formations already describe all five starters; football adds its keeper.
@@ -174,7 +208,7 @@ function Board({
                 <PitchPlayer
                   key={`${player.number}-${player.name}`}
                   player={player}
-                  dossier={players.find((candidate) => candidate.name === player.name)}
+                  dossier={players.find((candidate) => candidate.id === player.playerId)}
                   onSelect={onSelect}
                 />
               ))}
@@ -193,7 +227,7 @@ function PitchPlayer({
 }: {
   player: MatchDetailPlayer;
   dossier?: MatchPlayerDossier;
-  onSelect?: (name: string) => void;
+  onSelect?: (player: MatchDetailPlayer) => void;
 }) {
   const content = (
     <>
@@ -205,7 +239,7 @@ function PitchPlayer({
     </>
   );
   return onSelect ? (
-    <button type="button" className={styles.player} onClick={() => onSelect(player.name)} aria-label={`Open ${player.name} match dossier`}>
+    <button type="button" className={styles.player} onClick={() => onSelect(player)} aria-label={`Open ${player.name} match dossier`}>
       {content}
     </button>
   ) : <span className={styles.player}>{content}</span>;
@@ -224,7 +258,7 @@ function BenchPanel({
 }: {
   lineup: MatchDetailLineup;
   players: MatchPlayerDossier[];
-  onSelect?: (name: string) => void;
+  onSelect?: (player: MatchDetailPlayer) => void;
 }) {
   return (
     <section className={styles.panel}>
@@ -237,7 +271,7 @@ function BenchPanel({
       ) : (
         <div className={styles.bench}>
           {lineup.substitutes.map((player) => {
-            const dossier = players.find((candidate) => candidate.name === player.name);
+            const dossier = players.find((candidate) => candidate.id === player.playerId);
             const content = <>
               <b>{player.number}</b>
               <span>
@@ -247,7 +281,7 @@ function BenchPanel({
               {dossier ? <PlayerMarks player={dossier} /> : null}
             </>;
             return onSelect ? (
-              <button key={`${player.number}-${player.name}`} type="button" className={styles.benchTile} onClick={() => onSelect(player.name)}>
+              <button key={`${player.number}-${player.name}`} type="button" className={styles.benchTile} aria-label={`Open ${player.name} match dossier`} onClick={() => onSelect(player)}>
                 {content}
               </button>
             ) : (

@@ -37,12 +37,16 @@ const title = "Connections";
 
 type Message = { kind: "correct" | "away" | "wrong" | "repeat"; text: string };
 
+function usePuzzle(dayKey: string, guesses: string[][] | undefined): ConnectionsPuzzle | null {
+  return useMemo(() => dailyConnections(dayKey, guesses), [dayKey, guesses]);
+}
+
 export function FootballConnections() {
   const record = useConnectionsRecord();
   const reduced = usePrefersReducedMotion();
   const [dayKey] = useState(() => todayKey());
-  const puzzle = useMemo(() => dailyConnections(dayKey), [dayKey]);
   const day = connectionsDayFor(record, dayKey);
+  const puzzle = usePuzzle(dayKey, day?.guesses);
   const [started, setStarted] = useState(false);
   const [picks, setPicks] = useState<string[]>([]);
   const [order, setOrder] = useState<string[] | null>(null);

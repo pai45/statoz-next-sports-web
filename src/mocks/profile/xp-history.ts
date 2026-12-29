@@ -73,6 +73,11 @@ export const xpHistoryEventTemplates: Record<
     title: "PREDICTION PROGRESS",
     details: "Imported prediction XP",
   },
+  fantasy: {
+    source: "fantasy",
+    title: "FANTASY PROGRESS",
+    details: "Imported fantasy XP",
+  },
   cardsMeta: {
     source: "pack",
     title: "COLLECTION PROGRESS",

@@ -16,6 +16,7 @@ import {
 // mid-evaluation under webpack.
 import { useGameCareer } from "@/features/games/state/game-career";
 import { useEconomy } from "@/features/economy";
+import { fantasyXp, useFantasy } from "@/features/fantasy/state/fantasy-store";
 import { collectionFromIds } from "@/features/packs";
 import { predictionCareer, usePredictions } from "@/features/predictions";
 
@@ -53,6 +54,7 @@ export function usePlayerProgress(): PlayerProgress {
   const games = useGameCareer();
   const economy = useEconomy();
   const predictions = usePredictions();
+  const fantasy = useFantasy();
 
   return useMemo(() => {
     const predicting = predictionCareer(predictions);
@@ -67,6 +69,8 @@ export function usePlayerProgress(): PlayerProgress {
     if (collection.xp > 0) xpByTrack.cardsMeta = collection.xp;
     // Settled prediction cards are the PREDICT track; nothing else writes it.
     if (predicting.xp > 0) xpByTrack.prediction = predicting.xp;
+    const fantasyEarned = fantasyXp(fantasy);
+    if (fantasyEarned > 0) xpByTrack.fantasy = fantasyEarned;
 
     const totalXp = totalTrackXp(xpByTrack);
     const band = levelProgress(totalXp);
@@ -112,5 +116,5 @@ export function usePlayerProgress(): PlayerProgress {
       career,
       achievements,
     };
-  }, [economy, games, predictions]);
+  }, [economy, fantasy, games, predictions]);
 }

@@ -1,11 +1,10 @@
 "use client";
 
-import { Button } from "@/design-system/components/actions/button/button";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import type { CSSProperties, ReactNode, Ref } from "react";
 
 import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
+  BlockIcon,
   BoltIcon,
   CheckIcon,
   CloseIcon,
@@ -13,285 +12,278 @@ import {
   LockIcon,
   PlusIcon,
   ScheduleIcon,
-  SwapHorizIcon,
+  TrophyIcon,
 } from "@statoz/design-system/web";
-import type { SportMatch } from "@/domain/matches";
+import type { SportMatch, SportTeam } from "@/domain/matches";
 import {
-  applyMultiplier,
+  ScoreAnswer,
+  answerLabel,
   isScoreQuestion,
   predictionMultipliers,
+  settledAnswerFor,
+  voteShare,
+  votesFor,
   type PredictionMultiplierId,
+  type PredictionVerdict,
+  type PredictionVoteBreakdown,
   type QuizQuestion,
 } from "@/domain/predictions";
+import { TeamBadge } from "@/features/matches/components/team-badge";
 
-import type { QuizSession } from "../state/use-quiz-session";
+import { lockCountdown } from "../lock-countdown";
 import styles from "./predictions.module.css";
 
 /**
- * The question flow: one question at a time, a numbered panel with its XP
- * stake and boosts, and the dock that carries the progress segments and the
- * forward action.
+ * The pieces of the quiz screen: a trail with a coin per question and the card
+ * at its end, and one plate that shows whichever coin is chosen.
  */
 
-/* ---- Chrome ---------------------------------------------------------------- */
+/* ---- The hub's lock clock --------------------------------------------------- */
 
 export function LockLine({
   match,
   untilLockMs,
   hydrated,
-  trailing,
 }: {
   match: SportMatch;
   untilLockMs: number;
   hydrated: boolean;
-  trailing?: React.ReactNode;
 }) {
-  const upcoming = match.status === "scheduled" && untilLockMs > 0;
+  // Until the clock hydrates a scheduled match reads as upcoming, never locked.
+  const upcoming = match.status === "scheduled" && (!hydrated || untilLockMs > 0);
   const [Icon, text, color] = upcoming
-    ? [ScheduleIcon, `QUIZ LOCKS IN ${formatCountdown(untilLockMs)}`, "var(--ds-color-accent-gold)"] as const
+    ? [ScheduleIcon, `QUIZ LOCKS IN ${lockCountdown(hydrated ? untilLockMs : null).toUpperCase()}`, "var(--ds-color-accent-gold)"] as const
     : match.status === "finished"
       ? [FlagIcon, "MATCH ENDED", "var(--ds-color-text-muted)"] as const
       : [LockIcon, "PREDICTIONS LOCKED", "var(--ds-color-danger)"] as const;
 
-  const line = (
-    <span className={styles.lockLine} style={{ color }} role="status">
+  return (
+    <span className={styles.lockLine} style={{ color }}>
       <Icon size={13} aria-hidden="true" />
-      <span className={styles.tabular} suppressHydrationWarning>
-        {hydrated || !upcoming ? text : "QUIZ LOCKS IN --:--:--"}
-      </span>
-    </span>
-  );
-
-  return trailing ? (
-    <span className={styles.lockLineStack}>
-      {line}
-      {trailing}
-    </span>
-  ) : (
-    line
-  );
-}
-
-/** The running pot: counts up as answers land and boosts arm. */
-export function XpPotTicker({ value, max }: { value: number; max: number }) {
-  const [shown, setShown] = useState(value);
-  const [bump, setBump] = useState(false);
-  const previous = useRef(value);
-
-  useEffect(() => {
-    if (value > previous.current) {
-      setBump(true);
-      const release = window.setTimeout(() => setBump(false), 320);
-      previous.current = value;
-      setShown(value);
-      return () => window.clearTimeout(release);
-    }
-    previous.current = value;
-    setShown(value);
-  }, [value]);
-
-  return (
-    <span className={styles.xpPot}>
-      POTENTIAL
-      <BoltIcon size={13} aria-hidden="true" style={{ color: "var(--ds-color-accent-gold)" }} />
-      <b className={[styles.xpPotValue, styles.tabular, bump ? styles.xpPotBump : ""].filter(Boolean).join(" ")}>
-        {shown}
-      </b>
-      <span className={styles.tabular}>/{max} XP</span>
+      <span className={styles.tabular}>{text}</span>
     </span>
   );
 }
 
-export function AllQuizzesButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button type="button" className={styles.allQuizzes} onClick={onClick}>
-      <ArrowLeftIcon size={16} aria-hidden="true" />
-      ALL QUIZZES
-    </button>
-  );
-}
+/* ---- The trail -------------------------------------------------------------- */
 
-/* ---- The question ---------------------------------------------------------- */
+export type CoinState = "open" | "answered" | PredictionVerdict;
 
-export function QuestionStage({
-  match,
-  question,
-  index,
-  session,
-}: {
-  match: SportMatch;
-  question: QuizQuestion;
-  index: number;
-  session: QuizSession;
-}) {
-  const multiplier = session.multipliers[question.id];
-  const reward = applyMultiplier(question.reward, multiplier);
-  const optionsVisible = session.revealPhase === "optionsReveal" || session.revealPhase === "ready";
-  const questionVisible = session.revealPhase !== "numberIntro";
-
-  return (
-    <div
-      className={[styles.questionStage, question.backgroundAsset ? styles.hasBackdrop : ""]
-        .filter(Boolean)
-        .join(" ")}
-      key={question.id}
-    >
-      <div className={styles.stageInner}>
-      <span className={[styles.questionIndex, styles.tabular].join(" ")}>{index + 1}</span>
-      <div className={styles.questionPanel}>
-        <h2 className={styles.questionText}>
-          {questionVisible
-            ? question.text.split(/\s+/).filter(Boolean).map((word, wordIndex) => (
-                <span
-                  key={`${word}-${wordIndex}`}
-                  className={styles.revealWord}
-                  style={{ animationDelay: `${wordIndex * 40}ms` }}
-                >
-                  {word}
-                </span>
-              ))
-            : null}
-        </h2>
-
-        {isScoreQuestion(question) ? (
-          <ScorePicker match={match} question={question} session={session} />
-        ) : (
-          <div className={styles.optionList}>
-            {optionsVisible
-              ? question.options.map((option, optionIndex) => (
-                  <div
-                    key={option}
-                    className={styles.optionReveal}
-                    style={{ animationDelay: `${optionIndex * 70}ms` }}
-                  >
-                    <OptionTile
-                      letter={String.fromCharCode(65 + optionIndex)}
-                      label={option}
-                      state={optionState(question, session.answers[question.id], optionIndex, session.settled)}
-                      disabled={!session.editable || session.revealing}
-                      onSelect={() => session.select(question.id, optionIndex)}
-                    />
-                  </div>
-                ))
-              : null}
-          </div>
-        )}
-      </div>
-
-      <div className={styles.questionMeta}>
-        <BoostSelector
-          questionId={question.id}
-          session={session}
-          enabled={session.editable && !session.revealing && session.questionAnswered(question.id)}
-        />
-        <XpPill reward={reward} multiplier={multiplier} />
-      </div>
-      </div>
-    </div>
-  );
-}
-
-type OptionVisual = "idle" | "selected" | "correct" | "wrong";
-
-function optionState(
-  question: QuizQuestion,
-  selected: number | undefined,
-  index: number,
-  settled: boolean,
-): OptionVisual {
-  if (settled) {
-    if (index === question.settledOptionIndex) return "correct";
-    if (index === selected) return "wrong";
-    return "idle";
-  }
-  return index === selected ? "selected" : "idle";
-}
-
-const optionAccents: Record<OptionVisual, string> = {
-  idle: "var(--ds-color-text-muted)",
-  selected: "var(--ds-color-accent-cyan)",
-  correct: "var(--ds-color-success)",
-  wrong: "var(--ds-color-danger)",
+const coinWords: Record<CoinState, string> = {
+  open: "not answered",
+  answered: "answered",
+  pending: "answered",
+  correct: "right",
+  wrong: "missed",
+  void: "not scored",
+  unanswered: "no answer",
 };
 
-function OptionTile({
-  letter,
-  label,
-  state,
-  disabled,
-  onSelect,
+/** Coins sit on a wave from edge to edge, drawn in a 1000 x 100 box stretched to fit. */
+const stopFor = (index: number, count: number) => ({
+  x: (index * 1000) / (count - 1),
+  y: index === count - 1 ? 50 : index % 2 ? 68 : 32,
+});
+
+/** The wait before the next stop: the line to it fills while it lasts. */
+export type TrailMove = {
+  to: number;
+  ms: number;
+  /** A new key starts the line again. */
+  key: number;
+};
+
+export function Trail({
+  coins,
+  at,
+  reached,
+  move,
+  card,
+  onChoose,
 }: {
-  letter: string;
-  label: string;
-  state: OptionVisual;
-  disabled: boolean;
-  onSelect: () => void;
+  coins: CoinState[];
+  at: number;
+  /** How many stops the line already joins. */
+  reached: number;
+  move: TrailMove | null;
+  /** The last coin: the player's card. */
+  card: { ready: boolean; tone?: "in" | "gold" };
+  onChoose: (stop: number) => void;
 }) {
-  const active = state !== "idle";
+  const count = coins.length + 1;
+  const stops = Array.from({ length: count }, (_, index) => stopFor(index, count));
+  const path = (points: typeof stops) => points
+    .map((point, index) => {
+      if (index === 0) return `M${point.x} ${point.y}`;
+      const from = points[index - 1];
+      const half = (point.x - from.x) / 2;
+      return `C${from.x + half} ${from.y} ${from.x + half} ${point.y} ${point.x} ${point.y}`;
+    })
+    .join("");
+  const place = (index: number): CSSProperties => ({ left: `${stops[index].x / 10}%`, top: `${stops[index].y}%` });
+
   return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onSelect}
-      aria-pressed={state === "selected"}
-      className={[
-        styles.optionTile,
-        active ? styles.optionActive : "",
-        state === "selected" ? styles.optionSelected : "",
-      ].filter(Boolean).join(" ")}
-      style={{ "--option-accent": optionAccents[state] } as CSSProperties}
-    >
-      <span className={styles.optionLetter}>{letter}</span>
-      <span className={styles.optionLabel}>{label.toUpperCase()}</span>
-      {state === "correct" ? <CheckIcon size={18} aria-hidden="true" style={{ color: "var(--ds-color-success)" }} /> : null}
-      {state === "wrong" ? <CloseIcon size={18} aria-hidden="true" style={{ color: "var(--ds-color-danger)" }} /> : null}
-    </button>
+    <nav className={styles.trail} aria-label="Questions">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d={path(stops)} />
+        <path d={path(stops)} />
+        <path d={path(stops.slice(0, reached))} />
+      </svg>
+      {move ? (
+        <svg
+          key={`${at}:${move.key}`}
+          className={styles.trailMove}
+          data-back={move.to < at || undefined}
+          style={{ "--from": `${stops[at].x / 10}%`, "--to": `${stops[move.to].x / 10}%`, "--ms": `${move.ms}ms` } as CSSProperties}
+          viewBox="0 0 1000 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d={path(stops)} />
+        </svg>
+      ) : null}
+      {coins.map((state, index) => (
+        <button
+          key={index}
+          type="button"
+          className={styles.coin}
+          style={place(index)}
+          data-state={state}
+          aria-current={at === index ? "step" : undefined}
+          aria-label={`Question ${index + 1}, ${coinWords[state]}`}
+          onClick={() => onChoose(index)}
+        >
+          <span>{state === "correct" ? <CheckIcon size={22} aria-hidden="true" />
+            : state === "wrong" || state === "unanswered" ? <CloseIcon size={22} aria-hidden="true" />
+              : state === "void" ? <BlockIcon size={18} aria-hidden="true" /> : index + 1}</span>
+        </button>
+      ))}
+      <button
+        type="button"
+        className={styles.coin}
+        style={place(count - 1)}
+        data-card
+        data-state={card.ready ? card.tone ?? "answered" : "locked"}
+        aria-current={at === coins.length ? "step" : undefined}
+        aria-label={card.ready ? "Your card" : "Your card, answer every question first"}
+        disabled={!card.ready}
+        onClick={() => onChoose(coins.length)}
+      >
+        <span>{card.ready ? <TrophyIcon size={24} aria-hidden="true" /> : <LockIcon size={20} aria-hidden="true" />}</span>
+      </button>
+    </nav>
   );
 }
 
-/* ---- Boosts ---------------------------------------------------------------- */
+/* ---- The plate -------------------------------------------------------------- */
 
-const boostAccents: Record<PredictionMultiplierId, string> = {
+export function Panel({
+  eyebrow,
+  aside,
+  title,
+  display = false,
+  note,
+  headingRef,
+  children,
+  footer,
+}: {
+  eyebrow: ReactNode;
+  aside?: ReactNode;
+  title: string;
+  /** Set in the display face: for the card, not for a question. */
+  display?: boolean;
+  note?: ReactNode;
+  headingRef: Ref<HTMLHeadingElement>;
+  children?: ReactNode;
+  footer?: ReactNode;
+}) {
+  return (
+    <section className={styles.panel}>
+      <header className={styles.panelHead}>
+        <p className={styles.eyebrow}><span>{eyebrow}</span>{aside}</p>
+        <h2 ref={headingRef} tabIndex={-1} data-display={display || undefined}>{title}</h2>
+        {note ? <p className={styles.note}>{note}</p> : null}
+      </header>
+      <div className={styles.panelBody}>{children}</div>
+      {footer ? <footer className={styles.panelFoot}>{footer}</footer> : null}
+    </section>
+  );
+}
+
+/** The one main button of a plate. */
+export function Cta({ title, note, href, onPress }: { title: string; note?: ReactNode; href?: string; onPress?: () => void }) {
+  const face = (
+    <>
+      <span><strong>{title}</strong>{note ? <small>{note}</small> : null}</span>
+      <svg className={styles.chase} width="42" height="20" viewBox="0 0 42 20" fill="none" stroke="currentColor" strokeWidth="3.6" aria-hidden="true">
+        <path d="M4 3l7 7-7 7" /><path d="M17 3l7 7-7 7" /><path d="M30 3l7 7-7 7" />
+      </svg>
+    </>
+  );
+  return href
+    ? <Link className={styles.cta} href={href}>{face}</Link>
+    : <button type="button" className={styles.cta} onClick={onPress}>{face}</button>;
+}
+
+export function XpTag({ xp }: { xp: number }) {
+  return (
+    <span className={styles.xpTag}>
+      <BoltIcon size={14} aria-hidden="true" />
+      <b key={xp}>{xp}</b> XP
+    </span>
+  );
+}
+
+export const boostAccents: Record<PredictionMultiplierId, string> = {
   x2: "var(--ds-color-accent-gold)",
   x15: "var(--ds-color-accent-cyan)",
 };
 
-export function BoostSelector({
-  questionId,
-  session,
-  enabled,
-  showLabel = false,
+export function BoostBadge({ multiplier }: { multiplier: PredictionMultiplierId }) {
+  return (
+    <span className={styles.boostBadge} style={{ "--boost": boostAccents[multiplier] } as CSSProperties}>
+      {predictionMultipliers.find((entry) => entry.id === multiplier)?.label}
+    </span>
+  );
+}
+
+/** The side an option names, so a team answer can wear its crest. */
+export function teamForOption(match: SportMatch, option: string): SportTeam | undefined {
+  if (match.sport === "motorsport") return undefined;
+  return [match.home, match.away].find((team) => team.name === option || team.shortName === option);
+}
+
+/* ---- Answering -------------------------------------------------------------- */
+
+/** Tapping an answer is the whole move: the screen goes on by itself. */
+export function AnswerButtons({
+  match,
+  question,
+  selected,
+  onAnswer,
 }: {
-  questionId: string;
-  session: QuizSession;
-  enabled: boolean;
-  showLabel?: boolean;
+  match: SportMatch;
+  question: QuizQuestion;
+  selected: number | undefined;
+  onAnswer: (option: number) => void;
 }) {
   return (
-    <div className={styles.boostRow}>
-      {showLabel ? <span className={styles.boostLabel}>BOOST</span> : null}
-      {predictionMultipliers.map((multiplier) => {
-        const owner = session.multiplierOwners[multiplier.id];
-        const active = session.multipliers[questionId] === multiplier.id;
-        const claimedElsewhere = owner != null && owner !== questionId;
-        const Glyph = active ? BoltIcon : claimedElsewhere ? SwapHorizIcon : BoltIcon;
+    <div className={styles.answers} role="group" aria-label="Answers" data-dense={question.options.length > 4 || undefined}>
+      {question.options.map((option, index) => {
+        const team = teamForOption(match, option);
         return (
           <button
-            key={multiplier.id}
+            key={option}
             type="button"
-            disabled={!enabled}
-            aria-pressed={active}
-            aria-label={`${multiplier.label} boost`}
-            onClick={() => session.toggleMultiplier(questionId, multiplier.id)}
-            className={[
-              styles.boostChip,
-              active ? styles.boostChipActive : "",
-              claimedElsewhere ? styles.boostChipClaimed : "",
-            ].filter(Boolean).join(" ")}
-            style={{ "--boost-accent": boostAccents[multiplier.id] } as CSSProperties}
+            className={styles.answer}
+            aria-pressed={selected === index}
+            aria-keyshortcuts={String(index + 1)}
+            onClick={() => onAnswer(index)}
           >
-            <Glyph size={14} aria-hidden="true" />
-            {multiplier.label}
+            {team ? <span className={styles.answerCrest} aria-hidden="true"><TeamBadge team={team} size={34} /></span>
+              : <span className={styles.answerNumber} aria-hidden="true">{index + 1}</span>}
+            <span className={styles.answerText}>{option}</span>
+            {selected === index ? <CheckIcon size={20} aria-hidden="true" /> : null}
           </button>
         );
       })}
@@ -299,206 +291,107 @@ export function BoostSelector({
   );
 }
 
-export function XpPill({
-  reward,
-  multiplier,
-}: {
-  reward: number;
-  multiplier: PredictionMultiplierId | undefined;
-}) {
-  const accent = multiplier ? boostAccents[multiplier] : "var(--ds-color-accent-violet)";
-  const label = predictionMultipliers.find((entry) => entry.id === multiplier)?.label;
-  return (
-    <span className={[styles.xpPill, styles.tabular].join(" ")} style={{ "--pill-accent": accent } as CSSProperties}>
-      {reward}
-      <small>xp</small>
-      {label ? <b>{label}</b> : null}
-    </span>
-  );
-}
-
-/* ---- The exact-score picker ------------------------------------------------ */
-
 const maxGoals = 15;
 
 export function ScorePicker({
   match,
-  question,
-  session,
-  compact = false,
+  score,
+  onChange,
 }: {
   match: SportMatch;
-  question: QuizQuestion;
-  session: QuizSession;
-  compact?: boolean;
+  score: { home: number; away: number };
+  onChange: (answer: number) => void;
 }) {
-  const { home, away } = session.scoreFor(question.id);
-  const correct =
-    session.settled &&
-    question.settledHomeScore === home &&
-    question.settledAwayScore === away;
-  const editable = session.editable && !session.revealing;
-
   return (
-    <>
-      <div className={styles.scorePicker} style={compact ? { marginTop: 0 } : undefined}>
-        <ScoreHalf
-          name={match.home.name}
-          color={match.home.color}
-          score={home}
-          correct={correct}
-          editable={editable}
-          onChange={(value) => session.setScore(question.id, value, away)}
-        />
-        <ScoreHalf
-          away
-          name={match.away.name}
-          /* The app paints the away half a flat dark plate, not the team's own
-             colour, so the two halves never fight for attention. */
-          color="var(--ds-color-background-primary)"
-          score={away}
-          correct={correct}
-          editable={editable}
-          onChange={(value) => session.setScore(question.id, home, value)}
-        />
-      </div>
-      {session.settled ? (
-        <div
-          className={styles.scoreVerdict}
-          style={{ color: correct ? "var(--ds-color-success)" : "var(--ds-color-danger)" }}
-        >
-          {correct ? <CheckIcon size={16} aria-hidden="true" /> : <CloseIcon size={16} aria-hidden="true" />}
-          {correct
-            ? "EXACT SCORE — CORRECT"
-            : `ACTUAL: ${question.settledHomeScore}–${question.settledAwayScore}`}
-        </div>
-      ) : null}
-    </>
+    <div className={styles.scorePicker}>
+      <ScoreSide team={match.home} score={score.home} onChange={(home) => onChange(ScoreAnswer.encode(home, score.away))} />
+      <i aria-hidden="true">–</i>
+      <ScoreSide team={match.away} score={score.away} onChange={(away) => onChange(ScoreAnswer.encode(score.home, away))} />
+    </div>
   );
 }
 
-function ScoreHalf({
-  name,
-  color,
-  score,
-  correct,
-  editable,
-  away = false,
-  onChange,
-}: {
-  name: string;
-  color: string;
-  score: number;
-  correct: boolean;
-  editable: boolean;
-  away?: boolean;
-  onChange: (value: number) => void;
-}) {
+function ScoreSide({ team, score, onChange }: { team: SportTeam; score: number; onChange: (value: number) => void }) {
   return (
-    <div
-      className={[styles.scoreHalf, away ? styles.scoreHalfAway : ""].filter(Boolean).join(" ")}
-      style={{ "--half-color": color } as CSSProperties}
-    >
-      <span className={styles.scoreName}>{name}</span>
-      <span className={styles.scoreControls}>
-        <button
-          type="button"
-          className={styles.stepButton}
-          disabled={!editable || score <= 0}
-          aria-label={`Remove a goal from ${name}`}
-          onClick={() => onChange(score - 1)}
-        >
-          <span aria-hidden="true">–</span>
-        </button>
-        <b className={[styles.scoreValue, correct ? styles.scoreValueCorrect : ""].filter(Boolean).join(" ")}>
-          {score}
-        </b>
-        <button
-          type="button"
-          className={styles.stepButton}
-          disabled={!editable || score >= maxGoals}
-          aria-label={`Add a goal for ${name}`}
-          onClick={() => onChange(score + 1)}
-        >
-          <PlusIcon size={16} aria-hidden="true" />
-        </button>
+    <div className={styles.scoreSide} role="group" aria-label={`${team.name} goals`}>
+      <span className={styles.scoreTeam} aria-hidden="true"><TeamBadge team={team} size={30} />{team.shortName}</span>
+      <output><b key={score}>{score}</b></output>
+      <span className={styles.scoreSteps}>
+        <button type="button" disabled={score <= 0} aria-label={`Remove a goal from ${team.name}`} onClick={() => onChange(score - 1)}><i aria-hidden="true" /></button>
+        <button type="button" disabled={score >= maxGoals} aria-label={`Add a goal for ${team.name}`} onClick={() => onChange(score + 1)}><PlusIcon size={22} aria-hidden="true" /></button>
       </span>
     </div>
   );
 }
 
-/* ---- The dock -------------------------------------------------------------- */
+/* ---- Reading ---------------------------------------------------------------- */
 
-export type PrimaryAction = {
-  label: string;
-  enabled: boolean;
-  isNext?: boolean;
-  onSelect?: () => void;
-};
-
-export function BottomDock({
-  questions,
-  answers,
-  index,
-  canGoPrevious,
-  onPrevious,
-  primary,
-  helper,
+/**
+ * The same answers once they cannot change: yours marked, how the other players
+ * went, and the right one as soon as it is known. While `suspense` lasts only
+ * the player's own answer shows.
+ */
+export function AnswerBoard({
+  match,
+  question,
+  selected,
+  votes,
+  suspense = false,
+  crowd = true,
 }: {
-  questions: QuizQuestion[];
-  answers: Record<string, number>;
-  index: number;
-  canGoPrevious: boolean;
-  onPrevious: () => void;
-  primary: PrimaryAction;
-  helper: string;
+  match: SportMatch;
+  question: QuizQuestion;
+  selected: number | undefined;
+  votes: PredictionVoteBreakdown | undefined;
+  suspense?: boolean;
+  /** How the other players went. Left out of the reveal, which has one thing to say. */
+  crowd?: boolean;
 }) {
+  const correct = suspense ? null : settledAnswerFor(question);
   return (
-    <div className={styles.dock}>
-      <div className={styles.segments}>
-        {questions.map((question, questionIndex) => (
-          <span
-            key={question.id}
-            className={[
-              styles.segment,
-              answers[question.id] != null || isScoreQuestion(question) ? styles.segmentAnswered : "",
-              questionIndex === index ? styles.segmentCurrent : "",
-            ].filter(Boolean).join(" ")}
-          />
-        ))}
-      </div>
-
-      <div className={styles.pagerRow}>
-        {canGoPrevious ? (
-          <button type="button" className={styles.pagerButton} onClick={onPrevious}>
-            <ArrowLeftIcon size={16} aria-hidden="true" />
-            PREVIOUS
-          </button>
-        ) : null}
-        <Button className={styles.pagerFocal} disabled={!primary.enabled} onClick={primary.onSelect}>
-          {primary.label}
-        </Button>
-      </div>
-
-      <p className={styles.dockHelper}>{helper}</p>
-    </div>
+    <ul className={styles.answers} data-board>
+      {shownAnswers(question, votes, selected, correct, crowd).map((answer) => {
+        const label = answerLabel(question, answer);
+        const team = isScoreQuestion(question) ? undefined : teamForOption(match, label);
+        const percent = Math.round(voteShare(votes, answer) * 100);
+        const mine = answer === selected;
+        const verdict = correct == null ? undefined : answer === correct ? "correct" : mine ? "wrong" : undefined;
+        return (
+          <li key={answer} className={styles.answer} data-mine={mine || undefined} data-verdict={verdict} style={{ "--share": crowd ? `${percent}%` : "0%" } as CSSProperties}>
+            {team ? <span className={styles.answerCrest} aria-hidden="true"><TeamBadge team={team} size={30} /></span> : null}
+            <span className={styles.answerText}>{label}</span>
+            {mine ? <small>You</small> : null}
+            {verdict === "correct" ? <><CheckIcon size={20} aria-hidden="true" /><span className="sr-only">Right answer</span></> : verdict === "wrong" ? <><CloseIcon size={20} aria-hidden="true" /><span className="sr-only">Missed</span></> : null}
+            {crowd ? <b>{percent}%</b> : null}
+          </li>
+        );
+      })}
+      {suspense && isScoreQuestion(question) ? <li className={styles.answer}><span className={styles.answerText}>?</span></li> : null}
+    </ul>
   );
 }
 
-/** The lime number that flashes over the screen as a question arrives. */
-export function QuizNumberBurst({ number, run }: { number: number; run: number }) {
-  return (
-    <div key={run} className={styles.numberBurst} aria-hidden="true">
-      {number}
-    </div>
-  );
-}
-
-export function formatCountdown(ms: number): string {
-  const total = Math.max(0, Math.floor(ms / 1000));
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const seconds = total % 60;
-  const pad = (value: number) => String(value).padStart(2, "0");
-  return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+/**
+ * A choice shows every option. A scoreline has no list of its own, so it shows
+ * the ones most players went for, always with the player's and the real one; in
+ * the reveal it shows only those two.
+ */
+function shownAnswers(
+  question: QuizQuestion,
+  votes: PredictionVoteBreakdown | undefined,
+  selected: number | undefined,
+  correct: number | null,
+  crowd: boolean,
+): number[] {
+  if (!isScoreQuestion(question)) return question.options.map((_, index) => index);
+  const shown = new Set<number>();
+  if (selected != null) shown.add(selected);
+  if (correct != null) shown.add(correct);
+  if (!crowd) return [...shown];
+  const byVotes = (a: number, b: number) => votesFor(votes, b) - votesFor(votes, a) || a - b;
+  for (const answer of Object.keys(votes?.totals ?? {}).map(Number).sort(byVotes)) {
+    if (shown.size >= 5) break;
+    shown.add(answer);
+  }
+  return [...shown].sort(byVotes);
 }

@@ -2518,84 +2518,96 @@
      "shortName": "Seifert",
      "number": 1,
      "role": "WBT",
-     "captain": false
+     "captain": false,
+     "playerId": "625964"
     },
     {
      "name": "Paul Walter",
      "shortName": "Walter",
      "number": 2,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "909225"
     },
     {
      "name": "James Vince",
      "shortName": "Vince",
      "number": 3,
      "role": "BT",
-     "captain": false
+     "captain": false,
+     "playerId": "296597"
     },
     {
      "name": "Tom Banton",
      "shortName": "Banton",
      "number": 4,
      "role": "WBT",
-     "captain": false
+     "captain": false,
+     "playerId": "877051"
     },
     {
      "name": "Harshit Kaushik",
      "shortName": "Kaushik",
      "number": 5,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "1500587"
     },
     {
      "name": "Sikandar Raza",
      "shortName": "Raza",
      "number": 6,
      "role": "BTA",
-     "captain": true
+     "captain": true,
+     "playerId": "299572"
     },
     {
      "name": "Mohammad Nabi",
      "shortName": "M Nabi",
      "number": 7,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "25913"
     },
     {
      "name": "Logan van Beek",
      "shortName": "van Beek",
      "number": 8,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "440522"
     },
     {
      "name": "Adil Rashid",
      "shortName": "Rashid",
      "number": 9,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "244497"
     },
     {
      "name": "Farhan Khan",
      "shortName": "",
      "number": 10,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "1460534"
     },
     {
      "name": "Waqar Salamkheil",
      "shortName": "Waqar",
      "number": 11,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "1108490"
     },
     {
      "name": "Adam Milne",
      "shortName": "Milne",
      "number": 12,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "450860"
     }
    ],
    "substitutes": []
@@ -2609,84 +2621,96 @@
      "shortName": "Gous",
      "number": 1,
      "role": "WBT",
-     "captain": false
+     "captain": false,
+     "playerId": "485379"
     },
     {
      "name": "Babar Azam",
      "shortName": "Babar Azam",
      "number": 2,
      "role": "BT",
-     "captain": false
+     "captain": false,
+     "playerId": "348144"
     },
     {
      "name": "Joe Clarke",
      "shortName": "Clarke",
      "number": 3,
      "role": "TBT",
-     "captain": false
+     "captain": false,
+     "playerId": "571911"
     },
     {
      "name": "Hasan Nawaz",
      "shortName": "",
      "number": 4,
      "role": "TBT",
-     "captain": false
+     "captain": false,
+     "playerId": "1398125"
     },
     {
      "name": "Shimron Hetmyer",
      "shortName": "Hetmyer",
      "number": 5,
      "role": "MBT",
-     "captain": false
+     "captain": false,
+     "playerId": "670025"
     },
     {
      "name": "Shadab Khan",
      "shortName": "Shadab",
      "number": 6,
      "role": "AR",
-     "captain": true
+     "captain": true,
+     "playerId": "922943"
     },
     {
      "name": "Nangeyalia Khan",
      "shortName": "Nangeyalia",
      "number": 7,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "1199434"
     },
     {
      "name": "Tom Curran",
      "shortName": "Tom Curran",
      "number": 8,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "550235"
     },
     {
      "name": "Sanjay Pahal",
      "shortName": "Pahal",
      "number": 9,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "924007"
     },
     {
      "name": "Mujeeb Ur Rahman",
      "shortName": "Mujeeb",
      "number": 10,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "974109"
     },
     {
      "name": "Ethan D'Souza",
      "shortName": "D'Souza",
      "number": 11,
      "role": "BT",
-     "captain": false
+     "captain": false,
+     "playerId": "1345983"
     },
     {
      "name": "Hunain Shah",
      "shortName": "",
      "number": 12,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "1331347"
     }
    ],
    "substitutes": []

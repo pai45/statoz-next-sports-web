@@ -130,7 +130,7 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
             selected={matchSport}
             onSelect={(selection) => selectSport("matches", selection)}
             onMore={() => setSelectorMode("matches")}
-            onSearch={() => router.push("/matches/search")}
+            searchQuery={searchParams.get("q") ?? ""}
           />
           <div ref={matchScroll} onClickCapture={event => {
             if(matchSport !== null) return;

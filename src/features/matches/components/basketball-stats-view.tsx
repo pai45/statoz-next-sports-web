@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import boxIds from "@/mocks/players/box-ids.json";
 
 import { FilterChips, GridOnIcon, ShowChartIcon, accentVar } from "@statoz/design-system/web";
 import type { MatchDetailScoreboard, SportMatch } from "@/domain/matches";
@@ -61,7 +63,7 @@ export function BasketballStatsView({
           </div>
         ) : null}
         {tab === "BOX SCORE" ? <BoxScoreView match={match} scoreboard={scoreboard} /> : null}
-        {tab === "TEAMS" ? <LineupsView match={match} scoreboard={scoreboard} /> : null}
+        {tab === "TEAMS" ? <LineupsView match={match} scoreboard={scoreboard} heading="TEAM ROSTERS" /> : null}
     </MatchStatsLayout>
   );
 }
@@ -117,6 +119,7 @@ function Flow({ match, scoreboard }: { match: SportMatch; scoreboard: MatchDetai
 }
 
 function BoxScoreView({ match, scoreboard }: { match: SportMatch; scoreboard: MatchDetailScoreboard }) {
+  const ids = (boxIds as Record<string,Record<string,string>>)[match.id];
   const box = scoreboard.boxScore;
   if (!box) {
     return (
@@ -148,7 +151,7 @@ function BoxScoreView({ match, scoreboard }: { match: SportMatch; scoreboard: Ma
                   .filter((row) => row.side === side)
                   .map((row) => (
                     <tr key={row.name}>
-                      <td>{row.name}</td>
+                      <td>{ids?.[row.name] ? <Link className="text-cyan hover:underline" href={"/players/basketball/"+ids[row.name]}>{row.name}</Link> : row.name}</td>
                       {row.values.map((value, index) => (
                         <td key={box.columns[index]}>{value}</td>
                       ))}

@@ -1,0 +1,57 @@
+.results { --display: var(--ds-font-display); --sport: var(--ds-color-accent-cyan); --hair: color-mix(in srgb, var(--ds-color-text-default) 7%, transparent); width: 100%; max-width: 80rem; margin-inline: auto; padding: var(--ds-space-12) var(--ds-dashboard-gutter) var(--ds-space-20); }
+.columns { display: grid; gap: var(--ds-space-8) var(--ds-space-32); }
+.columns > div { display: grid; align-content: start; gap: var(--ds-space-8); min-width: 0; }
+@media (min-width: 900px) { .columns[data-split] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.head h2 { font: 900 var(--ds-text-compact)/1.4 var(--display); letter-spacing: .04em; }
+.head :is(a, button) { display: inline-flex; align-items: center; gap: var(--ds-space-2); min-height: 44px; font-size: var(--ds-text-sm); font-weight: 700; color: var(--ds-color-accent-cyan); cursor: pointer; }
+
+.rows { margin-inline: calc(-1 * var(--ds-space-12)); }
+.rows > li + li { border-top: 1px solid var(--hair); }
+.rows > li { animation: rise 340ms cubic-bezier(.22, .9, .24, 1) both; animation-delay: calc(var(--i) * 28ms); }
+.row { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--ds-space-12); min-height: 60px; padding: var(--ds-space-6) var(--ds-space-12); transition: background-color 160ms ease; }
+.row::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--sport); transform: scaleY(0); transition: transform 200ms ease; }
+.row:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--sport) 8%, transparent); }
+.row:is(:hover, :focus-visible)::before { transform: none; }
+.row:focus-visible, .links a:focus-visible, .faces a:focus-visible { outline-offset: -2px; }
+
+.mark { display: grid; place-items: center; color: var(--sport); }
+.face > span { width: 40px; height: 44px; }
+.text { display: grid; min-width: 0; gap: 1px; }
+.text :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text strong { font-size: var(--ds-text-base); font-weight: 700; }
+.text small, .stat small, .when small { font-size: var(--ds-text-compact); color: var(--ds-color-text-muted); }
+.stat { display: grid; justify-items: end; max-width: 12ch; text-align: right; }
+.stat b { font: 900 var(--ds-text-base)/1.3 var(--display); color: var(--sport); }
+
+/* Two sides with their scores; what is on now is red. */
+.match { grid-template-columns: 76px minmax(0, 1fr); min-height: 68px; }
+.when { display: grid; gap: 1px; padding-right: var(--ds-space-8); border-right: 1px solid var(--hair); }
+.when b { font-size: var(--ds-text-compact); font-weight: 700; color: var(--ds-color-text-subtle); }
+.when[data-live] b { color: var(--ds-color-danger); }
+.sides { display: grid; min-width: 0; gap: var(--ds-space-4); font-size: var(--ds-text-sm); font-weight: 600; }
+.sides > span { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: var(--ds-space-8); }
+.sides em { overflow: hidden; font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+.sides b { font-variant-numeric: tabular-nums; }
+
+/* Before anything is typed: the players you know, then the ways in. */
+@media (min-width: 768px) { .links { flex-wrap: wrap; } }
+.faces, .links { display: flex; gap: var(--ds-space-8); overflow-x: auto; scrollbar-width: none; }
+.faces { padding-bottom: var(--ds-space-8); }
+.faces > li { flex: none; animation: rise 340ms cubic-bezier(.22, .9, .24, 1) both; animation-delay: calc(var(--i) * 28ms); }
+.faces a { display: grid; justify-items: center; gap: var(--ds-space-4); width: 76px; padding-block: var(--ds-space-4); font-size: var(--ds-text-compact); font-weight: 600; }
+.faces .face > span { width: 56px; height: 56px; }
+.faces a > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.links > li { flex: none; }
+.links a { display: flex; align-items: center; gap: var(--ds-space-8); min-height: 44px; padding-inline: var(--ds-space-12); background: color-mix(in srgb, var(--ds-color-text-default) 5%, transparent); font-size: var(--ds-text-sm); font-weight: 700; transition: background-color 160ms ease; }
+.links a:hover { background: color-mix(in srgb, var(--sport) 16%, transparent); }
+.links svg { color: var(--sport); }
+
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-4) var(--ds-space-12); min-height: 60px; color: var(--ds-color-text-subtle); }
+.note :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; color: var(--ds-color-accent-cyan); cursor: pointer; }
+.wait { display: grid; gap: var(--ds-space-8); padding-top: 44px; }
+.wait i { height: 52px; background: linear-gradient(90deg, var(--hair), color-mix(in srgb, var(--ds-color-text-default) 12%, transparent), var(--hair)) 0 0 / 200% 100%; animation: sweep 1.2s linear infinite; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes sweep { to { background-position: -200% 0; } }

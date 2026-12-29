@@ -54,6 +54,7 @@ const sourceIcons: Record<XpTransactionSource, GlyphName> = {
   match: "sports_soccer",
   shootout: "stadium",
   prediction: "insights",
+  fantasy: "groups",
   pack: "collections_bookmark",
   dailyDrop: "star_outline",
   streakReward: "local_fire_department",

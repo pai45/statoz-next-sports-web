@@ -3535,31 +3535,36 @@
      "name": "Duncan Robinson",
      "shortName": "D. Robinson",
      "number": 55,
-     "role": "F"
+     "role": "F",
+     "playerId": "3157465"
     },
     {
      "name": "John Collins",
      "shortName": "J. Collins",
      "number": 20,
-     "role": "F"
+     "role": "F",
+     "playerId": "3908845"
     },
     {
      "name": "Isaiah Joe",
      "shortName": "I. Joe",
      "number": 17,
-     "role": "G"
+     "role": "G",
+     "playerId": "4395702"
     },
     {
      "name": "Ausar Thompson",
      "shortName": "A. Thompson",
      "number": 9,
-     "role": "G"
+     "role": "G",
+     "playerId": "4684742"
     },
     {
      "name": "Daniss Jenkins",
      "shortName": "D. Jenkins",
      "number": 24,
-     "role": "G"
+     "role": "G",
+     "playerId": "5107199"
     }
    ],
    "substitutes": [
@@ -3567,49 +3572,57 @@
      "name": "Paul Reed",
      "shortName": "P. Reed",
      "number": 7,
-     "role": "F"
+     "role": "F",
+     "playerId": "4278562"
     },
     {
      "name": "Tolu Smith",
      "shortName": "T. Smith",
      "number": 35,
-     "role": "F"
+     "role": "F",
+     "playerId": "4397882"
     },
     {
      "name": "Ronald Holland II",
      "shortName": "R. Holland II",
      "number": 5,
-     "role": "F"
+     "role": "F",
+     "playerId": "4683771"
     },
     {
      "name": "Javonte Green",
      "shortName": "J. Green",
      "number": 31,
-     "role": "G"
+     "role": "G",
+     "playerId": "2596112"
     },
     {
      "name": "Kevin Huerter",
      "shortName": "K. Huerter",
      "number": 27,
-     "role": "G"
+     "role": "G",
+     "playerId": "4066372"
     },
     {
      "name": "Elijah Harkless",
      "shortName": "E. Harkless",
      "number": 94,
-     "role": "G"
+     "role": "G",
+     "playerId": "4397449"
     },
     {
      "name": "Chaz Lanier",
      "shortName": "C. Lanier",
      "number": 8,
-     "role": "G"
+     "role": "G",
+     "playerId": "4700852"
     },
     {
      "name": "Ebuka Okorie",
      "shortName": "E. Okorie",
      "number": 23,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "5258459"
     }
    ]
   },
@@ -3621,31 +3634,36 @@
      "name": "Paul George",
      "shortName": "P. George",
      "number": 13,
-     "role": "F"
+     "role": "F",
+     "playerId": "4251"
     },
     {
      "name": "Jayson Tatum",
      "shortName": "J. Tatum",
      "number": 0,
-     "role": "F"
+     "role": "F",
+     "playerId": "4065648"
     },
     {
      "name": "Neemias Queta",
      "shortName": "N. Queta",
      "number": 88,
-     "role": "C"
+     "role": "C",
+     "playerId": "4397424"
     },
     {
      "name": "Derrick White",
      "shortName": "D. White",
      "number": 9,
-     "role": "G"
+     "role": "G",
+     "playerId": "3078576"
     },
     {
      "name": "Jordan Walsh",
      "shortName": "J. Walsh",
      "number": 27,
-     "role": "G"
+     "role": "G",
+     "playerId": "4683689"
     }
    ],
    "substitutes": [
@@ -3653,55 +3671,64 @@
      "name": "Sam Hauser",
      "shortName": "S. Hauser",
      "number": 30,
-     "role": "F"
+     "role": "F",
+     "playerId": "4065804"
     },
     {
      "name": "Luka Garza",
      "shortName": "L. Garza",
      "number": 52,
-     "role": "C"
+     "role": "C",
+     "playerId": "4277951"
     },
     {
      "name": "Mitchell Robinson",
      "shortName": "M. Robinson",
      "number": 4,
-     "role": "C"
+     "role": "C",
+     "playerId": "4351852"
     },
     {
      "name": "Payton Pritchard",
      "shortName": "P. Pritchard",
      "number": 11,
-     "role": "G"
+     "role": "G",
+     "playerId": "4066354"
     },
     {
      "name": "Ron Harper Jr.",
      "shortName": "R. Harper Jr.",
      "number": 8,
-     "role": "G"
+     "role": "G",
+     "playerId": "4397251"
     },
     {
      "name": "Baylor Scheierman",
      "shortName": "B. Scheierman",
      "number": 55,
-     "role": "G"
+     "role": "G",
+     "playerId": "4593841"
     },
     {
      "name": "Hugo Gonzalez",
      "shortName": "H. Gonzalez",
      "number": 28,
-     "role": "G"
+     "role": "G",
+     "playerId": "5175647"
     },
     {
      "name": "Chris Cenac Jr.",
      "shortName": "C. Cenac Jr.",
      "number": 12,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "5142621"
     },
     {
      "name": "Mike Conley",
      "shortName": "M. Conley",
      "number": 45,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "3195"
     }
    ]
   },

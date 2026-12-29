@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { directory } from "@/mocks/players";
 import { LeagueHubScreen } from "@/features/leagues";
 import { allLeagueHubIds, leagueHubById } from "@/mocks/leagues";
 import { fixturesForLeague } from "@/mocks/matches";
@@ -17,7 +18,7 @@ export default async function LeagueHubPage({ params }: { params: Promise<{ leag
 
   return (
     <Suspense fallback={null}>
-      <LeagueHubScreen snapshot={snapshot} fixtures={fixturesForLeague(leagueId)} markets={pickMarketsForLeague(leagueId)} />
+      <LeagueHubScreen hasPlayers={directory.some(p=>p.teams.some(t=>t.league===leagueId))} snapshot={snapshot} fixtures={fixturesForLeague(leagueId)} markets={pickMarketsForLeague(leagueId)} />
     </Suspense>
   );
 }

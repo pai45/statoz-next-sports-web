@@ -3280,31 +3280,36 @@
      "name": "Alyssa Thomas",
      "shortName": "A. Thomas",
      "number": 25,
-     "role": "F"
+     "role": "F",
+     "playerId": "2529140"
     },
     {
      "name": "Natasha Mack",
      "shortName": "N. Mack",
      "number": 4,
-     "role": "F"
+     "role": "F",
+     "playerId": "4068042"
     },
     {
      "name": "Noemie Brochant",
      "shortName": "N. Brochant",
      "number": 1,
-     "role": "F"
+     "role": "F",
+     "playerId": "5345524"
     },
     {
      "name": "Kahleah Copper",
      "shortName": "K. Copper",
      "number": 2,
-     "role": "G"
+     "role": "G",
+     "playerId": "2998938"
     },
     {
      "name": "Lexi Held",
      "shortName": "L. Held",
      "number": 10,
-     "role": "G"
+     "role": "G",
+     "playerId": "4399342"
     }
    ],
    "substitutes": [
@@ -3312,55 +3317,64 @@
      "name": "Maddy Westbeld",
      "shortName": "M. Westbeld",
      "number": 21,
-     "role": "F"
+     "role": "F",
+     "playerId": "4433424"
     },
     {
      "name": "Marta Suarez",
      "shortName": "M. Suarez",
      "number": 77,
-     "role": "F"
+     "role": "F",
+     "playerId": "4704594"
     },
     {
      "name": "Sami Whitcomb",
      "shortName": "S. Whitcomb",
      "number": 33,
-     "role": "G"
+     "role": "G",
+     "playerId": "887"
     },
     {
      "name": "Shay Ciezki",
      "shortName": "S. Ciezki",
      "number": 5,
-     "role": "G"
+     "role": "G",
+     "playerId": "4688629"
     },
     {
      "name": "Kara Dunn",
      "shortName": "K. Dunn",
      "number": 12,
-     "role": "G"
+     "role": "G",
+     "playerId": "4698730"
     },
     {
      "name": "Valeriane Ayayi",
      "shortName": "V. Ayayi",
      "number": 11,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "3919496"
     },
     {
      "name": "Kyara Linskens",
      "shortName": "K. Linskens",
      "number": 31,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4873359"
     },
     {
      "name": "Kelsey Plum",
      "shortName": "K. Plum",
      "number": 0,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "3065570"
     },
     {
      "name": "Saylor Poffenbarger",
      "shortName": "S. Poffenbarger",
      "number": 6,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4433542"
     }
    ]
   },
@@ -3372,31 +3386,36 @@
      "name": "Jessica Shepard",
      "shortName": "J. Shepard",
      "number": 32,
-     "role": "F"
+     "role": "F",
+     "playerId": "3906949"
     },
     {
      "name": "Maddy Siegrist",
      "shortName": "M. Siegrist",
      "number": 20,
-     "role": "F"
+     "role": "F",
+     "playerId": "4399415"
     },
     {
      "name": "Awak Kuier",
      "shortName": "A. Kuier",
      "number": 34,
-     "role": "F"
+     "role": "F",
+     "playerId": "4790266"
     },
     {
      "name": "Arike Ogunbowale",
      "shortName": "A. Ogunbowale",
      "number": 24,
-     "role": "G"
+     "role": "G",
+     "playerId": "3904577"
     },
     {
      "name": "Paige Bueckers",
      "shortName": "P. Bueckers",
      "number": 5,
-     "role": "G"
+     "role": "G",
+     "playerId": "4433730"
     }
    ],
    "substitutes": [
@@ -3404,49 +3423,57 @@
      "name": "Alysha Clark",
      "shortName": "A. Clark",
      "number": 7,
-     "role": "F"
+     "role": "F",
+     "playerId": "924"
     },
     {
      "name": "Li Yueru",
      "shortName": "L. Yueru",
      "number": 28,
-     "role": "C"
+     "role": "C",
+     "playerId": "4336633"
     },
     {
      "name": "Odyssey Sims",
      "shortName": "O. Sims",
      "number": 1,
-     "role": "G"
+     "role": "G",
+     "playerId": "2529047"
     },
     {
      "name": "Kitija Laksa",
      "shortName": "K. Laksa",
      "number": 33,
-     "role": "G"
+     "role": "G",
+     "playerId": "3920741"
     },
     {
      "name": "Aziaha James",
      "shortName": "A. James",
      "number": 10,
-     "role": "G"
+     "role": "G",
+     "playerId": "4433807"
     },
     {
      "name": "Alanna Smith",
      "shortName": "A. Smith",
      "number": 8,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "3913881"
     },
     {
      "name": "Christyn Williams",
      "shortName": "C. Williams",
      "number": 31,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4398965"
     },
     {
      "name": "Haley Jones",
      "shortName": "H. Jones",
      "number": 30,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4595910"
     }
    ]
   },

@@ -1872,77 +1872,88 @@
      "shortName": "M. Turner",
      "number": 30,
      "role": "G",
-     "formationPlace": 1
+     "formationPlace": 1,
+     "playerId": "303794"
     },
     {
      "name": "Mamadou Fofana",
      "shortName": "M. Fofana",
      "number": 2,
      "role": "CD-L",
-     "formationPlace": 6
+     "formationPlace": 6,
+     "playerId": "164551"
     },
     {
      "name": "Ethan Kohler",
      "shortName": "E. Kohler",
      "number": 22,
      "role": "CD-R",
-     "formationPlace": 5
+     "formationPlace": 5,
+     "playerId": "360133"
     },
     {
      "name": "William Sands",
      "shortName": "W. Sands",
      "number": 23,
      "role": "LB",
-     "formationPlace": 3
+     "formationPlace": 3,
+     "playerId": "334227"
     },
     {
      "name": "Matt Polster",
      "shortName": "M. Polster",
      "number": 8,
      "role": "RB",
-     "formationPlace": 2
+     "formationPlace": 2,
+     "playerId": "216609"
     },
     {
      "name": "Carles Gil",
      "shortName": "C. Gil",
      "number": 10,
      "role": "AM",
-     "formationPlace": 10
+     "formationPlace": 10,
+     "playerId": "152168"
     },
     {
      "name": "Alhassan Yusuf",
      "shortName": "A. Yusuf",
      "number": 80,
      "role": "LM",
-     "formationPlace": 4
+     "formationPlace": 4,
+     "playerId": "276684"
     },
     {
      "name": "Brooklyn Raines",
      "shortName": "B. Raines",
      "number": 21,
      "role": "RM",
-     "formationPlace": 8
+     "formationPlace": 8,
+     "playerId": "329364"
     },
     {
      "name": "Dor Turgeman",
      "shortName": "D. Turgeman",
      "number": 11,
      "role": "F",
-     "formationPlace": 9
+     "formationPlace": 9,
+     "playerId": "305755"
     },
     {
      "name": "Griffin Yow",
      "shortName": "G. Yow",
      "number": 7,
      "role": "AM-L",
-     "formationPlace": 11
+     "formationPlace": 11,
+     "playerId": "286757"
     },
     {
      "name": "Peyton Miller",
      "shortName": "P. Miller",
      "number": 25,
      "role": "AM-R",
-     "formationPlace": 7
+     "formationPlace": 7,
+     "playerId": "376513"
     }
    ],
    "substitutes": [
@@ -1950,55 +1961,64 @@
      "name": "Tanner Beason",
      "shortName": "T. Beason",
      "number": 4,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "231150"
     },
     {
      "name": "Marcos Zambrano-Delgado",
      "shortName": "M. Zambrano-Delgado",
      "number": 17,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "404655"
     },
     {
      "name": "Cody Baker",
      "shortName": "C. Baker",
      "number": 15,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "318520"
     },
     {
      "name": "Diego Fagundez",
      "shortName": "D. Fagundez",
      "number": 77,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "156187"
     },
     {
      "name": "Donovan Parisian",
      "shortName": "D. Parisian",
      "number": 33,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "396928"
     },
     {
      "name": "Luca Langoni",
      "shortName": "L. Langoni",
      "number": 41,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "338883"
     },
     {
      "name": "Jackson Yueill",
      "shortName": "J. Yueill",
      "number": 14,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "251806"
     },
     {
      "name": "Wilson Harris",
      "shortName": "W. Harris",
      "number": 27,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "272161"
     },
     {
      "name": "Brayan Ceballos",
      "shortName": "B. Ceballos",
      "number": 3,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "322977"
     }
    ]
   },
@@ -2011,77 +2031,88 @@
      "shortName": "L. Gavran",
      "number": 1,
      "role": "G",
-     "formationPlace": 1
+     "formationPlace": 1,
+     "playerId": "294040"
     },
     {
      "name": "Walker Zimmerman",
      "shortName": "W. Zimmerman",
      "number": 25,
      "role": "CD",
-     "formationPlace": 5
+     "formationPlace": 5,
+     "playerId": "183764"
     },
     {
      "name": "Richard Chukwu",
      "shortName": "R. Chukwu",
      "number": 96,
      "role": "CD-L",
-     "formationPlace": 4
+     "formationPlace": 4,
+     "playerId": "371470"
     },
     {
      "name": "Jackson Gilman",
      "shortName": "J. Gilman",
      "number": 38,
      "role": "CD-R",
-     "formationPlace": 6
+     "formationPlace": 6,
+     "playerId": "353137"
     },
     {
      "name": "Jonathan Osorio",
      "shortName": "J. Osorio",
      "number": 21,
      "role": "CM-L",
-     "formationPlace": 8
+     "formationPlace": 8,
+     "playerId": "184221"
     },
     {
      "name": "Alonso Coello",
      "shortName": "A. Coello",
      "number": 14,
      "role": "CM-R",
-     "formationPlace": 7
+     "formationPlace": 7,
+     "playerId": "359272"
     },
     {
      "name": "Richie Laryea",
      "shortName": "R. Laryea",
      "number": 22,
      "role": "LM",
-     "formationPlace": 3
+     "formationPlace": 3,
+     "playerId": "230626"
     },
     {
      "name": "Deandre Kerr",
      "shortName": "D. Kerr",
      "number": 29,
      "role": "RM",
-     "formationPlace": 2
+     "formationPlace": 2,
+     "playerId": "298071"
     },
     {
      "name": "Emilio Aristizábal",
      "shortName": "E. Aristizábal",
      "number": 17,
      "role": "F",
-     "formationPlace": 9
+     "formationPlace": 9,
+     "playerId": "366744"
     },
     {
      "name": "Dániel Sallói",
      "shortName": "D. Sallói",
      "number": 20,
      "role": "CF-L",
-     "formationPlace": 11
+     "formationPlace": 11,
+     "playerId": "233050"
     },
     {
      "name": "Jules-Anthony Vilsaint",
      "shortName": "J. Vilsaint",
      "number": 99,
      "role": "CF-R",
-     "formationPlace": 10
+     "formationPlace": 10,
+     "playerId": "323130"
     }
    ],
    "substitutes": [
@@ -2089,55 +2120,64 @@
      "name": "Adisa De Rosario",
      "shortName": "A. De Rosario",
      "number": 77,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "359271"
     },
     {
      "name": "Josh Sargent",
      "shortName": "J. Sargent",
      "number": 9,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "256613"
     },
     {
      "name": "Zane Monlouis",
      "shortName": "Z. Monlouis",
      "number": 12,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "310293"
     },
     {
      "name": "William Yarbrough",
      "shortName": "W. Yarbrough",
      "number": 23,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "174703"
     },
     {
      "name": "Theo Corbeanu",
      "shortName": "T. Corbeanu",
      "number": 7,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "290190"
     },
     {
      "name": "Derrick Etienne Jr.",
      "shortName": "D. Etienne Jr.",
      "number": 11,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "231098"
     },
     {
      "name": "Kobe Franklin",
      "shortName": "K. Franklin",
      "number": 19,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "298072"
     },
     {
      "name": "Malik Henry",
      "shortName": "M. Henry",
      "number": 78,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "308639"
     },
     {
      "name": "Raheem Edwards",
      "shortName": "R. Edwards",
      "number": 44,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "237164"
     }
    ]
   },

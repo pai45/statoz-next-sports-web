@@ -4,19 +4,13 @@ import type { CSSProperties } from "react";
 import { TrophyIcon } from "@statoz/design-system/games";
 import { ArrowRightIcon, Button } from "@statoz/design-system/web";
 import { formatInt } from "@/shared/utils/format";
-import type { LeaderboardEntry, ScoreMeta, TournamentScope } from "../types";
+import type { LeaderboardEntry, LeaderboardType, BoardMeta } from "../types";
 import { RivalAvatar } from "./rank-parts";
 import styles from "./board.module.css";
 
-/** What the change column measures against. All-time still moves weekly. */
-export function comparisonFor(scope: TournamentScope): string {
-  return scope === "season" ? "last season" : "last week";
-}
-
 const unitNames: Record<string, string> = { XP: "XP", W: "Wins", PTS: "Points" };
 
-export function RankChange({ movement, isNew, scope }: { movement: number; isNew: boolean; scope: TournamentScope }) {
-  const comparison = comparisonFor(scope);
+export function RankChange({ movement, isNew, comparison }: { movement: number; isNew: boolean; comparison: string }) {
   const direction = isNew ? "new" : movement > 0 ? "up" : movement < 0 ? "down" : "same";
   const description = isNew
     ? `New since ${comparison}`
@@ -29,8 +23,7 @@ export function RankChange({ movement, isNew, scope }: { movement: number; isNew
 
 export type StandingsProps = {
   entries: LeaderboardEntry[];
-  meta: ScoreMeta;
-  scope: TournamentScope;
+  meta: BoardMeta;
   /** Team rows show a crest and open nothing. */
   teamBoard: boolean;
   avatarSrc?: string;
@@ -38,7 +31,7 @@ export type StandingsProps = {
   onOpen?: (entry: LeaderboardEntry) => void;
 };
 
-export function Standings({ entries, meta, scope, teamBoard, avatarSrc, frameColor, onOpen }: StandingsProps) {
+export function Standings({ entries, meta, teamBoard, avatarSrc, frameColor, onOpen }: StandingsProps) {
   return <div className={styles.standings}>
     <div className={styles.tableHeading} aria-hidden="true"><span>RANK</span><span>{teamBoard ? "TEAM" : "PLAYER"}</span><span>{meta.unit}</span><span>CHANGE</span></div>
     <ol className={styles.rankList} aria-label="Leaderboard standings" start={entries[0]?.rank ?? 1}>
@@ -48,10 +41,10 @@ export function Standings({ entries, meta, scope, teamBoard, avatarSrc, frameCol
         <span className={styles.rankNumber}><span className="sr-only">Rank </span>{entry.rank <= 3 && <TrophyIcon size={15} aria-hidden="true" />}<b>{entry.rank}</b></span>
         <div className={styles.playerCell}>
           <EntryIdentity entry={entry} avatarSrc={avatarSrc} frameColor={frameColor} onOpen={teamBoard ? undefined : onOpen} />
-          <span className={styles.mobileChange}><RankChange movement={entry.movement} isNew={entry.isNew} scope={scope} /></span>
+          <span className={styles.mobileChange}><RankChange movement={entry.movement} isNew={entry.isNew} comparison={meta.comparison} /></span>
         </div>
         <div className={styles.pointsCell}><strong className="ds-tabular"><span className="sr-only">{unitNames[meta.unit] ?? meta.unit}: </span>{formatInt(entry.score)}</strong></div>
-        <div className={styles.desktopChange}><RankChange movement={entry.movement} isNew={entry.isNew} scope={scope} /></div>
+        <div className={styles.desktopChange}><RankChange movement={entry.movement} isNew={entry.isNew} comparison={meta.comparison} /></div>
       </li>)}
     </ol>
   </div>;
@@ -78,15 +71,22 @@ function EntryIdentity({ entry, avatarSrc, frameColor, onOpen }: {
   </button>;
 }
 
-export function StandingsEmpty({ type }: { type: "matches" | "games" }) {
+const emptyCopy: Record<LeaderboardType, { message: string; action: string; href: string }> = {
+  matches: { message: "Make a match prediction to claim your first rank.", action: "Find a match", href: "/" },
+  fantasy: { message: "Enter a fantasy team to claim your first rank.", action: "Find a match", href: "/" },
+  games: { message: "Play this game to claim your first rank.", action: "Play today's games", href: "/quiz" },
+};
+
+export function StandingsEmpty({ type }: { type: LeaderboardType }) {
+  const { message, action, href } = emptyCopy[type];
   return <div className={styles.emptyState}>
     <TrophyIcon size={32} aria-hidden="true" />
     <h3>The climb starts here</h3>
-    <p>{type === "matches" ? "Make a match prediction to claim your first rank." : "Play this game to claim your first rank."}</p>
+    <p>{message}</p>
     <div className={styles.emptyAction}>
-      <Button href={type === "matches" ? "/" : "/quiz"} variant="tonal" accent="var(--leaderboard-accent)"
+      <Button href={href} variant="tonal" accent="var(--leaderboard-accent)"
         trailingIcon={<ArrowRightIcon size={16} />}>
-        {type === "matches" ? "Find a match" : "Play today's games"}
+        {action}
       </Button>
     </div>
   </div>;

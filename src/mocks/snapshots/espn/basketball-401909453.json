@@ -1153,31 +1153,36 @@
      "name": "Toumani Camara",
      "shortName": "T. Camara",
      "number": 33,
-     "role": "F"
+     "role": "F",
+     "playerId": "4431736"
     },
     {
      "name": "Deni Avdija",
      "shortName": "D. Avdija",
      "number": 8,
-     "role": "F"
+     "role": "F",
+     "playerId": "4683021"
     },
     {
      "name": "Donovan Clingan",
      "shortName": "D. Clingan",
      "number": 23,
-     "role": "C"
+     "role": "C",
+     "playerId": "5105565"
     },
     {
      "name": "Ja Morant",
      "shortName": "J. Morant",
      "number": 1,
-     "role": "G"
+     "role": "G",
+     "playerId": "4279888"
     },
     {
      "name": "Sidy Cissoko",
      "shortName": "S. Cissoko",
      "number": 91,
-     "role": "G"
+     "role": "G",
+     "playerId": "5081727"
     }
    ],
    "substitutes": [
@@ -1185,43 +1190,50 @@
      "name": "Robert Williams III",
      "shortName": "R. Williams III",
      "number": 35,
-     "role": "C"
+     "role": "C",
+     "playerId": "4066211"
     },
     {
      "name": "Micah Potter",
      "shortName": "M. Potter",
      "number": 9,
-     "role": "C"
+     "role": "C",
+     "playerId": "4066399"
     },
     {
      "name": "Scoot Henderson",
      "shortName": "S. Henderson",
      "number": 0,
-     "role": "G"
+     "role": "G",
+     "playerId": "4683678"
     },
     {
      "name": "Jayson Kent",
      "shortName": "J. Kent",
      "number": 29,
-     "role": "G"
+     "role": "G",
+     "playerId": "4703889"
     },
     {
      "name": "Chris Youngblood",
      "shortName": "C. Youngblood",
      "number": 11,
-     "role": "G"
+     "role": "G",
+     "playerId": "4706557"
     },
     {
      "name": "John Tonje",
      "shortName": "J. Tonje",
      "number": 2,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4593043"
     },
     {
      "name": "Branden Carlson",
      "shortName": "B. Carlson",
      "number": 10,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4592435"
     }
    ]
   },
@@ -1233,31 +1245,36 @@
      "name": "Kris Murray",
      "shortName": "K. Murray",
      "number": 17,
-     "role": "F"
+     "role": "F",
+     "playerId": "4594326"
     },
     {
      "name": "Cedric Coward",
      "shortName": "C. Coward",
      "number": 23,
-     "role": "F"
+     "role": "F",
+     "playerId": "4903027"
     },
     {
      "name": "Jaylen Wells",
      "shortName": "J. Wells",
      "number": 0,
-     "role": "F"
+     "role": "F",
+     "playerId": "5112087"
     },
     {
      "name": "Zach Edey",
      "shortName": "Z. Edey",
      "number": 14,
-     "role": "C"
+     "role": "C",
+     "playerId": "4600663"
     },
     {
      "name": "Ty Jerome",
      "shortName": "T. Jerome",
      "number": 2,
-     "role": "G"
+     "role": "G",
+     "playerId": "4065733"
     }
    ],
    "substitutes": [
@@ -1265,49 +1282,57 @@
      "name": "Olivier-Maxence Prosper",
      "shortName": "O. Prosper",
      "number": 18,
-     "role": "F"
+     "role": "F",
+     "playerId": "4595400"
     },
     {
      "name": "Taylor Hendricks",
      "shortName": "T. Hendricks",
      "number": 22,
-     "role": "F"
+     "role": "F",
+     "playerId": "4684806"
     },
     {
      "name": "Isaiah Stewart",
      "shortName": "I. Stewart",
      "number": 28,
-     "role": "C"
+     "role": "C",
+     "playerId": "4432810"
     },
     {
      "name": "Cam Spencer",
      "shortName": "C. Spencer",
      "number": 24,
-     "role": "G"
+     "role": "G",
+     "playerId": "4433083"
     },
     {
      "name": "Jahmai Mashack",
      "shortName": "J. Mashack",
      "number": 21,
-     "role": "G"
+     "role": "G",
+     "playerId": "4683934"
     },
     {
      "name": "Javon Small",
      "shortName": "J. Small",
      "number": 10,
-     "role": "G"
+     "role": "G",
+     "playerId": "4781746"
     },
     {
      "name": "Quinten Post",
      "shortName": "Q. Post",
      "number": 41,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4593016"
     },
     {
      "name": "Lawson Lovering",
      "shortName": "L. Lovering",
      "number": 34,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4596528"
     }
    ]
   },

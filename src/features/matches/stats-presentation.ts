@@ -19,7 +19,7 @@ export function tennisSetRows(match: Pick<SportMatch, "tennisSets">, scoreboard:
   return scoreboard.scoreRows.map(row => ({ label: row.label, home: statText(row.home), away: statText(row.away) }));
 }
 
-const matchTabs = ["predict", "picks", "tops", "stats"] as const;
+const matchTabs = ["predict", "picks", "fantasy", "tops", "stats"] as const;
 export type MatchTab = (typeof matchTabs)[number];
 
 export function matchTabFromHash(hash: string): MatchTab | null {

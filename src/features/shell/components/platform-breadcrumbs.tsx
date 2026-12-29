@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import { Breadcrumbs, type BreadcrumbItem } from "@statoz/design-system/web";
+import { useBreadcrumbLabel } from "../state/breadcrumb-label";
 
 const HOME: BreadcrumbItem = { label: "HOME", href: "/" };
 
@@ -37,7 +38,7 @@ function labelFor(segment: string): string {
 }
 
 /** Maps every platform route to the user-facing hierarchy shown below the top bar. */
-export function breadcrumbsForPath(pathname: string): BreadcrumbItem[] {
+export function breadcrumbsForPath(pathname: string, name?: string | null): BreadcrumbItem[] {
   const [section, detail, leaf, item] = pathname.split("/").filter(Boolean);
   if (!section) return [];
 
@@ -65,7 +66,7 @@ export function breadcrumbsForPath(pathname: string): BreadcrumbItem[] {
         ? [HOME, { label: `${labelFor(detail ?? "league")} HUB`, href: `/leagues/${detail}` }, { label: `${labelFor(item)} DETAILS` }]
         : [HOME, { label: `${labelFor(detail ?? "league")} HUB` }];
     case "matches":
-      if (detail === "search") return [HOME, { label: "MATCH SEARCH" }];
+      if (detail === "search") return [HOME, { label: "SPORTS SEARCH" }];
       if (leaf === "circle") {
         return [
           HOME,
@@ -74,6 +75,10 @@ export function breadcrumbsForPath(pathname: string): BreadcrumbItem[] {
         ];
       }
       return [HOME, { label: "MATCH DETAILS" }];
+    case "players":
+      return detail
+        ? [HOME, { label: "PLAYERS", href: "/players" }, { label: detail === "compare" ? "COMPARE" : name?.toUpperCase() ?? labelFor(detail) + " PROFILE" }]
+        : [HOME, { label: "PLAYERS" }];
     case "picks":
       return detail
         ? [HOME, { label: "PICKS", href: "/picks" }, { label: "MARKET DETAILS" }]
@@ -111,7 +116,7 @@ export function breadcrumbsForPath(pathname: string): BreadcrumbItem[] {
 
 /** Desktop-only route context. Fullscreen and onboarding routes use other shells. */
 export function PlatformBreadcrumbs() {
-  const items = breadcrumbsForPath(usePathname());
+  const items = breadcrumbsForPath(usePathname(), useBreadcrumbLabel());
   if (items.length === 0) return null;
 
   return (

@@ -5036,77 +5036,88 @@
      "shortName": "Ishan",
      "number": 1,
      "role": "WBT",
-     "captain": false
+     "captain": false,
+     "playerId": "720471"
     },
     {
      "name": "Abhishek Sharma",
      "shortName": "Abhishek",
      "number": 2,
      "role": "BTA",
-     "captain": false
+     "captain": false,
+     "playerId": "1070183"
     },
     {
      "name": "Tilak Varma",
      "shortName": "Tilak Varma",
      "number": 3,
      "role": "BTA",
-     "captain": false
+     "captain": false,
+     "playerId": "1170265"
     },
     {
      "name": "Suryakumar Yadav",
      "shortName": "Suryakumar",
      "number": 4,
      "role": "BT",
-     "captain": true
+     "captain": true,
+     "playerId": "446507"
     },
     {
      "name": "Hardik Pandya",
      "shortName": "Hardik",
      "number": 5,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "625371"
     },
     {
      "name": "Shivam Dube",
      "shortName": "Dube",
      "number": 6,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "714451"
     },
     {
      "name": "Rinku Singh",
      "shortName": "Rinku Singh",
      "number": 7,
      "role": "MBT",
-     "captain": false
+     "captain": false,
+     "playerId": "723105"
     },
     {
      "name": "Axar Patel",
      "shortName": "Axar Patel",
      "number": 8,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "554691"
     },
     {
      "name": "Kuldeep Yadav",
      "shortName": "Kuldeep",
      "number": 9,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "559235"
     },
     {
      "name": "Varun Chakravarthy",
      "shortName": "Varun",
      "number": 10,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "1108375"
     },
     {
      "name": "Jasprit Bumrah",
      "shortName": "Bumrah",
      "number": 11,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "625383"
     }
    ],
    "substitutes": []
@@ -5120,77 +5131,88 @@
      "shortName": "",
      "number": 1,
      "role": "MBT",
-     "captain": false
+     "captain": false,
+     "playerId": "647785"
     },
     {
      "name": "Saim Ayub",
      "shortName": "Saim Ayub",
      "number": 2,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "1161031"
     },
     {
      "name": "Salman Agha",
      "shortName": "Salman",
      "number": 3,
      "role": "AR",
-     "captain": true
+     "captain": true,
+     "playerId": "623977"
     },
     {
      "name": "Babar Azam",
      "shortName": "Babar Azam",
      "number": 4,
      "role": "BT",
-     "captain": false
+     "captain": false,
+     "playerId": "348144"
     },
     {
      "name": "Usman Khan",
      "shortName": "Usman Khan",
      "number": 5,
      "role": "WBT",
-     "captain": false
+     "captain": false,
+     "playerId": "1123428"
     },
     {
      "name": "Shadab Khan",
      "shortName": "Shadab",
      "number": 6,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "922943"
     },
     {
      "name": "Mohammad Nawaz",
      "shortName": "Nawaz",
      "number": 7,
      "role": "AR",
-     "captain": false
+     "captain": false,
+     "playerId": "348148"
     },
     {
      "name": "Faheem Ashraf",
      "shortName": "Faheem",
      "number": 8,
      "role": "BLA",
-     "captain": false
+     "captain": false,
+     "playerId": "681117"
     },
     {
      "name": "Shaheen Shah Afridi",
      "shortName": "Shaheen Shah Afridi",
      "number": 9,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "1072470"
     },
     {
      "name": "Abrar Ahmed",
      "shortName": "",
      "number": 10,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "734459"
     },
     {
      "name": "Usman Tariq",
      "shortName": "",
      "number": 11,
      "role": "BL",
-     "captain": false
+     "captain": false,
+     "playerId": "1333415"
     }
    ],
    "substitutes": []

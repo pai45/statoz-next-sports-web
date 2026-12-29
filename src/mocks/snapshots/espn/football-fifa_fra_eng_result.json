@@ -2431,77 +2431,88 @@
      "shortName": "M. Maignan",
      "number": 16,
      "role": "G",
-     "formationPlace": 1
+     "formationPlace": 1,
+     "playerId": "189026"
     },
     {
      "name": "Maxence Lacroix",
      "shortName": "M. Lacroix",
      "number": 26,
      "role": "CD-L",
-     "formationPlace": 6
+     "formationPlace": 6,
+     "playerId": "265918"
     },
     {
      "name": "Ibrahima Konaté",
      "shortName": "I. Konaté",
      "number": 15,
      "role": "CD-R",
-     "formationPlace": 5
+     "formationPlace": 5,
+     "playerId": "251634"
     },
     {
      "name": "Theo Hernández",
      "shortName": "T. Hernández",
      "number": 19,
      "role": "LB",
-     "formationPlace": 3
+     "formationPlace": 3,
+     "playerId": "233621"
     },
     {
      "name": "Malo Gusto",
      "shortName": "M. Gusto",
      "number": 2,
      "role": "RB",
-     "formationPlace": 2
+     "formationPlace": 2,
+     "playerId": "308947"
     },
     {
      "name": "Rayan Cherki",
      "shortName": "R. Cherki",
      "number": 24,
      "role": "AM",
-     "formationPlace": 10
+     "formationPlace": 10,
+     "playerId": "298008"
     },
     {
      "name": "Adrien Rabiot",
      "shortName": "A. Rabiot",
      "number": 14,
      "role": "LM",
-     "formationPlace": 4
+     "formationPlace": 4,
+     "playerId": "176203"
     },
     {
      "name": "Warren Zaïre-Emery",
      "shortName": "W. Zaïre-Emery",
      "number": 18,
      "role": "RM",
-     "formationPlace": 8
+     "formationPlace": 8,
+     "playerId": "345581"
     },
     {
      "name": "Kylian Mbappé",
      "shortName": "K. Mbappé",
      "number": 10,
      "role": "F",
-     "formationPlace": 9
+     "formationPlace": 9,
+     "playerId": "231388"
     },
     {
      "name": "Désiré Doué",
      "shortName": "D. Doué",
      "number": 20,
      "role": "AM-L",
-     "formationPlace": 11
+     "formationPlace": 11,
+     "playerId": "336388"
     },
     {
      "name": "Michael Olise",
      "shortName": "M. Olise",
      "number": 11,
      "role": "AM-R",
-     "formationPlace": 7
+     "formationPlace": 7,
+     "playerId": "286831"
     }
    ],
    "substitutes": [
@@ -2509,91 +2520,106 @@
      "name": "Marcus Thuram",
      "shortName": "M. Thuram",
      "number": 9,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "217331"
     },
     {
      "name": "Robin Risser",
      "shortName": "R. Risser",
      "number": 23,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "344517"
     },
     {
      "name": "Manu Koné",
      "shortName": "M. Koné",
      "number": 6,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "285226"
     },
     {
      "name": "Maghnes Akliouche",
      "shortName": "M. Akliouche",
      "number": 25,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "329690"
     },
     {
      "name": "Bradley Barcola",
      "shortName": "B. Barcola",
      "number": 12,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "328238"
     },
     {
      "name": "Jean-Philippe Mateta",
      "shortName": "J. Mateta",
      "number": 22,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "241187"
     },
     {
      "name": "Jules Koundé",
      "shortName": "J. Koundé",
      "number": 5,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "231692"
     },
     {
      "name": "Brice Samba",
      "shortName": "B. Samba",
      "number": 1,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "164126"
     },
     {
      "name": "William Saliba",
      "shortName": "W. Saliba",
      "number": 17,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "277385"
     },
     {
      "name": "Dayot Upamecano",
      "shortName": "D. Upamecano",
      "number": 4,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "222793"
     },
     {
      "name": "Ousmane Dembélé",
      "shortName": "O. Dembélé",
      "number": 7,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "229744"
     },
     {
      "name": "N'Golo Kanté",
      "shortName": "N. Kanté",
      "number": 13,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "173556"
     },
     {
      "name": "Lucas Digne",
      "shortName": "L. Digne",
      "number": 3,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "160115"
     },
     {
      "name": "Lucas Hernández",
      "shortName": "L. Hernández",
      "number": 21,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "196200"
     },
     {
      "name": "Aurélien Tchouaméni",
      "shortName": "A. Tchouaméni",
      "number": 8,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "265919"
     }
    ]
   },
@@ -2606,77 +2632,88 @@
      "shortName": "D. Henderson",
      "number": 13,
      "role": "G",
-     "formationPlace": 1
+     "formationPlace": 1,
+     "playerId": "234172"
     },
     {
      "name": "Marc Guéhi",
      "shortName": "M. Guéhi",
      "number": 6,
      "role": "CD-L",
-     "formationPlace": 6
+     "formationPlace": 6,
+     "playerId": "265907"
     },
     {
      "name": "Ezri Konsa",
      "shortName": "E. Konsa",
      "number": 2,
      "role": "CD-R",
-     "formationPlace": 5
+     "formationPlace": 5,
+     "playerId": "231859"
     },
     {
      "name": "Declan Rice",
      "shortName": "D. Rice",
      "number": 4,
      "role": "DM",
-     "formationPlace": 4
+     "formationPlace": 4,
+     "playerId": "238262"
     },
     {
      "name": "Djed Spence",
      "shortName": "D. Spence",
      "number": 25,
      "role": "LB",
-     "formationPlace": 3
+     "formationPlace": 3,
+     "playerId": "267711"
     },
     {
      "name": "Jarell Quansah",
      "shortName": "J. Quansah",
      "number": 26,
      "role": "RB",
-     "formationPlace": 2
+     "formationPlace": 2,
+     "playerId": "298524"
     },
     {
      "name": "Eberechi Eze",
      "shortName": "E. Eze",
      "number": 21,
      "role": "CM-L",
-     "formationPlace": 10
+     "formationPlace": 10,
+     "playerId": "251400"
     },
     {
      "name": "Morgan Rogers",
      "shortName": "M. Rogers",
      "number": 17,
      "role": "CM-R",
-     "formationPlace": 8
+     "formationPlace": 8,
+     "playerId": "265653"
     },
     {
      "name": "Marcus Rashford",
      "shortName": "M. Rashford",
      "number": 11,
      "role": "LM",
-     "formationPlace": 11
+     "formationPlace": 11,
+     "playerId": "230945"
     },
     {
      "name": "Bukayo Saka",
      "shortName": "B. Saka",
      "number": 7,
      "role": "RM",
-     "formationPlace": 7
+     "formationPlace": 7,
+     "playerId": "280555"
     },
     {
      "name": "Ivan Toney",
      "shortName": "I. Toney",
      "number": 22,
      "role": "F",
-     "formationPlace": 9
+     "formationPlace": 9,
+     "playerId": "180639"
     }
    ],
    "substitutes": [
@@ -2684,85 +2721,99 @@
      "name": "Jordan Pickford",
      "shortName": "J. Pickford",
      "number": 1,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "159443"
     },
     {
      "name": "Jude Bellingham",
      "shortName": "J. Bellingham",
      "number": 10,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "291281"
     },
     {
      "name": "Harry Kane",
      "shortName": "H. Kane",
      "number": 9,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "142200"
     },
     {
      "name": "Nico O'Reilly",
      "shortName": "N. O'Reilly",
      "number": 3,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "328464"
     },
     {
      "name": "Trevoh Chalobah",
      "shortName": "T. Chalobah",
      "number": 12,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "227784"
     },
     {
      "name": "Elliot Anderson",
      "shortName": "E. Anderson",
      "number": 8,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "238472"
     },
     {
      "name": "James Trafford",
      "shortName": "J. Trafford",
      "number": 23,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "307118"
     },
     {
      "name": "John Stones",
      "shortName": "J. Stones",
      "number": 5,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "157974"
     },
     {
      "name": "Dan Burn",
      "shortName": "D. Burn",
      "number": 15,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "198138"
     },
     {
      "name": "Jordan Henderson",
      "shortName": "J. Henderson",
      "number": 14,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "127262"
     },
     {
      "name": "Noni Madueke",
      "shortName": "N. Madueke",
      "number": 20,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "293236"
     },
     {
      "name": "Anthony Gordon",
      "shortName": "A. Gordon",
      "number": 18,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "268782"
     },
     {
      "name": "Reece James",
      "shortName": "R. James",
      "number": 24,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "189007"
     },
     {
      "name": "Ollie Watkins",
      "shortName": "O. Watkins",
      "number": 19,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "198825"
     }
    ]
   },

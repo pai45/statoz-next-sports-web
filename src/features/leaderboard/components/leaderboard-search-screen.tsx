@@ -5,11 +5,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeftIcon, NoDataState, PersonSearchIcon, SearchField } from "@statoz/design-system/games";
 import { accentVar } from "@statoz/design-system/web";
+import type { FantasyRound } from "@/domain/fantasy";
 import { sportModuleFor } from "@/domain/sports";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
 import { RivalDossierOverlay } from "@/features/profile/components/rival-dossier";
 import { usePlayerStanding, type PlayerStanding } from "@/features/profile/state/player-standing";
 import { isPro, rivalSeedByName } from "@/mocks/leaderboard";
+import { matchDemoAnchor } from "@/mocks/matches/anchor";
+import { useDemoNow } from "@/shared/hooks";
 import { searchEntries } from "../scoring";
 import { boardContext, boardTitle, leaderboardHref, searchBoardSelection } from "../selection";
 import { useBoardEntries } from "../state/use-board-entries";
@@ -20,22 +23,22 @@ import styles from "./board.module.css";
 type OpenRival = { name: string; rank: number; xp: number; pro: boolean };
 
 /** FIND A PLAYER: searches the board you came from, keeping each player's rank and score. */
-export function LeaderboardSearchScreen() {
+export function LeaderboardSearchScreen({ fantasyRounds }: { fantasyRounds: readonly FantasyRound[] }) {
   const session = useAuthSession();
-  return session.status === "authenticated" ? <PersonalizedSearch /> : <BoardPlayerSearch />;
+  return session.status === "authenticated" ? <PersonalizedSearch fantasyRounds={fantasyRounds} /> : <BoardPlayerSearch fantasyRounds={fantasyRounds} />;
 }
 
-function PersonalizedSearch() {
+function PersonalizedSearch({ fantasyRounds }: { fantasyRounds: readonly FantasyRound[] }) {
   const player = usePlayerStanding();
-  return <BoardPlayerSearch player={player} authenticated />;
+  return <BoardPlayerSearch player={player} authenticated fantasyRounds={fantasyRounds} />;
 }
 
-function BoardPlayerSearch({ player = null, authenticated = false }: { player?: PlayerStanding | null; authenticated?: boolean }) {
+function BoardPlayerSearch({ player = null, authenticated = false, fantasyRounds }: { player?: PlayerStanding | null; authenticated?: boolean; fantasyRounds: readonly FantasyRound[] }) {
   const params = useSearchParams();
   const serialized = params.toString();
   const selection = useMemo(() => searchBoardSelection(new URLSearchParams(serialized)), [serialized]);
   const { entries, meta, user, isTeamBoard } = useBoardEntries({
-    type: selection.type, board: selection.board, scope: selection.scope, mode: selection.mode, leagueId: selection.league, player,
+    type: selection.type, board: selection.board, scope: selection.scope, mode: selection.mode, leagueId: selection.league, player, fantasyRounds, now: useDemoNow(matchDemoAnchor),
   });
   const [query, setQuery] = useState("");
   const [rival, setRival] = useState<OpenRival | null>(null);
@@ -74,7 +77,7 @@ function BoardPlayerSearch({ player = null, authenticated = false }: { player?: 
           ? <NoDataState icon={PersonSearchIcon} accent={accent} title={`No ${noun} found`} message={`No ${noun} on this board matches “${query.trim()}”.`} className="min-h-56" />
           : <>
             <p className={styles.searchCount} role="status">{results.length} {results.length === 1 ? noun : `${noun}s`} found on {context}</p>
-            <Standings entries={results} meta={meta} scope={selection.scope} teamBoard={isTeamBoard}
+            <Standings entries={results} meta={meta} teamBoard={isTeamBoard}
               avatarSrc={player?.avatarSrc} frameColor={player?.frameColor} onOpen={isTeamBoard ? undefined : open} />
           </>}
     </div>

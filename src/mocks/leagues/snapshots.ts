@@ -77,7 +77,7 @@ function athleteMap(raw: unknown): Map<string, RawAthlete> {
   const values = Array.isArray(raw)
     ? raw
     : raw && typeof raw === "object"
-      ? Object.values(raw)
+      ? Object.entries(raw).map(([id, value]) => ({ id, ...value }))
       : [];
   return new Map(
     values
@@ -101,6 +101,7 @@ function leaderCategories(
       const competitor = teams.get(String(entry.teamId)) ?? team({ id: entry.teamId });
       return {
         id: `${board.key}-${entry.athleteId}`,
+        playerId: athlete ? String(entry.athleteId) : undefined,
         name: athlete?.displayName ?? athlete?.name ?? athlete?.fullName ?? `Athlete ${entry.athleteId}`,
         competitor,
         value: Number(entry.value),

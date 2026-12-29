@@ -21,6 +21,7 @@ import {
   SectionHeading,
   StatsRow,
 } from "./match-stats-shell";
+import { LineupsView } from "./match-report-parts";
 import { MatchTraceChart } from "./match-trace-chart";
 import { CricketOverview } from "./cricket-overview";
 import { TeamStatGroups } from "./report-overview";
@@ -35,6 +36,7 @@ import { MatchStatsLayout } from "./match-stats-layout";
  */
 
 const tabs = ["OVERVIEW", "TEAM STATS", "SCORECARD", "MATCH FEED"];
+const lineupTabs = ["OVERVIEW", "TEAM STATS", "SCORECARD", "LINEUPS", "MATCH FEED"];
 
 export function CricketStatsView({
   match,
@@ -45,8 +47,9 @@ export function CricketStatsView({
 }) {
   const [tab, setTab] = useState(tabs[0]);
 
+  const hasLineups = [scoreboard.homeLineup, scoreboard.awayLineup].some(side => side.players.some(p => p.playerId));
   return (
-    <MatchStatsLayout match={match} sections={tabs} selected={tab} onSelect={setTab}>
+    <MatchStatsLayout match={match} sections={hasLineups ? lineupTabs : tabs} selected={tab} onSelect={setTab}>
         {tab === "OVERVIEW" ? <CricketOverview match={match} scoreboard={scoreboard} onAllStats={() => setTab("TEAM STATS")} /> : null}
         {tab === "TEAM STATS" ? (
           scoreboard.trace ? (
@@ -71,6 +74,7 @@ export function CricketStatsView({
           )
         ) : null}
         {tab === "SCORECARD" ? <Scorecard match={match} scoreboard={scoreboard} /> : null}
+        {tab === "LINEUPS" ? <LineupsView match={match} scoreboard={scoreboard} heading="TEAM SHEETS" /> : null}
         {tab === "MATCH FEED" ? <Feed match={match} scoreboard={scoreboard} /> : null}
     </MatchStatsLayout>
   );

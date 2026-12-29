@@ -32,6 +32,8 @@ const playerStorageKeys = [
   "statoz.next.sports-web.retro-football:v1",
   "statoz.next.sports-web.retro-innings:v1",
   "statoz.next.sports-web.retro-hoops.v1",
+  "statoz.next.sports-web.players.v1",
+  "statoz.next.sports-web.fantasy.v1",
 ] as const;
 
 const snapshots: Record<Exclude<AuthStatus, "authenticated">, AuthSessionSnapshot> = {

@@ -226,6 +226,7 @@
 }
 .coverArt {
   position: relative; display: block;
+  container-type: inline-size;
   aspect-ratio: 3 / 2; overflow: hidden;
   clip-path: var(--ds-clip-field);
   background:
@@ -249,6 +250,8 @@
   transform: skewX(-5deg);
   transform-origin: left top;
 }
+/* A single long word cannot wrap, so it shrinks to stay clear of the status. */
+.coverLogo[data-long] { font-size: clamp(.75rem, 7.1cqi, 1.3rem); }
 .coverStatus {
   position: absolute; right: 7px; top: 7px;
   display: inline-flex; align-items: center; gap: 3px;

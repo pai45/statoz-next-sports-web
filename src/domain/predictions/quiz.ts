@@ -2,8 +2,8 @@
  * The prediction quiz — the contract behind the match detail's PREDICT tab.
  *
  * A quiz is a set of questions attached to one fixture. The player answers them
- * as an editable draft, seals that draft into an immutable lock before kickoff,
- * and once the fixture is over the lock is settled against the questions' known
+ * and enters the card, which stays editable until kickoff seals it. Once the
+ * fixture is over the sealed card is settled against the questions' known
  * answers for XP.
  *
  * Everything here is data and pure rules. The store that persists a player's
@@ -30,8 +30,8 @@ export function scorelineContestPrizeFor(rank: number): number {
 /**
  * Where a player's entry sits in its lifecycle.
  *
- * open    → an auto-saved draft, still editable until kickoff.
- * locked  → sealed by hand or at the deadline; answers are immutable.
+ * open    → entered, saved on every change, editable until kickoff.
+ * locked  → sealed at kickoff; answers are immutable.
  * settled → the result is known, `correctCount` and `rewardEarned` are filled.
  */
 export type PredictionStatus = "open" | "locked" | "settled";
@@ -143,6 +143,11 @@ export function isQuestionSettled(question: QuizQuestion): boolean {
 /** Every question's reward added up — the quiz's advertised XP. */
 export function quizMaxReward(quiz: PredictionQuiz): number {
   return quiz.questions.reduce((sum, question) => sum + question.reward, 0);
+}
+
+/** The questions that can be marked right or wrong — what a score is out of. */
+export function scorableCount(quiz: PredictionQuiz): number {
+  return quiz.questions.filter((question) => question.forcedVoid !== true).length;
 }
 
 /** True once every question can be marked, so the quiz can be revealed. */

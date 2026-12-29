@@ -517,8 +517,8 @@ async function football(entry, summary) {
   const lineup = (roster) => ({
     formation: roster?.formation ?? "—",
     confirmed: true,
-    players: (roster?.roster ?? []).filter((player) => player.starter).map((player) => ({ name: player.athlete.displayName, shortName: player.athlete.shortName, number: Number(player.jersey) || 0, role: player.position?.abbreviation ?? "—", formationPlace: Number(player.formationPlace) || undefined })),
-    substitutes: (roster?.roster ?? []).filter((player) => !player.starter).map((player) => ({ name: player.athlete.displayName, shortName: player.athlete.shortName, number: Number(player.jersey) || 0, role: player.position?.abbreviation ?? "—" })),
+    players: (roster?.roster ?? []).filter((player) => player.starter).map((player) => ({ playerId: String(player.athlete.id), name: player.athlete.displayName, shortName: player.athlete.shortName, number: Number(player.jersey) || 0, role: player.position?.abbreviation ?? "—", formationPlace: Number(player.formationPlace) || undefined })),
+    substitutes: (roster?.roster ?? []).filter((player) => !player.starter).map((player) => ({ playerId: String(player.athlete.id), name: player.athlete.displayName, shortName: player.athlete.shortName, number: Number(player.jersey) || 0, role: player.position?.abbreviation ?? "—" })),
   });
   const rosterFor = (team) => (summary.rosters ?? []).find((roster) => String(roster.team?.id) === team.id);
   pack.scoreboard.homeLineup = lineup(rosterFor(home));
@@ -914,7 +914,7 @@ async function basketball(entry, summary) {
   };
   const lineup = (team) => {
     const block = (summary.boxscore.players ?? []).find((group) => String(group.team.id) === team.id)?.statistics?.[0];
-    const player = (athlete) => ({ name: athlete.athlete.displayName, shortName: athlete.athlete.shortName, number: Number(athlete.athlete.jersey) || 0, role: athlete.athlete.position?.abbreviation ?? "—" });
+    const player = (athlete) => ({ playerId: String(athlete.athlete.id), name: athlete.athlete.displayName, shortName: athlete.athlete.shortName, number: Number(athlete.athlete.jersey) || 0, role: athlete.athlete.position?.abbreviation ?? "—" });
     return { formation: "STARTING 5", confirmed: true, players: (block?.athletes ?? []).filter((athlete) => athlete.starter).map(player), substitutes: (block?.athletes ?? []).filter((athlete) => !athlete.starter).map((athlete) => ({ ...player(athlete), ...(athlete.didNotPlay ? { role: "DNP" } : {}) })) };
   };
   pack.scoreboard.homeLineup = lineup(home);
@@ -1223,8 +1223,8 @@ async function cricket(entry, summary) {
   const lineup = (team) => ({
     formation: "PLAYING XI",
     confirmed: true,
-    players: roster(team).filter((player) => player.starter).map((player, index) => ({ name: player.athlete.displayName, shortName: player.athlete.shortName, number: index + 1, role: player.athlete.position?.abbreviation ?? player.athlete.position?.name ?? "—", captain: Boolean(player.captain) })),
-    substitutes: roster(team).filter((player) => !player.starter).map((player) => ({ name: player.athlete.displayName, number: 0, role: player.athlete.position?.abbreviation ?? "SUB" })),
+    players: roster(team).filter((player) => player.starter).map((player, index) => ({ playerId: String(player.athlete.id), name: player.athlete.displayName, shortName: player.athlete.shortName, number: index + 1, role: player.athlete.position?.abbreviation ?? player.athlete.position?.name ?? "—", captain: Boolean(player.captain) })),
+    substitutes: roster(team).filter((player) => !player.starter).map((player) => ({ playerId: String(player.athlete.id), name: player.athlete.displayName, number: 0, role: player.athlete.position?.abbreviation ?? "SUB" })),
   });
   pack.scoreboard.homeLineup = lineup(home);
   pack.scoreboard.awayLineup = lineup(away);

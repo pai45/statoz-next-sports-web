@@ -1,7 +1,7 @@
 "use client";
 
 import { formatInt } from "@/shared/utils/format";
-import type { LeaderboardEntry, ScoreMeta, TournamentScope } from "../types";
+import type { LeaderboardEntry, BoardMeta } from "../types";
 import { RivalAvatar } from "./rank-parts";
 import { RankChange } from "./standings";
 import styles from "./board.module.css";
@@ -10,10 +10,9 @@ import styles from "./board.module.css";
  * Where you stand on the open board. Sits in the rail on desktop and docks
  * above the bottom bar on a phone; either way it takes you to your row.
  */
-export function YourStanding({ entry, meta, scope, avatarSrc, frameColor, onShow }: {
+export function YourStanding({ entry, meta, avatarSrc, frameColor, onShow }: {
   entry: LeaderboardEntry;
-  meta: ScoreMeta;
-  scope: TournamentScope;
+  meta: BoardMeta;
   avatarSrc?: string;
   frameColor?: string;
   onShow: () => void;
@@ -30,6 +29,6 @@ export function YourStanding({ entry, meta, scope, avatarSrc, frameColor, onShow
       <strong className={styles.standingName}>{entry.name}</strong>
       <span className={`${styles.standingPoints} ds-tabular`}>{formatInt(entry.score)} <small>{meta.unit}</small></span>
     </span>
-    <RankChange movement={entry.movement} isNew={entry.isNew} scope={scope} />
+    <RankChange movement={entry.movement} isNew={entry.isNew} comparison={meta.comparison} />
   </button>;
 }

@@ -1744,77 +1744,88 @@
      "shortName": "D. Raya",
      "number": 1,
      "role": "G",
-     "formationPlace": 1
+     "formationPlace": 1,
+     "playerId": "196176"
     },
     {
      "name": "Gabriel Magalhães",
      "shortName": "G. Magalhães",
      "number": 6,
      "role": "CD-L",
-     "formationPlace": 6
+     "formationPlace": 6,
+     "playerId": "236322"
     },
     {
      "name": "Ezri Konsa",
      "shortName": "E. Konsa",
      "number": 15,
      "role": "CD-R",
-     "formationPlace": 5
+     "formationPlace": 5,
+     "playerId": "231859"
     },
     {
      "name": "Riccardo Calafiori",
      "shortName": "R. Calafiori",
      "number": 33,
      "role": "LB",
-     "formationPlace": 3
+     "formationPlace": 3,
+     "playerId": "298329"
     },
     {
      "name": "Jurriën Timber",
      "shortName": "J. Timber",
      "number": 12,
      "role": "RB",
-     "formationPlace": 2
+     "formationPlace": 2,
+     "playerId": "282716"
     },
     {
      "name": "Martin Ødegaard",
      "shortName": "M. Ødegaard",
      "number": 8,
      "role": "AM",
-     "formationPlace": 10
+     "formationPlace": 10,
+     "playerId": "203669"
     },
     {
      "name": "Mikel Merino",
      "shortName": "M. Merino",
      "number": 23,
      "role": "LM",
-     "formationPlace": 4
+     "formationPlace": 4,
+     "playerId": "209581"
     },
     {
      "name": "Bruno Guimarães",
      "shortName": "B. Guimarães",
      "number": 39,
      "role": "RM",
-     "formationPlace": 8
+     "formationPlace": 8,
+     "playerId": "218522"
     },
     {
      "name": "Kai Havertz",
      "shortName": "K. Havertz",
      "number": 29,
      "role": "F",
-     "formationPlace": 9
+     "formationPlace": 9,
+     "playerId": "231182"
     },
     {
      "name": "Christos Tzolis",
      "shortName": "C. Tzolis",
      "number": 17,
      "role": "AM-L",
-     "formationPlace": 11
+     "formationPlace": 11,
+     "playerId": "303793"
     },
     {
      "name": "Noni Madueke",
      "shortName": "N. Madueke",
      "number": 20,
      "role": "AM-R",
-     "formationPlace": 7
+     "formationPlace": 7,
+     "playerId": "293236"
     }
    ],
    "substitutes": [
@@ -1822,55 +1833,64 @@
      "name": "Piero Hincapié",
      "shortName": "P. Hincapié",
      "number": 5,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "292062"
     },
     {
      "name": "Myles Lewis-Skelly",
      "shortName": "M. Lewis-Skelly",
      "number": 49,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "352758"
     },
     {
      "name": "William Saliba",
      "shortName": "W. Saliba",
      "number": 2,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "277385"
     },
     {
      "name": "Viktor Gyökeres",
      "shortName": "V. Gyökeres",
      "number": 14,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "258906"
     },
     {
      "name": "Eberechi Eze",
      "shortName": "E. Eze",
      "number": 10,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "251400"
     },
     {
      "name": "Ben White",
      "shortName": "B. White",
      "number": 4,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "241077"
     },
     {
      "name": "Max Dowman",
      "shortName": "M. Dowman",
      "number": 56,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "397263"
     },
     {
      "name": "Kepa Arrizabalaga",
      "shortName": "K. Arrizabalaga",
      "number": 13,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "169532"
     },
     {
      "name": "Cristhian Mosquera",
      "shortName": "C. Mosquera",
      "number": 3,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "328497"
     }
    ]
   },
@@ -1883,77 +1903,88 @@
      "shortName": "G. Donnarumma",
      "number": 1,
      "role": "G",
-     "formationPlace": 1
+     "formationPlace": 1,
+     "playerId": "217092"
     },
     {
      "name": "Marc Guéhi",
      "shortName": "M. Guéhi",
      "number": 6,
      "role": "CD-L",
-     "formationPlace": 6
+     "formationPlace": 6,
+     "playerId": "265907"
     },
     {
      "name": "Abdukodir Khusanov",
      "shortName": "A. Khusanov",
      "number": 45,
      "role": "CD-R",
-     "formationPlace": 5
+     "formationPlace": 5,
+     "playerId": "362211"
     },
     {
      "name": "Josko Gvardiol",
      "shortName": "J. Gvardiol",
      "number": 24,
      "role": "LB",
-     "formationPlace": 3
+     "formationPlace": 3,
+     "playerId": "299910"
     },
     {
      "name": "Matheus Nunes",
      "shortName": "M. Nunes",
      "number": 27,
      "role": "RB",
-     "formationPlace": 2
+     "formationPlace": 2,
+     "playerId": "303785"
     },
     {
      "name": "Enzo Fernández",
      "shortName": "E. Fernández",
      "number": 17,
      "role": "AM",
-     "formationPlace": 10
+     "formationPlace": 10,
+     "playerId": "285450"
     },
     {
      "name": "Elliot Anderson",
      "shortName": "E. Anderson",
      "number": 5,
      "role": "LM",
-     "formationPlace": 4
+     "formationPlace": 4,
+     "playerId": "238472"
     },
     {
      "name": "Ayyoub Bouaddi",
      "shortName": "A. Bouaddi",
      "number": 32,
      "role": "RM",
-     "formationPlace": 8
+     "formationPlace": 8,
+     "playerId": "373927"
     },
     {
      "name": "Erling Haaland",
      "shortName": "E. Haaland",
      "number": 9,
      "role": "F",
-     "formationPlace": 9
+     "formationPlace": 9,
+     "playerId": "253989"
     },
     {
      "name": "Jérémy Doku",
      "shortName": "J. Doku",
      "number": 11,
      "role": "AM-L",
-     "formationPlace": 11
+     "formationPlace": 11,
+     "playerId": "283672"
     },
     {
      "name": "Iliman Ndiaye",
      "shortName": "I. Ndiaye",
      "number": 7,
      "role": "AM-R",
-     "formationPlace": 7
+     "formationPlace": 7,
+     "playerId": "268641"
     }
    ],
    "substitutes": [
@@ -1961,55 +1992,64 @@
      "name": "Rico Lewis",
      "shortName": "R. Lewis",
      "number": 82,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "325564"
     },
     {
      "name": "Gerónimo Rulli",
      "shortName": "G. Rulli",
      "number": 28,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "167192"
     },
     {
      "name": "Mateo Kovacic",
      "shortName": "M. Kovacic",
      "number": 8,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "154595"
     },
     {
      "name": "Vitor Reis",
      "shortName": "Vitor Reis",
      "number": 22,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "361434"
     },
     {
      "name": "Floyd Samba",
      "shortName": "F. Samba",
      "number": 75,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "410320"
     },
     {
      "name": "Rúben Dias",
      "shortName": "R. Dias",
      "number": 3,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "234878"
     },
     {
      "name": "Phil Foden",
      "shortName": "P. Foden",
      "number": 47,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "250787"
     },
     {
      "name": "Nico O'Reilly",
      "shortName": "N. O'Reilly",
      "number": 33,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "328464"
     },
     {
      "name": "Allan Elias",
      "shortName": "A. Elias",
      "number": 37,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "382966"
     }
    ]
   },

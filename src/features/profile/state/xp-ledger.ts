@@ -64,6 +64,7 @@ const sources: XpTransactionSource[] = [
   "match",
   "shootout",
   "prediction",
+  "fantasy",
   "pack",
   "dailyDrop",
   "streakReward",

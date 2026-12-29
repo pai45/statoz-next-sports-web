@@ -15,7 +15,7 @@ const destinations = [
 /** The same four destinations at the top on desktop and bottom on phones. */
 export function PlatformPrimaryNav({ mobile = false }: { mobile?: boolean }) {
   const pathname = usePathname();
-  const active = pathname === "/" || /^\/(matches|leagues|picks)(\/|$)/.test(pathname)
+  const active = pathname === "/" || /^\/(matches|leagues|players|picks)(\/|$)/.test(pathname)
     ? "matches"
     : /^\/(quiz|games)(\/|$)/.test(pathname) ? "quiz"
       : pathname.startsWith("/shop") ? "shop"

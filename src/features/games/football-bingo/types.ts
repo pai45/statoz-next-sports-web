@@ -27,7 +27,7 @@ export type BingoAxis = {
   shortLabel: string;
 };
 
-/** One intersection, and the player who satisfies it. */
+/** One intersection, and the player dealt to it. Others may fit it too. */
 export type BingoCell = {
   id: string;
   rowId: string;
@@ -58,6 +58,11 @@ export type BingoProgress = {
    * so the sequence is stable across sessions.
    */
   cellOrderIds: readonly string[];
+  /**
+   * Players by cell id where the day has moved off the authored grid, because
+   * someone was placed in another cell they fit. Empty on most days.
+   */
+  movedPlayers: Readonly<Record<string, string>>;
   elapsedSeconds: number;
 };
 

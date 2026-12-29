@@ -1,0 +1,76 @@
+/* The sport bar turned into a search field. The magnifier leaves its button, crosses the bar and uncovers the field behind it. */
+.search {
+  --glide: 540ms cubic-bezier(.62, .04, .16, 1);
+  position: absolute;
+  inset: 0;
+  padding-inline: var(--ds-dashboard-gutter);
+  visibility: hidden;
+  transition: visibility 0s 300ms;
+}
+.search[data-open] { visibility: visible; transition-delay: 0s; }
+.search:not([data-open]) { --glide: 300ms cubic-bezier(.5, 0, .3, 1); }
+.track { position: relative; container-type: inline-size; display: flex; align-items: center; width: 100%; max-width: calc(80rem - 2 * var(--ds-dashboard-gutter)); height: 100%; margin-inline: auto; }
+
+.glass { position: absolute; left: 0; top: calc(50% - 10.5px); color: var(--ds-color-text-muted); transform: translateX(calc(100cqi - 32.5px)); transition: transform var(--glide), color 300ms ease; pointer-events: none; }
+.search[data-open] .glass { color: var(--ds-color-accent-cyan); transform: none; }
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-left: 36px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ds-color-text-default);
+  caret-color: var(--ds-color-accent-cyan);
+  font: 500 var(--ds-text-lg)/1.2 var(--ds-font-body);
+  appearance: none;
+  /* The words appear just behind the magnifier: 27px is its width and a gap. */
+  clip-path: inset(0 0 0 calc(100% + 38.5px));
+  transition: clip-path var(--glide);
+}
+.search[data-open] .input { clip-path: inset(0 0 0 27px); }
+.input::-webkit-search-cancel-button { appearance: none; }
+.input::placeholder { color: var(--ds-color-text-muted); opacity: 1; }
+
+.clear, .close { display: grid; flex: none; place-items: center; min-width: 44px; min-height: 44px; color: var(--ds-color-text-muted); cursor: pointer; }
+.clear { padding-inline: var(--ds-space-8); font-size: var(--ds-text-sm); font-weight: 700; animation: appear 200ms ease both; }
+.close { opacity: 0; transform: rotate(-90deg) scale(.6); transition: opacity 200ms ease, transform 300ms ease, color 200ms ease; }
+.search[data-open] .close { opacity: 1; transform: none; transition-delay: 140ms, 140ms, 0s; }
+.clear:hover, .close:hover { color: var(--ds-color-text-default); }
+.clear:focus-visible, .close:focus-visible { outline-offset: -4px; }
+
+/* The bar's lower edge lights up behind the magnifier. */
+.line { position: absolute; z-index: 1; inset: auto 0 -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--ds-color-accent-cyan) 18%, var(--ds-color-accent-cyan) 82%, transparent); opacity: .7; transform: scaleX(0); transform-origin: 100% 50%; transition: transform var(--glide); }
+.line::before { content: ""; position: absolute; left: 0; bottom: 0; width: 120px; height: 14px; background: radial-gradient(closest-side at 50% 100%, var(--ds-color-accent-cyan), transparent); opacity: 0; }
+.search[data-open] .line { transform: none; }
+.search[data-open] .line::before { animation: spark 700ms ease-out both; }
+
+.panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: calc(100dvh - var(--ds-dashboard-header-height) - 74px - var(--platform-nav-height, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-color-border-default) transparent;
+  border-bottom: 1px solid var(--ds-color-border-subtle);
+  background: var(--ds-color-background-primary);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 45%);
+  opacity: 0;
+  transform: translateY(-10px);
+  clip-path: inset(0 0 100%);
+  transition: opacity 180ms ease, transform 220ms ease, clip-path 240ms ease;
+}
+.search[data-open] .panel { opacity: 1; transform: none; clip-path: inset(0 0 -60px); transition: opacity 260ms ease 160ms, transform 380ms cubic-bezier(.22, .9, .24, 1) 160ms, clip-path 420ms cubic-bezier(.22, .9, .24, 1) 160ms; }
+.panel:empty { display: none; }
+@media (min-width: 768px) { .panel { max-height: min(640px, calc(100dvh - var(--ds-dashboard-header-height) - 90px)); } }
+
+/* Dims the page behind the results. */
+.scrim { position: fixed; inset: 0; z-index: 19; background: rgb(4 7 14 / 68%); opacity: 0; pointer-events: none; transition: opacity 280ms ease; }
+.scrim[data-open] { opacity: 1; pointer-events: auto; }
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes spark { 0% { opacity: 0; } 25% { opacity: .75; } 100% { opacity: 0; } }
+@media (max-width: 540px) { .input { font-size: 16px; } }

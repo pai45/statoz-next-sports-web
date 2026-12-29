@@ -36,6 +36,22 @@
 .statuses b { padding: var(--ds-space-4) var(--ds-space-6); border: 1px solid color-mix(in srgb, var(--player-accent) 48%, transparent); background: color-mix(in srgb, var(--player-accent) 10%, transparent); color: var(--player-accent); font-family: var(--ds-font-display); font-size: var(--ds-text-2xs); letter-spacing: var(--ds-tracking-wide); }
 .statuses b[data-muted] { border-color: var(--ds-color-border-default); background: transparent; color: var(--ds-color-text-muted); }
 
+.profileLink {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--ds-space-16);
+  border: 1px solid color-mix(in srgb, var(--ds-color-accent-cyan) 65%, transparent);
+  background: color-mix(in srgb, var(--ds-color-accent-cyan) 10%, var(--ds-color-background-muted));
+  color: var(--ds-color-accent-cyan);
+  font: var(--ds-weight-black) var(--ds-text-xs) var(--ds-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--ds-tracking-wide);
+}
+.profileLink:hover { background: var(--ds-color-accent-cyan); color: var(--ds-color-text-inverse); }
+.noSheet .profileLink { margin-top: var(--ds-space-12); }
+
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-8); }
 .metrics > span { display: grid; min-width: 0; min-height: 52px; align-content: center; gap: var(--ds-space-4); padding: var(--ds-space-8); border: 1px solid var(--ds-color-border-default); background: color-mix(in srgb, var(--ds-color-background-primary) 42%, transparent); }
 .metrics small { overflow: hidden; color: var(--ds-color-text-muted); font-family: var(--ds-font-display); font-size: var(--ds-text-2xs); font-weight:var(--ds-weight-black); letter-spacing: var(--ds-tracking-wide); text-overflow: ellipsis; white-space: nowrap; }

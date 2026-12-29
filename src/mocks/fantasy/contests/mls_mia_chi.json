@@ -1,0 +1,884 @@
+{
+ "matchId": "mls_mia_chi",
+ "source": {
+  "provider": "ESPN",
+  "event": "761667"
+ },
+ "playedAt": "2026-07-22T23:30Z",
+ "score": {
+  "home": 3,
+  "away": 2
+ },
+ "kits": {
+  "home": [
+   "#231f20",
+   "#f7b5cd"
+  ],
+  "away": [
+   "#7ccdef",
+   "#ff0000"
+  ]
+ },
+ "players": [
+  {
+   "id": "297047",
+   "name": "Rocco Ríos Novo",
+   "shortName": "R. Ríos Novo",
+   "side": "home",
+   "number": "34",
+   "position": "GK",
+   "starter": true,
+   "season": {
+    "games": 6,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 90,
+    "pass": 25,
+    "sav": 3,
+    "gc": 2,
+    "og": 1
+   },
+   "price": 10
+  },
+  {
+   "id": "314952",
+   "name": "Micael",
+   "shortName": "Micael",
+   "side": "home",
+   "number": "16",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 27,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "pass": 67,
+    "tkl": 2,
+    "int": 1,
+    "clr": 8,
+    "gc": 2
+   },
+   "price": 7.5
+  },
+  {
+   "id": "316269",
+   "name": "Ian Fray",
+   "shortName": "I. Fray",
+   "side": "home",
+   "number": "17",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 28,
+    "goals": 2,
+    "assists": 2,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 85,
+    "pass": 47,
+    "tkl": 2,
+    "int": 1,
+    "clr": 5,
+    "gc": 2
+   },
+   "price": 8
+  },
+  {
+   "id": "231241",
+   "name": "Sergio Reguilón",
+   "shortName": "S. Reguilón",
+   "side": "home",
+   "number": "3",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 20,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 1
+   },
+   "line": {
+    "min": 90,
+    "sot": 1,
+    "kp": 1,
+    "pass": 50,
+    "int": 3,
+    "blk": 1,
+    "gc": 2,
+    "yc": 1
+   },
+   "price": 10.5
+  },
+  {
+   "id": "285473",
+   "name": "Facundo Mura",
+   "shortName": "F. Mura",
+   "side": "home",
+   "number": "4",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 28,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "pass": 40,
+    "tkl": 1,
+    "int": 1,
+    "gc": 2
+   },
+   "price": 7.5
+  },
+  {
+   "id": "315594",
+   "name": "Telasco Segovia",
+   "shortName": "T. Segovia",
+   "side": "home",
+   "number": "8",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 32,
+    "goals": 3,
+    "assists": 10,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "kp": 3,
+    "pass": 62,
+    "tkl": 1,
+    "int": 3,
+    "clr": 1,
+    "gc": 2
+   },
+   "price": 8.5
+  },
+  {
+   "id": "329025",
+   "name": "Yannick Bright",
+   "shortName": "Y. Bright",
+   "side": "home",
+   "number": "42",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 27,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "kp": 1,
+    "pass": 48,
+    "tkl": 1,
+    "int": 2,
+    "clr": 3,
+    "gc": 2
+   },
+   "price": 10.5
+  },
+  {
+   "id": "125088",
+   "name": "Luis Suárez",
+   "shortName": "L. Suárez",
+   "side": "home",
+   "number": "9",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 32,
+    "goals": 17,
+    "assists": 7,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "g": 2,
+    "sot": 3,
+    "pass": 31,
+    "clr": 1,
+    "blk": 1,
+    "gc": 2
+   },
+   "price": 11
+  },
+  {
+   "id": "228394",
+   "name": "Germán Berterame",
+   "shortName": "G. Berterame",
+   "side": "home",
+   "number": "19",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 32,
+    "goals": 10,
+    "assists": 8,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "a": 1,
+    "sot": 1,
+    "kp": 4,
+    "pass": 14,
+    "gc": 2
+   },
+   "price": 10
+  },
+  {
+   "id": "387661",
+   "name": "Mateo Silvetti",
+   "shortName": "M. Silvetti",
+   "side": "home",
+   "number": "24",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 14,
+    "goals": 3,
+    "assists": 3,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 74,
+    "sot": 1,
+    "kp": 1,
+    "pass": 20,
+    "tkl": 1,
+    "clr": 1,
+    "gc": 2
+   },
+   "price": 11.5
+  },
+  {
+   "id": "229289",
+   "name": "David Ruiz",
+   "shortName": "D. Ruiz",
+   "side": "home",
+   "number": "41",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 4,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 69,
+    "pass": 20,
+    "tkl": 2,
+    "int": 1,
+    "clr": 1,
+    "gc": 2
+   },
+   "price": 9.5
+  },
+  {
+   "id": "401418",
+   "name": "Diego Rey",
+   "shortName": "D. Rey",
+   "side": "home",
+   "number": "52",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 8
+  },
+  {
+   "id": "401415",
+   "name": "Daniel Sumalla",
+   "shortName": "D. Sumalla",
+   "side": "home",
+   "number": "70",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 8
+  },
+  {
+   "id": "399951",
+   "name": "Cesar Abadia-Reda",
+   "shortName": "C. Abadia-Reda",
+   "side": "home",
+   "number": "76",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 5,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 8.5
+  },
+  {
+   "id": "316344",
+   "name": "Noah Allen",
+   "shortName": "N. Allen",
+   "side": "home",
+   "number": "32",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 12,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 5,
+    "pass": 5
+   },
+   "price": 8
+  },
+  {
+   "id": "231059",
+   "name": "Dayne St. Clair",
+   "shortName": "D. St. Clair",
+   "side": "home",
+   "number": "97",
+   "position": "GK",
+   "starter": false,
+   "season": {
+    "games": 30,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 7
+  },
+  {
+   "id": "399970",
+   "name": "Dániel Pintér",
+   "shortName": "D. Pintér",
+   "side": "home",
+   "number": "56",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 14,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 16,
+    "pass": 3,
+    "int": 1
+   },
+   "price": 8
+  },
+  {
+   "id": "399971",
+   "name": "Ian Urkidi",
+   "shortName": "I. Urkidi",
+   "side": "home",
+   "number": "55",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 8
+  },
+  {
+   "id": "401414",
+   "name": "Preston Plambeck",
+   "shortName": "P. Plambeck",
+   "side": "home",
+   "number": "59",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 6,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 21,
+    "g": 1,
+    "sot": 1,
+    "pass": 5
+   },
+   "price": 9.5
+  },
+  {
+   "id": "303693",
+   "name": "Chris Brady",
+   "shortName": "C. Brady",
+   "side": "away",
+   "number": "1",
+   "position": "GK",
+   "starter": true,
+   "season": {
+    "games": 34,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "pass": 19,
+    "sav": 4,
+    "gc": 3
+   },
+   "price": 8.5
+  },
+  {
+   "id": "233813",
+   "name": "Jack Elliott",
+   "shortName": "J. Elliott",
+   "side": "away",
+   "number": "3",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 32,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "pass": 54,
+    "int": 1,
+    "clr": 8,
+    "gc": 3,
+    "yc": 1
+   },
+   "price": 7
+  },
+  {
+   "id": "236890",
+   "name": "Joel Waterman",
+   "shortName": "J. Waterman",
+   "side": "away",
+   "number": "16",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 12,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "pass": 46,
+    "tkl": 2,
+    "int": 1,
+    "clr": 5,
+    "gc": 3
+   },
+   "price": 7.5
+  },
+  {
+   "id": "245068",
+   "name": "Andrew Gutman",
+   "shortName": "A. Gutman",
+   "side": "away",
+   "number": "15",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 28,
+    "goals": 1,
+    "assists": 4,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 88,
+    "kp": 3,
+    "pass": 21,
+    "tkl": 1,
+    "int": 1,
+    "clr": 6,
+    "gc": 3
+   },
+   "price": 8
+  },
+  {
+   "id": "293671",
+   "name": "Jonathan Dean",
+   "shortName": "J. Dean",
+   "side": "away",
+   "number": "24",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 31,
+    "goals": 0,
+    "assists": 2,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "pass": 34,
+    "tkl": 1,
+    "int": 2,
+    "clr": 5,
+    "gc": 3
+   },
+   "price": 7.5
+  },
+  {
+   "id": "193105",
+   "name": "Anton Saletros",
+   "shortName": "A. Saletros",
+   "side": "away",
+   "number": "6",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 31,
+    "goals": 2,
+    "assists": 2,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "sot": 1,
+    "pass": 50,
+    "int": 3,
+    "clr": 2,
+    "gc": 3
+   },
+   "price": 8
+  },
+  {
+   "id": "335605",
+   "name": "D'Avilla Dje Tah",
+   "shortName": "D. Dje Tah",
+   "side": "away",
+   "number": "42",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 33,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 63,
+    "sot": 1,
+    "kp": 1,
+    "pass": 49,
+    "tkl": 1,
+    "int": 1,
+    "clr": 2,
+    "gc": 2
+   },
+   "price": 7.5
+  },
+  {
+   "id": "210538",
+   "name": "Jonathan Bamba",
+   "shortName": "J. Bamba",
+   "side": "away",
+   "number": "19",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 29,
+    "goals": 6,
+    "assists": 4,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "kp": 1,
+    "pass": 25,
+    "tkl": 1,
+    "int": 2,
+    "clr": 1,
+    "gc": 3
+   },
+   "price": 9.5
+  },
+  {
+   "id": "186466",
+   "name": "Philip Zinckernagel",
+   "shortName": "P. Zinckernagel",
+   "side": "away",
+   "number": "11",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 35,
+    "goals": 7,
+    "assists": 9,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 63,
+    "kp": 2,
+    "pass": 14,
+    "tkl": 4,
+    "gc": 2
+   },
+   "price": 10
+  },
+  {
+   "id": "125824",
+   "name": "Robert Lewandowski",
+   "shortName": "R. Lewandowski",
+   "side": "away",
+   "number": "9",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 21,
+    "goals": 10,
+    "assists": 4,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 62,
+    "pass": 16,
+    "clr": 3,
+    "blk": 1,
+    "gc": 2
+   },
+   "price": 10.5
+  },
+  {
+   "id": "259951",
+   "name": "Maren Haile-Selassie",
+   "shortName": "M. Haile-Selassie",
+   "side": "away",
+   "number": "7",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 36,
+    "goals": 14,
+    "assists": 6,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 88,
+    "a": 1,
+    "kp": 1,
+    "pass": 23,
+    "tkl": 1,
+    "clr": 1,
+    "gc": 3
+   },
+   "price": 10
+  },
+  {
+   "id": "399516",
+   "name": "Leonardo Barroso",
+   "shortName": "L. Barroso",
+   "side": "away",
+   "number": "2",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 20,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 2
+   },
+   "line": null,
+   "price": 8.5
+  },
+  {
+   "id": "330207",
+   "name": "Sergio Oregel",
+   "shortName": "S. Oregel",
+   "side": "away",
+   "number": "35",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 11,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 8.5
+  },
+  {
+   "id": "195992",
+   "name": "Robin Lod",
+   "shortName": "R. Lod",
+   "side": "away",
+   "number": "17",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 26,
+    "goals": 4,
+    "assists": 2,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 28,
+    "sot": 1,
+    "pass": 5,
+    "tkl": 1,
+    "gc": 1
+   },
+   "price": 7
+  },
+  {
+   "id": "254300",
+   "name": "Samual Rogers",
+   "shortName": "S. Rogers",
+   "side": "away",
+   "number": "5",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 8,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 8.5
+  },
+  {
+   "id": "314665",
+   "name": "Jason Shokalook",
+   "shortName": "J. Shokalook",
+   "side": "away",
+   "number": "20",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 4,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 2,
+    "kp": 1,
+    "pass": 2
+   },
+   "price": 8
+  },
+  {
+   "id": "365549",
+   "name": "Puso Dithejane",
+   "shortName": "P. Dithejane",
+   "side": "away",
+   "number": "12",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 27,
+    "goals": 3,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 27,
+    "g": 1,
+    "sot": 1,
+    "kp": 1,
+    "pass": 6,
+    "int": 2,
+    "gc": 1
+   },
+   "price": 10
+  },
+  {
+   "id": "355245",
+   "name": "Viktor Radojevic",
+   "shortName": "V. Radojevic",
+   "side": "away",
+   "number": "14",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 5,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 2,
+    "pass": 6
+   },
+   "price": 8
+  },
+  {
+   "id": "160971",
+   "name": "Mauricio Pineda",
+   "shortName": "M. Pineda",
+   "side": "away",
+   "number": "22",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 21,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 1
+   },
+   "line": {
+    "min": 27,
+    "pass": 12,
+    "blk": 1,
+    "gc": 1
+   },
+   "price": 8.5
+  },
+  {
+   "id": "254291",
+   "name": "Josh Cohen",
+   "shortName": "J. Cohen",
+   "side": "away",
+   "number": "44",
+   "position": "GK",
+   "starter": false,
+   "season": {
+    "games": 3,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 1
+   },
+   "line": null,
+   "price": 8.5
+  }
+ ]
+}

@@ -68,7 +68,7 @@ export function QuizCover({ game, entry, sport, status, showSport = false, activ
             <GameScene game={game} animate={active} />
           </span>
           <span className={styles.coverShade} aria-hidden />
-          <span className={styles.coverLogo} aria-hidden>
+          <span className={styles.coverLogo} data-long={entry.title.split(" ").some((word) => word.length > 10) || undefined} aria-hidden>
             {entry.title}
           </span>
           <StatusBadge status={status} locked={locked} />

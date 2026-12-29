@@ -16,6 +16,7 @@ import type { SportMatch } from "@/domain/matches";
 import {
   boardPointsFor,
   rankedBoard,
+  scorableCount,
   type MatchPredictionLeaderboardEntry,
   type PredictionQuiz,
   type UserPrediction,
@@ -217,7 +218,7 @@ function UserBar({
     return (
       <div className={styles.localRankBar}>
         <RankUserBar
-          user={{ ...ranked, subtitle: `${prediction?.correctCount ?? 0} / ${total} CORRECT` }}
+          user={{ ...ranked, subtitle: `${prediction?.correctCount ?? 0} / ${scorableCount(quiz)} CORRECT` }}
           meta={meta}
           accent={accent}
         />
@@ -314,8 +315,8 @@ function boardModeLabel(
       ? "FINAL RANKS READY"
       : "MATCH CLOSED";
   }
-  if (match.status === "live") return "LOCKED PICKS";
+  if (match.status === "live") return "LOCKED IN · MATCH LIVE";
   if (prediction?.status === "locked") return "LOCKED IN · CROWD VOTES";
-  if (prediction) return "DRAFT ACTIVE · REVIEW & LOCK";
+  if (prediction) return "YOU’RE IN · EDIT UNTIL KICKOFF";
   return "JOIN BEFORE LOCK";
 }

@@ -3865,31 +3865,36 @@
      "name": "Julian Champagnie",
      "shortName": "J. Champagnie",
      "number": 30,
-     "role": "F"
+     "role": "F",
+     "playerId": "4592479"
     },
     {
      "name": "Victor Wembanyama",
      "shortName": "V. Wembanyama",
      "number": 1,
-     "role": "F"
+     "role": "F",
+     "playerId": "5104157"
     },
     {
      "name": "De'Aaron Fox",
      "shortName": "D. Fox",
      "number": 4,
-     "role": "G"
+     "role": "G",
+     "playerId": "4066259"
     },
     {
      "name": "Devin Vassell",
      "shortName": "D. Vassell",
      "number": 24,
-     "role": "G"
+     "role": "G",
+     "playerId": "4395630"
     },
     {
      "name": "Stephon Castle",
      "shortName": "S. Castle",
      "number": 5,
-     "role": "G"
+     "role": "G",
+     "playerId": "4845367"
     }
    ],
    "substitutes": [
@@ -3897,61 +3902,71 @@
      "name": "Keldon Johnson",
      "shortName": "K. Johnson",
      "number": 3,
-     "role": "F"
+     "role": "F",
+     "playerId": "4395723"
     },
     {
      "name": "Carter Bryant",
      "shortName": "C. Bryant",
      "number": 11,
-     "role": "F"
+     "role": "F",
+     "playerId": "5061568"
     },
     {
      "name": "Luke Kornet",
      "shortName": "L. Kornet",
      "number": 7,
-     "role": "C"
+     "role": "C",
+     "playerId": "3064560"
     },
     {
      "name": "Dylan Harper",
      "shortName": "D. Harper",
      "number": 2,
-     "role": "G"
+     "role": "G",
+     "playerId": "5037871"
     },
     {
      "name": "Harrison Barnes",
      "shortName": "H. Barnes",
      "number": 40,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "6578"
     },
     {
      "name": "Kelly Olynyk",
      "shortName": "K. Olynyk",
      "number": 8,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "2489663"
     },
     {
      "name": "Lindy Waters III",
      "shortName": "L. Waters III",
      "number": 43,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4066317"
     },
     {
      "name": "Bismack Biyombo",
      "shortName": "B. Biyombo",
      "number": 18,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "6427"
     },
     {
      "name": "Mason Plumlee",
      "shortName": "M. Plumlee",
      "number": 45,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "2488653"
     },
     {
      "name": "Jordan McLaughlin",
      "shortName": "J. McLaughlin",
      "number": 0,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "3134916"
     }
    ]
   },
@@ -3963,31 +3978,36 @@
      "name": "OG Anunoby",
      "shortName": "O. Anunoby",
      "number": 8,
-     "role": "F"
+     "role": "F",
+     "playerId": "3934719"
     },
     {
      "name": "Karl-Anthony Towns",
      "shortName": "K. Towns",
      "number": 32,
-     "role": "C"
+     "role": "C",
+     "playerId": "3136195"
     },
     {
      "name": "Josh Hart",
      "shortName": "J. Hart",
      "number": 3,
-     "role": "G"
+     "role": "G",
+     "playerId": "3062679"
     },
     {
      "name": "Mikal Bridges",
      "shortName": "M. Bridges",
      "number": 25,
-     "role": "G"
+     "role": "G",
+     "playerId": "3147657"
     },
     {
      "name": "Jalen Brunson",
      "shortName": "J. Brunson",
      "number": 11,
-     "role": "G"
+     "role": "G",
+     "playerId": "3934672"
     }
    ],
    "substitutes": [
@@ -3995,61 +4015,71 @@
      "name": "Jeremy Sochan",
      "shortName": "J. Sochan",
      "number": 20,
-     "role": "F"
+     "role": "F",
+     "playerId": "4610139"
     },
     {
      "name": "Mitchell Robinson",
      "shortName": "M. Robinson",
      "number": 23,
-     "role": "C"
+     "role": "C",
+     "playerId": "4351852"
     },
     {
      "name": "Ariel Hukporti",
      "shortName": "A. Hukporti",
      "number": 55,
-     "role": "C"
+     "role": "C",
+     "playerId": "4871141"
     },
     {
      "name": "Jordan Clarkson",
      "shortName": "J. Clarkson",
      "number": 0,
-     "role": "G"
+     "role": "G",
+     "playerId": "2528426"
     },
     {
      "name": "Landry Shamet",
      "shortName": "L. Shamet",
      "number": 44,
-     "role": "G"
+     "role": "G",
+     "playerId": "3914044"
     },
     {
      "name": "Jose Alvarado",
      "shortName": "J. Alvarado",
      "number": 5,
-     "role": "G"
+     "role": "G",
+     "playerId": "4277869"
     },
     {
      "name": "Miles McBride",
      "shortName": "M. McBride",
      "number": 2,
-     "role": "G"
+     "role": "G",
+     "playerId": "4431823"
     },
     {
      "name": "Pacome Dadiet",
      "shortName": "P. Dadiet",
      "number": 4,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "5211983"
     },
     {
      "name": "Mohamed Diawara",
      "shortName": "M. Diawara",
      "number": 51,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "5289900"
     },
     {
      "name": "Tyler Kolek",
      "shortName": "T. Kolek",
      "number": 13,
-     "role": "DNP"
+     "role": "DNP",
+     "playerId": "4433225"
     }
    ]
   },

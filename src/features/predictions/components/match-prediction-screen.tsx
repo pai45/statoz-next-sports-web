@@ -1,19 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
-import { ArrowLeftIcon } from "@statoz/design-system/web";
-import type { SportMatch, SportTeam } from "@/domain/matches";
+import { ChevronLeftIcon } from "@statoz/design-system/web";
+import type { SportMatch } from "@/domain/matches";
 import type { PredictionQuiz } from "@/domain/predictions";
 import { AuthBoundary } from "@/features/auth";
-import { TeamBadge } from "@/features/matches";
-import { formatKickoffTime } from "@/shared/utils";
 
 import { PredictionQuizScreen } from "./match-predict-tab";
+import { SceneGround } from "./quiz-scene";
 import styles from "./predictions.module.css";
 
-/** The route-owned quiz shell: no platform chrome, one fixture, one decision. */
+/** The route-owned quiz shell: no platform chrome, only the match and the quiz. */
 export function MatchPredictionScreen({
   match,
   quiz,
@@ -21,114 +19,20 @@ export function MatchPredictionScreen({
   match: SportMatch;
   quiz: PredictionQuiz;
 }) {
-  const router = useRouter();
-  const returnTo = `/matches/${match.id}/predict/${quiz.id}`;
-
   return (
     <AuthBoundary
       intent="predict"
       message="Log in to answer match missions and save your prediction history."
-      returnTo={returnTo}
+      returnTo={`/matches/${match.id}/predict/${quiz.id}`}
       fullScreen
     >
-      <div className={styles.fullscreenViewport} data-prediction-fullscreen>
-        <header className={styles.quizTopBar}>
-          <div className={styles.quizTopBarInner}>
-            <Link
-              href={`/matches/${match.id}`}
-              aria-label="Back to matches"
-              className={styles.quizBack}
-            >
-              <ArrowLeftIcon size={23} aria-hidden="true" />
-              <span>Back to Matches</span>
-            </Link>
-          </div>
-        </header>
-
-        <FixtureHeader match={match} />
-
-        <div className={styles.fullscreenQuizBody}>
-          <PredictionQuizScreen
-            match={match}
-            quiz={quiz}
-            showAllQuizzes={false}
-            autoReveal
-            onBackToHub={() => router.push(`/matches/${match.id}`)}
-            onOpenPicks={() => router.push(`/matches/${match.id}#picks`)}
-          />
-        </div>
+      <div className={styles.screen} data-prediction-fullscreen>
+        <SceneGround sport={match.sport} />
+        <Link href={`/matches/${match.id}#predict`} aria-label="Back to match" className={styles.back}>
+          <ChevronLeftIcon size={34} aria-hidden="true" />
+        </Link>
+        <PredictionQuizScreen key={`${match.id}:${quiz.id}`} match={match} quiz={quiz} />
       </div>
     </AuthBoundary>
   );
-}
-
-function FixtureHeader({ match }: { match: SportMatch }) {
-  if (match.sport === "motorsport") {
-    return (
-      <section className={styles.quizFixture} aria-label="Race summary">
-        <div className={styles.quizFixtureBracket}>
-          <span className={styles.quizFixtureStatus} style={{ color: statusColor(match) }}>
-            {statusText(match)}
-          </span>
-          <strong className={styles.quizRaceName}>{match.home.name.toUpperCase()}</strong>
-          <SplitBar match={match} />
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section className={styles.quizFixture} aria-label="Match summary">
-      <div className={styles.quizFixtureBracket}>
-        <time
-          dateTime={match.status === "scheduled" ? match.kickoff : undefined}
-          className={styles.quizFixtureStatus}
-          style={{ color: statusColor(match) }}
-        >
-          {statusText(match)}
-        </time>
-        <div className={styles.quizFixtureTeams}>
-          <QuizTeamBadge team={match.home} />
-          <strong className={styles.quizTeamName}>{match.home.name}</strong>
-          <span className={styles.quizFixtureVs}>-</span>
-          <strong className={`${styles.quizTeamName} ${styles.quizTeamNameAway}`}>
-            {match.away.name}
-          </strong>
-          <QuizTeamBadge team={match.away} away />
-        </div>
-        <SplitBar match={match} />
-      </div>
-    </section>
-  );
-}
-
-function QuizTeamBadge({ team, away = false }: { team: SportTeam; away?: boolean }) {
-  return (
-    <span className={away ? styles.quizCrestAway : styles.quizCrest}>
-      <TeamBadge team={team} size={40} />
-    </span>
-  );
-}
-
-function SplitBar({ match }: { match: SportMatch }) {
-  return (
-    <span className={styles.quizFixtureSplit} aria-hidden="true">
-      <i style={{ background: match.home.color }} />
-      <i style={{ background: match.away.color }} />
-    </span>
-  );
-}
-
-function statusColor(match: SportMatch): string {
-  if (match.status === "live") return "var(--ds-color-danger)";
-  if (match.status === "finished") return "var(--ds-color-text-muted)";
-  return "var(--ds-color-accent-gold)";
-}
-
-function statusText(match: SportMatch): string {
-  if (match.status === "live") {
-    return match.liveMinute == null ? "LIVE" : `LIVE ${match.liveMinute}'`;
-  }
-  if (match.status === "finished") return "FINISHED";
-  return formatKickoffTime(match.kickoff);
 }

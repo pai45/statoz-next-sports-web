@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, FilterChips } from "@statoz/design-system/web";
@@ -10,6 +11,7 @@ import type {
   SportTeam,
 } from "@/domain/matches";
 
+import { playerPath } from "@/domain/players";
 import { TeamBadge } from "./team-badge";
 import styles from "./match-player-sheet.module.css";
 
@@ -24,13 +26,15 @@ export function MatchPlayerSheet({
   team,
   lineup,
   dossiers,
-  selectedName,
+  selectedPlayer,
+  onProfile,
   onClose,
 }: {
   team: SportTeam;
   lineup: MatchDetailLineup;
   dossiers: MatchPlayerDossier[];
-  selectedName: string;
+  selectedPlayer: MatchDetailPlayer;
+  onProfile: (player: MatchDetailPlayer) => void;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -39,11 +43,11 @@ export function MatchPlayerSheet({
   const squad = useMemo<SquadPlayer[]>(
     () => [...lineup.players, ...lineup.substitutes].map((roster) => ({
       roster,
-      dossier: dossiers.find((candidate) => candidate.name === roster.name),
+      dossier: dossiers.find((candidate) => candidate.id === roster.playerId),
     })),
     [dossiers, lineup.players, lineup.substitutes],
   );
-  const selectedIndex = squad.findIndex((player) => player.roster.name === selectedName);
+  const selectedIndex = squad.findIndex((player) => player.roster === selectedPlayer);
   const [index, setIndex] = useState(selectedIndex < 0 ? 0 : selectedIndex);
   const [range, setRange] = useState("FULL");
 
@@ -51,7 +55,7 @@ export function MatchPlayerSheet({
     const dialog = ref.current;
     if (!dialog) return;
     if (!dialog.open) dialog.showModal();
-  }, [selectedName]);
+  }, [selectedPlayer]);
 
   const player = squad[index];
   const move = (direction: -1 | 1) => {
@@ -74,6 +78,7 @@ export function MatchPlayerSheet({
         if (event.target === event.currentTarget) onClose();
       }}
       onKeyDown={(event) => {
+        if (event.defaultPrevented) return;
         if (event.key === "ArrowLeft") move(-1);
         if (event.key === "ArrowRight") move(1);
       }}
@@ -89,7 +94,7 @@ export function MatchPlayerSheet({
             </button>
           </header>
 
-          {player ? <PlayerCard key={player.roster.name} player={player} team={team} range={range} onRange={setRange} /> : null}
+          {player ? <PlayerCard key={player.roster.name} player={player} starter={index < lineup.players.length} onProfile={onProfile} team={team} range={range} onRange={setRange} /> : null}
 
           <footer className={styles.pager}>
             <button type="button" onClick={() => move(-1)} aria-label="Previous player"><ChevronLeftIcon size={16} /></button>
@@ -104,11 +109,15 @@ export function MatchPlayerSheet({
 
 function PlayerCard({
   player,
+  starter,
+  onProfile,
   team,
   range,
   onRange,
 }: {
   player: SquadPlayer;
+  starter: boolean;
+  onProfile: (player: MatchDetailPlayer) => void;
   team: SportTeam;
   range: string;
   onRange: (range: string) => void;
@@ -117,8 +126,7 @@ function PlayerCard({
   const heatmap = (dossier?.heatmap ?? []).filter((point) => (
     range === "FULL" || point.period === (range === "1ST" ? 1 : 2)
   ));
-  const appearances = statNumber(dossier, "APPEARANCES");
-  const played = appearances > 0;
+  const xg = dossier?.stats.find(stat => stat.label === "EXPECTED GOALS (XG)")?.value;
   const touches = dossier?.heatmap?.length ?? 0;
   const finalThird = (dossier?.heatmap ?? []).filter((point) => point.x >= 66).length;
   const territory = touches
@@ -134,17 +142,24 @@ function PlayerCard({
           <h2>{roster.name.toUpperCase()}</h2>
           <p>{roster.role.toUpperCase()} {"//"} #{roster.number} {"//"} {team.shortName.toUpperCase()}</p>
           <span className={styles.statuses}>
-            <b>{lineupRole(roster)}</b>
-            <b data-muted>{played ? "MATCH DATA" : "UNUSED"}</b>
+            <b>{starter ? "STARTER" : "SUBSTITUTE"}</b>
+            {dossier && <b data-muted>MATCH DATA</b>}
           </span>
         </span>
       </section>
+
+      {roster.playerId && (
+        <Link className={styles.profileLink} href={playerPath("football", roster.playerId)}
+          aria-label={`View full profile for ${roster.name}`} onNavigate={() => onProfile(roster)}>
+          <span>View full profile</span><ChevronRightIcon size={18}/>
+        </Link>
+      )}
 
       {dossier ? (
         <>
           <section className={styles.metrics} aria-label="Player impact">
             <Metric label="TOUCHES" value={String(touches)} accent={touches > 0} />
-            <Metric label="xG" value="—" />
+            <Metric label="xG" value={xg ?? "—"} />
             <Metric label="FINAL 3RD" value={touches ? String(finalThird) : "—"} />
             <Metric label="TERRITORY" value={territory == null ? "—" : `${territory}%`} />
           </section>
@@ -161,7 +176,7 @@ function PlayerCard({
                     style={{ left: `${point.x}%`, top: `${point.y}%` }}
                   />
                 ))}
-                {!heatmap.length ? <span className={styles.noTouches}>{played ? "NO TRACKED TOUCHES" : "UNUSED SUBSTITUTE"}</span> : null}
+                {!heatmap.length ? <span className={styles.noTouches}>NO TRACKED TOUCHES</span> : null}
               </div>
               <small>TRACKED TOUCH DENSITY // ATTACKING →</small>
             </div>
@@ -181,8 +196,9 @@ function PlayerCard({
         </>
       ) : (
         <section className={styles.noSheet}>
-          <h3>NO MATCH SHEET</h3>
-          <p>This fixture has no per-player data from the feed yet.</p>
+          <h3>Match stats unavailable</h3>
+          <p>{roster.playerId ? "This lineup lists the player without individual match statistics." : "This demo lineup has no verified player ID."}</p>
+          {!roster.playerId && <Link className={styles.profileLink} href={"/players?sport=football&q=" + encodeURIComponent(team.name)}>Browse team players <ChevronRightIcon size={18}/></Link>}
         </section>
       )}
     </div>
@@ -191,14 +207,6 @@ function PlayerCard({
 
 function Metric({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
   return <span><small>{label}</small><b data-accent={accent || undefined}>{value}</b></span>;
-}
-
-function statNumber(player: MatchPlayerDossier | undefined, label: string): number {
-  return Number(player?.stats.find((stat) => stat.label === label)?.value ?? 0) || 0;
-}
-
-function lineupRole(player: MatchDetailPlayer): string {
-  return player.formationPlace ? "STARTER" : "SUBSTITUTE";
 }
 
 function PitchMarkings() {

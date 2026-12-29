@@ -205,7 +205,13 @@ test("grid tic-tac-toe: wins are detected and the computer wins or blocks first"
 
 import { chainFromSeed, dailyChain, isRightCall, poolFor as ratingPool } from "../src/features/games/higher-lower/engine/chain";
 import { dailyRounds } from "../src/features/games/higher-lower/constants";
-import { dailyConnections, judge } from "../src/features/games/connections/engine/connections";
+import { connectionsFromSeed, dailyConnections, judge } from "../src/features/games/connections/engine/connections";
+import { bingoCareers } from "../src/features/games/football-bingo/data/careers";
+import { bingoPuzzles } from "../src/features/games/football-bingo/data/puzzles";
+import { applySelection, currentCell, fitsCell, newProgressForDay, puzzleFor, safeProgress } from "../src/features/games/football-bingo/engine/archive";
+import { startingLifelines } from "../src/features/games/football-bingo/constants";
+import { seededRandom } from "../src/features/games/daily/seeded";
+import { dayKeyFor } from "../src/features/games/daily/day";
 
 test("higher or lower: every sport deals a full daily chain with no tied neighbours", () => {
   for (const sport of sportOrder) {
@@ -235,4 +241,94 @@ test("connections: a year of puzzles, four groups of four, each player in exactl
   const puzzle = dailyConnections("2026-11-11")!;
   const [first, second] = puzzle.groups;
   assert.deepEqual(judge(puzzle, [...first.playerIds.slice(0, 3), second.playerIds[0]]), { group: null, bestOverlap: 3 });
+});
+
+test("connections: any four players who share a club on record are one of the groups", () => {
+  for (let index = 0; index < 1000; index += 1) {
+    const puzzle = connectionsFromSeed(`connections:v1:football:${index}`);
+    assert.ok(puzzle, `no puzzle for ${index}`);
+    const byClub = new Map<string, string[]>();
+    for (const career of bingoCareers) {
+      if (!puzzle.tiles.includes(career.playerId)) continue;
+      for (const clubId of new Set(career.clubHistory.map((spell) => spell.clubId))) {
+        byClub.set(clubId, [...(byClub.get(clubId) ?? []), career.playerId]);
+      }
+    }
+    const shared = [...byClub].filter(([, ids]) => ids.length >= 4);
+    assert.deepEqual(shared.map(([clubId]) => clubId).sort(), puzzle.groups.map((group) => group.clubId).sort(), `puzzle ${index}`);
+    for (const [clubId, ids] of shared) assert.equal(judge(puzzle, ids).group?.clubId, clubId);
+  }
+});
+
+test("connections: a day begun on the earlier deal keeps its board", () => {
+  // 28 December 2026 as first dealt, where four Chelsea players were not a group.
+  const guess = ["bingo-willian", "bingo-pato", "bingo-joao-felix", "bingo-torres"];
+  const fresh = dailyConnections("2026-12-28")!;
+  assert.ok(guess.some((id) => !fresh.tiles.includes(id)));
+  const kept = dailyConnections("2026-12-28", [guess])!;
+  assert.ok(guess.every((id) => kept.tiles.includes(id)));
+  assert.deepEqual(dailyConnections("2026-12-28", [fresh.groups[0].playerIds])!.tiles, fresh.tiles);
+  // Guesses from neither board fall back to the day's own puzzle.
+  assert.deepEqual(dailyConnections("2026-12-28", [["nobody"]])!.tiles, fresh.tiles);
+});
+
+/* ---- Football Bingo --------------------------------------------------------- */
+
+const bingoStart = "2026-01-01";
+const bingoDay = (index: number) => dayKeyFor(new Date(2026, 0, 1 + index));
+
+test("bingo: a true answer never costs a lifeline and every grid can still be finished", () => {
+  const seen = { placed: 0, moved: 0, needed: 0 };
+  for (let index = 0; index < bingoPuzzles.length; index += 1) {
+    const dayKey = bingoDay(index);
+    for (let run = 0; run < 5; run += 1) {
+      const random = seededRandom(`bingo:${index}:${run}`);
+      let progress = newProgressForDay(bingoStart, dayKey);
+      while (!progress.completed) {
+        const board = puzzleFor(progress);
+        const target = currentCell(board, progress, false)!;
+        // Tap the cells this player fits in a random order until one is taken.
+        const options = board.cells.filter((cell) => !progress.solvedCellIds.includes(cell.id) && fitsCell(target.playerId, cell));
+        const order = seededPermutation(options.length, String(random())).map((at) => options[at]);
+        for (const cell of order) {
+          const result = applySelection(progress, board, cell.id, false)!;
+          assert.notEqual(result.outcome, "missed");
+          assert.equal(result.progress.lifelines, startingLifelines);
+          if (result.outcome === "needed") {
+            assert.notEqual(cell.id, target.id);
+            assert.equal(result.progress, progress);
+            seen.needed += 1;
+            continue;
+          }
+          seen[cell.id === target.id ? "placed" : "moved"] += 1;
+          assert.equal(result.progress.solvedCellIds.length, progress.solvedCellIds.length + 1);
+          const next = puzzleFor(result.progress);
+          assert.equal(next.cells.find((candidate) => candidate.id === cell.id)!.playerId, target.playerId);
+          // Players already placed stay put, and nobody is on the board twice.
+          for (const id of progress.solvedCellIds) {
+            assert.equal(next.cells.find((c) => c.id === id)!.playerId, board.cells.find((c) => c.id === id)!.playerId);
+          }
+          assert.equal(new Set(next.cells.map((c) => c.playerId)).size, 9);
+          assert.ok(next.cells.every((c) => fitsCell(c.playerId, c)));
+          assert.deepEqual(safeProgress(result.progress, dayKey, bingoStart).movedPlayers, result.progress.movedPlayers);
+          progress = result.progress;
+          break;
+        }
+      }
+    }
+  }
+  assert.ok(seen.placed > 0 && seen.moved > 0 && seen.needed > 0, JSON.stringify(seen));
+});
+
+test("bingo: a wrong cell costs one lifeline, a solved cell nothing, and broken moves are dropped", () => {
+  const progress = newProgressForDay(bingoStart, bingoStart);
+  const board = puzzleFor(progress);
+  const target = currentCell(board, progress, false)!;
+  const wrong = board.cells.find((cell) => !fitsCell(target.playerId, cell))!;
+  const miss = applySelection(progress, board, wrong.id, false)!;
+  assert.equal(miss.outcome, "missed");
+  assert.equal(miss.progress.lifelines, startingLifelines - 1);
+  const hit = applySelection(progress, board, target.id, false)!.progress;
+  assert.equal(applySelection(hit, puzzleFor(hit), target.id, false), null);
+  assert.deepEqual(safeProgress({ ...progress, movedPlayers: { [target.id]: "bingo-nobody" } }, bingoStart, bingoStart).movedPlayers, {});
 });

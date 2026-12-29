@@ -11,6 +11,7 @@ import type { GlyphName, PaletteName } from "@statoz/design-system/web";
 export type HowToPlayMode =
   | "predict"
   | "pick"
+  | "fantasy"
   | "daily-quiz"
   | "quiz-paths"
   | "guess-player"

@@ -2,15 +2,19 @@
 
 import { useMemo } from "react";
 
+import type { FantasyRound } from "@/domain/fantasy";
+import { useFantasyScores } from "@/features/fantasy/state/fantasy-store";
 import type { PlayerStanding } from "@/features/profile";
 
-import { nationalTeams, rivalRoster } from "@/mocks/leaderboard";
+import { nationalTeams, rivalRoster, rivalSeedByName } from "@/mocks/leaderboard";
+import { fantasyBoard } from "../fantasy-board";
+import { leaderboardWindow } from "../periods";
 import { rankByScore, scoreFor, scoreMetaFor } from "../scoring";
 import type {
   GameMode,
   LeaderboardEntry,
   LeaderboardType,
-  ScoreMeta,
+  BoardMeta,
   MatchesBoard,
   TournamentScope,
 } from "../types";
@@ -32,15 +36,20 @@ export type BoardSelection = {
   leagueId: string;
   /** Omitted for guests so no local player is injected into a public board. */
   player?: PlayerStanding | null;
+  fantasyRounds: readonly FantasyRound[];
+  /** The clock the board's period is read from; null before hydration. */
+  now: number | null;
 };
 
 export type BoardState = {
   entries: LeaderboardEntry[];
-  meta: ScoreMeta;
+  meta: BoardMeta;
   /** The row to pin below the board, or null when the player is not on it. */
   user: LeaderboardEntry | null;
   /** True while the board ranks teams, which have no dossier to open. */
   isTeamBoard: boolean;
+  /** Matches added up so far, on a fantasy board. */
+  matches?: number;
 };
 
 export function useBoardEntries({
@@ -50,12 +59,34 @@ export function useBoardEntries({
   mode,
   leagueId,
   player = null,
+  fantasyRounds,
+  now,
 }: BoardSelection): BoardState {
   const isTeamBoard = type === "matches" && board === "teams";
   const personalized = player !== null;
+  const own = useFantasyScores();
+  // Changes only when the period turns over, so a ticking clock re-ranks nothing.
+  const periodStart = type === "fantasy" && now !== null ? leaderboardWindow(scope, now).start : null;
 
   return useMemo(() => {
-    const meta = scoreMetaFor(type, isTeamBoard);
+    const meta = scoreMetaFor(type, isTeamBoard, scope);
+
+    if (type === "fantasy") {
+      // Which matches count depends on today's date, so there is no board to show before there is a clock.
+      if (periodStart === null) return { entries: [], meta, user: null, isTeamBoard };
+      const { matches, ranked } = fantasyBoard({
+        rounds: fantasyRounds, leagueId, period: leaderboardWindow(scope, periodStart),
+        own: player?.ready ? own : undefined, ownName: player?.displayName,
+      });
+      const entries: LeaderboardEntry[] = ranked.map((entry) => ({
+        ...entry,
+        isNew: false,
+        badge: entry.isUser ? undefined : rivalSeedByName(entry.name)?.badge,
+        xp: entry.isUser ? player?.totalXp ?? 0 : rivalSeedByName(entry.name)?.base ?? 0,
+        team: null,
+      }));
+      return { entries, meta, user: entries.find((entry) => entry.isUser) ?? null, isTeamBoard, matches };
+    }
 
     if (isTeamBoard) {
       const entries: LeaderboardEntry[] = rankByScore(nationalTeams.map((seed) => ({
@@ -121,5 +152,5 @@ export function useBoardEntries({
       user: entries.find((entry) => entry.isUser) ?? null,
       isTeamBoard,
     };
-  }, [type, scope, mode, leagueId, isTeamBoard, personalized, player]);
+  }, [type, scope, mode, leagueId, isTeamBoard, personalized, player, own, fantasyRounds, periodStart]);
 }

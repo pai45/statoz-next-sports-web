@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useSearchParams } from "next/navigation";
+import type { CSSProperties } from "react";
+import type { PlayerSummary } from "@/domain/players";
 
 import { EventBusyIcon, InsightsIcon, NoDataState, UnderlineTabs, type UnderlineTab } from "@statoz/design-system/web";
-import type { LeagueHubSnapshot, LeaguePlayerProfile, LeagueStandingRow } from "@/domain/leagues";
+import type { LeagueHubSnapshot, LeagueStandingRow } from "@/domain/leagues";
 import type { SportMatch, SportTeam } from "@/domain/matches";
 import type { PickMarket } from "@/domain/predictions";
 import { SportFixtureCard, TeamBadge } from "@/features/matches";
@@ -25,11 +27,15 @@ export function TeamDetailScreen({ snapshot, competitor, fixtures, markets, play
   competitor: SportTeam;
   fixtures: SportMatch[];
   markets: PickMarket[];
-  players: LeaguePlayerProfile[];
+  players: PlayerSummary[];
 }) {
   const picks = usePicks();
   const trading = usePickTrading();
-  const [tabIndex, setTabIndex] = useState(0);
+  const tab = useSearchParams().get("tab");
+  const tabIndex = Math.max(0,teamTabs.findIndex(item=>item.id===tab));
+  function setTabIndex(index:number) {
+    window.history.replaceState(null,"",window.location.pathname+(index?"?tab="+teamTabs[index].id:""));
+  }
   const standing = snapshot.groups.flatMap((group) => group.rows).find((row) => row.competitor.id === competitor.id);
 
   return (
@@ -56,8 +62,8 @@ function Predictions({ markets, picks, trading }: { markets: PickMarket[]; picks
   return <section><SectionHeading label="PREDICTIONS" />{markets.length ? <div className={styles.cardGrid}>{markets.map((market) => <PickMarketCard key={market.id} market={market} positions={selectPositionsForMarket(picks, market.id)} onPick={(selected, outcomeId) => trading.openTrade(selected, outcomeId)} onClaim={trading.claim} />)}</div> : <NoDataState icon={InsightsIcon} title="No predictions" message="No prediction markets for this competitor." />}</section>;
 }
 
-function Roster({ snapshot, players }: { snapshot: LeagueHubSnapshot; players: LeaguePlayerProfile[] }) {
-  return <section><SectionHeading label="SEASON ROSTER" />{players.length ? <ul className={styles.playerGrid}>{players.map((player) => <li key={player.id}><Link href={`/leagues/${snapshot.id}/players/${player.id}`}><span>{player.number ?? "—"}</span><b>{player.name}</b><small>{player.role}</small></Link></li>)}</ul> : <NoDataState icon={InsightsIcon} title="No roster" message="No linked players are available in this season snapshot." />}</section>;
+function Roster({ snapshot, players }: { snapshot: LeagueHubSnapshot; players: PlayerSummary[] }) {
+  return <section><SectionHeading label="PLAYER DIRECTORY" />{players.length ? <ul className={styles.playerGrid}>{players.map((player) => <li key={player.id}><Link href={`/players/${player.sport}/${player.id}`}><span>{player.number ?? "—"}</span><b>{player.name}</b><small>{player.role ?? player.season ?? snapshot.shortCode}</small></Link></li>)}</ul> : <NoDataState icon={InsightsIcon} title="No roster" message="No linked players are available in this season snapshot." />}</section>;
 }
 
 function TeamHeader({ competitor, standing }: { competitor: SportTeam; standing?: LeagueStandingRow }) {

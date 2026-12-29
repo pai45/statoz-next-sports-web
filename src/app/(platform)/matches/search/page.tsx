@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import { MatchSearchScreen } from "@/features/matches";
 
 export default function MatchSearchPage() {
-  return <MatchSearchScreen />;
+  return <Suspense fallback={null}><MatchSearchScreen /></Suspense>;
 }

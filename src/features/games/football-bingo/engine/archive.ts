@@ -1,4 +1,5 @@
 import { contentVersion, startingLifelines } from "../constants";
+import { bingoCareerFor, bingoCareers, playedFor } from "../data/careers";
 import { bingoPuzzleFor, bingoPuzzleForDayIndex } from "../data/puzzles";
 import type { BingoArchive, BingoCell, BingoProgress, BingoPuzzle } from "../types";
 
@@ -41,8 +42,36 @@ export function newProgressForDay(
     lifelines: startingLifelines,
     completed: false,
     cellOrderIds: cellOrderFor(puzzle, dayKey),
+    movedPlayers: {},
     elapsedSeconds: 0,
   };
+}
+
+/** Whether a player turned out for both of a cell's clubs. */
+export function fitsCell(playerId: string, cell: BingoCell): boolean {
+  const career = bingoCareerFor(playerId);
+  return career !== null && playedFor(career, cell.rowId) && playedFor(career, cell.columnId);
+}
+
+function withPlayers(puzzle: BingoPuzzle, moved: Readonly<Record<string, string>>): BingoPuzzle {
+  return { ...puzzle, cells: puzzle.cells.map((cell) => ({ ...cell, playerId: moved[cell.id] ?? cell.playerId })) };
+}
+
+/** The day's grid as it stands: the authored one, with any moved players. */
+export function puzzleFor(progress: BingoProgress): BingoPuzzle {
+  const puzzle = bingoPuzzleFor(progress.puzzleId);
+  return Object.keys(progress.movedPlayers).length === 0 ? puzzle : withPlayers(puzzle, progress.movedPlayers);
+}
+
+/** Stored moves, or none if they no longer make a board of nine fitting players. */
+function safeMovedPlayers(progress: BingoProgress, puzzle: BingoPuzzle): Readonly<Record<string, string>> {
+  const known = new Set(puzzle.cells.map((cell) => cell.id));
+  const { cells } = withPlayers(puzzle, progress.movedPlayers);
+  const valid =
+    Object.keys(progress.movedPlayers).every((id) => known.has(id)) &&
+    new Set(cells.map((cell) => cell.playerId)).size === cells.length &&
+    cells.every((cell) => fitsCell(cell.playerId, cell));
+  return valid ? progress.movedPlayers : {};
 }
 
 /**
@@ -99,6 +128,7 @@ export function safeProgress(
     lifelines: Math.min(Math.max(progress.lifelines, 0), 99),
     completed: solvedCellIds.length === puzzle.cells.length,
     cellOrderIds: safeCellOrder(progress, puzzle, dayKey),
+    movedPlayers: safeMovedPlayers(progress, puzzle),
   };
 }
 
@@ -199,14 +229,54 @@ export function needsLifeline(progress: BingoProgress): boolean {
 
 export type SelectionResult = {
   progress: BingoProgress;
-  correct: boolean;
+  /** `needed`: they fit here, but another cell has nobody else to fill it. */
+  outcome: "placed" | "missed" | "needed";
 };
+
+/**
+ * Moves the active player into another cell they fit, and finds someone for the
+ * cell that leaves open: the player they displaced, else anyone on record who is
+ * not on the board, else a player still to be asked for whose own cell can be
+ * filled the same way. Null when nobody can, as the grid could not be finished.
+ */
+function moveActivePlayer(
+  progress: BingoProgress,
+  puzzle: BingoPuzzle,
+  from: BingoCell,
+  to: BingoCell,
+): Record<string, string> | null {
+  const solved = solvedSet(progress);
+  const moved: Record<string, string> = { ...progress.movedPlayers, [to.id]: from.playerId };
+  const others = puzzle.cells.filter((cell) => cell.id !== from.id && cell.id !== to.id);
+  const seated = new Set([from.playerId, ...others.map((cell) => cell.playerId)]);
+  const spare = [to.playerId, ...bingoCareers.map((career) => career.playerId)].filter((id) => !seated.has(id));
+  const visited = new Set<string>();
+
+  function fill(cell: BingoCell): boolean {
+    const free = spare.find((id) => fitsCell(id, cell));
+    if (free !== undefined) {
+      moved[cell.id] = free;
+      return true;
+    }
+    for (const other of others) {
+      if (visited.has(other.id) || solved.has(other.id) || !fitsCell(other.playerId, cell)) continue;
+      visited.add(other.id);
+      if (!fill(other)) continue;
+      moved[cell.id] = other.playerId;
+      return true;
+    }
+    return false;
+  }
+
+  return fill(from) ? moved : null;
+}
 
 /**
  * One tap on the grid.
  *
- * A hit solves the cell and advances; a miss spends a lifeline and nothing
- * else — the player keeps the same active player and tries again. Returns null
+ * Any open cell the active player fits is a hit, which solves it and advances.
+ * A miss spends a lifeline and nothing else — the player keeps the same active
+ * player and tries again. A true answer never costs a lifeline. Returns null
  * when the tap should not count at all.
  */
 export function applySelection(
@@ -217,14 +287,19 @@ export function applySelection(
 ): SelectionResult | null {
   if (readOnly || progress.completed || needsLifeline(progress)) return null;
   const target = currentCell(puzzle, progress, readOnly);
-  if (target === null) return null;
+  const cell = puzzle.cells.find((candidate) => candidate.id === cellId);
+  if (target === null || cell === undefined || progress.solvedCellIds.includes(cellId)) return null;
 
-  if (cellId === target.id) {
+  if (fitsCell(target.playerId, cell)) {
+    const movedPlayers =
+      cell.id === target.id ? progress.movedPlayers : moveActivePlayer(progress, puzzle, target, cell);
+    if (movedPlayers === null) return { outcome: "needed", progress };
     const solvedCellIds = [...new Set([...progress.solvedCellIds, cellId])];
     return {
-      correct: true,
+      outcome: "placed",
       progress: {
         ...progress,
+        movedPlayers,
         solvedCellIds,
         currentIndex: solvedCellIds.length,
         completed: solvedCellIds.length >= puzzle.cells.length,
@@ -233,7 +308,7 @@ export function applySelection(
   }
 
   return {
-    correct: false,
+    outcome: "missed",
     progress: {
       ...progress,
       lifelines: Math.min(Math.max(progress.lifelines - 1, 0), 99),

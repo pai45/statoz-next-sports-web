@@ -2092,77 +2092,88 @@
      "shortName": "R. Ríos Novo",
      "number": 34,
      "role": "G",
-     "formationPlace": 1
+     "formationPlace": 1,
+     "playerId": "297047"
     },
     {
      "name": "Micael",
      "shortName": "Micael",
      "number": 16,
      "role": "CD-L",
-     "formationPlace": 6
+     "formationPlace": 6,
+     "playerId": "314952"
     },
     {
      "name": "Ian Fray",
      "shortName": "I. Fray",
      "number": 17,
      "role": "CD-R",
-     "formationPlace": 5
+     "formationPlace": 5,
+     "playerId": "316269"
     },
     {
      "name": "Sergio Reguilón",
      "shortName": "S. Reguilón",
      "number": 3,
      "role": "LB",
-     "formationPlace": 3
+     "formationPlace": 3,
+     "playerId": "231241"
     },
     {
      "name": "Facundo Mura",
      "shortName": "F. Mura",
      "number": 4,
      "role": "RB",
-     "formationPlace": 2
+     "formationPlace": 2,
+     "playerId": "285473"
     },
     {
      "name": "Telasco Segovia",
      "shortName": "T. Segovia",
      "number": 8,
      "role": "CM-L",
-     "formationPlace": 8
+     "formationPlace": 8,
+     "playerId": "315594"
     },
     {
      "name": "Yannick Bright",
      "shortName": "Y. Bright",
      "number": 42,
      "role": "CM-R",
-     "formationPlace": 4
+     "formationPlace": 4,
+     "playerId": "329025"
     },
     {
      "name": "Luis Suárez",
      "shortName": "L. Suárez",
      "number": 9,
      "role": "CF-L",
-     "formationPlace": 9
+     "formationPlace": 9,
+     "playerId": "125088"
     },
     {
      "name": "Germán Berterame",
      "shortName": "G. Berterame",
      "number": 19,
      "role": "CF-R",
-     "formationPlace": 10
+     "formationPlace": 10,
+     "playerId": "228394"
     },
     {
      "name": "Mateo Silvetti",
      "shortName": "M. Silvetti",
      "number": 24,
      "role": "AM-L",
-     "formationPlace": 11
+     "formationPlace": 11,
+     "playerId": "387661"
     },
     {
      "name": "David Ruiz",
      "shortName": "D. Ruiz",
      "number": 41,
      "role": "AM-R",
-     "formationPlace": 7
+     "formationPlace": 7,
+     "playerId": "229289"
     }
    ],
    "substitutes": [
@@ -2170,49 +2181,57 @@
      "name": "Diego Rey",
      "shortName": "D. Rey",
      "number": 52,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "401418"
     },
     {
      "name": "Daniel Sumalla",
      "shortName": "D. Sumalla",
      "number": 70,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "401415"
     },
     {
      "name": "Cesar Abadia-Reda",
      "shortName": "C. Abadia-Reda",
      "number": 76,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "399951"
     },
     {
      "name": "Noah Allen",
      "shortName": "N. Allen",
      "number": 32,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "316344"
     },
     {
      "name": "Dayne St. Clair",
      "shortName": "D. St. Clair",
      "number": 97,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "231059"
     },
     {
      "name": "Dániel Pintér",
      "shortName": "D. Pintér",
      "number": 56,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "399970"
     },
     {
      "name": "Ian Urkidi",
      "shortName": "I. Urkidi",
      "number": 55,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "399971"
     },
     {
      "name": "Preston Plambeck",
      "shortName": "P. Plambeck",
      "number": 59,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "401414"
     }
    ]
   },
@@ -2225,77 +2244,88 @@
      "shortName": "C. Brady",
      "number": 1,
      "role": "G",
-     "formationPlace": 1
+     "formationPlace": 1,
+     "playerId": "303693"
     },
     {
      "name": "Jack Elliott",
      "shortName": "J. Elliott",
      "number": 3,
      "role": "CD-L",
-     "formationPlace": 6
+     "formationPlace": 6,
+     "playerId": "233813"
     },
     {
      "name": "Joel Waterman",
      "shortName": "J. Waterman",
      "number": 16,
      "role": "CD-R",
-     "formationPlace": 5
+     "formationPlace": 5,
+     "playerId": "236890"
     },
     {
      "name": "Andrew Gutman",
      "shortName": "A. Gutman",
      "number": 15,
      "role": "LB",
-     "formationPlace": 3
+     "formationPlace": 3,
+     "playerId": "245068"
     },
     {
      "name": "Jonathan Dean",
      "shortName": "J. Dean",
      "number": 24,
      "role": "RB",
-     "formationPlace": 2
+     "formationPlace": 2,
+     "playerId": "293671"
     },
     {
      "name": "Anton Saletros",
      "shortName": "A. Saletros",
      "number": 6,
      "role": "CM-L",
-     "formationPlace": 8
+     "formationPlace": 8,
+     "playerId": "193105"
     },
     {
      "name": "D'Avilla Dje Tah",
      "shortName": "D. Dje Tah",
      "number": 42,
      "role": "CM-R",
-     "formationPlace": 4
+     "formationPlace": 4,
+     "playerId": "335605"
     },
     {
      "name": "Jonathan Bamba",
      "shortName": "J. Bamba",
      "number": 19,
      "role": "LM",
-     "formationPlace": 11
+     "formationPlace": 11,
+     "playerId": "210538"
     },
     {
      "name": "Philip Zinckernagel",
      "shortName": "P. Zinckernagel",
      "number": 11,
      "role": "RM",
-     "formationPlace": 7
+     "formationPlace": 7,
+     "playerId": "186466"
     },
     {
      "name": "Robert Lewandowski",
      "shortName": "R. Lewandowski",
      "number": 9,
      "role": "CF-L",
-     "formationPlace": 9
+     "formationPlace": 9,
+     "playerId": "125824"
     },
     {
      "name": "Maren Haile-Selassie",
      "shortName": "M. Haile-Selassie",
      "number": 7,
      "role": "CF-R",
-     "formationPlace": 10
+     "formationPlace": 10,
+     "playerId": "259951"
     }
    ],
    "substitutes": [
@@ -2303,55 +2333,64 @@
      "name": "Leonardo Barroso",
      "shortName": "L. Barroso",
      "number": 2,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "399516"
     },
     {
      "name": "Sergio Oregel",
      "shortName": "S. Oregel",
      "number": 35,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "330207"
     },
     {
      "name": "Robin Lod",
      "shortName": "R. Lod",
      "number": 17,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "195992"
     },
     {
      "name": "Samual Rogers",
      "shortName": "S. Rogers",
      "number": 5,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "254300"
     },
     {
      "name": "Jason Shokalook",
      "shortName": "J. Shokalook",
      "number": 20,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "314665"
     },
     {
      "name": "Puso Dithejane",
      "shortName": "P. Dithejane",
      "number": 12,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "365549"
     },
     {
      "name": "Viktor Radojevic",
      "shortName": "V. Radojevic",
      "number": 14,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "355245"
     },
     {
      "name": "Mauricio Pineda",
      "shortName": "M. Pineda",
      "number": 22,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "160971"
     },
     {
      "name": "Josh Cohen",
      "shortName": "J. Cohen",
      "number": 44,
-     "role": "SUB"
+     "role": "SUB",
+     "playerId": "254291"
     }
    ]
   },

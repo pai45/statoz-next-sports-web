@@ -3,6 +3,7 @@ import {
   isContestQuiz,
   isQuizSettleable,
   quizMaxReward,
+  scorableCount,
   settledAnswerFor,
   type PredictionQuiz,
   type UserPrediction,
@@ -110,16 +111,17 @@ export function resolveQuizHubVisual(
   // Finished and settled: the verdict card, calm — the moment already happened.
   if (match.status === "finished" && settled && prediction) {
     const correct = prediction.correctCount ?? 0;
+    const scorable = scorableCount(quiz);
     const won = correct > 0;
     const earned = prediction.rewardEarned;
     const wonCoins = prediction.contestPrizeOz > 0;
     return {
       accent: won || wonCoins ? gold : muted,
       tag: wonCoins ? "PRIZE WON" : "SETTLED",
-      progress: total === 0 ? 0 : correct / total,
+      progress: scorable === 0 ? 0 : correct / scorable,
       progressAccent: won ? success : muted,
       ctaIcon: won || wonCoins ? "medal" : "done",
-      ctaText: `${correct} / ${total} CORRECT`,
+      ctaText: scorable === 0 ? "NOT SCORED" : `${correct} / ${scorable} CORRECT`,
       rewardText: earned > 0 ? `+${earned} XP` : "NO XP",
       rewardColor: earned > 0 ? success : muted,
       glow: false,
@@ -178,7 +180,7 @@ export function resolveQuizHubVisual(
       progress: total === 0 ? 0 : answered / total,
       progressAccent: danger,
       ctaIcon: "lock",
-      ctaText: "LOCKED PICKS · MATCH IN PROGRESS",
+      ctaText: "LOCKED IN · MATCH IN PROGRESS",
       rewardText: prediction ? "IN PLAY" : "CLOSED",
       rewardColor: danger,
       glow: false,
@@ -190,7 +192,7 @@ export function resolveQuizHubVisual(
   }
 
   // A just-started fixture can still read as scheduled. The kickoff clock closes
-  // fresh entry only; an existing draft stays open so the deadline lock can seal
+  // fresh entry only; an entered card stays open so the kickoff lock can seal
   // its last saved answers.
   if (Date.parse(match.kickoff) <= now && prediction == null) {
     return {
@@ -228,16 +230,16 @@ export function resolveQuizHubVisual(
     };
   }
 
-  // Scheduled with a draft: editable, auto-saved.
+  // Entered and still before kickoff: every answer can change.
   if (prediction) {
     const complete = answered >= total;
     return {
       accent: cyan,
-      tag: complete ? "DRAFT ACTIVE" : "IN PROGRESS",
+      tag: complete ? "YOU’RE IN" : "IN PROGRESS",
       progress: total === 0 ? 0 : answered / total,
       progressAccent: cyan,
       ctaIcon: "edit",
-      ctaText: complete ? "REVIEW & LOCK" : `RESUME · ${answered}/${total} ANSWERED`,
+      ctaText: complete ? "SEE YOUR CARD" : `RESUME · ${answered}/${total} ANSWERED`,
       rewardText: `+${potentialXp} XP`,
       rewardColor: gold,
       glow: false,

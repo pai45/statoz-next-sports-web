@@ -1,0 +1,889 @@
+{
+ "matchId": "401879209",
+ "source": {
+  "provider": "ESPN",
+  "event": "401879209"
+ },
+ "playedAt": "2026-12-06T16:30Z",
+ "score": {
+  "home": 1,
+  "away": 1
+ },
+ "kits": {
+  "home": [
+   "#ffffff",
+   "#0b1426"
+  ],
+  "away": [
+   "#e20520",
+   "#003399"
+  ]
+ },
+ "players": [
+  {
+   "id": "324393",
+   "name": "Antonín Kinsky",
+   "shortName": "A. Kinsky",
+   "side": "home",
+   "number": "31",
+   "position": "GK",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 7
+   },
+   "line": {
+    "min": 90,
+    "pass": 17,
+    "clr": 1,
+    "sav": 3,
+    "gc": 1
+   },
+   "price": 8
+  },
+  {
+   "id": "296512",
+   "name": "Micky van de Ven",
+   "shortName": "M. van de Ven",
+   "side": "home",
+   "number": "37",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 15,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 6
+   },
+   "line": {
+    "min": 90,
+    "pass": 44,
+    "tkl": 1,
+    "clr": 5,
+    "blk": 1,
+    "gc": 1
+   },
+   "price": 9.5
+  },
+  {
+   "id": "282583",
+   "name": "Jan Paul van Hecke",
+   "shortName": "J. van Hecke",
+   "side": "home",
+   "number": "6",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 16,
+    "goals": 2,
+    "assists": 0,
+    "cleanSheets": 7
+   },
+   "line": {
+    "min": 90,
+    "kp": 1,
+    "pass": 45,
+    "int": 1,
+    "clr": 6,
+    "gc": 1
+   },
+   "price": 12
+  },
+  {
+   "id": "104943",
+   "name": "Andy Robertson",
+   "shortName": "A. Robertson",
+   "side": "home",
+   "number": "3",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 15,
+    "goals": 0,
+    "assists": 4,
+    "cleanSheets": 1
+   },
+   "line": {
+    "min": 90,
+    "a": 1,
+    "kp": 4,
+    "pass": 25,
+    "tkl": 2,
+    "clr": 3,
+    "gc": 1
+   },
+   "price": 10
+  },
+  {
+   "id": "268533",
+   "name": "Pedro Porro",
+   "shortName": "P. Porro",
+   "side": "home",
+   "number": "23",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 12,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 90,
+    "pass": 31,
+    "tkl": 1,
+    "clr": 2,
+    "blk": 1,
+    "gc": 1
+   },
+   "price": 8.5
+  },
+  {
+   "id": "194450",
+   "name": "James Maddison",
+   "shortName": "J. Maddison",
+   "side": "home",
+   "number": "10",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 12,
+    "goals": 5,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 71,
+    "sot": 2,
+    "kp": 1,
+    "pass": 16,
+    "clr": 2,
+    "yc": 1
+   },
+   "price": 11.5
+  },
+  {
+   "id": "215772",
+   "name": "Rodrigo Bentancur",
+   "shortName": "R. Bentancur",
+   "side": "home",
+   "number": "30",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 10,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 90,
+    "pass": 26,
+    "tkl": 1,
+    "clr": 4,
+    "gc": 1
+   },
+   "price": 7.5
+  },
+  {
+   "id": "261047",
+   "name": "Sandro Tonali",
+   "shortName": "S. Tonali",
+   "side": "home",
+   "number": "16",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 15,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 4
+   },
+   "line": {
+    "min": 89,
+    "sot": 1,
+    "pass": 26,
+    "tkl": 1,
+    "int": 1,
+    "clr": 1,
+    "gc": 1,
+    "yc": 1
+   },
+   "price": 7.5
+  },
+  {
+   "id": "194115",
+   "name": "Dominic Solanke",
+   "shortName": "D. Solanke",
+   "side": "home",
+   "number": "19",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 16,
+    "goals": 2,
+    "assists": 1,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 90,
+    "kp": 3,
+    "pass": 8,
+    "clr": 1,
+    "blk": 1,
+    "gc": 1
+   },
+   "price": 7.5
+  },
+  {
+   "id": "395939",
+   "name": "Luca Williams-Barnett",
+   "shortName": "L. Williams-Barnett",
+   "side": "home",
+   "number": "68",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 8,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 89,
+    "pass": 12,
+    "tkl": 1,
+    "int": 1,
+    "blk": 1,
+    "gc": 1
+   },
+   "price": 7
+  },
+  {
+   "id": "266599",
+   "name": "Mohammed Kudus",
+   "shortName": "M. Kudus",
+   "side": "home",
+   "number": "20",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 16,
+    "goals": 1,
+    "assists": 4,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 89,
+    "g": 1,
+    "sot": 1,
+    "pass": 19,
+    "int": 1,
+    "gc": 1
+   },
+   "price": 8.5
+  },
+  {
+   "id": "328050",
+   "name": "Archie Gray",
+   "shortName": "A. Gray",
+   "side": "home",
+   "number": "14",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 15,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 1
+   },
+   "price": 5.5
+  },
+  {
+   "id": "126703",
+   "name": "Martin Dúbravka",
+   "shortName": "M. Dúbravka",
+   "side": "home",
+   "number": "39",
+   "position": "GK",
+   "starter": false,
+   "season": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 5
+  },
+  {
+   "id": "303745",
+   "name": "Omar Marmoush",
+   "shortName": "O. Marmoush",
+   "side": "home",
+   "number": "22",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 15,
+    "goals": 1,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 1
+   },
+   "price": 5.5
+  },
+  {
+   "id": "272695",
+   "name": "Dejan Kulusevski",
+   "shortName": "D. Kulusevski",
+   "side": "home",
+   "number": "21",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 10,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 1,
+    "pass": 1
+   },
+   "price": 6
+  },
+  {
+   "id": "231198",
+   "name": "Tosin Adarabioyo",
+   "shortName": "T. Adarabioyo",
+   "side": "home",
+   "number": "4",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 3,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 6
+  },
+  {
+   "id": "356379",
+   "name": "Lucas Bergvall",
+   "shortName": "L. Bergvall",
+   "side": "home",
+   "number": "15",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 9,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 19,
+    "kp": 1,
+    "pass": 3,
+    "gc": 1
+   },
+   "price": 6.5
+  },
+  {
+   "id": "266696",
+   "name": "Conor Gallagher",
+   "shortName": "C. Gallagher",
+   "side": "home",
+   "number": "8",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 12,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 1
+   },
+   "line": null,
+   "price": 6
+  },
+  {
+   "id": "346820",
+   "name": "Mateus Fernandes",
+   "shortName": "M. Fernandes",
+   "side": "home",
+   "number": "18",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 15,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 4
+   },
+   "line": null,
+   "price": 7
+  },
+  {
+   "id": "233945",
+   "name": "Marcos Senesi",
+   "shortName": "M. Senesi",
+   "side": "home",
+   "number": "5",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 5,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 1
+   },
+   "line": null,
+   "price": 7.5
+  },
+  {
+   "id": "196176",
+   "name": "David Raya",
+   "shortName": "D. Raya",
+   "side": "away",
+   "number": "1",
+   "position": "GK",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 7
+   },
+   "line": {
+    "min": 90,
+    "pass": 24,
+    "sav": 3,
+    "gc": 1
+   },
+   "price": 7.5
+  },
+  {
+   "id": "236322",
+   "name": "Gabriel Magalhães",
+   "shortName": "G. Magalhães",
+   "side": "away",
+   "number": "6",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 2,
+    "assists": 1,
+    "cleanSheets": 7
+   },
+   "line": {
+    "min": 90,
+    "g": 1,
+    "sot": 2,
+    "pass": 78,
+    "clr": 6,
+    "gc": 1
+   },
+   "price": 10.5
+  },
+  {
+   "id": "231859",
+   "name": "Ezri Konsa",
+   "shortName": "E. Konsa",
+   "side": "away",
+   "number": "15",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 13,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 5
+   },
+   "line": {
+    "min": 90,
+    "pass": 81,
+    "tkl": 2,
+    "int": 4,
+    "clr": 2,
+    "gc": 1,
+    "yc": 1
+   },
+   "price": 9.5
+  },
+  {
+   "id": "298329",
+   "name": "Riccardo Calafiori",
+   "shortName": "R. Calafiori",
+   "side": "away",
+   "number": "33",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 15,
+    "goals": 1,
+    "assists": 2,
+    "cleanSheets": 4
+   },
+   "line": {
+    "min": 61,
+    "kp": 1,
+    "pass": 13,
+    "int": 1,
+    "clr": 3,
+    "gc": 1
+   },
+   "price": 9
+  },
+  {
+   "id": "282716",
+   "name": "Jurriën Timber",
+   "shortName": "J. Timber",
+   "side": "away",
+   "number": "12",
+   "position": "DEF",
+   "starter": true,
+   "season": {
+    "games": 12,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 90,
+    "pass": 38,
+    "tkl": 1,
+    "int": 1,
+    "clr": 3,
+    "blk": 1,
+    "gc": 1
+   },
+   "price": 8.5
+  },
+  {
+   "id": "203669",
+   "name": "Martin Ødegaard",
+   "shortName": "M. Ødegaard",
+   "side": "away",
+   "number": "8",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 5,
+    "assists": 2,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 62,
+    "sot": 1,
+    "kp": 1,
+    "pass": 41,
+    "gc": 1
+   },
+   "price": 11.5
+  },
+  {
+   "id": "218522",
+   "name": "Bruno Guimarães",
+   "shortName": "B. Guimarães",
+   "side": "away",
+   "number": "39",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 14,
+    "goals": 3,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 81,
+    "kp": 1,
+    "pass": 45,
+    "tkl": 1,
+    "int": 1,
+    "clr": 1,
+    "gc": 1
+   },
+   "price": 9
+  },
+  {
+   "id": "238262",
+   "name": "Declan Rice",
+   "shortName": "D. Rice",
+   "side": "away",
+   "number": "41",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 16,
+    "goals": 0,
+    "assists": 6,
+    "cleanSheets": 2
+   },
+   "line": {
+    "min": 90,
+    "a": 1,
+    "kp": 2,
+    "pass": 66,
+    "tkl": 1,
+    "clr": 4,
+    "gc": 1
+   },
+   "price": 10
+  },
+  {
+   "id": "231182",
+   "name": "Kai Havertz",
+   "shortName": "K. Havertz",
+   "side": "away",
+   "number": "29",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 17,
+    "goals": 7,
+    "assists": 1,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 61,
+    "pass": 13,
+    "gc": 1
+   },
+   "price": 8.5
+  },
+  {
+   "id": "251400",
+   "name": "Eberechi Eze",
+   "shortName": "E. Eze",
+   "side": "away",
+   "number": "10",
+   "position": "MID",
+   "starter": true,
+   "season": {
+    "games": 14,
+    "goals": 2,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 90,
+    "kp": 2,
+    "pass": 25,
+    "tkl": 1,
+    "int": 2,
+    "blk": 1,
+    "gc": 1
+   },
+   "price": 8
+  },
+  {
+   "id": "293236",
+   "name": "Noni Madueke",
+   "shortName": "N. Madueke",
+   "side": "away",
+   "number": "20",
+   "position": "FWD",
+   "starter": true,
+   "season": {
+    "games": 14,
+    "goals": 2,
+    "assists": 0,
+    "cleanSheets": 3
+   },
+   "line": {
+    "min": 70,
+    "kp": 1,
+    "pass": 20,
+    "tkl": 1,
+    "gc": 1
+   },
+   "price": 8.5
+  },
+  {
+   "id": "277385",
+   "name": "William Saliba",
+   "shortName": "W. Saliba",
+   "side": "away",
+   "number": "2",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 2,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 5
+  },
+  {
+   "id": "397263",
+   "name": "Max Dowman",
+   "shortName": "M. Dowman",
+   "side": "away",
+   "number": "56",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 5,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 20,
+    "kp": 1,
+    "pass": 6
+   },
+   "price": 5
+  },
+  {
+   "id": "241077",
+   "name": "Ben White",
+   "shortName": "B. White",
+   "side": "away",
+   "number": "4",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 11,
+    "goals": 0,
+    "assists": 5,
+    "cleanSheets": 3
+   },
+   "line": null,
+   "price": 8.5
+  },
+  {
+   "id": "209581",
+   "name": "Mikel Merino",
+   "shortName": "M. Merino",
+   "side": "away",
+   "number": "23",
+   "position": "MID",
+   "starter": false,
+   "season": {
+    "games": 16,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 28,
+    "pass": 5,
+    "tkl": 2
+   },
+   "price": 5.5
+  },
+  {
+   "id": "303793",
+   "name": "Christos Tzolis",
+   "shortName": "C. Tzolis",
+   "side": "away",
+   "number": "17",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 13,
+    "goals": 1,
+    "assists": 2,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 6.5
+  },
+  {
+   "id": "352758",
+   "name": "Myles Lewis-Skelly",
+   "shortName": "M. Lewis-Skelly",
+   "side": "away",
+   "number": "49",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 12,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 1
+   },
+   "line": {
+    "min": 9,
+    "pass": 18
+   },
+   "price": 5.5
+  },
+  {
+   "id": "258906",
+   "name": "Viktor Gyökeres",
+   "shortName": "V. Gyökeres",
+   "side": "away",
+   "number": "14",
+   "position": "FWD",
+   "starter": false,
+   "season": {
+    "games": 13,
+    "goals": 0,
+    "assists": 1,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 29,
+    "sot": 1,
+    "pass": 1
+   },
+   "price": 6.5
+  },
+  {
+   "id": "169532",
+   "name": "Kepa Arrizabalaga",
+   "shortName": "K. Arrizabalaga",
+   "side": "away",
+   "number": "13",
+   "position": "GK",
+   "starter": false,
+   "season": {
+    "games": 1,
+    "goals": 0,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": null,
+   "price": 5
+  },
+  {
+   "id": "292062",
+   "name": "Piero Hincapié",
+   "shortName": "P. Hincapié",
+   "side": "away",
+   "number": "5",
+   "position": "DEF",
+   "starter": false,
+   "season": {
+    "games": 11,
+    "goals": 1,
+    "assists": 0,
+    "cleanSheets": 0
+   },
+   "line": {
+    "min": 29,
+    "pass": 3,
+    "tkl": 2,
+    "clr": 1
+   },
+   "price": 7
+  }
+ ]
+}

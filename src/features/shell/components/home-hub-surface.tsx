@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { createContext, useContext, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { createContext, useContext, useState, type CSSProperties, type Dispatch, type ReactNode, type SetStateAction } from "react";
 
 import { HubBackdrop, type HubBackgroundTheme } from "@statoz/design-system/web/components/layout/hub-backdrop";
 import { publicAsset } from "@/shared/config/base-path";
@@ -32,7 +32,7 @@ export function HomeHubSurface({ children }: { children: ReactNode }) {
     <HubThemeContext.Provider value={setTheme}>
       <div className={styles.surface}>
         {paintsBackdrop(pathname) && theme && (
-          <div className={styles.background}>
+          <div className={styles.background} style={{ "--hub-overlay": `url("${publicAsset("/assets/backgrounds/hub/cyber-overlay.svg")}")` } as CSSProperties}>
             <HubBackdrop theme={theme} assetRoot={publicAsset("/assets/backgrounds/hub")} />
           </div>
         )}

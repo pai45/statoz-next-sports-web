@@ -54,6 +54,13 @@ function stringList(value: unknown): string[] {
   return value.filter((entry): entry is string => typeof entry === "string");
 }
 
+function stringRecord(value: unknown): Record<string, string> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return {};
+  return Object.fromEntries(
+    Object.entries(value).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
+  );
+}
+
 function coerceProgress(value: unknown): BingoProgress {
   const record =
     typeof value === "object" && value !== null
@@ -67,6 +74,7 @@ function coerceProgress(value: unknown): BingoProgress {
     lifelines: integer(record.lifelines, startingLifelines),
     completed: record.completed === true,
     cellOrderIds: stringList(record.cellOrderIds),
+    movedPlayers: stringRecord(record.movedPlayers),
     elapsedSeconds: Math.max(0, integer(record.elapsedSeconds, 0)),
   };
 }

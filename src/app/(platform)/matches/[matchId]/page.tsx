@@ -1,3 +1,4 @@
+import { fantasyContestFor } from "@/mocks/fantasy";
 import { matchById, matchDetailFor, motorsportWeekendFor } from "@/mocks/matches";
 import { MatchSummaryHeader } from "@/features/matches/components/match-summary-header";
 import { MatchTabsView } from "@/features/matches/components/match-tabs-view";
@@ -35,7 +36,7 @@ export default async function MatchDetailPage({
           <MatchSummaryHeader match={match} motorsportSession={session && sessionForWeekend(weekend, session)} />
           <MotorsportWeekendSchedule weekend={weekend} currentFixtureId={match.id} />
         </div> : <MatchSummaryHeader match={match} />}
-        <MatchTabsView match={match} detail={detail} />
+        <MatchTabsView match={match} detail={detail} fantasy={fantasyContestFor(match)} />
         <MatchDetailContext match={match} />
       </div>
     </div>
