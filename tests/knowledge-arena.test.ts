@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { continueTarget, canContinue } from "../src/features/games/quiz/state/continue-target";
-import { initialRun, runReducer } from "../src/features/games/quiz/state/run";
+import { authoredSetCount, buildQuizSet, ensureLoaded } from "../src/features/games/quiz/state/question-bank";
+import { holdMs, initialRun, runReducer } from "../src/features/games/quiz/state/run";
 import { recordRun, entryCostFor, starRewardsFor } from "../src/features/games/quiz/state/ladder";
 import { quizModes } from "../src/features/games/quiz/constants";
 import type { QuizProgress, TriviaQuestion } from "../src/features/games/quiz/types";
@@ -55,4 +57,37 @@ test("replay preserves the best and cannot re-award stars", () => {
   assert.equal(replay.progress.byMode.easy?.sets[1].bestCorrect, 8);
   assert.equal(entryCostFor(replay.progress.byMode.easy!.sets[1]), 25);
   assert.deepEqual(starRewardsFor("test", replay.outcome), []);
+});
+test("a tap is the whole answer, and a wrong one stays up longer", () => {
+  const run = runReducer(runReducer(initialRun, { type: "pick", option: 0, count: 2 }), { type: "lock" });
+  assert.equal(run.phase, "revealing");
+  assert.equal(runReducer(run, { type: "pick", option: 1, count: 2 }), run);
+  assert.ok(holdMs.wrong > holdMs.right);
+});
+test("questions that did not load are asked for again", async () => {
+  const real = globalThis.fetch;
+  let online = false;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    if (!online) throw new Error("offline");
+    return new Response(readFileSync("public/assets/quiz/football_easy.json", "utf8"));
+  };
+  try {
+    await ensureLoaded("football", "easy");
+    assert.equal(authoredSetCount("football", "easy"), 0);
+    online = true;
+    await ensureLoaded("football", "easy");
+    assert.equal(authoredSetCount("football", "easy"), 50);
+    assert.equal(buildQuizSet("football", "easy", 50).length, 10);
+    await ensureLoaded("football", "easy");
+    assert.equal(calls, 2);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+test("every sport has its own arena", () => {
+  const scenes = ["football", "cricket", "basketball", "tennis", "motorsport"].map((sport) => readFileSync(`public/assets/backgrounds/knowledge-arena/${sport}.svg`, "utf8"));
+  assert.equal(new Set(scenes).size, 5);
+  assert.ok(existsSync("public/assets/backgrounds/knowledge-arena/beams.svg"));
 });

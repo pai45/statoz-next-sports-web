@@ -1,10 +1,6 @@
 "use client";
-import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { type PickMarket } from "@/domain/predictions";
-import styles from "./editorial-discovery.module.css";
-import { EditorialMarketCard } from "./editorial-market-card";
-import { ChevronRightIcon } from "@statoz/design-system/web";
+import { Children, isValidElement, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import styles from "./home-feed.module.css";
 
 const SLIDE_KEY = "statoz.next.sports-web.featured-pick-slide";
 /** Mouse travel (px) before a press turns into a drag, so plain clicks still reach the cards. */
@@ -37,10 +33,9 @@ function visibleSlides(rail: HTMLElement) {
   return Math.max(1, Math.floor((inner + gap + 1) / step));
 }
 
-export function FeaturedPicks({ markets, onPick }: {
-    markets: PickMarket[];
-    onPick: (market: PickMarket, id: string) => void;
-}) {
+/** The picks everyone is on, as a rail to drag, swipe or step through. It opens where you left it. */
+export function FeaturedPicks({ heading, children }: { heading: ReactNode; children: ReactNode }) {
+    const cards = Children.toArray(children).filter(isValidElement);
     const rail = useRef<HTMLDivElement>(null);
     const drag = useRef<{ pointer: number; x: number; left: number; moved: boolean } | null>(null);
     const swallowClick = useRef(false);
@@ -48,9 +43,9 @@ export function FeaturedPicks({ markets, onPick }: {
     const [active, setActive] = useState(0);
     const [visible, setVisible] = useState(1);
     // One indicator per resting position, so a wide rail showing three cards gets fewer dots.
-    const stops = Math.max(1, markets.length - visible + 1);
+    const stops = Math.max(1, cards.length - visible + 1);
     const current = Math.min(active, stops - 1);
-    const marketIds = markets.map(m => m.id).join(",");
+    const ids = cards.map(card => card.key).join(",");
 
     useEffect(() => {
         const node = rail.current;
@@ -64,12 +59,12 @@ export function FeaturedPicks({ markets, onPick }: {
         const observer = new ResizeObserver(measure);
         observer.observe(node);
         const frame = requestAnimationFrame(() => {
-            node.scrollLeft = Math.max(0, Math.min(saved, markets.length - 1)) * slideStep(node);
+            node.scrollLeft = Math.max(0, Math.min(saved, cards.length - 1)) * slideStep(node);
         });
         return () => { cancelAnimationFrame(frame); observer.disconnect(); };
-    }, [marketIds, markets.length]);
+    }, [ids, cards.length]);
 
-    if (!markets.length)
+    if (!cards.length)
         return null;
 
     function show(index: number) {
@@ -123,12 +118,9 @@ export function FeaturedPicks({ markets, onPick }: {
         show(target);
     }
 
-    return <section className={styles.featured} aria-label="Featured winner Picks" aria-roledescription="carousel">
-    <div className={`${styles.railContent} ${styles.carouselHeading}`}>
-      <h2>Trending picks</h2>
-      <Link href="/picks" className={styles.allPicks}>All picks<ChevronRightIcon size={14} aria-hidden="true"/></Link>
-    </div>
-    <div className={styles.carousel} ref={rail} tabIndex={0} style={{ "--count": markets.length } as CSSProperties}
+    return <section aria-label="Trending picks" aria-roledescription="carousel">
+    {heading}
+    <div className={styles.rail} ref={rail} tabIndex={0}
       role="group" aria-label="Trending pick cards"
       onKeyDown={e => { if (e.target !== e.currentTarget) return; if (e.key === "Home" || e.key === "End") { e.preventDefault(); show(e.key === "Home" ? 0 : stops-1); } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
@@ -145,7 +137,7 @@ export function FeaturedPicks({ markets, onPick }: {
         e.stopPropagation();
         swallowClick.current = false;
       } }}>
-      {markets.map(market => <div className={styles.slide} key={market.id}><EditorialMarketCard market={market} onPick={onPick} featured/></div>)}
-    </div>{stops > 1 && <div className={styles.indicators}>{Array.from({ length: stops }, (_, i) => <button type="button" key={markets[i].id} aria-label={`Show featured Pick ${i + 1}`} aria-current={i === current ? "true" : undefined} onClick={() => show(i)}/>)}</div>}
+      {cards.map(card => <div className={styles.slide} key={card.key}>{card}</div>)}
+    </div>{stops > 1 && <div className={styles.stops}>{Array.from({ length: stops }, (_, i) => <button type="button" key={i} aria-label={`Show pick ${i + 1}`} aria-current={i === current ? "true" : undefined} onClick={() => show(i)}/>)}</div>}
   </section>;
 }

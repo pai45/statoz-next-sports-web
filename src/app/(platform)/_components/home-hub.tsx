@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { sportOrder, type Sport } from "@/domain/sports";
 import { gameCountForSport } from "@/features/games";
@@ -13,7 +13,6 @@ import {
   type SportHubSelection,
   type SportSelectorCount,
 } from "@/features/matches";
-import { useHomeHubTheme } from "@/features/shell/components/home-hub-surface";
 import { AdSlot } from "@/features/ads";
 
 function scrollOwners(node: HTMLElement) {
@@ -66,9 +65,6 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
   const [gamesSport, setGamesSport] = useState<SportHubSelection>(
     initialTab === 1 ? initialSport : null,
   );
-  const publishTheme = useHomeHubTheme();
-  const activeSport = tab === 0 ? matchSport : gamesSport;
-  useLayoutEffect(() => { publishTheme(activeSport ?? "trending"); }, [activeSport, publishTheme]);
   const [selectorMode, setSelectorMode] = useState<"matches" | "games" | null>(null);
   useEffect(() => {
     const node = matchScroll.current;
@@ -136,19 +132,19 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
             if(matchSport !== null) return;
             saveFeedScroll(event.currentTarget);
             const link=(event.target as HTMLElement).closest('a[href]');
-            if(link && new URL(link.getAttribute('href')!,window.location.href).pathname !== window.location.pathname) leavingFeed.current=true;
-          }} className={`@container flex-1 overflow-y-auto py-3 ${matchSport === null ? "" : "px-5"}`}>
-            {matchSport === null ? (
-              <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-                {matchFeed}
-                <div className="px-5"><AdSlot placement="home-feed" /></div>
-              </div>
-            ) : (
-              <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-                <SportMatchFeed key={matchSport} sport={matchSport} />
-                <AdSlot placement="home-feed" />
-              </div>
-            )}
+            if(!link) return;
+            const target=new URL(link.getAttribute('href')!,window.location.href);
+            if(target.pathname !== window.location.pathname) {leavingFeed.current=true;return;}
+            // A sport's heading in the feed is the same switch as its tab in the bar above.
+            const sport=sportOrder.find(entry => entry === target.searchParams.get('sport'));
+            if(!sport || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            selectSport('matches', sport);
+          }} className="@container flex-1 overflow-y-auto py-3">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
+              {matchSport === null ? matchFeed : <SportMatchFeed key={matchSport} sport={matchSport} />}
+              <div className="px-5"><AdSlot placement="home-feed" /></div>
+            </div>
           </div>
         </div>
       ) : (

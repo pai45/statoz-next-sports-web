@@ -1,0 +1,56 @@
+/* All Picks, on the same blue and violet ground as Home: a title in lights, your plate, then the tickets. */
+.page { display: grid; align-content: start; width: min(1240px, 100% - 40px); margin-inline: auto; padding: 18px 0 56px; }
+.page :is(h1, h2, h3, p, ul) { margin: 0; padding: 0; list-style: none; }
+.page :is(button, a) { cursor: pointer; }
+:where(.page) :is(button, a):focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: 3px; }
+
+.top { position: relative; display: grid; place-items: center; min-height: 52px; padding-inline: 92px; text-align: center; }
+.icons { position: absolute; right: -8px; top: 50%; display: flex; translate: 0 -50%; }
+.icons > * { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #dbe3ef; }
+.icons > *:hover { color: #fff; }
+.icons svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Something is filtered out. */
+.icons [data-on]::after { content: ""; position: absolute; top: 8px; right: 7px; width: 9px; height: 9px; border: 2px solid #0a0e17; border-radius: 50%; background: var(--ds-color-accent-cyan); }
+
+.page .plate { width: min(860px, 100%); margin: 14px auto 0; }
+.page .plate > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 72px; padding: 12px 18px; }
+/* On one line the words take the room there is; on a line of its own the button does. */
+.plate strong { flex: 999 1 auto; font: 800 19px/1.2 var(--display); }
+.plate > div > button { flex: 1 0 auto; }
+.plate strong b { color: var(--tone); font: 900 27px/1 var(--display); }
+
+.tabs { display: flex; justify-content: center; gap: 8px; margin: 14px 0 22px; border-bottom: 1px solid var(--line); }
+.tabs button { position: relative; min-width: 116px; min-height: 52px; padding: 0 12px; border: 0; background: none; color: var(--soft); font: 700 15px/1 var(--display); }
+.tabs button:hover { color: var(--ink); }
+.tabs [aria-pressed="true"] { background: linear-gradient(0deg, rgb(92 223 255 / 17%), transparent 80%); color: var(--ink); }
+.tabs [aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--ds-color-accent-cyan); box-shadow: 0 0 14px var(--ds-color-accent-cyan); }
+
+/* Said once, in the middle, with the way out of it. */
+.empty { display: grid; justify-items: center; gap: 24px; padding: 72px 0; text-align: center; }
+.empty button { margin: 0; }
+.blank { width: var(--ticket, 216px); min-height: 232px; background: linear-gradient(150deg, rgb(37 51 82 / 60%), rgb(13 19 34 / 60%)); clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px); animation: breathe 1.4s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .5; } }
+
+/* ---- Filters ---- */
+.filters { --tone: var(--ds-color-accent-cyan); gap: 22px; }
+.filters h2 { font-size: 24px; }
+.filters fieldset { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.filters legend { margin-bottom: 10px; padding: 0; color: #cdd6e3; font-size: 14px; }
+.filters fieldset button { min-height: 44px; padding: 0 15px; border: 0; background: #0a0f1b; color: #cdd6e3; font: 600 15px/1 var(--ds-font-body); clip-path: var(--small-cut); }
+.filters fieldset button:hover { background: #26324e; color: #fff; }
+.filters fieldset [aria-pressed="true"] { background: var(--ds-color-accent-cyan); color: #06202a; }
+.filters > button { margin: 0; }
+.filters button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #fff; }
+
+@media (max-width: 767px) {
+  .page { width: calc(100% - 24px); padding: 8px 0 28px; }
+  .top { padding-inline: 84px; } .top h1 { font-size: clamp(19px, 6.2vw, 24px); }
+  .tabs { gap: 0; margin: 8px 0 14px; } .tabs button { flex: 1; min-width: 0; min-height: 48px; padding: 0 4px; font-size: 14px; }
+  .page .plate > div { padding: 12px 14px; } .plate strong { font-size: 17px; }
+}
+@media (max-width: 389px) {
+  .page .plate > div { column-gap: 10px; }
+  .page .plate > div > button { gap: 10px; min-width: 112px; padding: 0 14px; font-size: 15px; }
+}
+@media (max-width: 359px) { .plate strong { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .blank { animation: none; } }

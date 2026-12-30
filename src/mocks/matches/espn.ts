@@ -64,6 +64,7 @@ export function withEspnResult(match: SportMatch): SportMatch {
     ...match,
     homeScore: pack.homeScore,
     awayScore: pack.awayScore,
+    liveMinute: pack.liveMinute ?? match.liveMinute,
     resultLine: pack.resultLine,
     ...playedAt(pack),
     ...(pack.tennisSets ? { tennisSets: pack.tennisSets.map(([homeScore, awayScore]) => ({ homeScore, awayScore })) } : {}),

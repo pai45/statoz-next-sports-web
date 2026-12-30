@@ -1,53 +1,49 @@
 # Match Stats Feature
 
-This is the implementation reference for the `STATS` tab in a StatOz match
-detail. It describes the complete feature as it exists in the web app: the
-shared report contract, every supported sport, the current demo-data pipeline,
-and the rules to follow when adding a new stat surface or live provider data.
+This is the implementation reference for a StatOz match detail: the page itself,
+the shared report contract, every supported sport, the current demo-data
+pipeline, and the rules to follow when adding a new stat surface or live
+provider data.
 
 ## Scope and entry point
 
-The `STATS` tab is one of four match-detail surfaces:
-
 ```text
 /matches/[matchId]
-  PREDICT | PICKS | TOPS | STATS
+  Match | Play | Stats               football, basketball, cricket
+  Race  | Play | Stats               motorsport
+  PREDICT | PICKS | TOPS | STATS     tennis
 ```
 
 `src/app/(platform)/matches/[matchId]/page.tsx` resolves a `SportMatch` and
-its `MatchDetailData`. `MatchTabsView` owns the four top-level tabs and mounts
-`MatchScoreboard` only when the viewer selects `STATS`.
+its `MatchDetailData`, and its `pages` map picks the page by sport. That map is
+the only sport switch for the new pages. Tennis has no entry and keeps the
+older `MatchTabsView`, which mounts `MatchScoreboard` on `STATS`.
 
-The stats feature supports all five `Sport` values:
-
-| Sport | Renderer | Report sections | Current data level |
-| --- | --- | --- | --- |
-| Football | `FootballStatsView` | Overview, Momentum, Lineups, Commentary | Snapshot-backed for the featured fixture; deterministic demo report otherwise |
-| Basketball | `BasketballStatsView` | Overview, Flow, Plays, Box Score, Teams | Snapshot-backed for the featured fixture; deterministic demo report otherwise |
-| Cricket | `CricketStatsView` | Overview, Race, Scorecard, Match Feed | Snapshot-backed for the featured fixture; deterministic demo report otherwise |
-| Tennis | generic `MatchScoreboard` view | Sets, Lineup, Commentary | Deterministic demo report |
-| Motorsport | `MotorsportStatsView` when an F1 race report is present; generic view otherwise | Race, Weekend, Qualifying; or Facts, Lineup, Commentary | Dedicated F1 report for the Italian GP; deterministic demo report otherwise |
-
-`MatchScoreboard` dispatches by `match.sport`. Keep it as the only sport
-renderer switch; sport pages and tabs should not duplicate that decision.
+| Sport | Page | Current data level |
+| --- | --- | --- |
+| Football | `FootballMatchPage` | ESPN packs |
+| Basketball | `BasketballMatchPage` | ESPN packs |
+| Cricket | `CricketMatchPage` | ESPN packs |
+| Motorsport | `RaceMatchPage` | ESPN weekends for Formula 1; name and time only for IndyCar |
+| Tennis | generic `MatchScoreboard` view | ESPN results for finished matches; deterministic demo report otherwise |
 
 ## User experience
 
-Every sport report is a client-side, vertically scrollable panel. The section
-picker is a `FilterChips` control; it changes the visible section without
-changing the match URL. Football resets the panel scroll position when a
-section changes. Other sport views retain the current panel scroll position.
+The three tabs are in the URL and each one opens at its top. The page opens on
+Play before the start and on the first tab after it. The old links `#predict`,
+`#picks`, `#tops`, `#stats`, `#weekend-schedule` and football's `#fantasy` still
+work: `matchViewFromHash` in `stats-presentation.ts` maps them.
 
-Common interaction behavior:
-
-- Home/away comparison rows are buttons. Selecting a row toggles its active
-  visual state; it does not currently filter or open another surface.
-- Line charts support point selection and show the selected tick's reading.
-- Football and basketball shot maps are driven by their event coordinates.
-- Links from player names open `/matches/[matchId]/players/[playerId]` when a
-  matching player dossier exists.
-- Missing optional data renders an `EmptyPanel` with an honest explanation;
-  data is never invented by a view merely to fill an empty section.
+- Words are kept short on purpose: each fact is shown in one place, a colour or
+  an icon replaces a caption where it can, and the full wording stays in the
+  labels screen readers use. No text is smaller than 10px.
+- A panel is only there when its data is. Missing data is never invented to fill
+  a section.
+- There is no ball-by-ball or play-by-play text. Football keeps its commentary
+  behind a switch.
+- Player names link to `/matches/[matchId]/players/[playerId]`, or to the player
+  directory, when that page exists.
+- Kick-off times are in the reader's own time zone.
 
 ## Composition and data flow
 
@@ -56,20 +52,17 @@ SportMatch
   -> matchDetailFor(match)
   -> buildMatchDetail(match, sport config)
   -> buildReport({ match, seed, stats, scoreRows })
-  -> optional sport snapshot adapter
+  -> applyEspnPack, and the race report for a Formula 1 weekend
   -> MatchDetailData.scoreboard
-  -> MatchTabsView
-  -> MatchScoreboard
-  -> sport-specific or generic STATS view
+  -> the sport's page (tennis: MatchTabsView -> MatchScoreboard)
 ```
 
 The owner of the data assembly is
 `src/mocks/matches/details/index.ts`. It first builds a stable detail package
-from the sport's `DetailConfig`, then applies the football, cricket, and
-basketball snapshot adapters. Each adapter returns immediately for every
-fixture except its featured fixture, so it cannot accidentally overwrite
-another sport's report. The Italian GP additionally attaches `scoreboard.race`
-from `f1.ts`, which selects the dedicated F1 renderer.
+from the sport's `DetailConfig`, then `applyEspnPack` (`espn.ts`) lays the ESPN
+pack for that fixture over it. Without a pack it returns at once, so it cannot
+overwrite another fixture's report. A Formula 1 weekend also gets
+`scoreboard.race` from `f1.ts`.
 
 The fallback builder uses `stableSeed(match.id + ":scoreboard")`. This gives
 demo fixtures repeatable statistics and traces across renders. It is a demo
@@ -96,115 +89,124 @@ Optional fields add sport depth without widening every view:
 
 | Field | Used by |
 | --- | --- |
-| `trace` | Football momentum, basketball flow, cricket innings race, tennis games by set, and generic reports |
-| `shots` | Football shot map |
-| `basketballShots` | Basketball shot map |
-| `leaders`, `boxScore` | Basketball overview and box score |
-| `innings`, `runRate`, `feed` | Cricket scorecard, run-rate chart, and match feed |
-| `players` | Player dossier links, player stats, football heatmaps, and cricket innings tape |
-| `sessions`, `driverStandings` | Generic motorsport facts and grid fallback |
-| `race` | Dedicated F1 race report |
+| `trace` | Football momentum and generic reports |
+| `flow` | Basketball: the score after every basket, for the lead graph and key moments |
+| `worm` | Cricket: runs ball by ball and the wickets, for the header graph |
+| `shots`, `basketballShots` | Shot maps |
+| `leaders`, `boxScore` | Basketball leaders and box score |
+| `innings` | Cricket scorecard and wickets |
+| `topStats`, `statGroups` | The three figures on the first tab, and the groups on Stats |
+| `form`, `table`, `preview` | Last five, league table, and whether an upcoming match has a real preview |
+| `players` | Player links and player stats |
+| `sessions`, `driverStandings` | Generic motorsport facts |
+| `race` | Formula 1 race report |
 
 The supporting domain types live in `src/domain/matches/report.ts` and
 `src/domain/matches/race.ts`. Keep the contract presentation-oriented: values
 such as `home` and `away` are formatted display strings, while `homeValue` and
 `awayValue` are numeric values used for comparison geometry.
 
-## Shared visual primitives
+## The shared match page
 
-`src/features/matches/components/match-stats-shell.tsx` holds the shared
-building blocks. Sport views should compose these before creating new visual
-patterns:
+`src/features/matches/match-page/` holds one page for all four sports.
+`match-page.tsx` owns the header, your plate, the tabs and the Play tab. A sport
+passes `SportParts`: its `Header`, `MatchTab` and `StatsTab`, and optionally the
+first tab's name, a slim score for the sticky bar and its two colours.
 
-- `MatchPulseHeader`: hero metric, status, title, movement, and mini metrics.
-- `MatchIntelPanel`: competition and venue context with status-sensitive edge.
-- `StatComparisonRow`: two-sided metric with team-colored proportional bar.
-- `TeamLegendRow`: home and away identity labels for comparison blocks.
-- `StatsRow` and `SectionHeading`: neutral report rows and section structure.
-- `EmptyPanel`: consistent missing-data state.
+| Part | Content |
+| --- | --- |
+| Header (`hero.tsx`, `graph.tsx`) | League, day, score or start time, and the match's own graph with the player's settled answers on it |
+| Your match (`your-match-strip.tsx`) | How the player's own answers are doing, and the next thing to do. If they missed the match, the next one to play (`nextMatchToPlay`) |
+| Match or Race | What happened, the leaders, three top stats, form, the way into Match Circle. Before the start: position and form |
+| Play (`play-tab.tsx`) | The quizzes, the picks and the top three. Football adds fantasy |
+| Stats | Tables and figures, one team or one group at a time |
 
-`match-trace-chart.tsx` draws a two-sided trace with event markers;
-`match-report-parts.tsx` supplies reusable timeline, commentary, lineup, and
-box-score-adjacent pieces. Styles for the shared sport reports are in
-`match-stats.module.css`; dedicated F1 styling is in
-`motorsport-stats-view.module.css`.
+There are four kinds of card:
+
+- Game covers (`covers.tsx`) for anything you can play: gold is the Scoreline
+  quiz, violet the free quizzes, lime fantasy, steel the board. They follow the
+  Quiz tab's box art, with art made from this match. A cover never lists the
+  quiz's questions: Scoreline shows a scoreboard, the others their medals. A
+  game still to play has one button; one already played is tapped anywhere and
+  has no footer.
+- Pick tickets (`picks.tsx`), on their own line under the covers and the same on
+  the home page and the Picks pages. The answers stand side by side, so a pick
+  with two answers is the same size as one with three or four. The stub holds
+  the coins in play, the start or the state, the way to the pick's own page and,
+  once it is settled, "Claim", "Refund" or "Result". A ticket brings its own size
+  (216px, two across on a phone); `--ticket` on a parent changes it.
+- Scoreboard panels (`parts.tsx`, `figures.tsx`, `shot-map.tsx`) for match
+  facts, edged in both team colours. `sideColors` (`colors.ts`) swaps in a
+  team's second colour when the first is black or too close to the other side's.
+- The gold plate for the player's own answers.
+
+Picks are bought and claimed on the Play tab itself, and the full leaderboard
+and fantasy views open inside it.
+
+### Marking the quizzes
+
+`quizMarkerFor(match)` (`src/mocks/matches/quizzes`) marks every question from
+the match's own data, live or finished: `football-marking.ts`,
+`basketball-marking.ts`, `cricket-marking.ts` and `race-marking.ts` in
+`src/domain/predictions`, on the shared rules in `marking.ts`. A question the
+data cannot decide is void and scores nothing.
 
 ## Football
 
-Renderer: `src/features/matches/components/football-stats-view.tsx`
+`match-page/football/`. The Match tab has goals and red cards, with the
+commentary behind a switch. Stats has the line-ups on a pitch, shot maps, team
+stats and the league table.
 
-| Section | Content | Required data |
-| --- | --- | --- |
-| Overview | Match intel, team-control stat comparisons, key-event timeline | `intel`, `stats`, `timeline` |
-| Momentum | Territorial-pressure trace, goal markers, football shot map, pressure-read note | `trace`; `shots` is optional |
-| Lineups | Pitch layout with starters, substitutes, formation, and confirmation state | both lineups; optional `players` for dossiers |
-| Commentary | Ordered match commentary | `commentary` |
+- `lineupRows` (`src/domain/matches/lineup-rows.ts`) places players by their
+  role, not by list order. A feed's formation places are shirt tradition.
+- When the event log doesn't add up to the score, the marking doesn't use it.
 
-The generic football configuration exposes possession, shots, shots on target,
-and passes. Its fallback report derives a territorial-pressure trace and goal
-markers from the scoreline. The featured fixture adapter
-`football-snapshot.ts` replaces generated values with `football-revamp.json`:
+### Real data and picks for the demo's match days
 
-- available top statistics become `scoreboard.stats`;
-- timeline and commentary become provider snapshot entries;
-- momentum series and goal events become `trace` and markers;
-- positional event coordinates become `shots`, including goal placement;
-- provider lineups and player-stat/heatmap data replace generated squads.
+`scripts/sync-espn-matches.mjs` holds the list of matches backed by ESPN. An
+`attach` entry keeps the app's own match id and kick-off and takes the rest from
+the ESPN match; `codes` maps ESPN's team codes to the app's.
 
-The overview compares formatted values but sizes the bar from each metric's
-`share` value. Provider adapters must therefore preserve meaningful numeric
-comparison values even when their display values include units or percentages.
+- `epl_cfc_new` replays last season's match (14 March 2026) up to the 67th
+  minute, with last season's squads. Once this season's match has been played on
+  3 January 2027, change its event to `401879183` and run the script for that id.
+- Players without a page in the player directory carry `noProfile`, which hides
+  the profile link.
+- ESPN's older matches store positions on another scale (`onPitch` converts
+  them) and log too few events to count touches, so that row is left out.
+- The tennis matches still to finish have no ESPN source and keep generated data.
+
+`src/mocks/picks/match-day.ts` holds the coin picks for every match from
+yesterday to tomorrow. The chances are made up. Finished matches settle from
+their own score. `tests/match-day-picks.test.ts` fails if a match in that window
+has no pick on who wins.
 
 ## Basketball
 
-Renderer: `src/features/matches/components/basketball-stats-view.tsx`
+`match-page/basketball/`
 
-| Section | Content | Required data |
+| Tab | Content | Required data |
 | --- | --- | --- |
-| Overview | Match intel, quarter rows, team-control metrics, stat leaders | `intel`, `scoreRows`, `stats`; `leaders` optional |
-| Flow | Score/win-probability trace, Game/H1/H2/Clutch filter, shot map, scoring runs | `trace`; `basketballShots` and `scoreRows` optional |
-| Plays | Turning-point timeline and full commentary | `timeline`, `commentary` |
-| Box Score | Separate home and away player tables | `boxScore` |
-| Teams | Home and away rosters | both lineups |
+| Header | Who led and by how much, with each side's biggest lead | `flow` |
+| Match | Scoring runs and the late changes of lead (`gameMoments` in `game.ts`), quarters, leaders, three top stats, form | `flow`, `scoreRows`, `leaders`, `topStats`; `form` is optional |
+| Stats | Box score one team at a time, a half court of shots for each side, team stats, league table | `boxScore`; `basketballShots`, `statGroups` and `table` are optional |
 
-The Flow filter slices the trace by its tick labels (`Q1` through `Q4`) and
-uses the final five minutes of Q4 for Clutch. Use this label format when
-supplying a basketball trace. Its generic metrics are field goals, three
-pointers, rebounds, and assists.
-
-`basketball-snapshot.ts` maps the featured snapshot into all rich surfaces:
-period scores, top stats, play-by-play trace, turning points, commentary,
-leaders, a full box score, starting fives/bench, and made/missed 2- and
-3-point shot coordinates. The score trace title is `SCORE RACE` and its unit
-is points, even though the generic fallback uses win probability.
+ESPN's play-by-play does not place every shot, so the count on a shot map is the
+published one, from the `FIELD GOALS` fact in `intel`. The three-point line
+follows the league, NBA or WNBA.
 
 ## Cricket
 
-Renderer: `src/features/matches/components/cricket-stats-view.tsx`
+`match-page/cricket/`
 
-| Section | Content | Required data |
+| Tab | Content | Required data |
 | --- | --- | --- |
-| Overview | Match intel and home/away team comparison | `intel`, `stats` |
-| Race | Two-innings run trace and selectable actual-versus-required run-rate chart | `trace`, `runRate` |
-| Scorecard | Selectable innings, batting table, bowling table, and phase comparison | `innings`, `scoreRows`; `players` enables player links |
-| Match Feed | Ball-by-ball rows; can filter by batting team | `feed` |
+| Header | Both innings, what is still needed or the result, and both run curves with the wickets | `worm`, `innings` |
+| Match | Wickets of both innings side by side (one at a time on a phone), leaders, three top stats | `innings`, `topStats` |
+| Stats | Scorecard an innings at a time, team stats, league table | `innings`; `statGroups` and `table` are optional |
 
-The generic report offers run rate, boundaries, wickets, and dot balls. Its
-hero is the active innings score, and its trace is a cumulative runs curve.
-The featured adapter `cricket-snapshot.ts` maps the cricket snapshot into:
-
-- match context including format, toss, venue, and result;
-- available team comparisons and innings summary rows;
-- full batting and bowling cards, including chase target;
-- a two-innings run race with wicket markers;
-- legal-ball run-rate points, boundary/wicket markers, and required rate for
-  the chase;
-- team-tagged ball-by-ball commentary and player dossier statistics.
-
-The chart uses an over as `legalBalls / 6`, not decimal base-10 arithmetic.
-The scorecard computes strike rate as runs per 100 balls and economy using the
-same six-balls-per-over conversion. Supply raw overs strings such as `3.4` and
-integer runs/balls; do not precompute a decimal over value.
+An over is `legalBalls / 6`, not decimal base-10 arithmetic. Supply raw overs
+such as `3.4` and integer runs and balls; do not precompute a decimal over value.
 
 ## Tennis
 
@@ -227,45 +229,36 @@ scoreboard contract rather than overloading `MatchPitchView` further.
 
 ## Motorsport and F1
 
-There are two modes:
+`match-page/race/`
 
-1. A fixture with `scoreboard.race` uses `MotorsportStatsView`.
-2. Any other motorsport fixture uses the generic view with Facts, Lineup, and
-   Commentary. Its `LINEUP` tab is rendered as a starting grid from qualifying
-   sessions; qualifying/session aliases are recognized by `isQualifying`.
-
-The dedicated F1 renderer is selected for the Italian GP fixture and reads
-`F1RaceReport` from `src/domain/matches/race.ts`.
-
-| Section | Content | Required data |
+| Tab | Content | Required data |
 | --- | --- | --- |
-| Race | Circuit profile and map link, winner, gap-to-leader classification, grid-versus-finish movement | `circuit`, `winner`, `race` |
-| Weekend | Selectable driver-position chart across sessions and top session classifications | `weekendTicks`, `weekendDrivers`, `sessions` |
-| Qualifying | Full qualifying classification | qualifying entry in `sessions` |
+| Header | The circuit's outline behind the name and the start time, and the first three under it once there is an order | `MotorsportWeekend.track`; `race` |
+| Race | The race in four facts, the starting grid or the live order; the weekend's sessions; the track in four figures, with a link to its map | `race`, the weekend |
+| Stats | Results by session, and the championship | `race` |
 
-The dedicated F1 view does not estimate unavailable telemetry. It explicitly
-states that ESPN session classifications do not provide lap-by-lap or sector
-telemetry. Preserve that policy for all future motorsport providers.
-
-The generic motorsport configuration currently uses top speed, laps, pit
-stops, and tyre stint, with session results and driver standings. It remains a
-useful fallback for series that do not have an `F1RaceReport` adapter.
+- The outlines are the `*-line.svg` files in `public/assets/motorsport`.
+- The Dutch weekend is under way in the demo, with first practice run.
+  `scripts/sync-f1-weekend.mjs` writes it. The other weekends come from the
+  card_game tool named in `sync-espn-matches.mjs`.
+- IndyCar has no race report, so its page shows the name, the time, the circuit
+  and the games.
+- ESPN's session classifications have no lap-by-lap or sector telemetry. The page
+  does not estimate it.
 
 ## Data ownership
 
 | Responsibility | Location |
 | --- | --- |
 | Public match-detail routing | `src/app/(platform)/matches/[matchId]/page.tsx` |
-| Top-level match tabs | `src/features/matches/components/match-tabs-view.tsx` |
-| Sport dispatch and generic renderer | `src/features/matches/components/match-scoreboard.tsx` |
-| Shared report UI | `src/features/matches/components/match-stats-shell.tsx` and `match-report-parts.tsx` |
-| Sport-specific report UIs | `football-stats-view.tsx`, `basketball-stats-view.tsx`, `cricket-stats-view.tsx`, `motorsport-stats-view.tsx` |
+| Match page, four sports | `src/features/matches/match-page/` |
+| Tennis page | `src/features/matches/components/match-tabs-view.tsx`, `match-scoreboard.tsx`, `match-stats-shell.tsx` and `match-report-parts.tsx` |
+| Quiz marking | `src/domain/predictions/*-marking.ts` |
 | Domain contracts | `src/domain/matches/detail.ts`, `report.ts`, and `race.ts` |
 | Generic demo report generation | `src/mocks/matches/details/shared.ts` and `report.ts` |
 | Per-sport demo defaults | `src/mocks/matches/details/{football,basketball,cricket,tennis,motorsport}.ts` |
-| Snapshot adapters | `src/mocks/matches/details/{football,basketball,cricket}-snapshot.ts` |
-| Feature snapshots | `src/mocks/snapshots/card-game/` |
-| Dedicated F1 report | `src/mocks/matches/details/f1.ts` |
+| ESPN packs | `src/mocks/matches/details/espn.ts`, from `src/mocks/snapshots/espn/` |
+| Formula 1 reports | `src/mocks/matches/details/f1.ts` |
 
 Snapshots are fixture-owned mock data. Before changing their contents or
 changing an adapter that changes fixture meaning, follow
@@ -273,11 +266,11 @@ changing an adapter that changes fixture meaning, follow
 
 ## Availability and correctness rules
 
-- Do not infer provider facts that were not supplied. Prefer `EmptyPanel`, an
-  em dash, or the dedicated F1 honesty note.
+- Do not infer provider facts that were not supplied. Leave the panel out, or
+  use an em dash inside a table.
 - Keep display strings separate from comparison numbers. A value such as
   `52.4%` needs a numeric `52.4`; strings that cannot be compared should not
-  be sent to `StatComparisonRow`.
+  be sent to a comparison bar.
 - Trace `ticks`, `home`, and `away` arrays must have matching lengths. Marker
   indices refer to the arrays after any sport-local slicing.
 - Team side must be consistently `home` or `away` in timelines, lineups,
@@ -301,29 +294,25 @@ changing an adapter that changes fixture meaning, follow
    state.
 5. Test the matching `STATS` tab at desktop and mobile sizes.
 
-### Add a dedicated sport renderer
+### Add a sport to the match page
 
 1. Add sport-specific report types to `src/domain/matches` only when the data
    cannot be expressed by the existing scoreboard fields.
-2. Build the renderer in `src/features/matches/components/` from the shared
-   shell and design-system controls.
-3. Register the sport branch in `MatchScoreboard`.
-4. Extend the demo `DetailConfig` and report builder so all fixtures remain
-   complete in local development.
-5. Add focused component or browser coverage for data-present and
-   data-absent states.
+2. Add a folder to `src/features/matches/match-page/` with a header, a first tab
+   and a stats tab, built from the shared panels.
+3. Add the page to the `pages` map in the route.
+4. Add its marking to `src/domain/predictions` and to `quizMarkerFor`.
+5. Add tests for data-present and data-absent states to
+   `tests/match-page.test.tsx`.
 
 ## Verification checklist
 
-- Open a fixture for each of football, basketball, cricket, tennis, and
-  motorsport; select `STATS` and every section chip.
-- Check live, finished, and scheduled fixtures. Scheduled fixtures should
-  show pending/no-data states rather than fabricated events.
+- Open a live, a finished and a scheduled fixture for each sport and go through
+  every tab. Scheduled fixtures should show no invented events.
 - Confirm comparison bars reflect the numeric values and team colors match
   the fixture identity.
-- Scrub every rendered chart and change basketball Flow / cricket innings
-  filters.
-- Check that football/basketball shot maps, cricket scorecards, and F1
-  classifications remain usable on narrow screens.
+- Answer a quiz, open a pick, and reveal a finished quiz.
+- Check phone, tablet and desktop widths: no sideways scrolling, and no text
+  under 10px.
 - Run the relevant lint/build checks after TypeScript or UI changes. This
   document itself has no runtime impact.

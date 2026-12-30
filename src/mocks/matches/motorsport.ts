@@ -1,6 +1,6 @@
 import type { MotorsportSession, MotorsportWeekend, SportMatch } from '@/domain/matches';
 import { fixture, matchLeagues, team } from './definitions';
-import { abuDhabiGpReport, bahrainGp2027Report, belgianGpReport, italianGpReport, qatarGpReport } from './details/f1';
+import { abuDhabiGpReport, bahrainGp2027Report, belgianGpReport, dutchGpReport, italianGpReport, qatarGpReport } from './details/f1';
 import type { F1RaceReport } from '@/domain/matches';
 
 const field = team('race-field', 'Race Field', 'GRID', '#314158', '#90a1b9');
@@ -48,16 +48,20 @@ function fixtureSession(match: SportMatch, label = 'Race'): MotorsportSession {
   };
 }
 
-function raceWeekend(race: SportMatch, circuit?: string, sessions = [fixtureSession(race)]): MotorsportWeekend {
+function raceWeekend(race: SportMatch, circuit?: string, sessions = [fixtureSession(race)], track?: string): MotorsportWeekend {
   return {
     id: race.id,
     raceId: race.id,
     title: race.home.name,
     series: matchLeagues.find(league => league.id === race.leagueId)?.name ?? race.leagueLabel,
     circuit,
+    track,
     sessions,
   };
 }
+
+/** A weekend with an ESPN report: its circuit's name and outline, and its sessions. */
+const reportWeekend = (report: F1RaceReport, race: SportMatch, sessions: MotorsportSession[]) => raceWeekend(race, report.circuit.fullName, sessions, report.circuit.asset.replace('-circuit.svg', '-line.svg'));
 
 const italianSessions = italianGpReport.sessions.map<MotorsportSession>(session => {
   const isRace = session.label === 'Race';
@@ -76,6 +80,8 @@ const italianSessions = italianGpReport.sessions.map<MotorsportSession>(session 
   };
 });
 
+const sessionNames: Record<string, string> = { Qual: 'Qualifying', SS: 'Sprint qualifying', SR: 'Sprint' };
+
 /** A weekend's sessions from its ESPN report: results where a session has run, the rest still to come. */
 function espnSessions(report: F1RaceReport, race: SportMatch, shiftMs: number, schedule = report.sessions.map(session => ({ id: session.id, label: session.label, startsAt: session.startsAt }))): MotorsportSession[] {
   return schedule.map<MotorsportSession>(slot => {
@@ -86,7 +92,7 @@ function espnSessions(report: F1RaceReport, race: SportMatch, shiftMs: number, s
     return {
       id: slot.id,
       fixtureId: isRace ? race.id : undefined,
-      label: isQualifying ? 'Qualifying' : slot.label.replace(/^FP(\d+)$/, 'Practice $1'),
+      label: sessionNames[slot.label] ?? slot.label.replace(/^FP(\d+)$/, 'Practice $1'),
       startsAt: slot.startsAt ? shift(slot.startsAt, shiftMs) : undefined,
       status: first ? 'finished' : 'scheduled',
       result: first ? {
@@ -106,14 +112,18 @@ const bahrainSchedule = [
   { id: 'f1_bahrain_2027_race', label: 'Race', startsAt: '2026-04-12T15:00:00Z' },
 ];
 
+/** First practice is on in the demo. The real weekend (21-23 Aug 2026) moves seven days, onto the demo's race day. */
+const dutchSessions = espnSessions(dutchGpReport, dutchRace, 7 * 24 * 60 * 60 * 1000)
+  .map((session, index) => (index === 0 ? { ...fixtureSession(dutchPractice, session.label), id: session.id } : session));
+
 export const motorsportWeekends = [
-  raceWeekend(belgianRace, belgianGpReport.circuit.fullName, espnSessions(belgianGpReport, belgianRace, belgianShiftMs)),
-  raceWeekend(dutchRace, 'Zandvoort', [fixtureSession(dutchPractice, 'Practice'), fixtureSession(dutchRace)]),
-  raceWeekend(gatewayRace, 'World Wide Technology Raceway'),
-  raceWeekend(italianRace, italianGpReport.circuit.fullName, italianSessions),
-  raceWeekend(qatarRace, qatarGpReport.circuit.fullName, espnSessions(qatarGpReport, qatarRace, -demoShiftMs)),
-  raceWeekend(abuDhabiRace, abuDhabiGpReport.circuit.fullName, espnSessions(abuDhabiGpReport, abuDhabiRace, -demoShiftMs)),
-  raceWeekend(bahrainRace, bahrainGp2027Report.circuit.fullName, espnSessions(bahrainGp2027Report, bahrainRace, bahrainSessionShiftMs, bahrainSchedule)),
+  reportWeekend(belgianGpReport, belgianRace, espnSessions(belgianGpReport, belgianRace, belgianShiftMs)),
+  reportWeekend(dutchGpReport, dutchRace, dutchSessions),
+  raceWeekend(gatewayRace, 'World Wide Technology Raceway', undefined, '/assets/motorsport/gateway-line.svg'),
+  reportWeekend(italianGpReport, italianRace, italianSessions),
+  reportWeekend(qatarGpReport, qatarRace, espnSessions(qatarGpReport, qatarRace, -demoShiftMs)),
+  reportWeekend(abuDhabiGpReport, abuDhabiRace, espnSessions(abuDhabiGpReport, abuDhabiRace, -demoShiftMs)),
+  reportWeekend(bahrainGp2027Report, bahrainRace, espnSessions(bahrainGp2027Report, bahrainRace, bahrainSessionShiftMs, bahrainSchedule)),
 ];
 
 const weekendByFixture = new Map<string, MotorsportWeekend>();

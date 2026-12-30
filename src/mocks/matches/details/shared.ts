@@ -31,7 +31,7 @@ export function buildMatchDetail(
   return {
     quizzes,
     leaderboard: Object.fromEntries(
-      quizzes.map((quiz) => [quiz.id, matchBoardRivals(match.id, quiz.id)]),
+      quizzes.map((quiz) => [quiz.id, matchBoardRivals(match.id, quiz.id, quiz.questions.length)]),
     ),
     scoreboard: {
       facts: [
@@ -92,6 +92,7 @@ function lineupFor(
   const prefix = team.split(" ")[0];
   const player = (role: string, index: number) => ({
     name: `${prefix} ${lineupNames[index % lineupNames.length]}`,
+    shortName: lineupNames[index % lineupNames.length],
     number: 1 + ((seed + index * 7) % 45),
     role,
     captain: index === 2,

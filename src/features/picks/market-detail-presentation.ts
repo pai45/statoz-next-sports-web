@@ -1,21 +1,96 @@
-import { leadingOutcome, type PickMarket, type PickOutcome, type PickPosition, type PickPricePoint } from "@/domain/predictions";
+import { colors, liftForContrast } from "@statoz/design-system/web";
+import type { SportMatch } from "@/domain/matches";
+import { leadingOutcome, payoutForShares, type PickMarket, type PickOutcome, type PickPosition, type PickPricePoint } from "@/domain/predictions";
+import { readableOnDark } from "@/features/matches/components/football-momentum-chart";
+import { hasMarketOutcomeMark } from "@/features/matches/components/market-outcome-mark";
+import { editorialPercentageInk } from "@/features/matches/editorial-accent";
+import { isDrawOutcome, teamForMarketOutcome } from "@/features/matches/market-team";
+import { apart, farEnough, kitColors, sideColors, type Kit } from "@/features/matches/match-page/colors";
+import type { PageColors } from "@/features/matches/match-page/match-page";
+import { pickAbout, pickTitle } from "@/features/matches/pick-titles";
+import { shortTeamName } from "@/features/matches/short-names";
+import { matchById } from "@/mocks/matches/catalog";
+import { drawColor, noColor, yesColor } from "@/mocks/picks/outcome-colors";
 
-export type HistoryRange = "All" | "Week" | "Day";
-const chartColors = ["cyan", "violet", "gold", "lime", "pink", "orange", "blue"];
-
-/** Outcome identity never changes when selection or the leading probability changes. */
-export function outcomeChartColor(market: PickMarket, outcomeId: string): string {
-  const index = Math.max(0, market.outcomes.findIndex((outcome) => outcome.id === outcomeId));
-  return `var(--ds-color-accent-${chartColors[index % chartColors.length]})`;
+/** Home, draw, away: the way the score reads. */
+export function answersInOrder(market: PickMarket): PickOutcome[] {
+  const draw = market.outcomes.filter((outcome) => isDrawOutcome(market, outcome));
+  const sides = market.outcomes.filter((outcome) => !draw.includes(outcome));
+  return draw.length && sides.length === 2 ? [sides[0], ...draw, sides[1]] : market.outcomes;
 }
 
+/** The one you backed, or else the favourite. */
 export function initialOutcome(market: PickMarket, positions: PickPosition[]): PickOutcome {
   return market.outcomes.find((outcome) => outcome.id === positions[0]?.outcomeId) ?? leadingOutcome(market);
 }
 
-export function chartOutcomes(market: PickMarket, selected: PickOutcome): PickOutcome[] {
-  return [selected, ...market.outcomes.filter((outcome) => outcome.id !== selected.id).sort((a, b) => b.probabilityPercent - a.probabilityPercent).slice(0, 2)];
+/** What a pick that is over pays back, claimed or not. */
+export const paidBack = (market: PickMarket, position: PickPosition): number => (market.status === "voided" ? position.stakeOz : position.outcomeId === market.resolvedOutcomeId ? payoutForShares(position.shareCount) : 0);
+
+/** An answer by the name it is known by: Man City, Max Verstappen, Over. */
+export function answerName(market: PickMarket, outcome: PickOutcome): string {
+  const team = teamForMarketOutcome(market, outcome);
+  return team ? [shortTeamName(market.sport, team), outcome.label].sort((a, b) => a.length - b.length)[0] : outcome.label;
 }
+
+/** What is asked, as its card puts it: in words, or else the race or the season. Two crests and their chances already ask who wins, so there it is nothing. */
+export function pickHeading(market: PickMarket): string | null {
+  const crests = market.type !== "future" && market.outcomes.some((outcome) => hasMarketOutcomeMark(market, outcome));
+  return pickTitle(market) ?? (crests ? null : pickAbout(market).text);
+}
+
+/** What it is on, for where no crests stand beside it: Liverpool v Man City, or else its race, season or league. */
+export function pickSubject(market: PickMarket): string {
+  const sides = market.type === "future" ? [] : market.outcomes.filter((outcome) => teamForMarketOutcome(market, outcome));
+  return sides.length === 2 ? sides.map((outcome) => answerName(market, outcome)).join(" v ") : pickAbout(market).text;
+}
+
+/** The match a pick rides on. A pick still open on a match that is over is about their next one. */
+export function matchOf(market: PickMarket): SportMatch | undefined {
+  const match = market.matchId ? matchById(market.matchId) : undefined;
+  return match && !(market.status === "upcoming" && match.status === "finished") ? match : undefined;
+}
+
+/** The score it rides on, once there is one. "159/7 (20 ov)" is 159/7. */
+export function scoreOf(market: PickMarket, match = matchOf(market)): [string, string] | null {
+  if (!match || match.sport === "motorsport" || match.status === "scheduled" || match.homeScore == null || match.awayScore == null) return null;
+  const short = (score: string | number) => String(score).replace(/\s*\(.*$/, "");
+  return [short(match.homeScore), short(match.awayScore)];
+}
+
+/** An answer's own colour, bright enough to stand on the dark. */
+export const outcomeFill = (outcome: PickOutcome) => liftForContrast(outcome.color ?? colors.accent.cyan, { against: colors.fixture.base });
+/** The figures on it are large and heavy, so white still reads on a bright red. */
+export const outcomeInk = (fill: string) => editorialPercentageInk(fill, 0.25);
+
+const statoz: PageColors = { home: "#2878ff", away: "#9254ff", homeKit: "#2878ff", awayKit: "#9254ff" };
+const noSide = [yesColor, noColor, drawColor];
+
+/** The page wears the two sides' colours, as their match does. A yes or a no has none, so there it wears StatOz's own. */
+export function pickPageColors(market: PickMarket, match = matchOf(market)): PageColors {
+  if (match && match.sport !== "motorsport") return sideColors({ match });
+  const kits: Kit[] = answersInOrder(market).filter(({ color }) => color && !noSide.includes(color)).map((outcome) => teamForMarketOutcome(market, outcome) ?? { color: outcome.color! });
+  return kits.length > 1 ? sideColors({ match: { home: kits[0], away: kits[1] } }) : statoz;
+}
+
+/** For an answer whose own colours are taken: two drivers of one team, two reds. */
+const spare = ["#c4ced4", "#ffb14a", "#b78bff", "#5ddfff"];
+/** For the answer that backs neither side. */
+const plain = ["#8c99ae", "#f4f7fb"];
+
+/** A line for every side, no two alike, and for the draw the plain colour that is furthest from them. */
+export function lineColors(market: PickMarket): Record<string, string> {
+  const taken: Record<string, string> = {};
+  const room = (color: string) => Math.min(...Object.values(taken).map((other) => apart(color, other)));
+  for (const outcome of answersInOrder(market).filter(({ color }) => color !== drawColor)) {
+    const choices = [...kitColors({ color: outcome.color ?? "", secondaryColor: teamForMarketOutcome(market, outcome)?.secondaryColor }), ...spare].map(readableOnDark);
+    taken[outcome.id] = choices.find((color) => room(color) >= farEnough) ?? choices[0];
+  }
+  const draw = plain.toSorted((a, b) => room(b) - room(a))[0];
+  return Object.fromEntries(market.outcomes.map(({ id }) => [id, taken[id] ?? draw]));
+}
+
+export type HistoryRange = "All" | "Week" | "Day";
 
 export function historyForRange(history: PickPricePoint[], range: HistoryRange): PickPricePoint[] {
   const ordered = history.filter((point) => Number.isFinite(Date.parse(point.at))).toSorted((a, b) => Date.parse(a.at) - Date.parse(b.at));
@@ -24,11 +99,35 @@ export function historyForRange(history: PickPricePoint[], range: HistoryRange):
   return ordered.filter((point) => Date.parse(point.at) >= cutoff);
 }
 
+/** Only the ranges that change the picture. */
+export function historyRanges(history: PickPricePoint[]): HistoryRange[] {
+  const lengths = new Set<number>();
+  const kept = (["Day", "Week", "All"] as const).filter((range) => {
+    const { length } = historyForRange(history, range);
+    return length > 1 && !lengths.has(length) && lengths.add(length);
+  });
+  return kept.reverse();
+}
+
+/** Close around the lines, so they use the height there is, but never so close that a small move looks like a leap. */
+export function chartScale(values: number[]): { min: number; max: number } {
+  const low = Math.min(...values), high = Math.max(...values), room = Math.max(4, (24 - (high - low)) / 2);
+  return { min: Math.max(0, low - room), max: Math.min(100, high + room) };
+}
+
+/** Moves labels that would sit on each other apart, keeping their order and staying within 0 to 100. */
+export function spaceLabels(places: number[], gap: number): number[] {
+  const order = places.map((place, index) => ({ place, index })).sort((a, b) => a.place - b.place);
+  order.forEach((label, at) => { if (at) label.place = Math.max(label.place, order[at - 1].place + gap); });
+  for (let at = order.length - 1, limit = 100; at >= 0; at -= 1, limit = order[at + 1].place - gap) order[at].place = Math.min(order[at].place, limit);
+  return order.toSorted((a, b) => a.index - b.index).map(({ place }) => Math.max(0, place));
+}
+
 /** Explicit timezone keeps exported HTML and hydration identical. */
-export function marketTimestamp(value: string | undefined, compact = false): string {
+export function marketTimestamp(value: string | undefined, compact = false, timeZone = "Asia/Kolkata"): string {
   if (!value || !Number.isFinite(Date.parse(value))) return "Not available";
   return new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata", day: "numeric", month: "short",
+    timeZone, day: "numeric", month: "short",
     ...(compact ? {} : { year: "numeric" as const }),
     hour: "2-digit", minute: "2-digit", hour12: false,
     ...(compact ? {} : { timeZoneName: "short" as const }),

@@ -1,0 +1,407 @@
+{
+ "id": "wnba_demo_dal_phx",
+ "sport": "basketball",
+ "leagueId": "wnba",
+ "status": "scheduled",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401857198",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary?event=401857198",
+  "date": "2026-09-19T17:00Z",
+  "fetchedAt": "2026-12-30T08:45:39.833Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "PRE-MATCH"
+   },
+   {
+    "label": "SCHEDULED",
+    "value": "19 Sept 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "College Park Center"
+   }
+  ],
+  "intel": {
+   "competition": "Women's National Basketball Association",
+   "season": "2026 WNBA season",
+   "venue": "College Park Center // Arlington, TX",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "19 Sept 2026"
+    },
+    {
+     "label": "DAL INJURIES",
+     "value": "None reported"
+    },
+    {
+     "label": "PHX INJURIES",
+     "value": "None reported"
+    },
+    {
+     "label": "LAST 10",
+     "value": "DAL — // PHX —"
+    }
+   ]
+  },
+  "preview": true,
+  "stats": [
+   {
+    "label": "POINTS PER GAME",
+    "home": "89.4",
+    "away": "84.4",
+    "homeValue": 89.4,
+    "awayValue": 84.4
+   },
+   {
+    "label": "FIELD GOAL %",
+    "home": "47%",
+    "away": "45%",
+    "homeValue": 47,
+    "awayValue": 45
+   },
+   {
+    "label": "3PT %",
+    "home": "35%",
+    "away": "33%",
+    "homeValue": 35,
+    "awayValue": 33
+   },
+   {
+    "label": "REBOUNDS PER GAME",
+    "home": "34.6",
+    "away": "31.6",
+    "homeValue": 34.6,
+    "awayValue": 31.6
+   },
+   {
+    "label": "ASSISTS PER GAME",
+    "home": "22.3",
+    "away": "20.3",
+    "homeValue": 22.3,
+    "awayValue": 20.3
+   },
+   {
+    "label": "STEALS PER GAME",
+    "home": "6.8",
+    "away": "7.5",
+    "homeValue": 6.8,
+    "awayValue": 7.5
+   },
+   {
+    "label": "BLOCKS PER GAME",
+    "home": "4.2",
+    "away": "3.4",
+    "homeValue": 4.2,
+    "awayValue": 3.4
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "POINTS PER GAME",
+    "home": "89.4",
+    "away": "84.4"
+   },
+   {
+    "label": "FIELD GOAL %",
+    "home": "47%",
+    "away": "45%"
+   },
+   {
+    "label": "3PT %",
+    "home": "35%",
+    "away": "33%"
+   }
+  ],
+  "leaders": [
+   {
+    "name": "Paige Bueckers",
+    "side": "home",
+    "line": "20.9",
+    "note": "POINTS"
+   },
+   {
+    "name": "Paige Bueckers",
+    "side": "home",
+    "line": "5.9",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Jessica Shepard",
+    "side": "home",
+    "line": "11.1",
+    "note": "REBOUNDS"
+   },
+   {
+    "name": "Kahleah Copper",
+    "side": "away",
+    "line": "21.5",
+    "note": "POINTS"
+   },
+   {
+    "name": "Alyssa Thomas",
+    "side": "away",
+    "line": "8.5",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Alyssa Thomas",
+    "side": "away",
+    "line": "7.8",
+    "note": "REBOUNDS"
+   }
+  ],
+  "pulse": {
+   "value": "—",
+   "label": "DAL WIN CHANCE",
+   "caption": "ESPN BPI PROJECTION",
+   "side": "home",
+   "statusLabel": "PRE-MATCH",
+   "subtitle": "2026 WNBA season",
+   "metrics": [
+    {
+     "label": "STREAK",
+     "value": "— - —"
+    },
+    {
+     "label": "SERIES",
+     "value": "—"
+    }
+   ]
+  },
+  "homeLineup": {
+   "formation": "STARTING 5",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "STARTING 5",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "timeline": [],
+  "commentary": [],
+  "form": {
+   "home": [
+    {
+     "result": "W",
+     "score": "97-77",
+     "opponent": "LA",
+     "opponentName": "Los Angeles Sparks",
+     "venue": "home",
+     "date": "2026-09-18T00:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "97-71",
+     "opponent": "CON",
+     "opponentName": "Connecticut Sun",
+     "venue": "home",
+     "date": "2026-08-31T00:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "96-78",
+     "opponent": "POR",
+     "opponentName": "Portland Fire",
+     "venue": "home",
+     "date": "2026-08-26T00:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "92-70",
+     "opponent": "SEA",
+     "opponentName": "Seattle Storm",
+     "venue": "home",
+     "date": "2026-08-23T20:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "91-85",
+     "opponent": "IND",
+     "opponentName": "Indiana Fever",
+     "venue": "home",
+     "date": "2026-08-21T00:00Z",
+     "competition": "Regular Season"
+    }
+   ],
+   "away": [
+    {
+     "result": "W",
+     "score": "94-91",
+     "opponent": "POR",
+     "opponentName": "Portland Fire",
+     "venue": "away",
+     "date": "2026-09-18T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "101-69",
+     "opponent": "TOR",
+     "opponentName": "Toronto Tempo",
+     "venue": "home",
+     "date": "2026-08-30T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "73-80",
+     "opponent": "WSH",
+     "opponentName": "Washington Mystics",
+     "venue": "home",
+     "date": "2026-08-28T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "84-94",
+     "opponent": "WSH",
+     "opponentName": "Washington Mystics",
+     "venue": "home",
+     "date": "2026-08-26T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "89-99",
+     "opponent": "ATL",
+     "opponentName": "Atlanta Dream",
+     "venue": "home",
+     "date": "2026-08-23T02:00Z",
+     "competition": "Regular Season"
+    }
+   ]
+  },
+  "table": {
+   "groups": [
+    {
+     "title": "Western Conference",
+     "total": 8,
+     "columns": [
+      "W",
+      "L",
+      "PCT",
+      "GB"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "8",
+       "name": "Minnesota",
+       "values": [
+        "33",
+        "11",
+        ".750",
+        "-"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "129689",
+       "name": "Golden State",
+       "values": [
+        "32",
+        "12",
+        ".727",
+        "1"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "17",
+       "name": "Las Vegas",
+       "values": [
+        "31",
+        "13",
+        ".705",
+        "2"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "3",
+       "name": "Dallas",
+       "values": [
+        "27",
+        "17",
+        ".614",
+        "6"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "132052",
+       "name": "Portland",
+       "values": [
+        "17",
+        "27",
+        ".386",
+        "16"
+       ]
+      },
+      {
+       "position": 6,
+       "teamId": "6",
+       "name": "Los Angeles",
+       "values": [
+        "16",
+        "28",
+        ".364",
+        "17"
+       ]
+      },
+      {
+       "position": 7,
+       "teamId": "11",
+       "name": "Phoenix",
+       "values": [
+        "16",
+        "28",
+        ".364",
+        "17"
+       ]
+      },
+      {
+       "position": 8,
+       "teamId": "14",
+       "name": "Seattle",
+       "values": [
+        "8",
+        "36",
+        ".182",
+        "25"
+       ]
+      }
+     ]
+    }
+   ],
+   "asOf": "2026-12-30T08:45:39.833Z"
+  }
+ },
+ "home": {
+  "id": "3",
+  "name": "Dallas Wings",
+  "shortName": "DAL",
+  "color": "#002b5c",
+  "secondaryColor": "#c4d600"
+ },
+ "away": {
+  "id": "11",
+  "name": "Phoenix Mercury",
+  "shortName": "PHX",
+  "color": "#3c286e",
+  "secondaryColor": "#fa4b0a"
+ },
+ "attach": true
+}

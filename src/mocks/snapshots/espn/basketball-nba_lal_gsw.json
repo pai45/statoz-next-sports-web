@@ -1,0 +1,385 @@
+{
+ "id": "nba_lal_gsw",
+ "sport": "basketball",
+ "leagueId": "nba",
+ "status": "scheduled",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401910733",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910733",
+  "date": "2027-03-15T02:00Z",
+  "fetchedAt": "2026-12-30T08:47:54.225Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "PRE-MATCH"
+   },
+   {
+    "label": "SCHEDULED",
+    "value": "15 Mar 2027 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "crypto.com Arena"
+   }
+  ],
+  "intel": {
+   "competition": "National Basketball Association",
+   "season": "2026-27 NBA season",
+   "venue": "crypto.com Arena // Los Angeles, CA",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "15 Mar 2027"
+    },
+    {
+     "label": "LAL INJURIES",
+     "value": "Cameron Carr (Day-To-Day)"
+    },
+    {
+     "label": "GSW INJURIES",
+     "value": "Will Richard (Day-To-Day), De'Anthony Melton (Out), Stephen Curry (Out), Anthony Davis (Out), Jimmy Butler III (Out)"
+    },
+    {
+     "label": "LAST 10",
+     "value": "LAL 7-3 // GSW 3-7"
+    },
+    {
+     "label": "SEASON SERIES",
+     "value": "Series tied 1-1"
+    }
+   ]
+  },
+  "preview": true,
+  "stats": [
+   {
+    "label": "POINTS PER GAME",
+    "home": "116.5",
+    "away": "112.6",
+    "homeValue": 116.5,
+    "awayValue": 112.6
+   },
+   {
+    "label": "POINTS ALLOWED",
+    "home": "112.4",
+    "away": "113.4",
+    "homeValue": 112.4,
+    "awayValue": 113.4
+   },
+   {
+    "label": "FIELD GOAL %",
+    "home": "48%",
+    "away": "45%",
+    "homeValue": 48,
+    "awayValue": 45
+   },
+   {
+    "label": "3PT %",
+    "home": "36%",
+    "away": "36%",
+    "homeValue": 36,
+    "awayValue": 36
+   },
+   {
+    "label": "REBOUNDS PER GAME",
+    "home": "41.9",
+    "away": "43.8",
+    "homeValue": 41.9,
+    "awayValue": 43.8
+   },
+   {
+    "label": "ASSISTS PER GAME",
+    "home": "24.4",
+    "away": "28.4",
+    "homeValue": 24.4,
+    "awayValue": 28.4
+   },
+   {
+    "label": "STEALS PER GAME",
+    "home": "10.1",
+    "away": "8.3",
+    "homeValue": 10.1,
+    "awayValue": 8.3
+   },
+   {
+    "label": "BLOCKS PER GAME",
+    "home": "5.8",
+    "away": "5.1",
+    "homeValue": 5.8,
+    "awayValue": 5.1
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "POINTS PER GAME",
+    "home": "116.5",
+    "away": "112.6"
+   },
+   {
+    "label": "POINTS ALLOWED",
+    "home": "112.4",
+    "away": "113.4"
+   },
+   {
+    "label": "FIELD GOAL %",
+    "home": "48%",
+    "away": "45%"
+   }
+  ],
+  "leaders": [
+   {
+    "name": "Luka Doncic",
+    "side": "home",
+    "line": "36.0",
+    "note": "POINTS"
+   },
+   {
+    "name": "Luka Doncic",
+    "side": "home",
+    "line": "7.8",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Walker Kessler",
+    "side": "home",
+    "line": "11.3",
+    "note": "REBOUNDS"
+   },
+   {
+    "name": "Yaxel Lendeborg",
+    "side": "away",
+    "line": "18.4",
+    "note": "POINTS"
+   },
+   {
+    "name": "Yaxel Lendeborg",
+    "side": "away",
+    "line": "4.3",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Yaxel Lendeborg",
+    "side": "away",
+    "line": "7.2",
+    "note": "REBOUNDS"
+   }
+  ],
+  "pulse": {
+   "value": "55%",
+   "label": "LAL WIN CHANCE",
+   "caption": "ESPN BPI PROJECTION",
+   "side": "home",
+   "statusLabel": "PRE-MATCH",
+   "subtitle": "2026-27 NBA season",
+   "metrics": [
+    {
+     "label": "STREAK",
+     "value": "W2 - L1"
+    },
+    {
+     "label": "SERIES",
+     "value": "Series tied 1-1"
+    }
+   ]
+  },
+  "homeLineup": {
+   "formation": "STARTING 5",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "STARTING 5",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "timeline": [],
+  "commentary": [],
+  "form": {
+   "home": [
+    {
+     "result": "W",
+     "score": "131-113",
+     "opponent": "HOU",
+     "opponentName": "Houston Rockets",
+     "venue": "home",
+     "date": "2026-12-30T03:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "110-98",
+     "opponent": "MEM",
+     "opponentName": "Memphis Grizzlies",
+     "venue": "home",
+     "date": "2026-12-28T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "104-126",
+     "opponent": "PHI",
+     "opponentName": "Philadelphia 76ers",
+     "venue": "home",
+     "date": "2026-12-25T22:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "110-132",
+     "opponent": "DEN",
+     "opponentName": "Denver Nuggets",
+     "venue": "home",
+     "date": "2026-12-24T03:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "109-108",
+     "opponent": "IND",
+     "opponentName": "Indiana Pacers",
+     "venue": "home",
+     "date": "2026-12-22T03:00Z",
+     "competition": "Regular Season"
+    }
+   ],
+   "away": [
+    {
+     "result": "L",
+     "score": "107-110",
+     "opponent": "PHX",
+     "opponentName": "Phoenix Suns",
+     "venue": "away",
+     "date": "2026-12-29T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "105-104",
+     "opponent": "MIN",
+     "opponentName": "Minnesota Timberwolves",
+     "venue": "home",
+     "date": "2026-12-28T01:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "108-116",
+     "opponent": "DEN",
+     "opponentName": "Denver Nuggets",
+     "venue": "home",
+     "date": "2026-12-26T03:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "109-114",
+     "opponent": "LAC",
+     "opponentName": "LA Clippers",
+     "venue": "away",
+     "date": "2026-12-24T03:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "118-128",
+     "opponent": "DAL",
+     "opponentName": "Dallas Mavericks",
+     "venue": "home",
+     "date": "2026-12-23T03:30Z",
+     "competition": "Regular Season"
+    }
+   ]
+  },
+  "table": {
+   "groups": [
+    {
+     "title": "Pacific",
+     "total": 5,
+     "columns": [
+      "W",
+      "L",
+      "PCT",
+      "GB"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "13",
+       "name": "LA Lakers",
+       "values": [
+        "25",
+        "8",
+        ".758",
+        "-"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "21",
+       "name": "Phoenix",
+       "values": [
+        "16",
+        "16",
+        ".500",
+        "8.5"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "9",
+       "name": "Golden State",
+       "values": [
+        "16",
+        "17",
+        ".485",
+        "9"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "12",
+       "name": "LA Clippers",
+       "values": [
+        "6",
+        "26",
+        ".188",
+        "18.5"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "23",
+       "name": "Sacramento",
+       "values": [
+        "4",
+        "27",
+        ".129",
+        "20"
+       ]
+      }
+     ]
+    }
+   ],
+   "asOf": "2026-12-30T08:47:54.225Z"
+  }
+ },
+ "home": {
+  "id": "13",
+  "name": "Los Angeles Lakers",
+  "shortName": "LAL",
+  "color": "#552583",
+  "secondaryColor": "#fdb927"
+ },
+ "away": {
+  "id": "9",
+  "name": "Golden State Warriors",
+  "shortName": "GSW",
+  "color": "#fdb927",
+  "secondaryColor": "#1d428a"
+ },
+ "attach": true
+}

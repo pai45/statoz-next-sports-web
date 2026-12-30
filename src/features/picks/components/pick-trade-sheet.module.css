@@ -1,9 +1,40 @@
-.drawer { clip-path: none !important; }
-.body { display: grid; gap: var(--ds-space-20); padding: var(--ds-space-24); padding-bottom: max(var(--ds-space-24), env(safe-area-inset-bottom)); }
-.question { margin: 0; color: var(--ds-color-text-subtle); font-size: var(--ds-size-p14); line-height: var(--ds-leading-body); }
-.selection { display: flex; justify-content: space-between; gap: var(--ds-space-12); align-items: baseline; }
-.selection strong { min-width: 0; overflow-wrap: anywhere; font-size: var(--ds-size-p18); }
-.selection span { flex: none; color: var(--ds-color-accent-cyan); font-size: var(--ds-size-p14); }
-@media (width < 60rem) {
-  .drawer { inset: auto 0 0; margin: 0; width: 100%; height: auto; max-width: none; max-height: 90dvh; }
+/* The ticket: from the foot of a phone, in the middle of anything wider. */
+.sheet { --ds-clip-hud-sheet: none; inset: auto 0 0; width: 100%; height: auto; max-height: 94dvh; overflow: hidden auto; background: none; box-shadow: none; filter: drop-shadow(0 0 30px rgb(0 0 0 / 60%)); animation: rise .26s cubic-bezier(.2, .9, .3, 1) both; }
+.sheet::backdrop { background: rgb(5 8 15 / 78%); }
+/* The drawer's own lit edge: the ticket has one. */
+.sheet > span:first-child { display: none; }
+
+.ticket { --fill: #2878ff; --shape: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px); position: relative; isolation: isolate; container-type: inline-size; display: grid; gap: 16px; padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); }
+.ticket::before, .ticket::after { content: ""; position: absolute; clip-path: var(--shape); }
+.ticket::before { inset: 0; z-index: -2; background: linear-gradient(120deg, #fff, var(--tone) 10%, color-mix(in srgb, var(--tone) 26%, #3a4663) 36%, #3a4663 64%, var(--tone)); }
+.ticket::after { inset: 1.5px; z-index: -1; background: radial-gradient(120% 300px at 0 0, color-mix(in srgb, var(--fill) 34%, transparent), transparent), linear-gradient(170deg, #1b2540, #0c1220 70%); }
+
+.ticket > header { position: relative; display: grid; gap: 7px; padding: 0 44px 0 4px; }
+.ticket > header p { margin: 0; color: #cdd6e3; font-size: 14px; }
+.ticket .close { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #dbe3ef; }
+.close svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.close:hover { color: #fff; }
+.close:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: -6px; }
+.ticket h2 { font-size: 24px; }
+.ticket > header:not(:has(h2)) p { color: #fff; font: 700 17px/1.2 var(--display); }
+
+/* Where it tears: what you picked above, the stub your coins go on below. */
+.ticket[data-part="face"] { --shape: polygon(18px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 18px); padding-bottom: 18px; }
+.ticket[data-part="stub"] { --shape: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%, 0 9px); padding-top: 18px; }
+.ticket[data-part="face"]::after { inset: 1.5px 1.5px 0; } .ticket[data-part="stub"]::after { inset: 0 1.5px 1.5px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 46%) 0 8px, transparent 8px 14px) 50% 0 / calc(100% - 34px) 2px no-repeat, repeating-linear-gradient(115deg, transparent 0 16px, rgb(253 199 0 / 4%) 16px 18px), linear-gradient(100deg, #2b2a26, #161f33 44%, #111a2c); }
+
+/* The side you tapped, as it stood on its card. */
+.side { position: relative; isolation: isolate; display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 1.5px 1.5px 1.5px 16px; }
+.side::before, .side::after { content: ""; position: absolute; clip-path: var(--cut); }
+.side::before { inset: 0; z-index: -2; background: linear-gradient(90deg, color-mix(in srgb, var(--fill) 80%, #fff), var(--fill)); }
+.side::after { inset: 1.5px; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--fill) 52%, transparent), transparent calc(var(--chance) + 14%)), #0c1322; }
+.side strong { flex: 1; min-width: 0; font: 800 20px/1.15 var(--display); overflow-wrap: break-word; }
+.side b { display: grid; align-self: stretch; place-items: center; width: 116px; padding-left: 10px; background: linear-gradient(180deg, color-mix(in srgb, var(--fill) 86%, #fff), var(--fill) 50%, color-mix(in srgb, var(--fill) 80%, #000)); color: var(--on); font: 900 28px/1 var(--display); letter-spacing: .03em; clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 12.5px), calc(100% - 12.5px) 100%, 0 100%); }
+
+@keyframes rise { from { translate: 0 40px; opacity: 0; } }
+@media (min-width: 768px) {
+  .sheet { inset: 0; width: 460px; height: fit-content; margin: auto; }
+  .ticket { --shape: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); padding: 22px 24px 24px; }
+  .ticket[data-part="stub"] { --shape: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 9px); }
 }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }

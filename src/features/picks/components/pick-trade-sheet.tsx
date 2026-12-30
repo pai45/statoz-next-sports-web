@@ -1,38 +1,47 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { AdaptiveDrawer } from "@statoz/design-system/web";
 import type { PickMarket, PickOutcome } from "@/domain/predictions";
-import type { PickTradeSuccess } from "../order";
-import { PickOrderForm, usePickOrder, type PickOrder } from "./pick-order-form";
-import styles from "./pick-trade-sheet.module.css";
+import { MarketOutcomeMark } from "@/features/matches/components/market-outcome-mark";
+import { css } from "@/features/matches/match-page/parts";
+import { answerName, outcomeFill, outcomeInk, pickHeading, pickSubject } from "../market-detail-presentation";
+import { PickOrderForm, usePickOrder } from "./pick-order-form";
+import { Lit, lookStyles as k } from "./pick-parts";
+import type { PlacedPick } from "./pick-trading";
+import t from "./pick-trade-sheet.module.css";
 
-export { multiplierLabel, type PickTradeSuccess } from "../order";
+type Trade = { market: PickMarket; outcome: PickOutcome };
+type Props = { onClose: () => void; onPlaced: (placed: PlacedPick) => void };
 
-export function PickTradeSheet({ market, outcome, onClose, onPlaced }: {
-  market: PickMarket | null; outcome: PickOutcome | null;
-  onClose: () => void; onPlaced: (success: PickTradeSuccess) => void;
-}) {
-  return market && outcome ? <SheetOrder key={`${market.id}:${outcome.id}`} market={market} outcome={outcome} onClose={onClose} onPlaced={onPlaced} /> : null;
+/** An answer tapped on a card: the ticket for it, over the page it was tapped on. */
+export function PickTradeSheet({ trade, ...props }: Props & { trade: Trade | null }) {
+  return trade ? <Ticket key={`${trade.market.id}:${trade.outcome.id}`} {...trade} {...props} /> : null;
 }
 
-function SheetOrder({ market, outcome, onClose, onPlaced }: {
-  market: PickMarket; outcome: PickOutcome; onClose: () => void;
-  onPlaced: (success: PickTradeSuccess) => void;
-}) {
-  const order = usePickOrder(market, outcome, onPlaced, onClose);
-  return <PickOrderDrawer open market={market} outcome={outcome} order={order} onClose={onClose} />;
-}
-
-export function PickOrderDrawer({ open, market, outcome, order, onClose }: {
-  open: boolean; market: PickMarket; outcome: PickOutcome; order: PickOrder; onClose: () => void;
-}) {
+function Ticket({ market, outcome, onClose, onPlaced }: Trade & Props) {
+  const order = usePickOrder(market, outcome, (success) => onPlaced({ ...success, market, outcome }), onClose);
+  const close = () => { if (order.phase !== "submitting") onClose(); };
+  const fill = outcomeFill(outcome);
+  const heading = pickHeading(market), subject = pickSubject(market);
+  // The ticket is taken away, not closed, so the way back to the card it came from is kept here.
+  const [card] = useState(() => document.activeElement as HTMLElement | null);
+  useEffect(() => () => card?.focus({ preventScroll: true }), [card]);
   return (
-    <AdaptiveDrawer open={open} onClose={() => { if (order.phase !== "submitting") onClose(); }} title="Buy pick" className={styles.drawer}>
-      <div className={styles.body}>
-        <p className={styles.question}>{market.question}</p>
-        <div className={styles.selection}><strong>{outcome.label}</strong><span>{outcome.probabilityPercent}% chance</span></div>
-        <PickOrderForm outcome={outcome} order={order} />
+    <AdaptiveDrawer hud open onClose={close} title={`${market.question}: ${outcome.label}`} className={`${k.look} ${t.sheet}`}>
+      <div className={t.ticket} data-part="face" style={css({ "--fill": fill, "--on": outcomeInk(fill), "--chance": `${outcome.probabilityPercent}%` })}>
+        <header>
+          {subject === heading ? null : <p>{subject}</p>}
+          {heading ? <h2 className={k.lit}><Lit>{heading}</Lit></h2> : null}
+          <button type="button" className={t.close} aria-label="Close" onClick={close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </header>
+        <div className={t.side}>
+          <MarketOutcomeMark market={market} outcome={outcome} size={52} />
+          <strong>{answerName(market, outcome)}</strong>
+          <b aria-label={`${outcome.probabilityPercent}% chance`}>{outcome.probabilityPercent}%</b>
+        </div>
       </div>
+      <div className={t.ticket} data-part="stub"><PickOrderForm outcome={outcome} order={order} /></div>
     </AdaptiveDrawer>
   );
 }

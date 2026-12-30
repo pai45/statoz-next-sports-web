@@ -36,7 +36,7 @@
   overflow-wrap: anywhere;
 }
 .identity h1:focus, .promptPanel h2:focus { outline: none; }
-.identity p, .metrics dt, .track > span, .scoreCaption, .eyebrow {
+.identity p, .metrics dt, .track > span, .scoreCaption {
   font-family: var(--ds-font-display);
   font-size: var(--ds-size-p11);
   font-weight: var(--ds-weight-bold);
@@ -143,7 +143,6 @@
 .verdictIcon { display: grid; flex: 0 0 34px; height: 34px; place-items: center; border: 1px solid color-mix(in srgb, currentColor 50%, transparent); }
 .verdict strong { display: block; line-height: 1.25; }
 .verdict p { margin: 2px 0 0; line-height: 1.4; font-size: var(--ds-size-p13); color: var(--ds-color-text-subtle); overflow-wrap: anywhere; }
-.action { min-width: min(13rem, 100%); }
 
 .timer { display: flex; align-items: center; gap: var(--ds-space-10); margin: 0 0 var(--ds-space-14); color: var(--arena-accent); }
 .timer[data-urgent="true"] { color: var(--ds-color-danger); }
@@ -161,11 +160,9 @@
 .scoreStats dt { color: var(--ds-color-text-muted); font-size: var(--ds-size-p12); }
 .scoreStats dd { margin: 0; color: var(--ds-color-text-default); font-size: var(--ds-size-p20); font-weight: var(--ds-weight-bold); font-variant-numeric: tabular-nums; }
 .scoreStats [data-tone="gold"] dd { color: var(--ds-color-accent-gold); }
-.stars { margin-top: var(--ds-space-16); }
 .resultActions { min-width: 0; display: grid; gap: var(--ds-space-12); }
 .resultActions > h2, .intro h2 { margin: 0; font: var(--ds-weight-bold) clamp(1.35rem, 4vw, 2.4rem)/1.2 var(--ds-font-display); }
 .resultActions p, .intro p { margin: 0; }
-.eyebrow { color: var(--arena-accent); }
 .intro { max-width: 39rem; display: grid; gap: var(--ds-space-16); }
 .introStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-10); margin: var(--ds-space-8) 0; }
 .introStats > div { border: 1px solid var(--ds-color-border-default); background: var(--ds-color-background-secondary); padding: var(--ds-space-12); }
@@ -190,7 +187,6 @@
   .answer { min-height: 49px; padding-block: var(--ds-space-8); }
   .answerText { font-size: var(--ds-size-p15); }
   .dock { min-height: 0; flex-wrap: wrap; gap: var(--ds-space-8); padding-block: var(--ds-space-10); }
-  .dock .action { width: 100%; }
   .dock .feedback { flex-basis: 100%; }
 }
 
@@ -206,7 +202,6 @@
   .answer { min-height: 44px; padding-block: var(--ds-space-4); }
   .dock { flex-wrap: nowrap; min-height: 60px; }
   .dock .feedback { flex-basis: auto; }
-  .dock .action { width: auto; min-width: min(10rem, 100%); min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

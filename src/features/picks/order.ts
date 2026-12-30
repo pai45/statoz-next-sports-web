@@ -22,6 +22,12 @@ export function quotePickOrder(market: PickMarket, outcome: PickOutcome, stakeOz
   };
 }
 
+/** The nearest stake that can be placed: whole shares, at least one, and no more than you have. */
+export function snapStake(stakeOz: number, price: number, balanceOz: number): number {
+  const most = Math.max(1, Math.floor(balanceOz / price));
+  return Math.min(most, Math.max(1, Math.floor((stakeOz || 0) / price))) * price;
+}
+
 export function placementError(reason: Exclude<PlacePickResult, { ok: true }>["reason"]): string {
   if (reason === "insufficient") return "Your balance changed. Lower your stake and try again.";
   if (reason === "closed") return "This market has closed. Your pick was not placed.";
@@ -53,9 +59,4 @@ export function createPickOrderSubmission() {
       }
     },
   };
-}
-
-export function multiplierLabel(price: number): string {
-  if (price <= 0) return "\u2014";
-  return `${(100 / price).toFixed(2).replace(/0$/, "").replace(/\.0?$/, "")}\u00d7`;
 }

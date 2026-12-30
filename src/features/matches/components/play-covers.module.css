@@ -1,0 +1,6 @@
+/* A cover that is one link from edge to edge; its PLAY is drawn, not a second button. */
+.whole { display: grid; min-width: 0; color: inherit; text-decoration: none; }
+.whole:focus-visible { outline: none; filter: drop-shadow(0 0 3px var(--ds-color-accent-cyan)) drop-shadow(0 0 3px var(--ds-color-accent-cyan)); }
+.whole[style] > article[data-tone] { --tone: var(--game); }
+.scene { width: min(100%, 236px); margin: -14px auto -10px; }
+.stars { width: 74px; fill: var(--ds-color-accent-gold); filter: drop-shadow(0 0 7px color-mix(in srgb, var(--ds-color-accent-gold) 45%, transparent)); }

@@ -21,13 +21,18 @@ test("all ESPN starters and reserves have profiles, even without match totals", 
       for (const player of [...side.players, ...side.substitutes]) {
         assert.ok(player.playerId, player.name);
         const profile = playerByPath(playerPath(sport, player.playerId));
-        assert.ok(profile, player.name);
-        assert.ok(profile.teams.some(t => t.league === pack.leagueId), player.name);
+        // A replay of last season's match lines up players who have left since.
+        const lastSeason = pack.id === "epl_cfc_new";
+        // The directory has only the two WNBA sides of the Mercury report, so these names link nowhere.
+        const unlisted = pack.id === "wnba_nyl_lva";
+        assert.equal(Boolean(profile), !player.noProfile, player.name);
+        assert.ok(profile || lastSeason || unlisted, player.name);
+        assert.ok(lastSeason || unlisted || profile!.teams.some(t => t.league === pack.leagueId), player.name);
         counts[sport]++;
       }
     }
   }
-  assert.deepEqual(counts, { football: 330, basketball: 109, cricket: 94 });
+  assert.deepEqual(counts, { football: 370, basketball: 129, cricket: 118 });
 });
 
 test("one canonical profile per ESPN sport and ID, with local portraits only", () => {

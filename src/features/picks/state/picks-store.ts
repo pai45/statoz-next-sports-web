@@ -18,7 +18,7 @@ export type PicksSnapshot = {
 };
 export type PlacePickResult = { ok: true; position: PickPosition } | { ok: false; reason: "market" | "outcome" | "closed" | "stake" | "insufficient" };
 /** What one Claim All pass settled, so the caller credits and reveals once. */
-export type BatchSettlement = { settledCount: number; wonCount: number; stakeOz: number; payoutOz: number };
+export type BatchSettlement = { settledCount: number; wonCount: number; refundedCount: number; stakeOz: number; payoutOz: number };
 
 const storageKey = "statoz.next.sports-web.picks.v1";
 const listeners = new Set<() => void>();
@@ -92,6 +92,11 @@ export function setPickSort(value: PickSort): void { setFilters({ sort: value })
 export function resetFilters(): void { setFilters({ typeFilter: "all", sportFilter: "all", leagueFilter: "all", statusFilter: "all" }); }
 
 function openStatus(status: PickMarketStatus | undefined): boolean { return status === "upcoming" || status === "live"; }
+const closing = (market: PickMarket) => Date.parse(market.closesAt ?? "9999-12-31");
+/** What else is open in a pick's sport, the nearest first. */
+export function openPicksLike(market: PickMarket): PickMarket[] {
+  return pickMarkets.filter((other) => other.id !== market.id && other.sport === market.sport && openStatus(other.status)).toSorted((a, b) => closing(a) - closing(b));
+}
 export function selectFilteredMarkets(snapshot: PicksSnapshot): PickMarket[] {
   const filtered = pickMarkets.filter((market) => {
     if (market.sport === "tennis") return false;
@@ -103,16 +108,15 @@ export function selectFilteredMarkets(snapshot: PicksSnapshot): PickMarket[] {
     if (["live", "settled", "voided"].includes(snapshot.statusFilter) && market.status !== snapshot.statusFilter) return false;
     return true;
   });
-  const start = (market: PickMarket) => Date.parse(market.closesAt ?? "9999-12-31");
   return filtered.toSorted((a, b) => {
     if (snapshot.sort === "volume") return b.volumeOz - a.volumeOz;
     if (snapshot.sort === "trending") return trendScore(b) - trendScore(a);
-    if (snapshot.sort === "new") return start(b) - start(a);
+    if (snapshot.sort === "new") return closing(b) - closing(a);
     // Closing puts what can still be backed first, then soonest to close.
     if (snapshot.sort === "closing" && openStatus(a.status) !== openStatus(b.status)) {
       return openStatus(a.status) ? -1 : 1;
     }
-    return start(a) - start(b);
+    return closing(a) - closing(b);
   });
 }
 
@@ -195,6 +199,7 @@ export function settleAllClaimable(): BatchSettlement {
   const claimable = selectClaimable(snapshot);
   const settledById = new Map<string, PickPosition>();
   let wonCount = 0;
+  let refundedCount = 0;
   let stakeOz = 0;
   let payoutOz = 0;
 
@@ -206,9 +211,10 @@ export function settleAllClaimable(): BatchSettlement {
     stakeOz += settled.stakeOz;
     payoutOz += settled.payoutOz;
     if (settled.status === "won") wonCount += 1;
+    if (settled.status === "voided") refundedCount += 1;
   }
 
-  if (settledById.size === 0) return { settledCount: 0, wonCount: 0, stakeOz: 0, payoutOz: 0 };
+  if (settledById.size === 0) return { settledCount: 0, wonCount: 0, refundedCount: 0, stakeOz: 0, payoutOz: 0 };
   if (payoutOz > 0) {
     settleCoinReward({
       id: `pick-payout-batch:${[...settledById.keys()].sort().join("|")}`,
@@ -218,7 +224,7 @@ export function settleAllClaimable(): BatchSettlement {
     });
   }
   write({ ...snapshot, positions: snapshot.positions.map((item) => settledById.get(item.id) ?? item) });
-  return { settledCount: settledById.size, wonCount, stakeOz, payoutOz };
+  return { settledCount: settledById.size, wonCount, refundedCount, stakeOz, payoutOz };
 }
 
 /** The settled shape of one position against its resolved market. */

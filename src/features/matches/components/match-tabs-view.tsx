@@ -1,11 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 import { UnderlineTabs, accentVar } from "@statoz/design-system/web";
 import type { SportMatch } from "@/domain/matches";
-import type { FantasyContest } from "@/domain/fantasy";
 import { MatchPicksPanel } from "@/features/picks";
 import { MatchPredictTab } from "@/features/predictions";
 
@@ -15,12 +13,10 @@ import { MatchScoreboard } from "./match-scoreboard";
 import styles from "./match-detail.module.css";
 import { defaultMatchTab, matchTabFromHash, type MatchTab } from "../stats-presentation";
 
-/** Football only, and not the first tab, so other matches never download it. */
-const MatchFantasyTab = dynamic(() => import("@/features/fantasy/components/match-fantasy-tab").then((file) => file.MatchFantasyTab));
-
 /**
- * The match surfaces: the quizzes, the markets on the same fixture, football's
- * fantasy teams, the board those quizzes rank, and the scoreboard.
+ * The match surfaces of every sport but football, which has a page of its own:
+ * the quizzes, the markets on the same fixture, the board those quizzes rank,
+ * and the scoreboard.
  *
  * The tabs know about each other in exactly two places, both of which the app
  * has too: TOPS hands an unranked player to PREDICT, and PREDICT hands a
@@ -28,26 +24,24 @@ const MatchFantasyTab = dynamic(() => import("@/features/fantasy/components/matc
  */
 
 /** Labels only, as on the app's strip — the underline is the whole signal. */
-const mainTabs: { id: MatchTab; label: string }[] = [
+const tabs: { id: MatchTab; label: string }[] = [
   { id: "predict", label: "PREDICT" },
   { id: "picks", label: "PICKS" },
-  { id: "fantasy", label: "FANTASY" },
   { id: "tops", label: "TOPS" },
   { id: "stats", label: "STATS" },
 ];
 
-export function MatchTabsView({ match, detail, fantasy }: { match: SportMatch; detail: MatchDetailData; fantasy?: FantasyContest }) {
-  const tabs = match.sport === "football" ? mainTabs : mainTabs.filter((tab) => tab.id !== "fantasy");
+export function MatchTabsView({ match, detail }: { match: SportMatch; detail: MatchDetailData }) {
   const [activeTab, setActiveTab] = useState<MatchTab>(() => defaultMatchTab(match.status));
   useEffect(() => {
     const sync = () => {
       const tab = matchTabFromHash(window.location.hash);
-      if (tab && (tab !== "fantasy" || match.sport === "football")) setActiveTab(tab);
+      if (tab) setActiveTab(tab);
     };
     const task = window.setTimeout(sync, 0);
     window.addEventListener("hashchange", sync);
     return () => { window.clearTimeout(task); window.removeEventListener("hashchange", sync); };
-  }, [match.sport]);
+  }, []);
   const selectTab = (tab: MatchTab) => {
     setActiveTab(tab);
     // Keep the tab across a refresh or a shared link, without scrolling.
@@ -73,7 +67,6 @@ export function MatchTabsView({ match, detail, fantasy }: { match: SportMatch; d
           />
         ) : null}
         {activeTab === "picks" ? <MatchPicksPanel matchId={match.id} /> : null}
-        {activeTab === "fantasy" ? <MatchFantasyTab match={match} contest={fantasy} /> : null}
         {activeTab === "tops" ? (
           <MatchLeaderboardTab match={match} detail={detail} onJoin={() => selectTab("predict")} />
         ) : null}

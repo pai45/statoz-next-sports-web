@@ -1,12 +1,21 @@
 /*
  * Fantasy football. The pitch and the points are the only bright things here:
- * edges stay neutral, cyan marks what can be done, gold marks what was won.
+ * in the builder edges stay neutral, cyan marks what can be done, gold marks
+ * what was won. On the match page it wears that page's cards: lime frames for
+ * fantasy, a gold plate for your result, and metal edges for the places.
  */
 
 .screen,
 .tab {
   --edge: var(--ds-color-border-muted);
 }
+.tab { --panel: var(--ds-color-background-secondary); --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+/* The match page's card: a lit edge around a cut face. */
+.invite, .entered, .verdict { --tone: var(--ds-color-accent-lime); position: relative; isolation: isolate; }
+.verdict { --tone: var(--ds-color-accent-gold); }
+.invite::before, .invite::after, .entered::before, .entered::after, .verdict::before, .verdict::after { position: absolute; clip-path: var(--cut); content: ""; }
+.invite::before, .entered::before, .verdict::before { z-index: -2; inset: 0; background: linear-gradient(135deg, var(--ds-color-text-default), var(--tone) 10%, color-mix(in srgb, var(--tone) 24%, var(--panel)) 42%, color-mix(in srgb, var(--tone) 24%, var(--panel)) 68%, var(--tone)); }
+.invite::after, .entered::after, .verdict::after { z-index: -1; inset: 1.5px; background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 17%, var(--ds-color-background-primary)), var(--ds-color-background-primary) 58%); }
 
 /* ---- The builder's frame -------------------------------------------------- */
 
@@ -44,7 +53,7 @@
 .shapeRow { display: flex; min-width: 0; flex: none; align-items: center; padding: 0 4px 6px 0; }
 /* The shared chips bring their own side padding; here they line up with what is around them. */
 .shapeRow .shapes { min-width: 0; flex: 1; padding-inline: 12px 24px; mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
-.listFilters .chips, .resultGrid .chips { padding-inline: 0; }
+.listFilters .chips { padding-inline: 0; }
 
 /* ---- The pitch ------------------------------------------------------------ */
 
@@ -183,10 +192,10 @@ button.marker:hover .emptyShirt, .marker[data-active] .emptyShirt { stroke: var(
 
 /* ---- The match tab -------------------------------------------------------- */
 
-.tab { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; padding: 16px 16px 28px; }
+.tab { padding: 4px 0 12px; }
 .tab h2 { margin: 0; font: var(--ds-weight-black) var(--ds-size-p22)/1.15 var(--ds-font-display); }
 
-.invite { display: grid; max-width: 560px; gap: 14px; margin: 0 auto; }
+.invite { display: grid; max-width: 600px; gap: 14px; margin: 0 auto; padding: 20px; }
 .entered > *, .invite > * { min-width: 0; }
 .inviteHead, .enteredHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .hero { container-type: size; position: relative; height: 200px; overflow: hidden; }
@@ -210,19 +219,26 @@ button.marker:hover .emptyShirt, .marker[data-active] .emptyShirt { stroke: var(
 .crowdIn { gap: 8px; }
 .crowdIn > span > * + * { margin-left: -7px; }
 
-.entered { display: grid; max-width: 640px; gap: 14px; margin: 0 auto; }
+.entered { display: grid; max-width: 680px; gap: 14px; margin: 0 auto; padding: 20px; }
 .enteredHead > :last-child { flex: none; white-space: nowrap; }
 .enteredHead p { margin: 4px 0 0; color: var(--ds-color-text-muted); font-size: var(--ds-size-p13); }
 .enteredHead em { color: var(--ds-color-warning); font-style: normal; }
 .enteredActions { display: flex; gap: 10px; }
 .enteredActions > :first-child { flex: none; }
+.enteredActions .go { flex: 1; width: auto; }
 .demoNote { margin: 0; color: var(--ds-color-text-muted); font-size: var(--ds-size-p12); line-height: 1.45; }
+
+/* The way in: a solid plate with the three slashes, as on the game covers. */
+.go { position: relative; display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 14px; padding: 0 18px; border: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ds-color-accent-lime) 78%, var(--ds-color-text-default)), var(--ds-color-accent-lime) 55%, color-mix(in srgb, var(--ds-color-accent-lime) 82%, var(--ds-color-background-primary))); color: var(--ds-color-text-inverse); font: var(--ds-weight-black) var(--ds-size-p16)/1.1 var(--ds-font-display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px); }
+.go::after { width: 19px; height: 15px; flex: none; background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 8px, rgb(11 17 31 / 55%) 8px 11px, transparent 11px 16px, rgb(11 17 31 / 26%) 16px); content: ""; transform: skewX(-18deg); }
+.go:hover { filter: brightness(1.08); }
 
 /* ---- Results -------------------------------------------------------------- */
 
-.results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
-.verdict { display: flex; align-items: center; gap: 18px; padding: 16px; border: 1px solid var(--edge); background: var(--ds-color-background-secondary); }
-.verdict[data-podium] { border-color: color-mix(in srgb, var(--ds-color-accent-gold) 50%, transparent); }
+.results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; max-width: 760px; margin: 0 auto; }
+.results:has([data-split]) { max-width: none; }
+.verdict { display: flex; align-items: center; gap: 18px; padding: 16px; }
+.verdict[data-podium] { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--ds-color-accent-gold) 32%, transparent)); }
 .verdictPoints { display: grid; min-width: 84px; justify-items: center; }
 .verdictPoints b { font: var(--ds-weight-black) var(--ds-size-p43)/1 var(--ds-font-display); font-variant-numeric: tabular-nums; }
 .verdictPoints small { margin-top: 4px; color: var(--ds-color-text-muted); font-size: var(--ds-size-p12); }
@@ -244,18 +260,23 @@ button.marker:hover .emptyShirt, .marker[data-active] .emptyShirt { stroke: var(
 .resultGrid[data-split] { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: 20px; }
 .resultGrid[data-split] > .pitch { height: 640px; margin: 0; }
 
-.table { margin: 8px 0 0; padding: 0; list-style: none; border: 1px solid var(--edge); }
-.table li + li { border-top: 1px solid var(--edge); }
-.tableRow { display: flex; width: 100%; min-height: 56px; align-items: center; gap: 10px; padding: 6px 12px; border: 0; background: none; color: var(--ds-color-text-default); font: inherit; text-align: left; cursor: pointer; }
-.tableRow:hover { background: var(--ds-color-background-elevated); }
+.resultTabs { display: flex; width: fit-content; max-width: 100%; margin: 4px auto 12px; padding: 3px; background: var(--ds-color-background-secondary); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.resultTabs button { min-height: 40px; padding: 0 16px; border: 0; background: none; color: var(--ds-color-text-subtle); font: var(--ds-weight-bold) var(--ds-size-p14)/1 var(--ds-font-body); white-space: nowrap; cursor: pointer; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.resultTabs [aria-pressed="true"] { background: var(--ds-color-accent-cyan); color: var(--ds-color-text-inverse); }
+.table { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.tableRow { --metal: var(--ds-color-border-strong); display: flex; width: 100%; min-height: 60px; align-items: center; gap: 10px; padding: 6px 14px 6px 12px; border: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--metal) 28%, var(--panel)), var(--panel) 60%); box-shadow: inset 3px 0 var(--metal); color: var(--ds-color-text-default); font: inherit; text-align: left; cursor: pointer; }
+.tableRow[data-rank="1"] { --metal: var(--ds-color-accent-gold); }
+.tableRow[data-rank="2"] { --metal: var(--ds-color-rarity-silver-base); }
+.tableRow[data-rank="3"] { --metal: var(--ds-color-rarity-bronze-base); }
+.tableRow:hover { filter: brightness(1.18); }
 .tableRow:focus-visible { outline-offset: -2px; }
-.tableRow[data-self] { background: color-mix(in srgb, var(--ds-color-accent-cyan) 10%, transparent); }
+.tableRow[data-self] { --metal: var(--ds-color-accent-gold); background: linear-gradient(90deg, color-mix(in srgb, var(--metal) 34%, var(--panel)), color-mix(in srgb, var(--metal) 10%, var(--panel))); }
 .tableRow > svg:last-child { flex: none; color: var(--ds-color-text-muted); }
-.tableRank { width: 24px; flex: none; color: var(--ds-color-text-muted); font-size: var(--ds-size-p14); font-weight: var(--ds-weight-black); text-align: center; }
-.tableRow[data-rank="1"] .tableRank, .tableRow[data-rank="2"] .tableRank, .tableRow[data-rank="3"] .tableRank { color: var(--ds-color-accent-gold); }
+.tableRank { width: 28px; flex: none; color: var(--ds-color-text-subtle); font: var(--ds-weight-black) var(--ds-size-p16)/1 var(--ds-font-display); text-align: center; }
+.tableRow:is([data-rank="1"], [data-rank="2"], [data-rank="3"]) .tableRank { color: var(--metal); }
 .tableRow small i { display: inline-grid; width: 14px; height: 14px; margin-right: 5px; place-items: center; border-radius: 50%; background: var(--ds-color-accent-gold); color: var(--ds-color-text-inverse); font-size: var(--ds-size-p10); font-style: normal; font-weight: var(--ds-weight-black); line-height: 1; }
 .tablePrize { display: flex; flex: none; align-items: center; gap: 4px; color: var(--ds-color-accent-gold); font-size: var(--ds-size-p12); font-weight: var(--ds-weight-bold); }
-.tablePoints { min-width: 30px; flex: none; font-size: var(--ds-size-p17); font-weight: var(--ds-weight-black); font-variant-numeric: tabular-nums; text-align: right; }
+.tablePoints { min-width: 34px; flex: none; font: var(--ds-weight-black) var(--ds-size-p17)/1 var(--ds-font-display); font-variant-numeric: tabular-nums; text-align: right; }
 
 .rival { padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); }
 .rival p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 12px; color: var(--ds-color-text-muted); font-size: var(--ds-size-p13); }
@@ -326,6 +347,10 @@ button.marker:hover .emptyShirt, .marker[data-active] .emptyShirt { stroke: var(
   .topBar .iconButton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .topBar .iconButton { width: 44px; justify-content: center; }
   .verdict { gap: 12px; padding: 14px 12px; }
+  .invite, .entered { padding: 16px 14px; }
+  .go { gap: 10px; padding: 0 12px; font-size: var(--ds-size-p14); }
+  .resultTabs { width: 100%; }
+  .resultTabs button { flex: 1 1 auto; padding: 0 8px; }
   .verdictPoints { min-width: 72px; }
 }
 @media (min-width: 1024px) {
@@ -335,7 +360,6 @@ button.marker:hover .emptyShirt, .marker[data-active] .emptyShirt { stroke: var(
   .board .pitch { margin: 0 24px 24px; }
   .shapeRow .shapes { padding-left: 0; }
   .dock { padding: 14px 16px; }
-  .tab { height: auto; overflow: visible; padding: 20px 4px 32px; }
   .verdict { padding: 20px 24px; gap: 36px; }
   .verdict dl { grid-template-columns: repeat(3, 1fr); }
   .verdict dd { font-size: var(--ds-size-p20); }

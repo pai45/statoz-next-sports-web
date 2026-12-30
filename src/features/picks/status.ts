@@ -1,14 +1,9 @@
 import type {
   PickMarketStatus,
   PickMarketType,
-  PickPositionStatus,
 } from "@/domain/predictions";
 
-/**
- * The single source for a pick's status language, so the market cards, the
- * market detail and the portfolio strip all say the same thing in the same
- * colour.
- */
+/** The status language of the pick cards on the league, team and tennis pages. */
 
 export function pickMarketTypeLabel(type: PickMarketType = "event"): string {
   return type.toUpperCase();
@@ -36,31 +31,6 @@ export function pickMarketStatusColor(status: PickMarketStatus = "upcoming"): st
       return "var(--ds-color-accent-orange)";
     case "settled":
       return "var(--ds-color-success)";
-    default:
-      return "var(--ds-color-text-muted)";
-  }
-}
-
-export function pickPositionLabel(status: PickPositionStatus): string {
-  if (status === "settleable") return "CLAIM";
-  if (status === "voided") return "REFUNDED";
-  return status.toUpperCase();
-}
-
-export function pickPositionColor(status: PickPositionStatus): string {
-  switch (status) {
-    case "pending":
-      return "var(--ds-color-accent-cyan)";
-    case "live":
-      return "var(--ds-color-danger)";
-    case "unresolved":
-      return "var(--ds-color-accent-orange)";
-    case "settleable":
-      return "var(--ds-color-accent-gold)";
-    case "won":
-      return "var(--ds-color-success)";
-    case "lost":
-      return "var(--ds-color-danger)";
     default:
       return "var(--ds-color-text-muted)";
   }

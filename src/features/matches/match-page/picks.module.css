@@ -1,0 +1,135 @@
+/*
+ * A pick is a small ticket, next of kin to the match ticket. Its answers split
+ * it on a slant, each in its own colour with its chance on a plate at the foot,
+ * and a stub hangs under the tear line. With two answers, three or four it is
+ * the same size, and it brings that size along to any line of cards.
+ */
+.line { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+/* On the Play tab they follow the games, under a heading in lights. */
+.section { scroll-margin-top: 140px; }
+.section:not(:first-child) { margin-top: 30px; }
+.section .heading { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; font: 900 19px/1.2 var(--ds-font-display); }
+.heading::before, .heading::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgb(148 163 184 / 40%)); }
+.heading::after { scale: -1 1; }
+
+.ticket {
+  --stub: 38px; --edge: var(--ds-color-accent-cyan); --gold: var(--ds-color-accent-gold); --lime: var(--ds-color-accent-lime); --display: var(--ds-font-display);
+  /* Cut corners, and a notch in each side where the stub tears off. */
+  --shape: polygon(13px 0, 100% 0, 100% calc(100% - var(--stub) - 6px), calc(100% - 6px) calc(100% - var(--stub)), 100% calc(100% - var(--stub) + 6px), 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 calc(100% - var(--stub) + 6px), 6px calc(100% - var(--stub)), 0 calc(100% - var(--stub) - 6px), 0 13px);
+  container: pick / inline-size;
+  position: relative; isolation: isolate; display: flex; flex: none; flex-direction: column; width: var(--ticket, 216px); max-width: 100%; min-height: 232px;
+  color: #f8fafc; font: 400 14px/1.3 var(--ds-font-body);
+}
+.ticket::before, .ticket::after { content: ""; position: absolute; clip-path: var(--shape); }
+.ticket::before { inset: 0; z-index: -3; background: linear-gradient(135deg, #d5f6ff, var(--edge) 9%, #2f4468 34%, #2f4468 70%, var(--edge)); }
+.ticket::after { inset: 1.5px; z-index: -2; background: linear-gradient(180deg, transparent calc(100% - var(--stub)), #080d18 calc(100% - var(--stub))), radial-gradient(90% 46% at 50% 0, #1d2d4f, transparent), #0f1728; }
+.ticket[data-kind="shut"] { --edge: #5d6f8f; }
+.ticket[data-kind="ready"] { --edge: var(--gold); filter: drop-shadow(0 0 12px rgb(253 199 0 / 24%)); }
+
+.ticket .title { margin: 0; padding: 12px 8px 10px; color: #fff; font: italic 900 14px/1.16 var(--display); text-align: center; text-transform: uppercase; text-wrap: balance; }
+/* The display face runs "17" together, so figures get a little air. */
+.title span { letter-spacing: .06em; }
+
+/* ---- The answers, side by side ---- */
+.sides { --slant: 14px; --plate: 40px; --crest: 1; --top: 16px; display: flex; flex: 1; flex-wrap: wrap; gap: 0 2px; margin: 1.5px 1.5px 0; }
+/* With no title over them the crests have the room to stand larger, and the first answer takes the cut corner. */
+.ticket:not(:has(.title)) .sides { --crest: 1.18; --top: 33px; clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); }
+.ticket .side {
+  /* How far each edge leans; the outer two stand straight. */
+  --lt: var(--slant); --rb: var(--slant);
+  position: relative; isolation: isolate; display: flex; flex: 1 1 0; flex-direction: column; align-items: center; min-width: 0; min-height: 134px; margin: 0 calc(var(--slant) / -2); padding: var(--top) 0 0; border: 0; background: none; color: inherit; font: inherit; text-align: center;
+}
+.ticket .side:first-child { --lt: 0px; margin-left: 0; } .ticket .side:last-child { --rb: 0px; margin-right: 0; }
+.side::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(var(--lt) 0, 100% 0, calc(100% - var(--rb)) 100%, 0 100%); transition: filter .16s;
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--fill) 76%, #000), var(--fill) calc(var(--plate) * .5), color-mix(in srgb, var(--fill) 84%, #fff) calc(var(--plate) - 1px), #0b111f calc(var(--plate) - 1px) var(--plate), transparent var(--plate)),
+    /* Lit as far up as its chance goes. */
+    linear-gradient(0deg, color-mix(in srgb, var(--fill) 62%, #0f1728) var(--plate), color-mix(in srgb, var(--fill) 17%, #0f1728) calc(var(--plate) + (100% - var(--plate)) * var(--chance)), color-mix(in srgb, var(--fill) 9%, #0f1728));
+}
+.mark { position: relative; display: grid; flex: none; place-items: center; height: calc(47px * var(--crest)); filter: drop-shadow(0 5px 8px rgb(0 0 0 / 40%)); transition: translate .16s; }
+.mark > :first-child { zoom: var(--crest); }
+.name { flex: 1; max-width: 100%; padding: 8px 5px 5px; font-size: 14px; font-weight: 600; line-height: 1.12; text-shadow: 0 1px 5px #0a0e17; }
+.side b { display: grid; flex: none; place-items: center; height: var(--plate); color: var(--on); font: 900 21px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+/* The seams lean, and the figures between them lean along. */
+.side:first-child b { translate: calc(var(--slant) * -.4) 0; } .side:not(:first-child, :last-child) b { translate: calc(var(--slant) * -.35) 0; }
+[data-count="3"] .name { font-size: 13px; } [data-count="3"] .name[data-long] { padding-inline: 0; font-size: 10.5px; } .sides[data-count="3"] b { font-size: 19px; }
+button.side:hover::before { filter: brightness(1.22); } button.side:hover .mark { translate: 0 -2px; }
+button.side:active::before { filter: brightness(.9); }
+
+/* Four stand two by two, each with its crest beside its name. */
+.ticket [data-count="4"] { --plate: 32px; --crest: 1; }
+.ticket [data-count="4"] .side { display: grid; flex-basis: 40%; grid-template: 1fr auto / 1fr auto auto 1fr; min-height: 62px; padding: 0; }
+.ticket [data-count="4"] .side:nth-child(3) { --lt: 0px; margin-left: 0; } .ticket [data-count="4"] .side:nth-child(2) { --rb: 0px; margin-right: 0; }
+[data-count="4"] .mark { display: contents; } [data-count="4"] .mark > :first-child:not(em) { grid-area: 1 / 2; margin-right: 5px; }
+[data-count="4"] .name { grid-area: 1 / 3; padding: 0; }
+.sides[data-count="4"] b { grid-area: 2 / 1 / 3 / -1; font-size: 17px; }
+
+/* The one you backed, the one that won and the one in focus are drawn round, each in its own colour. */
+.side:is([data-held], [data-won], :focus-visible)::after {
+  content: ""; position: absolute; inset: 0; background: var(--ring);
+  clip-path: polygon(evenodd, var(--lt) 0, 100% 0, calc(100% - var(--rb)) 100%, 0 100%, var(--lt) 0, calc(var(--lt) + 2.5px) 2.5px, 2.5px calc(100% - 2.5px), calc(100% - var(--rb) - 2.5px) calc(100% - 2.5px), calc(100% - 2.5px) 2.5px, calc(var(--lt) + 2.5px) 2.5px);
+}
+.side[data-held] { --ring: var(--gold); }
+.side[data-won] { --ring: var(--lime); --fill: var(--lime) !important; --on: #0b111f !important; }
+.ticket .side:focus-visible { --ring: var(--ds-color-accent-cyan); outline: 0; }
+.side[data-lost] { filter: saturate(.35) brightness(.6); }
+.ticket[data-kind="shut"] .side:not([data-won], [data-lost]) { filter: saturate(.55) brightness(.8); }
+/* Your coins, pinned to the crest like a level badge. Two by two they go beside the chance. */
+.mark em { position: absolute; bottom: -6px; display: flex; align-items: center; gap: 4px; padding: 4px 8px; background: var(--gold); color: #0b111f; font: 800 12px/1 var(--display); white-space: nowrap; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); }
+/* Both names make room for them, so they stay level. */
+.sides:not([data-count="4"]):has(em) .name { padding-top: 12px; }
+[data-count="4"] .mark em { position: static; grid-area: 2 / 3 / 3 / -1; place-self: center end; z-index: 1; margin-right: 12px; padding: 4px 6px; font-size: 11px; }
+.sides[data-count="4"] [data-held] b { justify-content: start; padding-left: 10px; font-size: 16px; translate: none; }
+
+/* The medal an answer without a crest wears. */
+.medal { position: relative; isolation: isolate; display: grid; place-items: center; width: 43px; height: 47px; }
+.medal::before, .medal::after { content: ""; position: absolute; clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); }
+.medal::before { inset: 0; z-index: -2; background: linear-gradient(150deg, #fff, color-mix(in srgb, var(--fill) 70%, #fff) 14%, var(--fill) 44%, color-mix(in srgb, var(--fill) 42%, #000) 78%, var(--fill)); }
+.medal::after { inset: 3px; z-index: -1; background: linear-gradient(115deg, rgb(255 255 255 / 20%) 0 38%, transparent 38.6%), radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--fill) 62%, #131c30), color-mix(in srgb, var(--fill) 20%, #0b111f) 78%); }
+.medal svg { width: 54%; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- The stub ---- */
+.ticket :is(.stub, .claim) { position: relative; flex: none; height: var(--stub); color: #dbe3ef; text-decoration: none; }
+/* One line, and what does not fit on it drops out of sight: the coins make way for the time, the time for the crests. */
+.stub { display: flex; flex-flow: row-reverse wrap; justify-content: space-between; column-gap: 6px; overflow: hidden; padding: 0 30px 0 12px; font-size: 13px; font-weight: 700; line-height: var(--stub); white-space: nowrap; }
+.stub:has(.whose) { flex-direction: row; }
+.stub > * { display: flex; align-items: center; height: var(--stub); }
+.stub::before { content: ""; position: absolute; inset: 0 10px auto; height: 1.5px; background: rgb(255 255 255 / 32%); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 11px); }
+.stub::after { content: ""; position: absolute; top: calc(50% - 4px); right: 15px; width: 8px; height: 8px; border: solid var(--ds-color-accent-cyan); border-width: 2px 2px 0 0; rotate: 45deg; transition: translate .16s; }
+.stub:hover::after { translate: 3px 0; }
+.ticket .stub:focus-visible { outline: 0; background: linear-gradient(90deg, transparent, rgb(92 223 255 / 34%), transparent); color: #fff; }
+.stub time { color: #fff; }
+.whose { gap: 4px; color: #cdd6e3; }
+.pot { order: 1; gap: 5px; margin-right: auto; color: #ffe48a; font: 800 13px/1 var(--display); } .pot svg { color: var(--gold); }
+.tag i { display: flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 8px; background: #2b3750; font: 800 12px/1 var(--display); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+[data-kind="live"] .tag i { background: #ff4d4d; color: #fff; }
+[data-kind="live"] .tag i::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.4s infinite; }
+/* Coins to collect: the stub is there to be torn off. */
+.ticket .claim { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 1.5px; padding: 0; border: 0; background: repeating-linear-gradient(115deg, var(--gold) 0 11px, #dcab00 11px 22px); color: #0b111f; font: 900 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; clip-path: polygon(0 6px, 5px 1px, calc(100% - 5px) 1px, 100% 6px, 100% calc(100% - 13px), calc(100% - 13px) calc(100% - 1.5px), 0 calc(100% - 1.5px)); }
+.ticket:not([data-kind="ready"]) .claim { background: repeating-linear-gradient(115deg, #3a4a6b 0 11px, #324160 11px 22px); color: #e6ecf5; }
+.claim i { width: 19px; height: 15px; background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 8px, rgb(11 17 31 / 55%) 8px 11px, transparent 11px 16px, rgb(11 17 31 / 26%) 16px); transform: skewX(-18deg); }
+.ticket .claim:is(:hover, :focus-visible) { outline: 0; filter: brightness(1.12); }
+
+/* ---- Two across a phone ---- */
+@media (min-width: 360px) and (max-width: 767px) {
+  .line { --ticket: calc((100% - 10px) / 2); gap: 10px; } .line > .ticket { min-height: 206px; }
+}
+@media (max-width: 767px) { .section:not(:first-child) { margin-top: 24px; } }
+@container pick (max-width: 199px) {
+  .ticket .title { padding: 10px 6px 8px; font-size: 13px; }
+  .sides { --slant: 11px; --plate: 36px; --crest: .86; --top: 12px; } .ticket:not(:has(.title)) .sides { --crest: .96; --top: 28px; }
+  .ticket .side { min-height: 112px; }
+  .name { padding-top: 6px; font-size: 13px; } .side b { font-size: 18px; }
+  [data-count="3"] .name { padding-inline: 0; font-size: 11px; } [data-count="3"] .name[data-long] { font-size: 10px; } .sides[data-count="3"] b { font-size: 15px; }
+  /* Three drivers: no crest to go by, and names that would touch. */
+  [data-count="3"] .mark:not(:has([role="img"])) + .name { font-size: 10px; }
+  /* The crest spells a long name in three letters. */
+  [data-count="3"] .mark:has([role="img"]) + .name[data-long] { font-size: 0; }
+  .ticket [data-count="4"] .mark > :first-child:not(em), [data-count="4"] .mark em svg { display: none; } .sides[data-count="4"] [data-held] b { padding-left: 8px; font-size: 15px; } [data-count="4"] .mark em { margin-right: 9px; }
+  .mark em { padding: 4px 6px; font-size: 11px; }
+  .stub { padding: 0 28px 0 10px; } .stub::after { right: 14px; }
+}
+
+@keyframes blink { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .ticket *, .ticket *::before, .ticket *::after { animation: none !important; transition: none !important; } }

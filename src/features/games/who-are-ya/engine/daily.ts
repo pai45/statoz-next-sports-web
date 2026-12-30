@@ -5,15 +5,15 @@ import { poolFor, type WhoAthlete } from "./pool";
 
 export { maxGuesses, whoAreYaXp };
 
-/** Bumped only if the dealing rule changes, so shared days are never re-dealt. */
-const seedVersion = "v1";
+/** Bumped when the dealing rule or the pool changes. A day already begun keeps the player saved with it. */
+const seedVersion = "v2";
 
 /**
  * The mystery player for a sport on a day: the same for everyone, and no
- * repeat until the sport's whole pool has been used once.
+ * repeat until every well-known player has been used once.
  */
 export function mysteryFor(sport: WhoAreYaSport, dayKey: string): WhoAthlete | null {
-  const pool = poolFor(sport);
+  const pool = poolFor(sport).filter((athlete) => athlete.famous);
   const [index] = dailySlice(pool.length, `who-are-ya:${seedVersion}:${sport}`, dayIndexFor(dayKey), 1);
   return index === undefined ? null : pool[index];
 }

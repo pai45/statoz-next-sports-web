@@ -5,6 +5,7 @@ import qatarPackage from "../../snapshots/espn/f1-qatar-gp.json";
 import abuDhabiPackage from "../../snapshots/espn/f1-abu-dhabi-gp.json";
 import bahrainPackage from "../../snapshots/espn/f1-bahrain-2026.json";
 import belgianPackage from "../../snapshots/espn/f1-belgian-gp.json";
+import dutchPackage from "../../snapshots/espn/f1-dutch-gp.json";
 
 type RawClassification = {
   position: number;
@@ -20,6 +21,17 @@ type RacePackage = typeof racePackage;
 
 /** Lap-record holders no longer on the grid, named from ESPN's athlete records. */
 const formerDrivers: Record<string, string> = { "4623": "Kevin Magnussen", "293": "Pedro de la Rosa" };
+
+/** Points up to a race, or counting it once it has been run: the feed's own total is the whole season's. */
+function standingsAt(pkg: RacePackage, raced: boolean, colorOf: (driverId: string) => string) {
+  const codes: string[] = pkg.standings.raceCodes;
+  const upTo = codes.indexOf(pkg.race.abbreviation) + (raced ? 1 : 0);
+  const counted = new Set(codes.slice(0, upTo));
+  return (pkg.standings.drivers as Array<{ driverId: string; name: string; byRace: Record<string, number> }>)
+    .map((entry) => ({ driverId: entry.driverId, name: entry.name, color: colorOf(entry.driverId), points: Object.entries(entry.byRace).reduce((total, [code, points]) => total + (counted.has(code) ? points : 0), 0) }))
+    .sort((a, b) => b.points - a.points)
+    .map((entry, index) => ({ position: index + 1, ...entry }));
+}
 
 /** Builds a race report from a card_game F1 package (ESPN data), raced or not. */
 export function raceReportFrom(source: unknown, asset: string): F1RaceReport {
@@ -99,6 +111,7 @@ export function raceReportFrom(source: unknown, asset: string): F1RaceReport {
       color: entry.color,
       positions: run.map((session) => session.classification.find((candidate) => candidate.driverId === entry.driverId)?.position ?? 23),
     })),
+    standings: standingsAt(pkg, race.length > 0, (id) => `#${constructors[driver(id)?.constructorId ?? ""]?.color || "5cdfff"}`),
   };
 }
 
@@ -106,14 +119,20 @@ export const italianGpReport: F1RaceReport = raceReportFrom(racePackage, "/asset
 export const qatarGpReport: F1RaceReport = raceReportFrom(qatarPackage, "/assets/motorsport/lusail-circuit.svg");
 export const abuDhabiGpReport: F1RaceReport = raceReportFrom(abuDhabiPackage, "/assets/motorsport/yas-marina-circuit.svg");
 /** The 2027 opener: Bahrain's circuit from ESPN; ESPN has no 2027 sessions yet. */
-export const bahrainGp2027Report: F1RaceReport = { ...raceReportFrom(bahrainPackage, "/assets/motorsport/bahrain-circuit.svg"), id: "f1_bahrain_gp_2027", season: 2027, sessions: [], weekendTicks: [], weekendDrivers: [] };
+export const bahrainGp2027Report: F1RaceReport = { ...raceReportFrom(bahrainPackage, "/assets/motorsport/bahrain-circuit.svg"), id: "f1_bahrain_gp_2027", season: 2027, sessions: [], weekendTicks: [], weekendDrivers: [], standings: [] };
 
-/** Every race report a fixture can open, by fixture id. */
 /** ESPN event 600057439, behind the catalog's own Belgian GP fixture. */
 export const belgianGpReport: F1RaceReport = { ...raceReportFrom(belgianPackage, "/assets/motorsport/spa-circuit.svg"), id: "f1_belgian_gp" };
-export const f1RaceReports: F1RaceReport[] = [belgianGpReport, italianGpReport, qatarGpReport, abuDhabiGpReport, bahrainGp2027Report];
+/** The Dutch weekend is under way in the demo: ESPN's first practice stands in for the running order, the rest is to come. */
+export const dutchGpReport: F1RaceReport = { ...raceReportFrom(dutchPackage, "/assets/motorsport/zandvoort-circuit.svg"), id: "f1_dutch_gp" };
+const dutchPracticeReport: F1RaceReport = { ...dutchGpReport, id: "f1_dutch_practice" };
+/** Every race report a fixture can open, by fixture id. */
+export const f1RaceReports: F1RaceReport[] = [belgianGpReport, italianGpReport, qatarGpReport, abuDhabiGpReport, bahrainGp2027Report, dutchGpReport, dutchPracticeReport];
 
-const packages = new Map<string, unknown>([[qatarGpReport.id, qatarPackage], [abuDhabiGpReport.id, abuDhabiPackage], [bahrainGp2027Report.id, bahrainPackage]]);
+const packages = new Map<string, unknown>([
+  [belgianGpReport.id, belgianPackage], [italianGpReport.id, racePackage], [qatarGpReport.id, qatarPackage], [abuDhabiGpReport.id, abuDhabiPackage],
+  [bahrainGp2027Report.id, bahrainPackage], [dutchGpReport.id, dutchPackage], [dutchPracticeReport.id, dutchPackage],
+]);
 
 /**
  * The rest of an ESPN weekend's scoreboard (facts, sessions, standings, pulse)
@@ -128,7 +147,6 @@ export function f1ScoreboardFor(report: F1RaceReport): Partial<MatchDetailScoreb
   const lead = report.winner ?? report.pole;
   const ran = report.sessions.filter((session) => session.classification.length > 0);
   const gapOf = (entry: F1ClassificationRow) => entry.gap && entry.gap !== "undefined" ? `  ${entry.gap}` : "";
-  const standings = (pkg.standings.drivers as Array<{ name: string; points: number }>).slice(0, 5).map((entry) => `${entry.name} · ${entry.points}`);
   const sessionLabel = (label: string) => label === "Qual" ? "QUALIFYING" : label === "Race" ? "RACE" : label.replace(/^FP(\d)$/, "PRACTICE $1");
   return {
     facts: [
@@ -149,7 +167,7 @@ export function f1ScoreboardFor(report: F1RaceReport): Partial<MatchDetailScoreb
       ...(report.winner ? { resultNote: `${report.winner.name} won from P${report.winner.grid}` } : {}),
     },
     sessions: ran.map((session) => ({ label: sessionLabel(session.label), results: session.classification.slice(0, 3).map((entry) => `${entry.position}. ${entry.name}${entry.position > 1 ? gapOf(entry) : ""}`) })),
-    driverStandings: report.season === pkg.race.season ? standings : [],
+    driverStandings: report.standings.slice(0, 5).map((entry) => `${entry.name} · ${entry.points}`),
     scoreRows: [
       ...(report.winner ? [{ label: "WINNER", home: report.winner.name, away: report.winner.constructor }] : []),
       ...(report.pole ? [{ label: "POLE", home: report.pole.name, away: report.pole.constructor }] : []),

@@ -52,6 +52,7 @@
   padding: 0;
   overflow-y: auto;
   list-style: none;
+  text-align: start;
   border: 1px solid color-mix(in srgb, var(--arena-accent, var(--ds-color-accent-cyan)) 55%, transparent);
   background: var(--ds-color-background-secondary);
   box-shadow: var(--ds-shadow-panel);
@@ -67,6 +68,8 @@
 }
 .list li + li { border-top: 1px solid var(--ds-color-border-subtle); }
 .list li[data-active] { background: color-mix(in srgb, var(--arena-accent, var(--ds-color-accent-cyan)) 14%, transparent); }
+.list li[aria-disabled] { opacity: .5; cursor: default; }
+.thumb { flex: none; width: 36px; height: 36px; object-fit: cover; object-position: center top; border-radius: 50%; background: var(--ds-color-background-muted); }
 .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--ds-weight-semibold); }
 .meta {
   flex: none;
@@ -76,3 +79,8 @@
 }
 .empty { min-height: 1.25rem; margin: var(--ds-space-6) 0 0; color: var(--ds-color-text-muted); font-size: var(--ds-size-p13); }
 .empty:empty { min-height: 0; margin: 0; }
+
+/* In the page: the list has its place under the field, and scrolls when there is less room. */
+.combobox[data-inline] { display: flex; flex-direction: column; min-height: 0; }
+.combobox[data-inline] .field { flex: none; }
+.combobox[data-inline] .list { position: static; flex: 0 1 auto; min-height: 0; max-height: none; border: 0; background: none; box-shadow: none; overscroll-behavior: contain; }

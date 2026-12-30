@@ -44,7 +44,7 @@ export const quizGuides: ModeGuide[] = [
     ],
     steps: [
       { title: "Pick a path", body: "Easy, Medium, Hard or World. Each colour is a difficulty." },
-      { title: "Lock in each answer", body: "Choose an option, lock it in, then tap Next when you’re ready." },
+      { title: "Tap your answer", body: "The first tap counts. The next question comes by itself, or tap anywhere to go on." },
       { title: "Earn stars", body: "One star for any correct answer, two for 7/10, three for a perfect 10." },
     ],
     facts: [
@@ -80,7 +80,7 @@ export const quizGuides: ModeGuide[] = [
     title: "WHO ARE YA?",
     tagline: "Eight guesses to name the mystery player",
     subtitle: "// CLUES IN COLOUR",
-    purpose: "Every guess comes back as a row of clue tiles that show how close you are.",
+    purpose: "A famous player hides behind a blurred photo. Every guess gives you clues and clears the picture.",
     icon: "psychology",
     accent: "orange",
     stats: [
@@ -89,12 +89,12 @@ export const quizGuides: ModeGuide[] = [
       { icon: "lightbulb", label: "GOLD", sub: "close", accent: "gold" },
     ],
     steps: [
-      { title: "Guess any player", body: "Search the pool and pick a name." },
-      { title: "Read the tiles", body: "Green matches the mystery player, gold is close, and arrows point to a higher or lower number." },
-      { title: "Narrow it down", body: "Use each row to rule players out until you land on the answer." },
+      { title: "Guess any player", body: "Search by name, club or country. It doesn’t have to be right: every guess gives clues." },
+      { title: "Read the tiles", body: "Green is a match, gold is close, grey is no match. Arrows say if the mystery player is older, taller or wears a higher number." },
+      { title: "Narrow it down", body: "The row under the photo adds up everything you know so far." },
     ],
     facts: [
-      { icon: "public", label: "Close means", body: "Same continent or conference, a shared position, a past club, or a number within range." },
+      { icon: "public", label: "Close means", body: "Same continent, league or conference, a similar position, or a number within two." },
     ],
   },
   {

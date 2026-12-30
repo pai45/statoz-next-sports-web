@@ -1,14 +1,21 @@
 import { fantasyContestFor } from "@/mocks/fantasy";
-import { matchById, matchDetailFor, motorsportWeekendFor } from "@/mocks/matches";
+import { matchById, matchDetailFor, sportFixtures } from "@/mocks/matches";
+import { matchDemoAnchor } from "@/mocks/matches/anchor";
+import { BasketballMatchPage } from "@/features/matches/match-page/basketball/basketball-match-page";
+import { CricketMatchPage } from "@/features/matches/match-page/cricket/cricket-match-page";
+import { FootballMatchPage } from "@/features/matches/match-page/football/football-match-page";
+import { RaceMatchPage } from "@/features/matches/match-page/race/race-match-page";
+import { nextMatchToPlay } from "@/features/matches/match-page/next-match";
 import { MatchSummaryHeader } from "@/features/matches/components/match-summary-header";
 import { MatchTabsView } from "@/features/matches/components/match-tabs-view";
 import { MatchDetailContext } from "@/features/matches/components/match-detail-context";
-import { MotorsportWeekendSchedule } from "@/features/matches/components/motorsport-weekend-schedule";
-import { sessionForWeekend } from "@/features/matches/motorsport-weekend";
 import { allMockMatchIds } from "@/mocks/matches";
 import { notFound } from "next/navigation";
 
 import styles from "@/features/matches/components/match-detail.module.css";
+
+/** Tennis still has the older page. */
+const pages = { football: FootballMatchPage, basketball: BasketballMatchPage, cricket: CricketMatchPage, motorsport: RaceMatchPage, tennis: undefined };
 
 export function generateStaticParams() {
   return allMockMatchIds.map((matchId) => ({ matchId }));
@@ -26,17 +33,16 @@ export default async function MatchDetailPage({
     notFound();
   }
   const detail = matchDetailFor(match);
-  const weekend = motorsportWeekendFor(match);
-  const session = weekend?.sessions.find(item => item.fixtureId === match.id);
+  const Page = pages[match.sport];
+  if (Page) {
+    return <Page key={match.id} match={match} detail={detail} fantasy={match.sport === "football" ? fantasyContestFor(match) : undefined} next={match.status === "scheduled" ? undefined : nextMatchToPlay(match, sportFixtures, matchDemoAnchor)} />;
+  }
 
   return (
     <div className={styles.page} data-match-detail>
-      <div className={styles.frame} data-motorsport={Boolean(weekend) || undefined}>
-        {weekend ? <div className={styles.weekendHeader}>
-          <MatchSummaryHeader match={match} motorsportSession={session && sessionForWeekend(weekend, session)} />
-          <MotorsportWeekendSchedule weekend={weekend} currentFixtureId={match.id} />
-        </div> : <MatchSummaryHeader match={match} />}
-        <MatchTabsView match={match} detail={detail} fantasy={fantasyContestFor(match)} />
+      <div className={styles.frame}>
+        <MatchSummaryHeader match={match} />
+        <MatchTabsView match={match} detail={detail} />
         <MatchDetailContext match={match} />
       </div>
     </div>

@@ -28,6 +28,8 @@ export type MotorsportWeekend = {
   title: string;
   series: string;
   circuit?: string;
+  /** The circuit's outline, drawn in one line. */
+  track?: string;
   status?: 'postponed' | 'cancelled';
   sessions: MotorsportSession[];
 };

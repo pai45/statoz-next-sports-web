@@ -1,0 +1,1887 @@
+{
+ "id": "epl_cfc_new",
+ "sport": "football",
+ "leagueId": "epl",
+ "status": "live",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "740889",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=740889",
+  "date": "2026-03-14T17:30Z",
+  "fetchedAt": "2026-12-30T06:55:30.847Z",
+  "freeze": {
+   "minute": 67
+  }
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "LIVE"
+   },
+   {
+    "label": "PLAYED",
+    "value": "14 Mar 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Stamford Bridge"
+   },
+   {
+    "label": "ATTENDANCE",
+    "value": "39,587"
+   }
+  ],
+  "intel": {
+   "competition": "English Premier League",
+   "season": "2025-26 English Premier League",
+   "venue": "Stamford Bridge // London, England",
+   "attendance": "39,587",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "14 Mar 2026"
+    },
+    {
+     "label": "SHOTS",
+     "value": "13 - 5"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "label": "SHOTS",
+    "home": "13",
+    "away": "5",
+    "homeValue": 13,
+    "awayValue": 5
+   },
+   {
+    "label": "ON TARGET",
+    "home": "3",
+    "away": "2",
+    "homeValue": 3,
+    "awayValue": 2
+   },
+   {
+    "label": "CORNERS",
+    "home": "5",
+    "away": "1",
+    "homeValue": 5,
+    "awayValue": 1
+   },
+   {
+    "label": "OFFSIDES",
+    "home": "0",
+    "away": "0",
+    "homeValue": 0,
+    "awayValue": 0
+   },
+   {
+    "label": "YELLOW CARDS",
+    "home": "2",
+    "away": "0",
+    "homeValue": 2,
+    "awayValue": 0
+   }
+  ],
+  "timeline": [
+   {
+    "minute": "0'",
+    "type": "score",
+    "player": "Kickoff",
+    "marker": true,
+    "label": "Kickoff"
+   },
+   {
+    "minute": "18'",
+    "side": "away",
+    "type": "goal",
+    "player": "Anthony Gordon",
+    "secondary": "Joe Willock",
+    "scoreDisplay": "0-1",
+    "description": "Goal! Chelsea 0, Newcastle United 1. Anthony Gordon (Newcastle United) right footed shot from the centre of the box to the bottom left corner. Assisted by Joe Willock.",
+    "detail": "Right foot · assist Joe Willock"
+   },
+   {
+    "minute": "23'",
+    "side": "home",
+    "type": "yellow",
+    "player": "Wesley Fofana",
+    "description": "Wesley Fofana (Chelsea) is shown the yellow card for a bad foul.",
+    "detail": "Foul"
+   },
+   {
+    "minute": "25'",
+    "side": "home",
+    "type": "yellow",
+    "player": "Moisés Caicedo",
+    "description": "Moisés Caicedo (Chelsea) is shown the yellow card for a bad foul.",
+    "detail": "Foul"
+   },
+   {
+    "minute": "45'+4'",
+    "type": "score",
+    "player": "Half time",
+    "marker": true,
+    "label": "Half time"
+   },
+   {
+    "minute": "45'",
+    "side": "home",
+    "type": "substitution",
+    "player": "Liam Delap",
+    "secondary": "Malo Gusto",
+    "description": "Substitution, Chelsea. Liam Delap replaces Malo Gusto."
+   },
+   {
+    "minute": "61'",
+    "side": "home",
+    "type": "substitution",
+    "player": "Romeo Lavia",
+    "secondary": "Moisés Caicedo",
+    "description": "Substitution, Chelsea. Roméo Lavia replaces Moisés Caicedo."
+   },
+   {
+    "minute": "67'",
+    "side": "away",
+    "type": "substitution",
+    "player": "Joelinton",
+    "secondary": "Nick Woltemade",
+    "description": "Substitution, Newcastle United. Joelinton replaces Nick Woltemade."
+   }
+  ],
+  "scorers": [
+   {
+    "minute": "18'",
+    "player": "Anthony Gordon",
+    "side": "away",
+    "note": "Assist: Joe Willock"
+   }
+  ],
+  "commentary": [
+   {
+    "minute": "—",
+    "text": "Lineups are announced and players are warming up.",
+    "sequence": 0
+   },
+   {
+    "minute": "—",
+    "text": "First Half begins.",
+    "sequence": 1,
+    "kind": "kickoff"
+   },
+   {
+    "minute": "8'",
+    "text": "Corner, Chelsea. Conceded by Lewis Hall.",
+    "sequence": 2,
+    "kind": "corner-awarded",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Lewis Hall"
+    ]
+   },
+   {
+    "minute": "9'",
+    "text": "Corner, Chelsea. Conceded by Anthony Gordon.",
+    "sequence": 3
+   },
+   {
+    "minute": "9'",
+    "text": "Attempt missed. Wesley Fofana (Chelsea) header from the centre of the box is just a bit too high. Assisted by Reece James with a cross following a corner.",
+    "sequence": 4,
+    "kind": "shot-off-target",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Wesley Fofana",
+     "Reece James"
+    ]
+   },
+   {
+    "minute": "10'",
+    "text": "Foul by Lewis Hall (Newcastle United).",
+    "sequence": 5,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Lewis Hall",
+     "Malo Gusto"
+    ]
+   },
+   {
+    "minute": "10'",
+    "text": "Malo Gusto (Chelsea) wins a free kick in the defensive half.",
+    "sequence": 6,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Lewis Hall",
+     "Malo Gusto"
+    ]
+   },
+   {
+    "minute": "11'",
+    "text": "Foul by Malick Thiaw (Newcastle United).",
+    "sequence": 7,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Malick Thiaw",
+     "João Pedro"
+    ]
+   },
+   {
+    "minute": "11'",
+    "text": "João Pedro (Chelsea) wins a free kick in the defensive half.",
+    "sequence": 8,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Malick Thiaw",
+     "João Pedro"
+    ]
+   },
+   {
+    "minute": "12'",
+    "text": "Attempt missed. Reece James (Chelsea) right footed shot from outside the box is high and wide to the left.",
+    "sequence": 9,
+    "kind": "shot-off-target",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Reece James"
+    ]
+   },
+   {
+    "minute": "13'",
+    "text": "Attempt saved. Alejandro Garnacho (Chelsea) right footed shot from the left side of the box is saved in the centre of the goal by Aaron Ramsdale (Newcastle United). Assisted by Reece James.",
+    "sequence": 10,
+    "kind": "shot-on-target",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Alejandro Garnacho",
+     "Reece James"
+    ]
+   },
+   {
+    "minute": "14'",
+    "text": "Attempt missed. Cole Palmer (Chelsea) left footed shot from the centre of the box is close, but misses to the left. Assisted by Malo Gusto.",
+    "sequence": 11,
+    "kind": "shot-off-target",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Cole Palmer",
+     "Malo Gusto"
+    ]
+   },
+   {
+    "minute": "16'",
+    "text": "Attempt blocked. Enzo Fernández (Chelsea) right footed shot from outside the box is blocked. Assisted by Alejandro Garnacho.",
+    "sequence": 12,
+    "kind": "shot-blocked",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Enzo Fernández",
+     "Alejandro Garnacho"
+    ]
+   },
+   {
+    "minute": "16'",
+    "text": "Attempt missed. Alejandro Garnacho (Chelsea) right footed shot from outside the box misses to the right. Assisted by Reece James.",
+    "sequence": 13,
+    "kind": "shot-off-target",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Alejandro Garnacho",
+     "Reece James"
+    ]
+   },
+   {
+    "minute": "18'",
+    "text": "Goal! Chelsea 0, Newcastle United 1. Anthony Gordon (Newcastle United) right footed shot from the centre of the box to the bottom left corner. Assisted by Joe Willock.",
+    "sequence": 14,
+    "kind": "goal",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Anthony Gordon",
+     "Joe Willock"
+    ]
+   },
+   {
+    "minute": "21'",
+    "text": "Foul by Malick Thiaw (Newcastle United).",
+    "sequence": 15,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Malick Thiaw",
+     "João Pedro"
+    ]
+   },
+   {
+    "minute": "21'",
+    "text": "João Pedro (Chelsea) wins a free kick in the defensive half.",
+    "sequence": 16,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Malick Thiaw",
+     "João Pedro"
+    ]
+   },
+   {
+    "minute": "22'",
+    "text": "Foul by Tino Livramento (Newcastle United).",
+    "sequence": 17,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Tino Livramento",
+     "Marc Cucurella"
+    ]
+   },
+   {
+    "minute": "22'",
+    "text": "Marc Cucurella (Chelsea) wins a free kick on the left wing.",
+    "sequence": 18,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Tino Livramento",
+     "Marc Cucurella"
+    ]
+   },
+   {
+    "minute": "23'",
+    "text": "Anthony Gordon (Newcastle United) wins a free kick on the left wing.",
+    "sequence": 19,
+    "kind": "foul",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Wesley Fofana",
+     "Anthony Gordon"
+    ]
+   },
+   {
+    "minute": "23'",
+    "text": "Foul by Wesley Fofana (Chelsea).",
+    "sequence": 20,
+    "kind": "foul",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Wesley Fofana",
+     "Anthony Gordon"
+    ]
+   },
+   {
+    "minute": "23'",
+    "text": "Wesley Fofana (Chelsea) is shown the yellow card for a bad foul.",
+    "sequence": 21,
+    "kind": "yellow-card",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Wesley Fofana"
+    ]
+   },
+   {
+    "minute": "24'",
+    "text": "Attempt missed. Malick Thiaw (Newcastle United) header from the centre of the box is too high. Assisted by Lewis Hall with a cross following a set piece situation.",
+    "sequence": 22,
+    "kind": "shot-off-target",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Malick Thiaw",
+     "Lewis Hall"
+    ]
+   },
+   {
+    "minute": "25'",
+    "text": "Foul by Moisés Caicedo (Chelsea).",
+    "sequence": 23,
+    "kind": "foul",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Moisés Caicedo",
+     "Nick Woltemade"
+    ]
+   },
+   {
+    "minute": "25'",
+    "text": "Nick Woltemade (Newcastle United) wins a free kick in the attacking half.",
+    "sequence": 24,
+    "kind": "foul",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Moisés Caicedo",
+     "Nick Woltemade"
+    ]
+   },
+   {
+    "minute": "25'",
+    "text": "Moisés Caicedo (Chelsea) is shown the yellow card for a bad foul.",
+    "sequence": 25,
+    "kind": "yellow-card",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Moisés Caicedo"
+    ]
+   },
+   {
+    "minute": "30'",
+    "text": "Attempt blocked. Cole Palmer (Chelsea) left footed shot from the centre of the box is blocked. Assisted by Alejandro Garnacho.",
+    "sequence": 26,
+    "kind": "shot-blocked",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Cole Palmer",
+     "Alejandro Garnacho"
+    ]
+   },
+   {
+    "minute": "34'",
+    "text": "Attempt saved. Joe Willock (Newcastle United) right footed shot from a difficult angle on the right is saved in the top right corner by Robert Sánchez (Chelsea). Assisted by Jacob Ramsey with a through ball.",
+    "sequence": 27,
+    "kind": "shot-hit-woodwork",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Joe Willock",
+     "Jacob Ramsey"
+    ]
+   },
+   {
+    "minute": "34'",
+    "text": "Corner, Newcastle United. Conceded by Robert Sánchez.",
+    "sequence": 28,
+    "kind": "corner-awarded",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Robert Sánchez"
+    ]
+   },
+   {
+    "minute": "37'",
+    "text": "Attempt blocked. Reece James (Chelsea) right footed shot from outside the box is blocked. Assisted by Cole Palmer.",
+    "sequence": 29,
+    "kind": "shot-blocked",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Reece James",
+     "Cole Palmer"
+    ]
+   },
+   {
+    "minute": "37'",
+    "text": "Attempt saved. Cole Palmer (Chelsea) left footed shot from outside the box is saved in the bottom left corner by Aaron Ramsdale (Newcastle United). Assisted by Moisés Caicedo.",
+    "sequence": 30,
+    "kind": "shot-on-target",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Cole Palmer",
+     "Moisés Caicedo"
+    ]
+   },
+   {
+    "minute": "38'",
+    "text": "Enzo Fernández (Chelsea) wins a free kick in the attacking half.",
+    "sequence": 31,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Tino Livramento",
+     "Enzo Fernández"
+    ]
+   },
+   {
+    "minute": "38'",
+    "text": "Foul by Tino Livramento (Newcastle United).",
+    "sequence": 32,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Tino Livramento",
+     "Enzo Fernández"
+    ]
+   },
+   {
+    "minute": "38'",
+    "text": "Delay in match (Chelsea).",
+    "sequence": 33
+   },
+   {
+    "minute": "39'",
+    "text": "Delay over. They are ready to continue.",
+    "sequence": 34
+   },
+   {
+    "minute": "40'",
+    "text": "Attempt missed. Reece James (Chelsea) right footed shot from outside the box is close, but misses to the left from a direct free kick.",
+    "sequence": 35,
+    "kind": "free-kick",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Reece James"
+    ]
+   },
+   {
+    "minute": "45'",
+    "text": "Anthony Gordon (Newcastle United) wins a free kick in the defensive half.",
+    "sequence": 36,
+    "kind": "foul",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Reece James",
+     "Anthony Gordon"
+    ]
+   },
+   {
+    "minute": "45'",
+    "text": "Foul by Reece James (Chelsea).",
+    "sequence": 37,
+    "kind": "foul",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Reece James",
+     "Anthony Gordon"
+    ]
+   },
+   {
+    "minute": "45'",
+    "text": "Fourth official has announced 4 minutes of added time.",
+    "sequence": 38
+   },
+   {
+    "minute": "45'+3'",
+    "text": "Attempt saved. Jacob Ramsey (Newcastle United) right footed shot from outside the box is saved in the centre of the goal by Robert Sánchez (Chelsea). Assisted by Harvey Barnes.",
+    "sequence": 39,
+    "kind": "shot-on-target",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Jacob Ramsey",
+     "Harvey Barnes"
+    ]
+   },
+   {
+    "minute": "45'+4'",
+    "text": "First Half ends, Chelsea 0, Newcastle United 1.",
+    "sequence": 40,
+    "kind": "halftime"
+   },
+   {
+    "minute": "45'",
+    "text": "Second Half begins Chelsea 0, Newcastle United 1.",
+    "sequence": 41
+   },
+   {
+    "minute": "45'",
+    "text": "Substitution, Chelsea. Liam Delap replaces Malo Gusto.",
+    "sequence": 42,
+    "kind": "substitution",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Liam Delap",
+     "Malo Gusto"
+    ]
+   },
+   {
+    "minute": "49'",
+    "text": "Attempt saved. Liam Delap (Chelsea) right footed shot from outside the box is saved in the bottom right corner by Aaron Ramsdale (Newcastle United).",
+    "sequence": 43,
+    "kind": "shot-on-target",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Liam Delap"
+    ]
+   },
+   {
+    "minute": "49'",
+    "text": "Corner, Chelsea. Conceded by Malick Thiaw.",
+    "sequence": 44
+   },
+   {
+    "minute": "51'",
+    "text": "Attempt blocked. Jacob Murphy (Newcastle United) left footed shot from outside the box is blocked. Assisted by Jacob Ramsey.",
+    "sequence": 45,
+    "kind": "shot-blocked",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Jacob Murphy",
+     "Jacob Ramsey"
+    ]
+   },
+   {
+    "minute": "52'",
+    "text": "Attempt blocked. João Pedro (Chelsea) left footed shot from outside the box is blocked. Assisted by Marc Cucurella.",
+    "sequence": 46,
+    "kind": "shot-blocked",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "João Pedro",
+     "Marc Cucurella"
+    ]
+   },
+   {
+    "minute": "53'",
+    "text": "Foul by Joe Willock (Newcastle United).",
+    "sequence": 47,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Joe Willock",
+     "Wesley Fofana"
+    ]
+   },
+   {
+    "minute": "53'",
+    "text": "Wesley Fofana (Chelsea) wins a free kick in the defensive half.",
+    "sequence": 48,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Joe Willock",
+     "Wesley Fofana"
+    ]
+   },
+   {
+    "minute": "54'",
+    "text": "Attempt blocked. Alejandro Garnacho (Chelsea) right footed shot from outside the box is blocked. Assisted by Marc Cucurella.",
+    "sequence": 49,
+    "kind": "shot-blocked",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Alejandro Garnacho",
+     "Marc Cucurella"
+    ]
+   },
+   {
+    "minute": "58'",
+    "text": "Corner, Chelsea. Conceded by Jacob Murphy.",
+    "sequence": 50,
+    "kind": "corner-awarded",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Alejandro Garnacho"
+    ]
+   },
+   {
+    "minute": "60'",
+    "text": "Attempt blocked. João Pedro (Chelsea) left footed shot from the centre of the box is blocked. Assisted by Marc Cucurella with a headed pass.",
+    "sequence": 51
+   },
+   {
+    "minute": "60'",
+    "text": "Corner, Chelsea. Conceded by Malick Thiaw.",
+    "sequence": 52,
+    "kind": "corner-awarded",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Malick Thiaw"
+    ]
+   },
+   {
+    "minute": "60'",
+    "text": "Foul by Wesley Fofana (Chelsea).",
+    "sequence": 53,
+    "kind": "foul",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Wesley Fofana",
+     "Lewis Hall"
+    ]
+   },
+   {
+    "minute": "60'",
+    "text": "Lewis Hall (Newcastle United) wins a free kick in the defensive half.",
+    "sequence": 54,
+    "kind": "foul",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Wesley Fofana",
+     "Lewis Hall"
+    ]
+   },
+   {
+    "minute": "61'",
+    "text": "Substitution, Chelsea. Roméo Lavia replaces Moisés Caicedo.",
+    "sequence": 55,
+    "kind": "substitution",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "Romeo Lavia",
+     "Moisés Caicedo"
+    ]
+   },
+   {
+    "minute": "62'",
+    "text": "Enzo Fernández (Chelsea) wins a free kick in the defensive half.",
+    "sequence": 56,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Nick Woltemade",
+     "Enzo Fernández"
+    ]
+   },
+   {
+    "minute": "62'",
+    "text": "Foul by Nick Woltemade (Newcastle United).",
+    "sequence": 57,
+    "kind": "foul",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Nick Woltemade",
+     "Enzo Fernández"
+    ]
+   },
+   {
+    "minute": "67'",
+    "text": "Substitution, Newcastle United. Joelinton replaces Nick Woltemade.",
+    "sequence": 58,
+    "kind": "substitution",
+    "side": "away",
+    "teamName": "Newcastle United",
+    "players": [
+     "Joelinton",
+     "Nick Woltemade"
+    ]
+   },
+   {
+    "minute": "67'",
+    "text": "Attempt blocked. João Pedro (Chelsea) left footed shot from outside the box is blocked. Assisted by Enzo Fernández.",
+    "sequence": 59,
+    "kind": "shot-blocked",
+    "side": "home",
+    "teamName": "Chelsea",
+    "players": [
+     "João Pedro",
+     "Enzo Fernández"
+    ]
+   },
+   {
+    "minute": "—",
+    "text": "Match ends, Chelsea 0, Newcastle United 1.",
+    "sequence": 97
+   }
+  ],
+  "shots": [
+   {
+    "id": "47209578",
+    "minute": 9,
+    "period": 1,
+    "side": "home",
+    "player": "Wesley Fofana",
+    "x": 91,
+    "y": 50.2,
+    "outcome": "missed",
+    "detail": "Attempt missed. Wesley Fofana (Chelsea) header from the centre of the box is just a bit too high. Assisted by Reece James with a cross following a corner.",
+    "goalPlacement": {
+     "x": 50,
+     "y": 24,
+     "label": "TOP CENTRE"
+    }
+   },
+   {
+    "id": "47209625",
+    "minute": 12,
+    "period": 1,
+    "side": "home",
+    "player": "Reece James",
+    "x": 82.8,
+    "y": 27,
+    "outcome": "missed",
+    "detail": "Attempt missed. Reece James (Chelsea) right footed shot from outside the box is high and wide to the left.",
+    "goalPlacement": {
+     "x": 24,
+     "y": 24,
+     "label": "TOP LEFT"
+    }
+   },
+   {
+    "id": "47209626",
+    "minute": 13,
+    "period": 1,
+    "side": "home",
+    "player": "Alejandro Garnacho",
+    "x": 87.8,
+    "y": 63.6,
+    "outcome": "saved",
+    "detail": "Attempt saved. Alejandro Garnacho (Chelsea) right footed shot from the left side of the box is saved in the centre of the goal by Aaron Ramsdale (Newcastle United). Assisted by Reece James.",
+    "goalPlacement": {
+     "x": 24,
+     "y": 50,
+     "label": "CENTRE LEFT"
+    }
+   },
+   {
+    "id": "47209647",
+    "minute": 14,
+    "period": 1,
+    "side": "home",
+    "player": "Cole Palmer",
+    "x": 88.4,
+    "y": 39.3,
+    "outcome": "missed",
+    "detail": "Attempt missed. Cole Palmer (Chelsea) left footed shot from the centre of the box is close, but misses to the left. Assisted by Malo Gusto.",
+    "goalPlacement": {
+     "x": 24,
+     "y": 50,
+     "label": "CENTRE LEFT"
+    }
+   },
+   {
+    "id": "47209705",
+    "minute": 16,
+    "period": 1,
+    "side": "home",
+    "player": "Enzo Fernández",
+    "x": 81.3,
+    "y": 51.7,
+    "outcome": "blocked",
+    "detail": "Attempt blocked. Enzo Fernández (Chelsea) right footed shot from outside the box is blocked. Assisted by Alejandro Garnacho.",
+    "goalPlacement": null
+   },
+   {
+    "id": "47209688",
+    "minute": 16,
+    "period": 1,
+    "side": "home",
+    "player": "Alejandro Garnacho",
+    "x": 80,
+    "y": 68.2,
+    "outcome": "missed",
+    "detail": "Attempt missed. Alejandro Garnacho (Chelsea) right footed shot from outside the box misses to the right. Assisted by Reece James.",
+    "goalPlacement": {
+     "x": 76,
+     "y": 50,
+     "label": "CENTRE RIGHT"
+    }
+   },
+   {
+    "id": "47209735",
+    "minute": 18,
+    "period": 1,
+    "side": "away",
+    "player": "Anthony Gordon",
+    "x": 93.7,
+    "y": 53,
+    "outcome": "goal",
+    "detail": "Goal! Chelsea 0, Newcastle United 1. Anthony Gordon (Newcastle United) right footed shot from the centre of the box to the bottom left corner. Assisted by Joe Willock.",
+    "goalPlacement": {
+     "x": 24,
+     "y": 76,
+     "label": "BOTTOM LEFT"
+    }
+   },
+   {
+    "id": "47209824",
+    "minute": 24,
+    "period": 1,
+    "side": "away",
+    "player": "Malick Thiaw",
+    "x": 92.2,
+    "y": 42.7,
+    "outcome": "missed",
+    "detail": "Attempt missed. Malick Thiaw (Newcastle United) header from the centre of the box is too high. Assisted by Lewis Hall with a cross following a set piece situation.",
+    "goalPlacement": {
+     "x": 50,
+     "y": 24,
+     "label": "TOP CENTRE"
+    }
+   },
+   {
+    "id": "47209917",
+    "minute": 30,
+    "period": 1,
+    "side": "home",
+    "player": "Cole Palmer",
+    "x": 84.9,
+    "y": 40.5,
+    "outcome": "blocked",
+    "detail": "Attempt blocked. Cole Palmer (Chelsea) left footed shot from the centre of the box is blocked. Assisted by Alejandro Garnacho.",
+    "goalPlacement": null
+   },
+   {
+    "id": "47210657",
+    "minute": 34,
+    "period": 1,
+    "side": "away",
+    "player": "Joe Willock",
+    "x": 98.3,
+    "y": 33.1,
+    "outcome": "missed",
+    "detail": "Attempt saved. Joe Willock (Newcastle United) right footed shot from a difficult angle on the right is saved in the top right corner by Robert Sánchez (Chelsea). Assisted by Jacob Ramsey with a through ball.",
+    "goalPlacement": {
+     "x": 76,
+     "y": 24,
+     "label": "TOP RIGHT"
+    }
+   },
+   {
+    "id": "47210036",
+    "minute": 37,
+    "period": 1,
+    "side": "home",
+    "player": "Reece James",
+    "x": 78.2,
+    "y": 32.1,
+    "outcome": "blocked",
+    "detail": "Attempt blocked. Reece James (Chelsea) right footed shot from outside the box is blocked. Assisted by Cole Palmer.",
+    "goalPlacement": null
+   },
+   {
+    "id": "47210027",
+    "minute": 37,
+    "period": 1,
+    "side": "home",
+    "player": "Cole Palmer",
+    "x": 82.1,
+    "y": 55.8,
+    "outcome": "saved",
+    "detail": "Attempt saved. Cole Palmer (Chelsea) left footed shot from outside the box is saved in the bottom left corner by Aaron Ramsdale (Newcastle United). Assisted by Moisés Caicedo.",
+    "goalPlacement": {
+     "x": 24,
+     "y": 76,
+     "label": "BOTTOM LEFT"
+    }
+   },
+   {
+    "id": "47210211",
+    "minute": 45,
+    "period": 1,
+    "side": "away",
+    "player": "Jacob Ramsey",
+    "x": 81.8,
+    "y": 50.7,
+    "outcome": "saved",
+    "detail": "Attempt saved. Jacob Ramsey (Newcastle United) right footed shot from outside the box is saved in the centre of the goal by Robert Sánchez (Chelsea). Assisted by Harvey Barnes.",
+    "goalPlacement": {
+     "x": 76,
+     "y": 50,
+     "label": "CENTRE RIGHT"
+    }
+   },
+   {
+    "id": "47210513",
+    "minute": 49,
+    "period": 2,
+    "side": "home",
+    "player": "Liam Delap",
+    "x": 81.8,
+    "y": 53.8,
+    "outcome": "saved",
+    "detail": "Attempt saved. Liam Delap (Chelsea) right footed shot from outside the box is saved in the bottom right corner by Aaron Ramsdale (Newcastle United).",
+    "goalPlacement": {
+     "x": 76,
+     "y": 76,
+     "label": "BOTTOM RIGHT"
+    }
+   },
+   {
+    "id": "47210574",
+    "minute": 51,
+    "period": 2,
+    "side": "away",
+    "player": "Jacob Murphy",
+    "x": 75,
+    "y": 44,
+    "outcome": "blocked",
+    "detail": "Attempt blocked. Jacob Murphy (Newcastle United) left footed shot from outside the box is blocked. Assisted by Jacob Ramsey.",
+    "goalPlacement": null
+   },
+   {
+    "id": "47210588",
+    "minute": 52,
+    "period": 2,
+    "side": "home",
+    "player": "João Pedro",
+    "x": 82.5,
+    "y": 54.6,
+    "outcome": "blocked",
+    "detail": "Attempt blocked. João Pedro (Chelsea) left footed shot from outside the box is blocked. Assisted by Marc Cucurella.",
+    "goalPlacement": null
+   },
+   {
+    "id": "47210631",
+    "minute": 54,
+    "period": 2,
+    "side": "home",
+    "player": "Alejandro Garnacho",
+    "x": 81.5,
+    "y": 54.5,
+    "outcome": "blocked",
+    "detail": "Attempt blocked. Alejandro Garnacho (Chelsea) right footed shot from outside the box is blocked. Assisted by Marc Cucurella.",
+    "goalPlacement": null
+   },
+   {
+    "id": "47210871",
+    "minute": 67,
+    "period": 2,
+    "side": "home",
+    "player": "João Pedro",
+    "x": 78.1,
+    "y": 58.3,
+    "outcome": "blocked",
+    "detail": "Attempt blocked. João Pedro (Chelsea) left footed shot from outside the box is blocked. Assisted by Enzo Fernández.",
+    "goalPlacement": null
+   }
+  ],
+  "trace": {
+   "title": "SHOT RACE",
+   "unit": "SHOTS",
+   "ticks": [
+    "0'",
+    "5'",
+    "10'",
+    "15'",
+    "20'",
+    "25'",
+    "30'",
+    "35'",
+    "40'",
+    "45'",
+    "50'",
+    "55'",
+    "60'",
+    "65'"
+   ],
+   "home": [
+    0,
+    0,
+    1,
+    4,
+    6,
+    6,
+    7,
+    7,
+    9,
+    9,
+    10,
+    12,
+    12,
+    12
+   ],
+   "away": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    5
+   ],
+   "markers": [
+    {
+     "index": 4,
+     "label": "Anthony Gordon 18'",
+     "side": "away",
+     "decisive": true
+    }
+   ]
+  },
+  "homeLineup": {
+   "formation": "4-2-3-1",
+   "confirmed": true,
+   "players": [
+    {
+     "playerId": "108662",
+     "name": "Robert Sánchez",
+     "shortName": "R. Sánchez",
+     "number": 1,
+     "role": "G",
+     "formationPlace": 1
+    },
+    {
+     "playerId": "227784",
+     "name": "Trevoh Chalobah",
+     "shortName": "T. Chalobah",
+     "number": 23,
+     "role": "CD-L",
+     "formationPlace": 6
+    },
+    {
+     "playerId": "270190",
+     "name": "Wesley Fofana",
+     "shortName": "W. Fofana",
+     "number": 29,
+     "role": "CD-R",
+     "formationPlace": 5
+    },
+    {
+     "playerId": "259910",
+     "name": "Marc Cucurella",
+     "shortName": "M. Cucurella",
+     "number": 3,
+     "role": "LB",
+     "formationPlace": 3
+    },
+    {
+     "playerId": "308947",
+     "name": "Malo Gusto",
+     "shortName": "M. Gusto",
+     "number": 27,
+     "role": "RB",
+     "formationPlace": 2
+    },
+    {
+     "playerId": "285450",
+     "name": "Enzo Fernández",
+     "shortName": "E. Fernández",
+     "number": 8,
+     "role": "AM",
+     "formationPlace": 10
+    },
+    {
+     "playerId": "289877",
+     "name": "Moisés Caicedo",
+     "shortName": "M. Caicedo",
+     "number": 25,
+     "role": "LM",
+     "formationPlace": 4
+    },
+    {
+     "playerId": "189007",
+     "name": "Reece James",
+     "shortName": "R. James",
+     "number": 24,
+     "role": "RM",
+     "formationPlace": 8
+    },
+    {
+     "playerId": "284960",
+     "name": "João Pedro",
+     "shortName": "João Pedro",
+     "number": 20,
+     "role": "F",
+     "formationPlace": 9
+    },
+    {
+     "playerId": "325555",
+     "name": "Alejandro Garnacho",
+     "shortName": "A. Garnacho",
+     "number": 49,
+     "role": "AM-L",
+     "formationPlace": 11
+    },
+    {
+     "playerId": "296395",
+     "name": "Cole Palmer",
+     "shortName": "C. Palmer",
+     "number": 10,
+     "role": "AM-R",
+     "formationPlace": 7
+    }
+   ],
+   "substitutes": [
+    {
+     "playerId": "308217",
+     "name": "Romeo Lavia",
+     "shortName": "R. Lavia",
+     "number": 45,
+     "role": "SUB"
+    },
+    {
+     "playerId": "363038",
+     "name": "Marc Guiu",
+     "shortName": "M. Guiu",
+     "number": 38,
+     "role": "SUB",
+     "noProfile": true
+    },
+    {
+     "playerId": "307114",
+     "name": "Liam Delap",
+     "shortName": "L. Delap",
+     "number": 9,
+     "role": "SUB"
+    },
+    {
+     "playerId": "231198",
+     "name": "Tosin Adarabioyo",
+     "shortName": "T. Adarabioyo",
+     "number": 4,
+     "role": "SUB"
+    },
+    {
+     "playerId": "355433",
+     "name": "Mamadou Sarr",
+     "shortName": "M. Sarr",
+     "number": 19,
+     "role": "SUB"
+    },
+    {
+     "playerId": "314858",
+     "name": "Andrey Santos",
+     "shortName": "A. Santos",
+     "number": 17,
+     "role": "SUB"
+    },
+    {
+     "playerId": "282585",
+     "name": "Benoît Badiashile",
+     "shortName": "B. Badiashile",
+     "number": 5,
+     "role": "SUB",
+     "noProfile": true
+    },
+    {
+     "playerId": "353951",
+     "name": "Jorrel Hato",
+     "shortName": "J. Hato",
+     "number": 21,
+     "role": "SUB"
+    },
+    {
+     "playerId": "300049",
+     "name": "Teddy Sharman-Lowe",
+     "shortName": "T. Sharman-Lowe",
+     "number": 28,
+     "role": "SUB"
+    }
+   ]
+  },
+  "awayLineup": {
+   "formation": "4-2-3-1",
+   "confirmed": true,
+   "players": [
+    {
+     "playerId": "236015",
+     "name": "Aaron Ramsdale",
+     "shortName": "A. Ramsdale",
+     "number": 32,
+     "role": "G",
+     "formationPlace": 1,
+     "noProfile": true
+    },
+    {
+     "playerId": "274633",
+     "name": "Sven Botman",
+     "shortName": "S. Botman",
+     "number": 4,
+     "role": "CD-L",
+     "formationPlace": 6
+    },
+    {
+     "playerId": "303444",
+     "name": "Malick Thiaw",
+     "shortName": "M. Thiaw",
+     "number": 12,
+     "role": "CD-R",
+     "formationPlace": 5
+    },
+    {
+     "playerId": "106139",
+     "name": "Lewis Hall",
+     "shortName": "L. Hall",
+     "number": 3,
+     "role": "LB",
+     "formationPlace": 3
+    },
+    {
+     "playerId": "299641",
+     "name": "Tino Livramento",
+     "shortName": "T. Livramento",
+     "number": 21,
+     "role": "RB",
+     "formationPlace": 2
+    },
+    {
+     "playerId": "298349",
+     "name": "Nick Woltemade",
+     "shortName": "N. Woltemade",
+     "number": 27,
+     "role": "AM",
+     "formationPlace": 10,
+     "noProfile": true
+    },
+    {
+     "playerId": "286090",
+     "name": "Jacob Ramsey",
+     "shortName": "J. Ramsey",
+     "number": 41,
+     "role": "LM",
+     "formationPlace": 4
+    },
+    {
+     "playerId": "259517",
+     "name": "Joe Willock",
+     "shortName": "J. Willock",
+     "number": 28,
+     "role": "RM",
+     "formationPlace": 8
+    },
+    {
+     "playerId": "268782",
+     "name": "Anthony Gordon",
+     "shortName": "A. Gordon",
+     "number": 10,
+     "role": "F",
+     "formationPlace": 9
+    },
+    {
+     "playerId": "243386",
+     "name": "Harvey Barnes",
+     "shortName": "H. Barnes",
+     "number": 11,
+     "role": "AM-L",
+     "formationPlace": 11
+    },
+    {
+     "playerId": "172836",
+     "name": "Jacob Murphy",
+     "shortName": "J. Murphy",
+     "number": 23,
+     "role": "AM-R",
+     "formationPlace": 7
+    }
+   ],
+   "substitutes": [
+    {
+     "playerId": "202232",
+     "name": "Joelinton",
+     "shortName": "Joelinton",
+     "number": 7,
+     "role": "SUB"
+    },
+    {
+     "playerId": "143637",
+     "name": "Kieran Trippier",
+     "shortName": "K. Trippier",
+     "number": 2,
+     "role": "SUB",
+     "noProfile": true
+    },
+    {
+     "playerId": "198138",
+     "name": "Dan Burn",
+     "shortName": "D. Burn",
+     "number": 33,
+     "role": "SUB"
+    },
+    {
+     "playerId": "42359",
+     "name": "John Ruddy",
+     "shortName": "J. Ruddy",
+     "number": 26,
+     "role": "SUB",
+     "noProfile": true
+    },
+    {
+     "playerId": "224077",
+     "name": "Yoane Wissa",
+     "shortName": "Y. Wissa",
+     "number": 9,
+     "role": "SUB"
+    },
+    {
+     "playerId": "296622",
+     "name": "Anthony Elanga",
+     "shortName": "A. Elanga",
+     "number": 20,
+     "role": "SUB"
+    },
+    {
+     "playerId": "319431",
+     "name": "William Osula",
+     "shortName": "W. Osula",
+     "number": 18,
+     "role": "SUB"
+    },
+    {
+     "playerId": "161715",
+     "name": "Nick Pope",
+     "shortName": "N. Pope",
+     "number": 1,
+     "role": "SUB"
+    },
+    {
+     "playerId": "346874",
+     "name": "Alex Murphy",
+     "shortName": "A. Murphy",
+     "number": 37,
+     "role": "SUB",
+     "noProfile": true
+    }
+   ]
+  },
+  "momentum": {
+   "values": [
+    -2,
+    -4,
+    -5,
+    -3,
+    -1,
+    11,
+    42,
+    83,
+    83,
+    46,
+    34,
+    60,
+    86,
+    93,
+    87,
+    86,
+    24,
+    -29,
+    -28,
+    -9,
+    0,
+    -9,
+    -27,
+    -48,
+    -30,
+    -12,
+    -4,
+    3,
+    23,
+    42,
+    26,
+    -11,
+    -60,
+    -100,
+    -46,
+    22,
+    69,
+    40,
+    14,
+    2,
+    1,
+    0,
+    0,
+    -1,
+    -3,
+    -16,
+    -30,
+    -55,
+    24,
+    22,
+    33,
+    41,
+    12,
+    -10,
+    18,
+    35,
+    42,
+    17,
+    1,
+    2,
+    22,
+    46,
+    59,
+    27,
+    -4,
+    -12,
+    -8,
+    4,
+    23,
+    52
+   ],
+   "labels": [
+    "1'",
+    "2'",
+    "3'",
+    "4'",
+    "5'",
+    "6'",
+    "7'",
+    "8'",
+    "9'",
+    "10'",
+    "11'",
+    "12'",
+    "13'",
+    "14'",
+    "15'",
+    "16'",
+    "17'",
+    "18'",
+    "19'",
+    "20'",
+    "21'",
+    "22'",
+    "23'",
+    "24'",
+    "25'",
+    "26'",
+    "27'",
+    "28'",
+    "29'",
+    "30'",
+    "31'",
+    "32'",
+    "33'",
+    "34'",
+    "35'",
+    "36'",
+    "37'",
+    "38'",
+    "39'",
+    "40'",
+    "41'",
+    "42'",
+    "43'",
+    "44'",
+    "45'",
+    "45'+1'",
+    "45'+2'",
+    "45'+3'",
+    "46'",
+    "47'",
+    "48'",
+    "49'",
+    "50'",
+    "51'",
+    "52'",
+    "53'",
+    "54'",
+    "55'",
+    "56'",
+    "57'",
+    "58'",
+    "59'",
+    "60'",
+    "61'",
+    "62'",
+    "63'",
+    "64'",
+    "65'",
+    "66'",
+    "67'"
+   ],
+   "halfIndex": 48,
+   "events": [
+    {
+     "index": 17,
+     "side": "away",
+     "kind": "goal",
+     "minute": "18'",
+     "label": "Anthony Gordon Goal"
+    }
+   ],
+   "method": "Pressure from ESPN's tracked on-ball actions: ball position up the pitch, box touches, corners and shots weighted by xG."
+  },
+  "form": {
+   "home": [
+    {
+     "result": "L",
+     "score": "2-5",
+     "opponent": "PSG",
+     "opponentName": "Paris Saint-Germain",
+     "venue": "away",
+     "date": "2026-03-11T20:00Z",
+     "competition": "2025-26 UEFA Champions League"
+    },
+    {
+     "result": "W",
+     "score": "4-2",
+     "opponent": "WXM",
+     "opponentName": "Wrexham",
+     "venue": "away",
+     "date": "2026-03-07T17:45Z",
+     "competition": "2025-26 English FA Cup"
+    },
+    {
+     "result": "W",
+     "score": "4-1",
+     "opponent": "AVL",
+     "opponentName": "Aston Villa",
+     "venue": "away",
+     "date": "2026-03-04T19:30Z",
+     "competition": "2025-26 English Premier League"
+    },
+    {
+     "result": "L",
+     "score": "1-2",
+     "opponent": "ARS",
+     "opponentName": "Arsenal",
+     "venue": "away",
+     "date": "2026-03-01T16:30Z",
+     "competition": "2025-26 English Premier League"
+    },
+    {
+     "result": "D",
+     "score": "1-1",
+     "opponent": "BUR",
+     "opponentName": "Burnley",
+     "venue": "home",
+     "date": "2026-02-21T15:00Z",
+     "competition": "2025-26 English Premier League"
+    }
+   ],
+   "away": [
+    {
+     "result": "D",
+     "score": "1-1",
+     "opponent": "BAR",
+     "opponentName": "Barcelona",
+     "venue": "home",
+     "date": "2026-03-10T20:00Z",
+     "competition": "2025-26 UEFA Champions League"
+    },
+    {
+     "result": "L",
+     "score": "1-3",
+     "opponent": "MNC",
+     "opponentName": "Manchester City",
+     "venue": "home",
+     "date": "2026-03-07T20:00Z",
+     "competition": "2025-26 English FA Cup"
+    },
+    {
+     "result": "W",
+     "score": "2-1",
+     "opponent": "MAN",
+     "opponentName": "Manchester United",
+     "venue": "home",
+     "date": "2026-03-04T20:15Z",
+     "competition": "2025-26 English Premier League"
+    },
+    {
+     "result": "L",
+     "score": "2-3",
+     "opponent": "EVE",
+     "opponentName": "Everton",
+     "venue": "home",
+     "date": "2026-02-28T15:00Z",
+     "competition": "2025-26 English Premier League"
+    },
+    {
+     "result": "W",
+     "score": "3-2",
+     "opponent": "QAR",
+     "opponentName": "FK Qarabag",
+     "venue": "home",
+     "date": "2026-02-24T20:00Z",
+     "competition": "2025-26 UEFA Champions League"
+    }
+   ]
+  },
+  "headToHead": {
+   "homeWins": 2,
+   "draws": 1,
+   "awayWins": 2,
+   "meetings": [
+    {
+     "date": "2025-12-20T12:30:00Z",
+     "competition": "2025-26 English Premier League",
+     "host": "away",
+     "homeGoals": 2,
+     "awayGoals": 2
+    },
+    {
+     "date": "2025-05-11T11:00:00Z",
+     "competition": "2024-25 English Premier League",
+     "host": "away",
+     "homeGoals": 0,
+     "awayGoals": 2,
+     "winner": "away"
+    },
+    {
+     "date": "2024-10-30T19:45:00Z",
+     "competition": "2024-25 English Carabao Cup",
+     "host": "away",
+     "homeGoals": 0,
+     "awayGoals": 2,
+     "winner": "away"
+    },
+    {
+     "date": "2024-10-27T14:00:00Z",
+     "competition": "2024-25 English Premier League",
+     "host": "home",
+     "homeGoals": 2,
+     "awayGoals": 1,
+     "winner": "home"
+    },
+    {
+     "date": "2024-03-11T20:00:00Z",
+     "competition": "2023-24 English Premier League",
+     "host": "home",
+     "homeGoals": 3,
+     "awayGoals": 2,
+     "winner": "home"
+    }
+   ]
+  },
+  "statGroups": [
+   {
+    "title": "Shots",
+    "stats": [
+     {
+      "label": "Total shots",
+      "home": "13",
+      "away": "5",
+      "homeValue": 13,
+      "awayValue": 5
+     },
+     {
+      "label": "Shots on target",
+      "home": "3",
+      "away": "2",
+      "homeValue": 3,
+      "awayValue": 2
+     }
+    ]
+   },
+   {
+    "title": "Set pieces & discipline",
+    "stats": [
+     {
+      "label": "Corners",
+      "home": "5",
+      "away": "1",
+      "homeValue": 5,
+      "awayValue": 1
+     },
+     {
+      "label": "Offsides",
+      "home": "0",
+      "away": "0",
+      "homeValue": 0,
+      "awayValue": 0
+     },
+     {
+      "label": "Yellow cards",
+      "home": "2",
+      "away": "0",
+      "homeValue": 2,
+      "awayValue": 0
+     }
+    ]
+   }
+  ],
+  "topStats": [
+   {
+    "label": "Total shots",
+    "home": "13",
+    "away": "5",
+    "homeValue": 13,
+    "awayValue": 5
+   },
+   {
+    "label": "Shots on target",
+    "home": "3",
+    "away": "2",
+    "homeValue": 3,
+    "awayValue": 2
+   },
+   {
+    "label": "Corners",
+    "home": "5",
+    "away": "1",
+    "homeValue": 5,
+    "awayValue": 1
+   }
+  ],
+  "pulse": {
+   "value": "13",
+   "label": "CHE SHOTS",
+   "caption": "SHOTS BY 67'",
+   "side": "home",
+   "statusLabel": "LIVE 67'",
+   "subtitle": "2025-26 English Premier League",
+   "metrics": [
+    {
+     "label": "SCORE",
+     "value": "0 - 1"
+    },
+    {
+     "label": "ON TARGET",
+     "value": "3 - 2"
+    }
+   ]
+  },
+  "scoreRows": [
+   {
+    "label": "SCORE",
+    "home": "0",
+    "away": "1"
+   },
+   {
+    "label": "SHOTS",
+    "home": "13",
+    "away": "5"
+   },
+   {
+    "label": "ON TARGET",
+    "home": "3",
+    "away": "2"
+   },
+   {
+    "label": "CORNERS",
+    "home": "5",
+    "away": "1"
+   }
+  ]
+ },
+ "homeScore": 0,
+ "awayScore": 1,
+ "liveMinute": 67,
+ "home": {
+  "id": "363",
+  "name": "Chelsea",
+  "shortName": "CHE",
+  "color": "#144992",
+  "secondaryColor": "#ffffff"
+ },
+ "away": {
+  "id": "361",
+  "name": "Newcastle United",
+  "shortName": "NEW",
+  "color": "#000000",
+  "secondaryColor": "#0b1b3d"
+ },
+ "attach": true
+}

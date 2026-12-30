@@ -11,7 +11,7 @@
   "eventId": "401937101",
   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937101",
   "date": "2026-12-07T00:00Z",
-  "fetchedAt": "2026-12-06T04:41:35.506Z"
+  "fetchedAt": "2026-12-30T08:47:49.340Z"
  },
  "scoreboard": {
   "facts": [
@@ -39,7 +39,7 @@
     },
     {
      "label": "OKC INJURIES",
-     "value": "Jaylin Williams (Out), Jalen Williams (Out), Thomas Sorber (Out), Cason Wallace (Out), Chet Holmgren (Out)"
+     "value": "None reported"
     },
     {
      "label": "LAL INJURIES",
@@ -47,11 +47,7 @@
     },
     {
      "label": "LAST 10",
-     "value": "OKC 3-7 // LAL 7-3"
-    },
-    {
-     "label": "SEASON SERIES",
-     "value": "Series starts 12/6"
+     "value": "OKC — // LAL —"
     }
    ]
   },
@@ -59,75 +55,75 @@
   "stats": [
    {
     "label": "POINTS PER GAME",
-    "home": "112.6",
-    "away": "117.4",
-    "homeValue": 112.6,
-    "awayValue": 117.4
+    "home": "113.4",
+    "away": "116.5",
+    "homeValue": 113.4,
+    "awayValue": 116.5
    },
    {
     "label": "POINTS ALLOWED",
-    "home": "110.7",
-    "away": "111.6",
-    "homeValue": 110.7,
-    "awayValue": 111.6
+    "home": "110.2",
+    "away": "112.4",
+    "homeValue": 110.2,
+    "awayValue": 112.4
    },
    {
     "label": "FIELD GOAL %",
-    "home": "46%",
+    "home": "47%",
     "away": "48%",
-    "homeValue": 46,
+    "homeValue": 47,
     "awayValue": 48
    },
    {
     "label": "3PT %",
-    "home": "35%",
+    "home": "36%",
     "away": "36%",
-    "homeValue": 35,
+    "homeValue": 36,
     "awayValue": 36
    },
    {
     "label": "REBOUNDS PER GAME",
-    "home": "45.2",
+    "home": "44.4",
     "away": "41.9",
-    "homeValue": 45.2,
+    "homeValue": 44.4,
     "awayValue": 41.9
    },
    {
     "label": "ASSISTS PER GAME",
-    "home": "23.2",
-    "away": "23.9",
-    "homeValue": 23.2,
-    "awayValue": 23.9
+    "home": "23.6",
+    "away": "24.4",
+    "homeValue": 23.6,
+    "awayValue": 24.4
    },
    {
     "label": "STEALS PER GAME",
-    "home": "8.0",
-    "away": "10.4",
-    "homeValue": 8,
-    "awayValue": 10.4
+    "home": "7.8",
+    "away": "10.1",
+    "homeValue": 7.8,
+    "awayValue": 10.1
    },
    {
     "label": "BLOCKS PER GAME",
-    "home": "5.0",
-    "away": "5.9",
-    "homeValue": 5,
-    "awayValue": 5.9
+    "home": "4.9",
+    "away": "5.8",
+    "homeValue": 4.9,
+    "awayValue": 5.8
    }
   ],
   "scoreRows": [
    {
     "label": "POINTS PER GAME",
-    "home": "112.6",
-    "away": "117.4"
+    "home": "113.4",
+    "away": "116.5"
    },
    {
     "label": "POINTS ALLOWED",
-    "home": "110.7",
-    "away": "111.6"
+    "home": "110.2",
+    "away": "112.4"
    },
    {
     "label": "FIELD GOAL %",
-    "home": "46%",
+    "home": "47%",
     "away": "48%"
    }
   ],
@@ -135,13 +131,13 @@
    {
     "name": "Shai Gilgeous-Alexander",
     "side": "home",
-    "line": "32.0",
+    "line": "30.7",
     "note": "POINTS"
    },
    {
     "name": "Shai Gilgeous-Alexander",
     "side": "home",
-    "line": "5.0",
+    "line": "5.2",
     "note": "ASSISTS"
    },
    {
@@ -153,7 +149,7 @@
    {
     "name": "Luka Doncic",
     "side": "away",
-    "line": "36.3",
+    "line": "36.0",
     "note": "POINTS"
    },
    {
@@ -165,12 +161,12 @@
    {
     "name": "Walker Kessler",
     "side": "away",
-    "line": "11.1",
+    "line": "11.3",
     "note": "REBOUNDS"
    }
   ],
   "pulse": {
-   "value": "56%",
+   "value": "—",
    "label": "OKC WIN CHANCE",
    "caption": "ESPN BPI PROJECTION",
    "side": "home",
@@ -179,11 +175,11 @@
    "metrics": [
     {
      "label": "STREAK",
-     "value": "L1 - W1"
+     "value": "— - —"
     },
     {
      "label": "SERIES",
-     "value": "Series starts 12/6"
+     "value": "—"
     }
    ]
   },
@@ -200,7 +196,242 @@
    "substitutes": []
   },
   "timeline": [],
-  "commentary": []
+  "commentary": [],
+  "form": {
+   "home": [
+    {
+     "result": "L",
+     "score": "111-119",
+     "opponent": "BKN",
+     "opponentName": "Brooklyn Nets",
+     "venue": "home",
+     "date": "2026-12-03T01:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "109-101",
+     "opponent": "BKN",
+     "opponentName": "Brooklyn Nets",
+     "venue": "away",
+     "date": "2026-12-01T00:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "111-119",
+     "opponent": "MIL",
+     "opponentName": "Milwaukee Bucks",
+     "venue": "away",
+     "date": "2026-11-29T01:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "106-113",
+     "opponent": "MIN",
+     "opponentName": "Minnesota Timberwolves",
+     "venue": "home",
+     "date": "2026-11-26T00:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "120-125",
+     "opponent": "IND",
+     "opponentName": "Indiana Pacers",
+     "venue": "away",
+     "date": "2026-11-24T00:30Z",
+     "competition": "Regular Season"
+    }
+   ],
+   "away": [
+    {
+     "result": "W",
+     "score": "129-123",
+     "opponent": "NO",
+     "opponentName": "New Orleans Pelicans",
+     "venue": "away",
+     "date": "2026-12-03T01:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "105-110",
+     "opponent": "HOU",
+     "opponentName": "Houston Rockets",
+     "venue": "away",
+     "date": "2026-12-01T00:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "103-95",
+     "opponent": "MEM",
+     "opponentName": "Memphis Grizzlies",
+     "venue": "away",
+     "date": "2026-11-29T21:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "96-99",
+     "opponent": "SA",
+     "opponentName": "San Antonio Spurs",
+     "venue": "away",
+     "date": "2026-11-28T02:30Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "109-94",
+     "opponent": "UTAH",
+     "opponentName": "Utah Jazz",
+     "venue": "home",
+     "date": "2026-11-24T03:00Z",
+     "competition": "Regular Season"
+    }
+   ]
+  },
+  "table": {
+   "groups": [
+    {
+     "title": "Pacific",
+     "total": 5,
+     "columns": [
+      "W",
+      "L",
+      "PCT",
+      "GB"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "13",
+       "name": "LA Lakers",
+       "values": [
+        "25",
+        "8",
+        ".758",
+        "-"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "21",
+       "name": "Phoenix",
+       "values": [
+        "16",
+        "16",
+        ".500",
+        "8.5"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "9",
+       "name": "Golden State",
+       "values": [
+        "16",
+        "17",
+        ".485",
+        "9"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "12",
+       "name": "LA Clippers",
+       "values": [
+        "6",
+        "26",
+        ".188",
+        "18.5"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "23",
+       "name": "Sacramento",
+       "values": [
+        "4",
+        "27",
+        ".129",
+        "20"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Northwest",
+     "total": 5,
+     "columns": [
+      "W",
+      "L",
+      "PCT",
+      "GB"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "16",
+       "name": "Minnesota",
+       "values": [
+        "22",
+        "12",
+        ".647",
+        "-"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "7",
+       "name": "Denver",
+       "values": [
+        "18",
+        "13",
+        ".581",
+        "2.5"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "25",
+       "name": "Oklahoma City",
+       "values": [
+        "19",
+        "14",
+        ".576",
+        "2.5"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "22",
+       "name": "Portland",
+       "values": [
+        "18",
+        "15",
+        ".545",
+        "3.5"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "26",
+       "name": "Utah",
+       "values": [
+        "9",
+        "24",
+        ".273",
+        "12.5"
+       ]
+      }
+     ]
+    }
+   ],
+   "asOf": "2026-12-30T08:47:49.340Z"
+  }
  },
  "home": {
   "id": "25",

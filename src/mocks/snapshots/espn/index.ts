@@ -19,5 +19,15 @@ import pack16 from "./cricket-t20i_ind_pak.json";
 import pack17 from "./basketball-basketball-revamp-20260614-ny-sa.json";
 import pack18 from "./basketball-wnba_phx_dal_result.json";
 import pack19 from "./tennis-atp_alc_djo_result.json";
+import pack20 from "./football-epl_mu_ars_today.json";
+import pack21 from "./football-epl_mu_ars.json";
+import pack22 from "./football-epl_liv_mci.json";
+import pack23 from "./football-epl_tot_avl.json";
+import pack24 from "./football-epl_cfc_new.json";
+import pack25 from "./basketball-nba_lal_gsw.json";
+import pack26 from "./basketball-wnba_nyl_lva.json";
+import pack27 from "./basketball-wnba_demo_dal_phx.json";
+import pack28 from "./cricket-1496576.json";
+import pack29 from "./cricket-ipl_rcb_rr.json";
 
-export const espnPackFiles: unknown[] = [pack0, pack1, pack2, pack3, pack4, pack5, pack6, pack7, pack8, pack9, pack10, pack11, pack12, pack13, pack14, pack15, pack16, pack17, pack18, pack19];
+export const espnPackFiles: unknown[] = [pack0, pack1, pack2, pack3, pack4, pack5, pack6, pack7, pack8, pack9, pack10, pack11, pack12, pack13, pack14, pack15, pack16, pack17, pack18, pack19, pack20, pack21, pack22, pack23, pack24, pack25, pack26, pack27, pack28, pack29];

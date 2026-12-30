@@ -20,6 +20,8 @@ export type F1ClassificationRow = {
   pitStops?: number;
 };
 
+export type F1StandingRow = { position: number; driverId: string; name: string; color: string; points: number };
+
 export type F1SessionResult = {
   id: string;
   label: string;
@@ -53,4 +55,6 @@ export type F1RaceReport = {
   sessions: F1SessionResult[];
   weekendTicks: string[];
   weekendDrivers: F1WeekendDriver[];
+  /** The championship as it stood at this race: counting it once run, up to it before. */
+  standings: F1StandingRow[];
 };

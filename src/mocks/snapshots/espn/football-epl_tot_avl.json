@@ -1,0 +1,161 @@
+{
+ "id": "epl_tot_avl",
+ "sport": "football",
+ "leagueId": "epl",
+ "status": "scheduled",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401879269",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879269",
+  "date": "2026-09-19T11:30Z",
+  "fetchedAt": "2026-12-30T06:45:18.687Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "PRE-MATCH"
+   },
+   {
+    "label": "SCHEDULED",
+    "value": "19 Sept 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Tottenham Hotspur Stadium"
+   },
+   {
+    "label": "FORM",
+    "value": "WLDDL - LDWLW"
+   }
+  ],
+  "intel": {
+   "competition": "English Premier League",
+   "season": "2026-27 English Premier League",
+   "venue": "Tottenham Hotspur Stadium // London, England",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "19 Sept 2026"
+    },
+    {
+     "label": "FORM (LAST 5)",
+     "value": "TOT WLDDL // AVL LDWLW"
+    },
+    {
+     "label": "HEAD TO HEAD",
+     "value": "AVL leads series 4-1"
+    }
+   ]
+  },
+  "preview": true,
+  "stats": [
+   {
+    "label": "LEAGUE POSITION",
+    "home": "11th",
+    "away": "6th",
+    "homeValue": 10,
+    "awayValue": 15
+   },
+   {
+    "label": "POINTS",
+    "home": "24",
+    "away": "28",
+    "homeValue": 24,
+    "awayValue": 28
+   },
+   {
+    "label": "WINS",
+    "home": "6",
+    "away": "7",
+    "homeValue": 6,
+    "awayValue": 7
+   },
+   {
+    "label": "DRAWS",
+    "home": "6",
+    "away": "7",
+    "homeValue": 6,
+    "awayValue": 7
+   },
+   {
+    "label": "LOSSES",
+    "home": "6",
+    "away": "3",
+    "homeValue": 6,
+    "awayValue": 3
+   },
+   {
+    "label": "GOAL DIFFERENCE",
+    "home": "+1",
+    "away": "+8",
+    "homeValue": 1,
+    "awayValue": 8
+   }
+  ],
+  "pulse": {
+   "value": "6th",
+   "label": "AVL IN THE TABLE",
+   "caption": "LEAGUE POSITION",
+   "side": "away",
+   "statusLabel": "PRE-MATCH",
+   "subtitle": "2026-27 English Premier League",
+   "metrics": [
+    {
+     "label": "POINTS",
+     "value": "24 - 28"
+    },
+    {
+     "label": "H2H",
+     "value": "AVL leads series 4-1"
+    }
+   ]
+  },
+  "scoreRows": [
+   {
+    "label": "LEAGUE POSITION",
+    "home": "11th",
+    "away": "6th"
+   },
+   {
+    "label": "POINTS",
+    "home": "24",
+    "away": "28"
+   },
+   {
+    "label": "WINS",
+    "home": "6",
+    "away": "7"
+   }
+  ],
+  "homeLineup": {
+   "formation": "TBC",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "TBC",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "timeline": [],
+  "commentary": []
+ },
+ "home": {
+  "id": "367",
+  "name": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "color": "#ffffff",
+  "secondaryColor": "#0b1426"
+ },
+ "away": {
+  "id": "362",
+  "name": "Aston Villa",
+  "shortName": "AVL",
+  "color": "#660e36",
+  "secondaryColor": "#000000"
+ },
+ "attach": true
+}

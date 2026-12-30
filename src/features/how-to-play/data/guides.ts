@@ -71,54 +71,54 @@ export const guides: ModeGuide[] = [
   {
     id: "pick",
     title: "PICK",
-    tagline: "Take a position on outcome markets",
-    subtitle: "// OUTCOME MARKETS · OZ COINS",
+    tagline: "Back a side with your coins",
+    subtitle: "// EVERY SPORT · OZ COINS",
     purpose:
-      "Browse outcome markets, choose a price, and confirm an Oz Coin amount on your call.",
+      "Choose a side, put Oz Coins on it, and collect your winnings when it comes in.",
     icon: "show_chart",
     accent: "lime",
     stats: [
-      { icon: "tune", label: "FILTERS", sub: "sport + market", accent: "lime" },
-      { icon: "sell", label: "PRICED", sub: "per outcome", accent: "cyan" },
-      { icon: "paid", label: "OZ COINS", sub: "your stake", accent: "gold" },
+      { icon: "tune", label: "FILTERS", sub: "league + order", accent: "lime" },
+      { icon: "sell", label: "CHANCE", sub: "sets the price", accent: "cyan" },
+      { icon: "paid", label: "100 OZ", sub: "a winning step", accent: "gold" },
     ],
     steps: [
       {
-        title: "Browse markets",
-        body: "Filter by sport (IPL, EPL, NBA…) and by market type — All Picks, Matches, Event, or Futures.",
+        title: "Find a pick",
+        body: "Switch between All, Matches, Events and Futures, or use the filters to see one league.",
       },
       {
-        title: "Read the card",
-        body: "Each market shows the league, the question, close time, volume, and a price for every outcome.",
+        title: "Read the ticket",
+        body: "Every side shows its chance. A side at 41% costs 41 Oz a step, and each step pays 100 if it wins.",
       },
       {
-        title: "Tap an outcome price",
-        body: "A confirmation sheet opens with your pick, its price, and your available balance.",
+        title: "Tap a side",
+        body: "Its ticket opens with one step ready and shows what you can win.",
       },
       {
-        title: "Set your amount",
-        body: "Adjust the stake in price-step increments — it always stays inside your balance.",
+        title: "Set your stake",
+        body: "Go up a step at a time, or tap ×5, ×10 or Max. It never goes over what you have. Then confirm.",
       },
       {
-        title: "Confirm the pick",
-        body: "Lock it in. A short success message confirms your position.",
+        title: "Collect",
+        body: "When the result is in, tap Claim, or reveal them all on All Picks. If a pick is called off, your coins come back.",
       },
     ],
     facts: [
       {
         icon: "sports_soccer",
-        label: "Match market",
+        label: "Matches",
         body: "Pick the result of a live or upcoming match.",
       },
       {
         icon: "quiz",
-        label: "Binary event",
-        body: "A yes/no question — qualification, a player playing, and so on.",
+        label: "Events",
+        body: "One question about a match, like both teams to score.",
       },
       {
         icon: "trending_up",
         label: "Futures",
-        body: "A longer-range outcome with several possible winners.",
+        body: "Who wins a season or a tournament, with several names to choose from.",
       },
     ],
   },
@@ -141,7 +141,7 @@ export const guides: ModeGuide[] = [
     steps: [
       {
         title: "Open a football match",
-        body: "The FANTASY tab opens for upcoming matches once both teams are announced.",
+        body: "Fantasy is on the Play tab of upcoming matches once both teams are announced.",
       },
       {
         title: "Fill the pitch",

@@ -87,6 +87,8 @@ export type MatchDetailCommentary = {
 export type MatchDetailPlayer = {
   /** ESPN athlete ID. Demo-only names do not have a dictionary entry. */
   playerId?: string;
+  /** The player directory has no page for them, so the name links nowhere. */
+  noProfile?: true;
   name: string;
   shortName?: string;
   number: number;

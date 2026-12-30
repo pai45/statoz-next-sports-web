@@ -1,0 +1,87 @@
+/*
+ * The match home, Trending and each sport's page alike, arranged like the Quiz
+ * tab: a lit heading, then level cards. The page brings no colours of its own;
+ * a match, a game and a pick each bring theirs.
+ */
+.feed {
+  --ink: var(--ds-color-text-default, #f8fafc); --soft: #aab6c8; --surface: #131c2e; --line: rgb(148 163 184 / 14%); --display: var(--ds-font-display);
+  --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  --small-cut: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  --gap: 18px; --edge: 0px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; padding: 14px var(--edge) 40px; color: var(--ink); font: 400 15px/1.4 var(--ds-font-body);
+}
+.feed :is(h2, h3, p, ul) { margin: 0; padding: 0; list-style: none; }
+.feed :is(button, a) { cursor: pointer; }
+/* Tickets and covers glow along their own shape instead. */
+:where(.feed) :is(button, a):focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: 3px; }
+
+/* A heading in lights, with a line running out to either side. */
+.heading { display: flex; align-items: center; gap: 18px; margin-bottom: 16px !important; font: 900 22px/1.2 var(--display); }
+.heading::before, .heading::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgb(148 163 184 / 40%)); }
+.heading::after { scale: -1 1; }
+.heading a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: inherit; text-decoration: none; }
+.heading svg { color: var(--ds-color-accent-cyan); }
+.heading i { width: 9px; height: 9px; margin-left: -1px; border: solid var(--ds-color-accent-cyan); border-width: 2px 2px 0 0; rotate: 45deg; transition: translate .18s; }
+.heading a:hover i { translate: 3px 0; }
+
+/* ---- A sport ---- */
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.row + .row { margin-top: var(--gap) !important; }
+/* A line that is short stands in the middle; a card never stretches to fill it. */
+.row > li { --across: 3; display: grid; flex: 0 0 calc((100% - var(--gap) * (var(--across) - 1)) / var(--across) - .1px); min-width: 0; }
+.row:not([data-kind="matches"]) > li, .slide { container-type: inline-size; }
+.row[data-kind="games"] > li > * { min-height: 345px; }
+/* Picks are small tickets, five to a line, the same size here as in the rail. */
+.row[data-kind="picks"] > li, .slide { --across: 5; --ticket: 100%; }
+
+/* ---- One sport, a day at a time ---- */
+.feed[data-page="sport"] { gap: 34px; }
+.feed[data-page="sport"] .heading { margin-bottom: 12px !important; font-size: 19px; }
+/* The leagues belong together; the picks and games stand a little apart. */
+.feed[data-page="sport"] > section:last-of-type { margin-top: 10px; }
+.days { position: relative; display: flex; justify-content: safe center; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: -4px calc(var(--edge) * -1); padding: 4px var(--edge); }
+.days::-webkit-scrollbar { display: none; }
+.days button { position: relative; display: grid; flex: none; align-content: center; justify-items: center; gap: 5px; width: 72px; height: 60px; padding: 0; border: 0; background: rgb(24 34 56 / 80%); color: #cdd6e3; font: 600 13px/1 var(--ds-font-body); clip-path: var(--small-cut); transition: background .18s, color .18s; }
+.days button:hover { background: rgb(37 51 82 / 90%); color: #fff; }
+.days b { color: #fff; font: 800 19px/1 var(--display); letter-spacing: .04em; }
+.days [aria-pressed="true"] { width: 88px; background: linear-gradient(0deg, var(--ds-color-accent-cyan) 3px, rgb(92 223 255 / 34%) 3px, rgb(92 223 255 / 9%)) !important; color: #fff; }
+/* The cut corners would take an outline off, so the tile itself lights up. */
+.days button:focus-visible { outline: none; background: rgb(92 223 255 / 46%) !important; }
+.days [data-live]::after { content: ""; position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: #ff4d4d; }
+
+/* ---- The rail ---- */
+.rail { display: flex; gap: var(--gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -6px calc(var(--edge) * -1) 0; padding: 6px var(--edge) 0; scroll-padding-inline: var(--edge); }
+.rail::-webkit-scrollbar, .row::-webkit-scrollbar { display: none; }
+.rail:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: 4px; }
+.slide { display: grid; flex: 0 0 calc((100% - var(--gap) * (var(--across) - 1)) / var(--across)); min-width: 0; scroll-snap-align: start; }
+@media (hover: hover) and (pointer: fine) { .rail { cursor: grab; } }
+.rail[data-dragging] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.rail[data-dragging] .slide { pointer-events: none; }
+.stops { display: flex; justify-content: center; margin-top: 8px; }
+.stops button { position: relative; width: 32px; height: 32px; padding: 0; border: 0; background: none; }
+.stops button::before { content: ""; position: absolute; inset: 13px 5px; background: rgb(148 163 184 / 38%); transform: skewX(-18deg); transition: background .18s; }
+.stops button:hover::before { background: rgb(148 163 184 / 70%); }
+.stops [aria-current]::before { background: var(--ds-color-accent-cyan); box-shadow: 0 0 12px var(--ds-color-accent-cyan); }
+
+@media (max-width: 1191px) { .feed { --edge: 20px; } }
+@media (max-width: 1099px) {
+  .feed { --gap: 16px; }
+  .row[data-kind="picks"] > li, .slide { --across: 4; }
+}
+/* Portrait tablets and phones: picks and games swipe, with the next one looking in. */
+@media (max-width: 959px) {
+  .row:not([data-kind="matches"]) { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(var(--edge) * -1); padding: 6px var(--edge) 0; scroll-padding-inline: var(--edge); }
+  .row[data-kind="games"] > li { flex: 0 0 min(300px, 82%); scroll-snap-align: start; }
+  .row[data-kind="picks"] > li, .slide { flex: 0 0 216px; scroll-snap-align: start; }
+  .row:not([data-kind="matches"]) > :first-child { margin-left: auto; } .row:not([data-kind="matches"]) > :last-child { margin-right: auto; }
+  .row[data-kind="games"] > li > * { min-height: 0; }
+}
+@media (max-width: 767px) {
+  .feed { --edge: 12px; --gap: 12px; gap: 38px; padding-top: 8px; }
+  .feed[data-page="sport"] { gap: 24px; } .feed[data-page="sport"] .heading { margin-bottom: 6px !important; font-size: 17px; }
+  .days button { width: 64px; height: 54px; font-size: 12px; } .days b { font-size: 17px; } .days [aria-pressed="true"] { width: 80px; }
+  .heading { gap: 14px; margin-bottom: 8px !important; font-size: 19px; }
+  .row[data-kind="matches"] { gap: 10px; } .row[data-kind="matches"] > li { --gap: 10px; }
+}
+@media (max-width: 559px) { .row[data-kind="matches"] > li { --across: 2; } }
+@media (prefers-reduced-motion: reduce) { .feed *, .feed *::before { transition: none !important; } }

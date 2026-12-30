@@ -47,3 +47,7 @@ Visibility clarification (2026-10-17): the top featured winner-Picks carousel re
 ## Match header and kickoff placement (2026-10-18)
 
 Upcoming match cards show the local 24-hour kickoff clock at 16px / Space Grotesk 500 in the centre, replacing VS, with no separate Starts line. The sport-tab card removes the entire league/icon metadata row and divider, retaining only the flush lifecycle dock and minimal clearance so cards become thinner. Trends keeps its league/icon row. Upcoming cricket, basketball and Tennis use opposing identities with the same centred clock; live/finished scoreboards keep their existing sport structure. Upcoming motorsport places the clock beneath the race identity. No trading-volume figure is added. Invalid web timing shows an unavailable dash, never an invented clock. Card names, navigation, motion, locks and live clock tags remain intact.
+
+## The web home page has its own cards (2026-12-30)
+
+On the web, Match Trending and the sport tabs no longer use these cards. They show tickets and covers in the match page's look; see [Match Trending parity](match-editorial-parity.md). The Picks pages have moved to the same look. This library still serves match search, league and team pages, the reveal cards and Flutter.

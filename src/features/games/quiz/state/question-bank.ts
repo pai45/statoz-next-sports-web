@@ -52,8 +52,8 @@ export function authoredSetCount(sport: Sport, mode: QuizMode): number {
 
 /**
  * Parses the file into the cache. Idempotent, and concurrent callers share one
- * decode. A missing or malformed file caches an empty pool rather than
- * throwing, so the ladder shows every set as upcoming instead of breaking.
+ * decode. A file that cannot be read leaves the pool empty rather than
+ * throwing, and the next call fetches it again.
  */
 export function ensureLoaded(sport: Sport, mode: QuizMode): Promise<void> {
   const id = key(sport, mode);
@@ -68,7 +68,7 @@ export function ensureLoaded(sport: Sport, mode: QuizMode): Promise<void> {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       pools.set(id, parsePool(await response.json(), sport, mode));
     } catch {
-      pools.set(id, []);
+      // Not kept, so asking again tries again.
     } finally {
       inFlight.delete(id);
     }

@@ -11,8 +11,9 @@
  * scoreboard shapes the match page reads. Two kinds of "live" exist:
  *
  * - `freeze`: a finished match replayed up to a moment (a football minute, a
- *   cricket over). Everything before it is the real feed; stats that ESPN only
- *   gives as full-match totals are recounted from the play-by-play up to it.
+ *   cricket over, a basketball clock). Everything before it is the real feed;
+ *   stats that ESPN only gives as full-match totals are recounted from the
+ *   play-by-play up to it.
  * - `liveSnapshot`: a game that was genuinely in progress when the pack was
  *   fetched. Re-running after it ends keeps the stored pack, so the fixture
  *   stays live, unless --refresh-live is passed.
@@ -27,12 +28,15 @@
  *
  * The F1 weekends (f1-*.json) come from the card_game Dart tool
  * `tool/generate_f1_race.dart --event <id> --out <file>`; a weekend whose race
- * has not run needs that tool's full-field check relaxed.
+ * has not run needs that tool's full-field check relaxed. The Dutch weekend,
+ * under way in the demo, comes from `scripts/sync-f1-weekend.mjs`.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const outDir = join(process.cwd(), "src", "mocks", "snapshots", "espn");
+/** The players with a page of their own, as "sport/id". */
+const profiles = new Set(JSON.parse(readFileSync(join(process.cwd(), "src", "mocks", "players", "espn.json"), "utf8")).map((player) => `${player.sport}/${player.id}`));
 const site = "https://site.api.espn.com/apis/site/v2/sports";
 
 /** The fixtures, in the order the sport pages list them. */
@@ -59,6 +63,22 @@ const manifest = [
   { id: "wnba_phx_dal_result", attach: true, expect: ["PHX", "DAL"], sport: "basketball", leagueId: "wnba", path: "basketball/wnba", event: "401857207", state: "finished" },
   // Tennis has no summary feed: `event` is the tournament, `competition` the match.
   { id: "atp_alc_djo_result", attach: true, expect: ["Carlos Alcaraz", "Novak Djokovic"], sport: "tennis", leagueId: "atp", path: "tennis/atp", event: "154-2026", competition: "168571", draw: "Men's Singles", state: "finished" },
+  // The catalog's own fixtures around the demo's today. `codes` turns ESPN's abbreviations into the catalog's.
+  // A preview reads the table as it stands now and the form going into `event`, the sides' next or latest meeting on that ground.
+  { id: "epl_mu_ars_today", attach: true, expect: ["MUN", "ARS"], codes: { MAN: "MUN" }, sport: "football", leagueId: "epl", path: "soccer/eng.1", event: "401878697", state: "scheduled" },
+  { id: "epl_mu_ars", attach: true, expect: ["MUN", "ARS"], codes: { MAN: "MUN" }, sport: "football", leagueId: "epl", path: "soccer/eng.1", event: "401878697", state: "scheduled" },
+  { id: "epl_liv_mci", attach: true, expect: ["LIV", "MCI"], codes: { MNC: "MCI" }, sport: "football", leagueId: "epl", path: "soccer/eng.1", event: "401879264", state: "scheduled" },
+  { id: "epl_tot_avl", attach: true, expect: ["TOT", "AVL"], sport: "football", leagueId: "epl", path: "soccer/eng.1", event: "401879269", state: "scheduled" },
+  // Last season's match, until this season's (event 401879183, 3 January 2027) has been played.
+  { id: "epl_cfc_new", attach: true, expect: ["CHE", "NEW"], sport: "football", leagueId: "epl", path: "soccer/eng.1", event: "740889", state: "live", freeze: { minute: 67 } },
+  { id: "nba_lal_gsw", attach: true, expect: ["LAL", "GSW"], codes: { GS: "GSW" }, sport: "basketball", leagueId: "nba", path: "basketball/nba", event: "401910733", state: "scheduled" },
+  { id: "wnba_nyl_lva", attach: true, expect: ["NYL", "LVA"], codes: { NY: "NYL", LV: "LVA" }, sport: "basketball", leagueId: "wnba", path: "basketball/wnba", event: "401857321", state: "live", freeze: { period: 4, clock: "7:00" } },
+  // The season is over, so its preview is the season's own averages and the form going into the sides' last meeting there.
+  { id: "wnba_demo_dal_phx", attach: true, expect: ["DAL", "PHX"], sport: "basketball", leagueId: "wnba", path: "basketball/wnba", event: "401857198", state: "scheduled" },
+  // Their second meeting of 2026, at Chennai's ground: `swap` keeps Mumbai first, as the fixture has it.
+  { id: "1496576", attach: true, swap: true, expect: ["MI", "CSK"], sport: "cricket", leagueId: "ipl", path: "cricket/8048", event: "1529287", state: "live", freeze: { innings: 2, balls: 60 } },
+  // They met once in 2026, at Rajasthan's ground, so this turns the sides round for Bengaluru's home match.
+  { id: "ipl_rcb_rr", attach: true, swap: true, venue: "M.Chinnaswamy Stadium, Bengaluru", expect: ["RCB", "RR"], sport: "cricket", leagueId: "ipl", path: "cricket/8048", event: "1527689", state: "scheduled" },
 ];
 
 const args = process.argv.slice(2);
@@ -87,6 +107,9 @@ const share = (home, away) => (home + away > 0 ? Math.round((home / (home + away
 const realDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const statusLabel = (entry, minute) => (entry.state === "live" ? (minute != null ? `LIVE ${minute}'` : "LIVE") : entry.state === "finished" ? "FULL TIME" : "PRE-MATCH");
 
+/** ESPN's team codes in a text, as the catalog writes them. */
+const inCodes = (entry, text) => Object.entries(entry.codes ?? {}).reduce((value, [espn, ours]) => value.replace(new RegExp(`\\b${espn}\\b`, "g"), ours), String(text));
+
 function teamsFrom(summary, entry) {
   const competitors = summary.header.competitions[0].competitors;
   const side = (homeAway) => {
@@ -96,7 +119,7 @@ function teamsFrom(summary, entry) {
     return {
       id: String(team.id),
       name: team.displayName,
-      shortName: team.abbreviation,
+      shortName: inCodes(entry, team.abbreviation),
       color: manual?.[0] ?? hex(team.color, "#5cdfff"),
       secondaryColor: manual?.[1] ?? hex(team.alternateColor, "#ffffff"),
       score: competitor.score,
@@ -104,7 +127,7 @@ function teamsFrom(summary, entry) {
       linescores: competitor.linescores ?? [],
     };
   };
-  return { home: side("home"), away: side("away") };
+  return entry.swap ? { home: side("away"), away: side("home") } : { home: side("home"), away: side("away") };
 }
 
 function venueOf(summary) {
@@ -148,19 +171,35 @@ const isShotType = (type) => isGoalType(type) || /^shot-/.test(type ?? "");
 const refId = (ref) => String(ref ?? "").match(/\/(\d+)(?:\?|$)/)?.[1];
 
 /**
+ * ESPN's older matches place an action by its distance from the goal attacked,
+ * 0 to 1 over half the pitch, with left and right swapped. Newer ones run 0 to
+ * 100 towards that goal, which is what the app draws.
+ */
+function onPitch(plays) {
+  const placed = plays.filter((play) => typeof play?.fieldPositionX === "number" && typeof play.fieldPositionY === "number");
+  if (!placed.length || placed.some((play) => play.fieldPositionX > 1.5 || play.fieldPositionY > 1.5)) return;
+  const tenth = (value) => Math.round(value * 10) / 10;
+  for (const play of placed) {
+    play.fieldPositionX = tenth(100 - play.fieldPositionX * 50);
+    play.fieldPositionY = tenth(100 - play.fieldPositionY * 100);
+  }
+}
+
+/**
  * ESPN's core plays feed: every on-ball event with its pitch position and the
  * athlete on the ball. Reduced to per-player touch clouds by half, plus xG and
  * xG on target per player and per team.
  */
-async function footballTracking(entry) {
+async function footballTracking(entry, sides) {
   const league = entry.path.split("/")[1];
   const tracking = { touches: new Map(), xg: new Map(), xgot: new Map(), teamXg: new Map(), plays: 0, actions: [] };
   for (let page = 1; ; page += 1) {
     const data = await getJson(`https://sports.core.api.espn.com/v2/sports/soccer/leagues/${league}/events/${entry.event}/competitions/${entry.event}/plays?limit=1000&page=${page}`);
+    onPitch(data.items ?? []);
     for (const play of data.items ?? []) {
       tracking.plays += 1;
       tracking.actions.push({
-        team: refId(play.team?.$ref),
+        team: sides.find((side) => side.name === cornerWinner(play.text))?.id ?? refId(play.team?.$ref),
         period: play.period?.number ?? 1,
         clock: play.clock?.value ?? 0,
         added: play.addedClock?.value ?? 0,
@@ -194,6 +233,9 @@ async function footballTracking(entry) {
   }
   return tracking;
 }
+
+/** "Corner, Chelsea. Conceded by Lewis Hall." */
+const cornerWinner = (text) => String(text ?? "").match(/^Corner, *(.+?)\. *Conceded/)?.[1];
 
 /** Actions that say nothing about who is pressing: restarts, stoppages, admin. */
 const momentumSkip = new Set(["kickoff", "halftime", "start-2nd-half", "end-regular-time", "start-delay", "end-delay", "substitution", "goal-kick", "drop-of-ball", "out", "save", "clear", "punch", "yellow-card", "red-card", "offside"]);
@@ -431,8 +473,12 @@ async function football(entry, summary) {
     const bump = (key) => { counted[side][key] = (counted[side][key] ?? 0) + 1; };
     if (isShotType(type)) bump("shots");
     if (isGoalType(type) || type === "shot-on-target") bump("onTarget");
-    if (type === "corner-awarded") bump("corners");
     if (type === "offside") bump("offsides");
+  }
+  // The event's own team is sometimes the side that conceded the corner; its text names the winner.
+  for (const item of summary.commentary ?? []) {
+    const side = sideOf(cornerWinner(item.text));
+    if (side && within(item.time ?? item.play?.clock)) counted[side].corners = (counted[side].corners ?? 0) + 1;
   }
   const cards = (side, kind) => keyEvents.filter((event) => event.type?.type === kind && sideOf(event.team?.displayName) === side).length;
   const boxStat = (side, name) => summary.boxscore?.teams?.find((team) => team.team.displayName === (side === "home" ? home.name : away.name))?.statistics?.find((stat) => stat.name === name);
@@ -485,6 +531,7 @@ async function football(entry, summary) {
     ...(item.play?.participants?.length ? { players: item.play.participants.map((participant) => participant.athlete?.displayName).filter(Boolean) } : {}),
   }));
 
+  onPitch(plays.map((item) => item.play));
   pack.scoreboard.shots = plays.filter((item) => isShotType(item.play?.type?.type) && item.play?.fieldPositionX != null && sideOf(item.play.team?.displayName)).map((item) => {
     const type = item.play.type.type;
     return {
@@ -524,9 +571,10 @@ async function football(entry, summary) {
   pack.scoreboard.homeLineup = lineup(rosterFor(home));
   pack.scoreboard.awayLineup = lineup(rosterFor(away));
 
-  const tracking = await footballTracking(entry);
+  const tracking = await footballTracking(entry, [home, away]);
   pack.scoreboard.momentum = footballMomentum(tracking.actions, home, away, entry, Number(home.score), Number(away.score));
-  const touches = boxTouches(tracking.actions, home, away, entry);
+  // A feed without passes only logs the main events, too few to count touches from.
+  const touches = tracking.actions.some((action) => action.type === "pass") ? boxTouches(tracking.actions, home, away, entry) : {};
   const form = formGuide(summary, home, away, summary.header.competitions[0].date);
   if (form) pack.scoreboard.form = form;
   const h2h = headToHead(summary, home, away, entry);
@@ -661,7 +709,7 @@ function footballPreview(entry, summary, pack) {
   const series = summary.seasonseries?.[0];
   const form = [home, away].map((team) => lastFive(summary, team.id) || "—");
   pack.scoreboard.intel.facts.push({ label: "FORM (LAST 5)", value: `${home.shortName} ${form[0]} // ${away.shortName} ${form[1]}` });
-  if (series) pack.scoreboard.intel.facts.push({ label: "HEAD TO HEAD", value: series.summary });
+  if (series) pack.scoreboard.intel.facts.push({ label: "HEAD TO HEAD", value: inCodes(entry, series.summary) });
   pack.scoreboard.facts.push({ label: "FORM", value: `${form[0]} - ${form[1]}` });
   const higher = rows[0] && rows[1] ? (rows[0].position <= rows[1].position ? "home" : "away") : "home";
   const leader = higher === "home" ? home : away, leaderRow = rows[higher === "home" ? 0 : 1];
@@ -674,7 +722,7 @@ function footballPreview(entry, summary, pack) {
     subtitle: summary.header.season?.name ?? "Premier League",
     metrics: [
       { label: "POINTS", value: `${rows[0]?.stats.points?.displayValue ?? "—"} - ${rows[1]?.stats.points?.displayValue ?? "—"}` },
-      { label: "H2H", value: series?.summary ?? "—" },
+      { label: "H2H", value: series ? inCodes(entry, series.summary) : "—" },
     ],
   };
   pack.scoreboard.scoreRows = pack.scoreboard.stats.slice(0, 3).map((item) => ({ label: item.label, home: item.home, away: item.away }));
@@ -741,13 +789,148 @@ function basketballFlow(entry, plays) {
 /** A live game's play list can trail its scoreboard, so the flow ends on the scoreboard's score at its clock. */
 function closeLiveFlow(entry, flow, period, clock, homeScore, awayScore) {
   if (!Number.isFinite(homeScore) || !Number.isFinite(awayScore)) return;
-  if (flow.home.at(-1) === homeScore && flow.away.at(-1) === awayScore) return;
   const { at, start, length } = gameSeconds(entry, period, clock);
+  // With no basket since, the clock has still moved on.
+  if (flow.home.at(-1) === homeScore && flow.away.at(-1) === awayScore && at <= flow.t.at(-1)) return;
   if (!flow.periods.some((item) => item.start === start)) flow.periods.push({ label: period <= 4 ? `Q${period}` : `OT${period - 4}`, start, end: start + length });
   flow.t.push(Math.max(at, flow.t.at(-1))); flow.home.push(homeScore); flow.away.push(awayScore);
   const margin = homeScore - awayScore;
   flow.largestLead.home = Math.max(flow.largestLead.home, margin);
   flow.largestLead.away = Math.max(flow.largestLead.away, -margin);
+}
+
+/**
+ * What each player and side had done after these plays, in the names ESPN's
+ * box score uses. Every line of the play-by-play names who it was: the shooter,
+ * then the passer; the one who lost the ball, then the one who took it.
+ */
+function basketballCount(entry, plays, summary, until) {
+  const players = new Map(), sideOf = new Map();
+  const blank = () => ({ points: 0, fg: [0, 0], three: [0, 0], free: [0, 0], offensive: 0, defensive: 0, assists: 0, steals: 0, blocks: 0, turnovers: 0, fouls: 0, plus: 0, seconds: 0 });
+  const onCourt = new Set();
+  for (const group of summary.boxscore.players) for (const athlete of group.statistics[0].athletes) {
+    const id = String(athlete.athlete.id);
+    players.set(id, blank());
+    sideOf.set(id, String(group.team.id));
+    if (athlete.starter) onCourt.add(id);
+  }
+  let since = 0;
+  const pass = (to) => { for (const id of onCourt) players.get(id).seconds += to - since; since = to; };
+  for (const play of plays) {
+    const [first, second] = (play.participants ?? []).map((participant) => players.get(String(participant.athlete?.id)));
+    const type = clean(play.type?.text), text = clean(play.text);
+    pass(gameSeconds(entry, play.period.number, play.clock.displayValue).at);
+    if (type === "Substitution") {
+      const [on, off] = play.participants.map((participant) => String(participant.athlete.id));
+      onCourt.delete(off); onCourt.add(on);
+      continue;
+    }
+    if (play.scoringPlay) for (const id of onCourt) players.get(id).plus += sideOf.get(id) === String(play.team.id) ? play.scoreValue : -play.scoreValue;
+    if (!first) continue;
+    if (play.shootingPlay) {
+      const made = play.scoringPlay ? 1 : 0;
+      for (const kind of /free throw/i.test(type) ? ["free"] : play.pointsAttempted === 3 ? ["fg", "three"] : ["fg"]) { first[kind][0] += made; first[kind][1] += 1; }
+      if (made) first.points += play.scoreValue;
+      if (made && second && /assists\)$/.test(text)) second.assists += 1;
+      // "Jonquel Jones blocks Jackie Young's driving layup" still lists the shooter first.
+      if (/ blocks /.test(text) && second) second.blocks += 1;
+    } else if (/rebound/i.test(type)) first[/offensive/i.test(type) ? "offensive" : "defensive"] += 1;
+    else if (/turnover/i.test(`${type} ${text}`)) { first.turnovers += 1; if (second && /steals\)/.test(text)) second.steals += 1; }
+    else if (/foul/i.test(type) && !/technical/i.test(type)) first.fouls += 1;
+  }
+  if (until != null) pass(until);
+  const team = (id) => {
+    const own = [...players].filter(([player]) => sideOf.get(player) === id).map(([, row]) => row);
+    const sum = (pick) => own.reduce((total, row) => total + pick(row), 0);
+    const of = (kind) => [sum((row) => row[kind][0]), sum((row) => row[kind][1])];
+    const percent = ([made, tried]) => String(tried ? Math.round((made / tried) * 100) : 0);
+    const fg = of("fg"), three = of("three"), free = of("free");
+    return {
+      "fieldGoalsMade-fieldGoalsAttempted": fg.join("-"), fieldGoalPct: percent(fg),
+      "threePointFieldGoalsMade-threePointFieldGoalsAttempted": three.join("-"), threePointFieldGoalPct: percent(three),
+      "freeThrowsMade-freeThrowsAttempted": free.join("-"), freeThrowPct: percent(free),
+      totalRebounds: String(sum((row) => row.offensive + row.defensive)), offensiveRebounds: String(sum((row) => row.offensive)), defensiveRebounds: String(sum((row) => row.defensive)),
+      assists: String(sum((row) => row.assists)), steals: String(sum((row) => row.steals)), blocks: String(sum((row) => row.blocks)), totalTurnovers: String(sum((row) => row.turnovers)), fouls: String(sum((row) => row.fouls)),
+    };
+  };
+  return { players, team };
+}
+
+/**
+ * A finished game as it stood at `freeze`, in the shape of ESPN's own summary,
+ * so the rest of the page is built the same way. The recount has to reproduce
+ * ESPN's final team figures first; if it cannot, the pack is not written.
+ */
+function basketballAt(entry, summary) {
+  const { period, clock } = entry.freeze;
+  const until = gameSeconds(entry, period, clock).at;
+  const final = basketballCount(entry, summary.plays, summary);
+  for (const { team, statistics } of summary.boxscore.teams) {
+    const mine = final.team(String(team.id));
+    for (const { name, displayValue } of statistics) if (mine[name] != null && mine[name] !== displayValue) throw new Error(`${entry.id}: ${team.abbreviation} ${name} recounts to ${mine[name]}, ESPN has ${displayValue}`);
+  }
+  const plays = summary.plays.filter((play) => gameSeconds(entry, play.period.number, play.clock.displayValue).at <= until);
+  const { players, team } = basketballCount(entry, plays, summary, until);
+  const last = plays.at(-1);
+  const [competition] = summary.header.competitions;
+  const scoreAt = (side, number) => { const played = plays.filter((play) => play.period.number <= number).at(-1); return played?.[`${side}Score`] ?? 0; };
+  const values = (row) => ({
+    MIN: String(Math.round(row.seconds / 60)), PTS: String(row.points), FG: row.fg.join("-"), "3PT": row.three.join("-"), FT: row.free.join("-"), REB: String(row.offensive + row.defensive),
+    AST: String(row.assists), TO: String(row.turnovers), STL: String(row.steals), BLK: String(row.blocks), "+/-": row.plus > 0 ? `+${row.plus}` : String(row.plus),
+  });
+  const best = (id, name, pick) => {
+    const [athlete] = summary.boxscore.players.find((group) => String(group.team.id) === id).statistics[0].athletes.slice().sort((a, b) => pick(players.get(String(b.athlete.id))) - pick(players.get(String(a.athlete.id))));
+    return { name, displayName: name, leaders: [{ displayValue: String(pick(players.get(String(athlete.athlete.id)))), athlete: athlete.athlete }] };
+  };
+  return {
+    ...summary,
+    plays,
+    winprobability: undefined,
+    standings: undefined,
+    header: { ...summary.header, competitions: [{
+      ...competition,
+      status: { period, displayClock: clock, type: { state: "in", detail: `${clock} - ${ordinal(period)} Quarter` } },
+      competitors: competition.competitors.map((competitor) => ({
+        ...competitor, winner: false, score: String(last[`${competitor.homeAway}Score`]),
+        linescores: Array.from({ length: period }, (_, index) => ({ displayValue: String(scoreAt(competitor.homeAway, index + 1) - (index ? scoreAt(competitor.homeAway, index) : 0)) })),
+      })),
+    }] },
+    leaders: summary.boxscore.players.map((group) => ({ team: group.team, leaders: [best(String(group.team.id), "Points", (row) => row.points), best(String(group.team.id), "Assists", (row) => row.assists), best(String(group.team.id), "Rebounds", (row) => row.offensive + row.defensive)] })),
+    boxscore: {
+      teams: summary.boxscore.teams.map((row) => ({ ...row, statistics: Object.entries(team(String(row.team.id))).map(([name, displayValue]) => ({ name, displayValue })) })),
+      players: summary.boxscore.players.map((group) => ({ ...group, statistics: group.statistics.map((block) => ({
+        ...block,
+        athletes: block.athletes.map((athlete) => {
+          const row = players.get(String(athlete.athlete.id)), told = values(row);
+          return { ...athlete, didNotPlay: row.seconds === 0, stats: row.seconds === 0 ? [] : block.labels.map((label) => told[label] ?? "—") };
+        }),
+      })) })),
+    },
+  };
+}
+
+/** A season that is over has no preview on ESPN, so its averages and best players are read from each side's season. */
+async function basketballSeason(entry, summary, teams) {
+  const league = entry.path.split("/")[1], year = summary.header.season.year;
+  const core = `https://sports.core.api.espn.com/v2/sports/basketball/leagues/${league}/seasons/${year}/types/2/teams`;
+  const read = async (team) => {
+    const [season, about, best] = await Promise.all([
+      getJson(`${site}/${entry.path}/teams/${team.id}/statistics?season=${year}`), getJson(`${site}/${entry.path}/teams/${team.id}`), getJson(`${core}/${team.id}/leaders`),
+    ]);
+    const averages = Object.fromEntries((season.results?.stats?.categories ?? []).flatMap((group) => group.stats.map((stat) => [stat.name, stat.displayValue])));
+    const against = (about.team?.record?.items ?? []).flatMap((item) => item.stats ?? []).find((stat) => stat.name === "avgPointsAgainst")?.value;
+    const leaders = await Promise.all([["pointsPerGame", "Points"], ["assistsPerGame", "Assists"], ["reboundsPerGame", "Rebounds"]].map(async ([name, displayName]) => {
+      const top = best.categories?.find((category) => category.name === name)?.leaders?.[0];
+      return top ? { displayName, leaders: [{ displayValue: Number(top.value).toFixed(1), athlete: await getJson(top.athlete.$ref.replace("http:", "https:")) }] } : undefined;
+    }));
+    return {
+      stats: { ...averages, avgPointsAgainst: against == null ? undefined : Number(against).toFixed(1), fieldGoalPct: String(Math.round(num(averages.fieldGoalPct))), threePointFieldGoalPct: String(Math.round(num(averages.threePointFieldGoalPct))) },
+      leaders: { team: { id: team.id }, leaders: leaders.filter(Boolean) },
+    };
+  };
+  const [home, away] = await Promise.all([read(teams.home), read(teams.away)]);
+  const statistics = (side) => Object.entries(side.stats).filter(([, value]) => value != null).map(([name, displayValue]) => ({ name, displayValue }));
+  return { ...summary, injuries: undefined, predictor: undefined, seasonseries: undefined, leaders: [home.leaders, away.leaders], boxscore: { teams: [{ team: { id: teams.home.id }, statistics: statistics(home) }, { team: { id: teams.away.id }, statistics: statistics(away) }] } };
 }
 
 /** Each side's last five completed games before this one, from its ESPN schedule. */
@@ -829,14 +1012,22 @@ async function refreshKeptBasketball(file, entry, summary) {
 `);
 }
 
-async function basketball(entry, summary) {
+async function basketball(entry, played) {
+  const summary = entry.freeze ? basketballAt(entry, played) : played;
   const teams = teamsFrom(summary, entry);
   const { home, away } = teams;
   const pack = base(entry, teams, summary);
   const status = summary.header.competitions[0].status;
   const sideOfId = (id) => (String(id) === home.id ? "home" : String(id) === away.id ? "away" : undefined);
 
-  if (entry.state === "scheduled") return basketballPreview(entry, summary, pack);
+  if (entry.state === "scheduled") {
+    basketballPreview(entry, status.type.state === "post" ? await basketballSeason(entry, summary, teams) : summary, pack);
+    const form = await basketballForm(entry, summary, home, away);
+    if (form) pack.scoreboard.form = form;
+    const table = tableExcerpt(summary, home, away, "basketball");
+    if (table) pack.scoreboard.table = { ...table, asOf: pack.source.fetchedAt };
+    return pack;
+  }
 
   if (entry.liveSnapshot && status.type.state !== "in") throw new Error(`${entry.id}: expected a game in progress, ESPN reports "${status.type.detail}"`);
   if (entry.state === "finished" && status.type.state !== "post") throw new Error(`${entry.id}: not final yet (${status.type.detail})`);
@@ -845,7 +1036,7 @@ async function basketball(entry, summary) {
   if (entry.state === "live") {
     const [m, s] = String(status.displayClock ?? "0").split(":").map(Number);
     const remaining = Number.isFinite(s) ? m + s / 60 : Number(status.displayClock) / 60 || 0;
-    pack.liveMinute = Math.round(Math.min(status.period, 4) * 12 - remaining + Math.max(0, status.period - 4) * 5);
+    pack.liveMinute = Math.round(Math.min(status.period, 4) * (entry.leagueId === "wnba" ? 10 : 12) - remaining + Math.max(0, status.period - 4) * 5);
     pack.source.liveStatus = status.type.detail;
   } else {
     const winner = pack.homeScore > pack.awayScore ? home : away;
@@ -976,7 +1167,7 @@ function basketballPreview(entry, summary, pack) {
   }
   pack.scoreboard.intel.facts.push({ label: "LAST 10", value: `${home.shortName} ${hs["Last Ten Games"] ?? "—"} // ${away.shortName} ${as["Last Ten Games"] ?? "—"}` });
   const series = summary.seasonseries?.[0];
-  if (series) pack.scoreboard.intel.facts.push({ label: "SEASON SERIES", value: series.summary });
+  if (series) pack.scoreboard.intel.facts.push({ label: "SEASON SERIES", value: inCodes(entry, series.summary) });
   const projection = summary.predictor;
   const homeChance = num(projection?.homeTeam?.gameProjection), awayChance = num(projection?.awayTeam?.gameProjection);
   const homeFavoured = Number.isFinite(homeChance) ? homeChance >= awayChance : true;
@@ -989,7 +1180,7 @@ function basketballPreview(entry, summary, pack) {
     subtitle: pack.scoreboard.intel.season,
     metrics: [
       { label: "STREAK", value: `${hs.streak ?? "—"} - ${as.streak ?? "—"}` },
-      { label: "SERIES", value: series?.summary ?? "—" },
+      { label: "SERIES", value: series ? inCodes(entry, series.summary) : "—" },
     ],
   };
   pack.scoreboard.homeLineup = { formation: "STARTING 5", confirmed: false, players: [], substitutes: [] };
@@ -1102,12 +1293,16 @@ async function cricket(entry, summary) {
 
   if (entry.state === "scheduled") return cricketPreview(entry, summary, pack);
 
-  const feed = await getJson(`${site}/${entry.path}/playbyplay?event=${entry.event}&limit=1000`);
-  let balls = (feed.commentary?.items ?? []).slice().sort((a, b) => a.period - b.period || a.sequence - b.sequence);
-  if (entry.freeze) balls = balls.filter((ball) => ball.period < entry.freeze.innings || (ball.period === entry.freeze.innings && (ball.innings?.balls ?? 0) <= entry.freeze.balls && !(ball.innings?.balls === entry.freeze.balls && ball.over?.ball > 6)));
+  // ESPN answers this feed with an error above a few hundred balls a page.
+  const feedUrl = `${site}/${entry.path}/playbyplay?event=${entry.event}&limit=300`;
+  const feed = await getJson(feedUrl);
+  const items = [...(feed.commentary?.items ?? [])];
+  for (let page = 2; page <= (feed.commentary?.pageCount ?? 1); page += 1) items.push(...((await getJson(`${feedUrl}&page=${page}`)).commentary?.items ?? []));
+  let balls = items.sort((a, b) => a.period - b.period || a.sequence - b.sequence);
+  if (entry.freeze) balls = balls.filter((ball) => ball.period < entry.freeze.innings || (ball.period === entry.freeze.innings && (ball.innings?.balls ?? 0) <= entry.freeze.balls));
   // Trim to the last legal ball of the freeze point (extras after it belong to the next ball).
   if (entry.freeze) {
-    const lastLegal = balls.findLastIndex((ball) => ball.period === entry.freeze.innings && ball.innings?.balls === entry.freeze.balls);
+    const lastLegal = balls.findIndex((ball) => ball.period === entry.freeze.innings && ball.innings?.balls === entry.freeze.balls);
     balls = balls.slice(0, lastLegal + 1);
   }
   const sideOfTeam = (id) => (String(id) === home.id ? "home" : "away");
@@ -1285,6 +1480,8 @@ function cricketPreview(entry, summary, pack) {
     stat("PLAYED", ["matchesPlayed", "gamesPlayed"]), stat("WON", ["matchesWon", "wins"]), stat("LOST", ["matchesLost", "losses"]), stat("POINTS", ["matchPoints", "points"]), stat("NET RUN RATE", ["netrr", "netRunRate"]),
   ].filter(Boolean);
   pack.scoreboard.scoreRows = pack.scoreboard.stats.slice(0, 3).map((item) => ({ label: item.label, home: item.home, away: item.away }));
+  const table = tableExcerpt(summary, home, away, "cricket");
+  if (table) pack.scoreboard.table = { ...table, asOf: pack.source.fetchedAt };
   const meetings = (summary.headToHeadGames?.[0]?.events ?? []).slice(0, 5);
   if (meetings.length) {
     // Results are from the perspective team's side: W for its wins, L for the other's.
@@ -1513,13 +1710,13 @@ function base(entry, teams, summary) {
       facts: [
         { label: "STATUS", value: entry.state === "live" ? (entry.freeze ? "LIVE" : header.competitions[0].status.type.detail.toUpperCase()) : entry.state === "finished" ? "FULL TIME" : "PRE-MATCH" },
         { label: entry.state === "scheduled" ? "SCHEDULED" : "PLAYED", value: `${realDate(date)} (ESPN)` },
-        { label: "VENUE", value: summary.gameInfo?.venue?.fullName ?? "TBC" },
+        { label: "VENUE", value: entry.venue ?? summary.gameInfo?.venue?.fullName ?? "TBC" },
         ...(attendance > 0 && entry.state !== "scheduled" ? [{ label: "ATTENDANCE", value: attendance.toLocaleString("en-GB") }] : []),
       ],
       intel: {
         competition: league ?? entry.leagueId.toUpperCase(),
         season,
-        venue: venueOf(summary),
+        venue: entry.venue ?? venueOf(summary),
         ...(attendance > 0 && entry.state !== "scheduled" ? { attendance: attendance.toLocaleString("en-GB") } : {}),
         facts: [{ label: "ESPN DATE", value: realDate(date) }],
       },
@@ -1555,6 +1752,9 @@ for (const entry of manifest) {
       if (got[0] !== entry.expect[0] || got[1] !== entry.expect[1]) throw new Error(`expected ${entry.expect.join(" v ")}, ESPN has ${got.join(" v ")}`);
     }
     if (entry.attach) pack.attach = true;
+    for (const side of [pack.scoreboard.homeLineup, pack.scoreboard.awayLineup]) {
+      for (const player of [...(side?.players ?? []), ...(side?.substitutes ?? [])]) if (player.playerId && !profiles.has(`${entry.sport}/${player.playerId}`)) player.noProfile = true;
+    }
     writeFileSync(file, `${JSON.stringify(pack, null, 1)}\n`);
     console.log(`wrote  ${entry.sport} ${entry.id} ${pack.home.shortName} v ${pack.away.shortName} [${entry.state}] ${pack.homeScore ?? ""}${pack.homeScore != null ? " - " : ""}${pack.awayScore ?? ""}`);
   } catch (error) {

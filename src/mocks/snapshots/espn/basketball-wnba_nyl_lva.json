@@ -1,0 +1,3513 @@
+{
+ "id": "wnba_nyl_lva",
+ "sport": "basketball",
+ "leagueId": "wnba",
+ "status": "live",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401857321",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary?event=401857321",
+  "date": "2026-06-30T23:00Z",
+  "fetchedAt": "2026-12-30T09:08:44.658Z",
+  "freeze": {
+   "period": 4,
+   "clock": "7:00"
+  },
+  "liveStatus": "7:00 - 4th Quarter"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "LIVE"
+   },
+   {
+    "label": "PLAYED",
+    "value": "30 Jun 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Barclays Center"
+   },
+   {
+    "label": "ATTENDANCE",
+    "value": "15,112"
+   }
+  ],
+  "intel": {
+   "competition": "Women's National Basketball Association",
+   "season": "2026 WNBA season",
+   "venue": "Barclays Center // Brooklyn, NY",
+   "attendance": "15,112",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "30 Jun 2026"
+    },
+    {
+     "label": "FIELD GOALS",
+     "value": "24-54 - 31-67"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "label": "FIELD GOAL %",
+    "home": "44%",
+    "away": "46%",
+    "homeValue": 44,
+    "awayValue": 46
+   },
+   {
+    "label": "3PT %",
+    "home": "23%",
+    "away": "21%",
+    "homeValue": 23,
+    "awayValue": 21
+   },
+   {
+    "label": "FREE THROW %",
+    "home": "86%",
+    "away": "63%",
+    "homeValue": 86,
+    "awayValue": 63
+   },
+   {
+    "label": "REBOUNDS",
+    "home": "32",
+    "away": "27",
+    "homeValue": 32,
+    "awayValue": 27
+   },
+   {
+    "label": "ASSISTS",
+    "home": "14",
+    "away": "20",
+    "homeValue": 14,
+    "awayValue": 20
+   },
+   {
+    "label": "STEALS",
+    "home": "6",
+    "away": "7",
+    "homeValue": 6,
+    "awayValue": 7
+   },
+   {
+    "label": "BLOCKS",
+    "home": "5",
+    "away": "0",
+    "homeValue": 5,
+    "awayValue": 0
+   },
+   {
+    "label": "TURNOVERS",
+    "home": "12",
+    "away": "9",
+    "homeValue": 12,
+    "awayValue": 9
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "Q1",
+    "home": "27",
+    "away": "21"
+   },
+   {
+    "label": "Q2",
+    "home": "24",
+    "away": "16"
+   },
+   {
+    "label": "Q3",
+    "home": "14",
+    "away": "25"
+   },
+   {
+    "label": "Q4",
+    "home": "7",
+    "away": "9"
+   }
+  ],
+  "trace": {
+   "title": "SCORE RACE",
+   "unit": "POINTS",
+   "ticks": [
+    "Q1 9:37",
+    "Q1 9:13",
+    "Q1 8:30",
+    "Q1 8:13",
+    "Q1 7:25",
+    "Q1 7:10",
+    "Q1 6:56",
+    "Q1 5:56",
+    "Q1 5:56",
+    "Q1 5:26",
+    "Q1 5:05",
+    "Q1 4:38",
+    "Q1 3:48",
+    "Q1 3:35",
+    "Q1 3:06",
+    "Q1 2:59",
+    "Q1 2:47",
+    "Q1 2:09",
+    "Q1 2:09",
+    "Q1 1:49",
+    "Q1 1:25",
+    "Q1 47.3",
+    "Q1 47.3",
+    "Q1 31.5",
+    "Q1 31.5",
+    "Q1 25.0",
+    "Q2 9:47",
+    "Q2 9:23",
+    "Q2 9:23",
+    "Q2 8:56",
+    "Q2 8:41",
+    "Q2 8:22",
+    "Q2 7:40",
+    "Q2 7:40",
+    "Q2 7:19",
+    "Q2 5:43",
+    "Q2 5:08",
+    "Q2 4:47",
+    "Q2 4:26",
+    "Q2 4:26",
+    "Q2 3:30",
+    "Q2 3:15",
+    "Q2 3:15",
+    "Q2 2:44",
+    "Q2 2:02",
+    "Q2 1:27",
+    "Q2 1:27",
+    "Q2 56.7",
+    "Q2 5.9",
+    "Q2 5.9",
+    "Q2 0.0",
+    "Q3 9:38",
+    "Q3 9:22",
+    "Q3 8:03",
+    "Q3 7:41",
+    "Q3 7:32",
+    "Q3 7:09",
+    "Q3 6:48",
+    "Q3 6:30",
+    "Q3 6:18",
+    "Q3 5:00",
+    "Q3 4:31",
+    "Q3 3:09",
+    "Q3 2:09",
+    "Q3 1:59",
+    "Q3 1:59",
+    "Q3 1:43",
+    "Q3 1:10",
+    "Q3 47.8",
+    "Q3 33.0",
+    "Q3 23.7",
+    "Q3 23.7",
+    "Q4 9:45",
+    "Q4 8:59",
+    "Q4 8:26",
+    "Q4 8:02",
+    "Q4 7:47",
+    "Q4 7:25",
+    "Q4 7:08"
+   ],
+   "home": [
+    2,
+    2,
+    5,
+    8,
+    10,
+    10,
+    12,
+    13,
+    14,
+    14,
+    16,
+    16,
+    18,
+    18,
+    18,
+    20,
+    20,
+    21,
+    22,
+    22,
+    22,
+    24,
+    25,
+    25,
+    25,
+    27,
+    27,
+    28,
+    29,
+    31,
+    31,
+    31,
+    32,
+    33,
+    33,
+    36,
+    39,
+    39,
+    40,
+    41,
+    41,
+    42,
+    43,
+    45,
+    45,
+    46,
+    47,
+    49,
+    50,
+    51,
+    51,
+    51,
+    53,
+    55,
+    55,
+    56,
+    56,
+    58,
+    58,
+    60,
+    60,
+    60,
+    60,
+    62,
+    62,
+    62,
+    64,
+    64,
+    64,
+    65,
+    65,
+    65,
+    67,
+    67,
+    67,
+    69,
+    69,
+    69,
+    72
+   ],
+   "away": [
+    0,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    6,
+    6,
+    8,
+    8,
+    10,
+    12,
+    12,
+    14,
+    14,
+    14,
+    16,
+    18,
+    18,
+    18,
+    20,
+    21,
+    21,
+    23,
+    23,
+    23,
+    23,
+    25,
+    27,
+    27,
+    27,
+    29,
+    29,
+    29,
+    31,
+    31,
+    31,
+    33,
+    33,
+    33,
+    33,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    37,
+    38,
+    38,
+    38,
+    40,
+    40,
+    43,
+    43,
+    45,
+    45,
+    47,
+    48,
+    51,
+    51,
+    53,
+    54,
+    54,
+    57,
+    59,
+    59,
+    61,
+    62,
+    62,
+    65,
+    67,
+    67,
+    69,
+    71,
+    71
+   ],
+   "markers": [
+    {
+     "index": 0,
+     "label": "NYL lead 2-0",
+     "side": "home"
+    },
+    {
+     "index": 77,
+     "label": "LVA lead 69-71",
+     "side": "away"
+    },
+    {
+     "index": 78,
+     "label": "NYL lead 72-71",
+     "side": "home",
+     "decisive": true
+    }
+   ]
+  },
+  "timeline": [
+   {
+    "minute": "Q1 9:37",
+    "side": "home",
+    "type": "score",
+    "player": "2-0",
+    "secondary": "Sabrina Ionescu makes driving layup"
+   },
+   {
+    "minute": "Q4 7:25",
+    "side": "away",
+    "type": "score",
+    "player": "69-71",
+    "secondary": "Jackie Young makes 12-foot driving floating jump shot"
+   },
+   {
+    "minute": "Q4 7:08",
+    "side": "home",
+    "type": "score",
+    "player": "72-71",
+    "secondary": "Pauline Astier makes 26-foot three point jumper (Breanna Stewart assists)"
+   }
+  ],
+  "commentary": [
+   {
+    "minute": "Q1 9:37",
+    "text": "Sabrina Ionescu makes driving layup (NYL 2-0 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 9:13",
+    "text": "Chelsea Gray makes 16-foot pullup jump shot (NYL 2-2 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 8:30",
+    "text": "Sabrina Ionescu makes 23-foot three pointer (Leonie Fiebich assists) (NYL 5-2 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 8:13",
+    "text": "Sabrina Ionescu makes 24-foot running jump shot (Jonquel Jones assists) (NYL 8-2 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:25",
+    "text": "Jonquel Jones makes driving layup (Breanna Stewart assists) (NYL 10-2 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 7:10",
+    "text": "NaLyssa Smith makes 7-foot driving floating jump shot (Jackie Young assists) (NYL 10-4 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 6:56",
+    "text": "Pauline Astier makes driving layup (Jonquel Jones assists) (NYL 12-4 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:56",
+    "text": "Pauline Astier makes free throw 1 of 2 (NYL 13-4 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:56",
+    "text": "Pauline Astier makes free throw 2 of 2 (NYL 14-4 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 5:26",
+    "text": "NaLyssa Smith makes 8-foot driving floating jump shot (Chennedy Carter assists) (NYL 14-6 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 5:05",
+    "text": "Breanna Stewart makes driving layup (NYL 16-6 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 4:38",
+    "text": "Jewell Loyd makes running layup (NYL 16-8 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:48",
+    "text": "Breanna Stewart makes 12-foot pullup jump shot (Jonquel Jones assists) (NYL 18-8 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 3:35",
+    "text": "Chelsea Gray makes 4-foot two point shot (NYL 18-10 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 3:06",
+    "text": "Kierstan Bell makes 4-foot layup (Jackie Young assists) (NYL 18-12 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:59",
+    "text": "Marine Johannes makes 4-foot two point shot (NYL 20-12 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:47",
+    "text": "Chennedy Carter makes 3-foot layup (Chelsea Gray assists) (NYL 20-14 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 2:09",
+    "text": "Breanna Stewart makes free throw 1 of 2 (NYL 21-14 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 2:09",
+    "text": "Breanna Stewart makes free throw 2 of 2 (NYL 22-14 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 1:49",
+    "text": "Cheyenne Parker-Tyus makes 3-foot reverse layup (NYL 22-16 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 1:25",
+    "text": "Chennedy Carter makes running layup (Jackie Young assists) (NYL 22-18 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 47.3",
+    "text": "Rebekah Gardner makes driving layup (Pauline Astier assists) (NYL 24-18 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 47.3",
+    "text": "Rebekah Gardner makes free throw 1 of 1 (NYL 25-18 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 31.5",
+    "text": "Cheyenne Parker-Tyus makes driving layup (Chelsea Gray assists) (NYL 25-20 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 31.5",
+    "text": "Cheyenne Parker-Tyus makes free throw 1 of 1 (NYL 25-21 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q1 25.0",
+    "text": "Pauline Astier makes 3-foot two point shot (NYL 27-21 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q1 0.0",
+    "text": "End of the 1st Quarter"
+   },
+   {
+    "minute": "Q2 9:47",
+    "text": "Chennedy Carter makes driving layup (NYL 27-23 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 9:23",
+    "text": "Raquel Carrera makes free throw 1 of 2 (NYL 28-23 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 9:23",
+    "text": "Raquel Carrera makes free throw 2 of 2 (NYL 29-23 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:56",
+    "text": "Rebekah Gardner makes running layup (Pauline Astier assists) (NYL 31-23 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 8:41",
+    "text": "NaLyssa Smith makes layup (Cheyenne Parker-Tyus assists) (NYL 31-25 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 8:22",
+    "text": "Chennedy Carter makes running layup (Chelsea Gray assists) (NYL 31-27 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 7:40",
+    "text": "Jonquel Jones makes free throw 1 of 2 (NYL 32-27 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:40",
+    "text": "Jonquel Jones makes free throw 2 of 2 (NYL 33-27 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 7:19",
+    "text": "Jackie Young makes 19-foot pullup jump shot (NYL 33-29 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 5:43",
+    "text": "Marine Johannes makes 24-foot three pointer (Breanna Stewart assists) (NYL 36-29 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5:08",
+    "text": "Sabrina Ionescu makes 24-foot three pointer (NYL 39-29 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:47",
+    "text": "Jackie Young makes 20-foot pullup jump shot (NYL 39-31 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 4:26",
+    "text": "Jonquel Jones makes free throw 1 of 2 (NYL 40-31 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 4:26",
+    "text": "Jonquel Jones makes free throw 2 of 2 (NYL 41-31 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:30",
+    "text": "Jackie Young makes 6-foot layup (Chelsea Gray assists) (NYL 41-33 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "Sabrina Ionescu makes free throw 1 of 2 (NYL 42-33 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 3:15",
+    "text": "Sabrina Ionescu makes free throw 2 of 2 (NYL 43-33 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:44",
+    "text": "Sabrina Ionescu makes 6-foot two point shot (NYL 45-33 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 2:02",
+    "text": "Chennedy Carter makes 12-foot running pullup jump shot (NYL 45-35 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 1:27",
+    "text": "Breanna Stewart makes free throw 1 of 2 (NYL 46-35 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 1:27",
+    "text": "Breanna Stewart makes free throw 2 of 2 (NYL 47-35 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 56.7",
+    "text": "Sabrina Ionescu makes 7-foot driving floating jump shot (NYL 49-35 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5.9",
+    "text": "Breanna Stewart makes free throw 1 of 2 (NYL 50-35 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 5.9",
+    "text": "Breanna Stewart makes free throw 2 of 2 (NYL 51-35 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q2 0.0",
+    "text": "Chennedy Carter makes 18-foot pullup jump shot (NYL 51-37 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q2 0.0",
+    "text": "End of the 2nd Quarter"
+   },
+   {
+    "minute": "Q3 9:38",
+    "text": "NaLyssa Smith makes free throw 2 of 2 (NYL 51-38 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 9:22",
+    "text": "Breanna Stewart makes 5-foot layup (Sabrina Ionescu assists) (NYL 53-38 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 8:03",
+    "text": "Breanna Stewart makes 9-foot pullup jump shot (NYL 55-38 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:41",
+    "text": "NaLyssa Smith makes driving layup (Stephanie Talbot assists) (NYL 55-40 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 7:32",
+    "text": "Sabrina Ionescu makes free throw 2 of 2 (NYL 56-40 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 7:09",
+    "text": "Jewell Loyd makes 24-foot three point jumper (NaLyssa Smith assists) (NYL 56-43 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:48",
+    "text": "Breanna Stewart makes 6-foot layup (Sabrina Ionescu assists) (NYL 58-43 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 6:30",
+    "text": "Jackie Young makes 4-foot layup (Chelsea Gray assists) (NYL 58-45 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 6:18",
+    "text": "Pauline Astier makes driving layup (NYL 60-45 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 5:00",
+    "text": "Jackie Young makes running layup (Chelsea Gray assists) (NYL 60-47 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 4:31",
+    "text": "Chennedy Carter makes free throw 1 of 2 (NYL 60-48 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 3:09",
+    "text": "Chelsea Gray makes 24-foot three point jumper (Jackie Young assists) (NYL 60-51 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 2:09",
+    "text": "Breanna Stewart makes driving layup (Sabrina Ionescu assists) (NYL 62-51 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:59",
+    "text": "Cheyenne Parker-Tyus makes 3-foot two point shot (Jackie Young assists) (NYL 62-53 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:59",
+    "text": "Cheyenne Parker-Tyus makes free throw 1 of 1 (NYL 62-54 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 1:43",
+    "text": "Breanna Stewart makes 16-foot jumper (Sabrina Ionescu assists) (NYL 64-54 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 1:10",
+    "text": "Jackie Young makes 25-foot three pointer (Cheyenne Parker-Tyus assists) (NYL 64-57 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 47.8",
+    "text": "Kierstan Bell makes layup (Jackie Young assists) (NYL 64-59 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 33.0",
+    "text": "Jonquel Jones makes free throw 2 of 2 (NYL 65-59 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q3 23.7",
+    "text": "Jackie Young makes driving layup (Chelsea Gray assists) (NYL 65-61 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 23.7",
+    "text": "Jackie Young makes free throw 1 of 1 (NYL 65-62 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q3 0.0",
+    "text": "End of the 3rd Quarter"
+   },
+   {
+    "minute": "Q4 9:45",
+    "text": "Marine Johannes makes 4-foot two point shot (NYL 67-62 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 8:59",
+    "text": "Kierstan Bell makes 25-foot three point jumper (Jackie Young assists) (NYL 67-65 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:26",
+    "text": "Jackie Young makes 6-foot running pullup jump shot (NYL 67-67 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 8:02",
+    "text": "Rebekah Gardner makes two point shot (Pauline Astier assists) (NYL 69-67 LVA)",
+    "kind": "score",
+    "side": "home"
+   },
+   {
+    "minute": "Q4 7:47",
+    "text": "Jackie Young makes 3-foot layup (Chennedy Carter assists) (NYL 69-69 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:25",
+    "text": "Jackie Young makes 12-foot driving floating jump shot (NYL 69-71 LVA)",
+    "kind": "score",
+    "side": "away"
+   },
+   {
+    "minute": "Q4 7:08",
+    "text": "Pauline Astier makes 26-foot three point jumper (Breanna Stewart assists) (NYL 72-71 LVA)",
+    "kind": "score",
+    "side": "home"
+   }
+  ],
+  "leaders": [
+   {
+    "name": "Jackie Young",
+    "side": "away",
+    "line": "22",
+    "note": "POINTS"
+   },
+   {
+    "name": "Chelsea Gray",
+    "side": "away",
+    "line": "7",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Cheyenne Parker-Tyus",
+    "side": "away",
+    "line": "7",
+    "note": "REBOUNDS"
+   },
+   {
+    "name": "Breanna Stewart",
+    "side": "home",
+    "line": "20",
+    "note": "POINTS"
+   },
+   {
+    "name": "Sabrina Ionescu",
+    "side": "home",
+    "line": "4",
+    "note": "ASSISTS"
+   },
+   {
+    "name": "Jonquel Jones",
+    "side": "home",
+    "line": "7",
+    "note": "REBOUNDS"
+   }
+  ],
+  "boxScore": {
+   "columns": [
+    "MIN",
+    "PTS",
+    "FG",
+    "3PT",
+    "FT",
+    "REB",
+    "AST",
+    "TO",
+    "STL",
+    "BLK",
+    "+/-"
+   ],
+   "rows": [
+    {
+     "name": "Stephanie Talbot",
+     "side": "away",
+     "values": [
+      "13",
+      "0",
+      "0-1",
+      "0-1",
+      "0-0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "-10"
+     ]
+    },
+    {
+     "name": "NaLyssa Smith",
+     "side": "away",
+     "values": [
+      "19",
+      "9",
+      "4-8",
+      "0-0",
+      "1-2",
+      "6",
+      "1",
+      "1",
+      "0",
+      "0",
+      "-10"
+     ]
+    },
+    {
+     "name": "Chelsea Gray",
+     "side": "away",
+     "values": [
+      "29",
+      "7",
+      "3-10",
+      "1-4",
+      "0-0",
+      "3",
+      "7",
+      "5",
+      "0",
+      "0",
+      "+7"
+     ]
+    },
+    {
+     "name": "Jewell Loyd",
+     "side": "away",
+     "values": [
+      "25",
+      "5",
+      "2-7",
+      "1-5",
+      "0-1",
+      "3",
+      "0",
+      "0",
+      "3",
+      "0",
+      "-13"
+     ]
+    },
+    {
+     "name": "Jackie Young",
+     "side": "away",
+     "values": [
+      "29",
+      "22",
+      "10-16",
+      "1-5",
+      "1-1",
+      "1",
+      "7",
+      "2",
+      "2",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "Cheyenne Parker-Tyus",
+     "side": "away",
+     "values": [
+      "14",
+      "8",
+      "3-6",
+      "0-0",
+      "2-2",
+      "7",
+      "2",
+      "0",
+      "1",
+      "0",
+      "+5"
+     ]
+    },
+    {
+     "name": "Brianna Turner",
+     "side": "away",
+     "values": [
+      "7",
+      "0",
+      "0-1",
+      "0-0",
+      "0-0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-3"
+     ]
+    },
+    {
+     "name": "Kierstan Bell",
+     "side": "away",
+     "values": [
+      "10",
+      "7",
+      "3-5",
+      "1-3",
+      "0-0",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "+10"
+     ]
+    },
+    {
+     "name": "Chennedy Carter",
+     "side": "away",
+     "values": [
+      "21",
+      "13",
+      "6-13",
+      "0-1",
+      "1-2",
+      "3",
+      "2",
+      "1",
+      "1",
+      "0",
+      "+9"
+     ]
+    },
+    {
+     "name": "Breanna Stewart",
+     "side": "home",
+     "values": [
+      "28",
+      "20",
+      "7-12",
+      "0-1",
+      "6-7",
+      "6",
+      "3",
+      "2",
+      "2",
+      "2",
+      "+7"
+     ]
+    },
+    {
+     "name": "Leonie Fiebich",
+     "side": "home",
+     "values": [
+      "26",
+      "0",
+      "0-4",
+      "0-1",
+      "0-0",
+      "5",
+      "1",
+      "1",
+      "1",
+      "1",
+      "+11"
+     ]
+    },
+    {
+     "name": "Jonquel Jones",
+     "side": "home",
+     "values": [
+      "26",
+      "7",
+      "1-5",
+      "0-3",
+      "5-6",
+      "7",
+      "3",
+      "0",
+      "0",
+      "2",
+      "+9"
+     ]
+    },
+    {
+     "name": "Sabrina Ionescu",
+     "side": "home",
+     "values": [
+      "24",
+      "18",
+      "6-15",
+      "3-11",
+      "3-4",
+      "5",
+      "4",
+      "3",
+      "0",
+      "0",
+      "+12"
+     ]
+    },
+    {
+     "name": "Pauline Astier",
+     "side": "home",
+     "values": [
+      "24",
+      "11",
+      "4-6",
+      "1-1",
+      "2-2",
+      "5",
+      "3",
+      "2",
+      "0",
+      "0",
+      "+2"
+     ]
+    },
+    {
+     "name": "Raquel Carrera",
+     "side": "home",
+     "values": [
+      "6",
+      "2",
+      "0-0",
+      "0-0",
+      "2-2",
+      "0",
+      "0",
+      "2",
+      "0",
+      "0",
+      "-7"
+     ]
+    },
+    {
+     "name": "Rebekah Gardner",
+     "side": "home",
+     "values": [
+      "12",
+      "7",
+      "3-5",
+      "0-1",
+      "1-1",
+      "1",
+      "0",
+      "2",
+      "1",
+      "0",
+      "-16"
+     ]
+    },
+    {
+     "name": "Marine Johannes",
+     "side": "home",
+     "values": [
+      "19",
+      "7",
+      "3-7",
+      "1-4",
+      "0-0",
+      "3",
+      "0",
+      "0",
+      "2",
+      "0",
+      "-13"
+     ]
+    },
+    {
+     "name": "Han Xu",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Betnijah Laney-Hamilton",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "name": "Rebecca Allen",
+     "side": "home",
+     "values": [
+      "DNP",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    }
+   ]
+  },
+  "homeLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "playerId": "2998928",
+     "name": "Breanna Stewart",
+     "shortName": "B. Stewart",
+     "number": 30,
+     "role": "F",
+     "noProfile": true
+    },
+    {
+     "playerId": "4683006",
+     "name": "Leonie Fiebich",
+     "shortName": "L. Fiebich",
+     "number": 13,
+     "role": "F",
+     "noProfile": true
+    },
+    {
+     "playerId": "2999101",
+     "name": "Jonquel Jones",
+     "shortName": "J. Jones",
+     "number": 35,
+     "role": "C",
+     "noProfile": true
+    },
+    {
+     "playerId": "4066533",
+     "name": "Sabrina Ionescu",
+     "shortName": "S. Ionescu",
+     "number": 20,
+     "role": "G",
+     "noProfile": true
+    },
+    {
+     "playerId": "5345320",
+     "name": "Pauline Astier",
+     "shortName": "P. Astier",
+     "number": 18,
+     "role": "G",
+     "noProfile": true
+    }
+   ],
+   "substitutes": [
+    {
+     "playerId": "4790258",
+     "name": "Raquel Carrera",
+     "shortName": "R. Carrera",
+     "number": 14,
+     "role": "F",
+     "noProfile": true
+    },
+    {
+     "playerId": "2327695",
+     "name": "Rebekah Gardner",
+     "shortName": "R. Gardner",
+     "number": 7,
+     "role": "G",
+     "noProfile": true
+    },
+    {
+     "playerId": "4038379",
+     "name": "Marine Johannes",
+     "shortName": "M. Johannes",
+     "number": 23,
+     "role": "G",
+     "noProfile": true
+    },
+    {
+     "playerId": "4337216",
+     "name": "Han Xu",
+     "shortName": "H. Xu",
+     "number": 21,
+     "role": "DNP",
+     "noProfile": true
+    },
+    {
+     "playerId": "2593770",
+     "name": "Betnijah Laney-Hamilton",
+     "shortName": "B. Laney-Hamilton",
+     "number": 44,
+     "role": "DNP",
+     "noProfile": true
+    },
+    {
+     "playerId": "3102133",
+     "name": "Rebecca Allen",
+     "shortName": "R. Allen",
+     "number": 9,
+     "role": "DNP",
+     "noProfile": true
+    }
+   ]
+  },
+  "awayLineup": {
+   "formation": "STARTING 5",
+   "confirmed": true,
+   "players": [
+    {
+     "playerId": "3099736",
+     "name": "Stephanie Talbot",
+     "shortName": "S. Talbot",
+     "number": 7,
+     "role": "F",
+     "noProfile": true
+    },
+    {
+     "playerId": "4398776",
+     "name": "NaLyssa Smith",
+     "shortName": "N. Smith",
+     "number": 3,
+     "role": "F",
+     "noProfile": true
+    },
+    {
+     "playerId": "2529122",
+     "name": "Chelsea Gray",
+     "shortName": "C. Gray",
+     "number": 12,
+     "role": "G",
+     "noProfile": true
+    },
+    {
+     "playerId": "2987869",
+     "name": "Jewell Loyd",
+     "shortName": "J. Loyd",
+     "number": 24,
+     "role": "G",
+     "noProfile": true
+    },
+    {
+     "playerId": "4065870",
+     "name": "Jackie Young",
+     "shortName": "J. Young",
+     "number": 0,
+     "role": "G",
+     "noProfile": true
+    }
+   ],
+   "substitutes": [
+    {
+     "playerId": "2529458",
+     "name": "Cheyenne Parker-Tyus",
+     "shortName": "C. Parker-Tyus",
+     "number": 32,
+     "role": "F",
+     "noProfile": true
+    },
+    {
+     "playerId": "3142086",
+     "name": "Brianna Turner",
+     "shortName": "B. Turner",
+     "number": 21,
+     "role": "F",
+     "noProfile": true
+    },
+    {
+     "playerId": "4433633",
+     "name": "Kierstan Bell",
+     "shortName": "K. Bell",
+     "number": 1,
+     "role": "F",
+     "noProfile": true
+    },
+    {
+     "playerId": "4280892",
+     "name": "Chennedy Carter",
+     "shortName": "C. Carter",
+     "number": 23,
+     "role": "G",
+     "noProfile": true
+    }
+   ]
+  },
+  "flow": {
+   "t": [
+    0,
+    23,
+    47,
+    90,
+    107,
+    155,
+    170,
+    184,
+    244,
+    244,
+    274,
+    295,
+    322,
+    372,
+    385,
+    414,
+    421,
+    433,
+    471,
+    471,
+    491,
+    515,
+    553,
+    553,
+    569,
+    569,
+    575,
+    613,
+    637,
+    637,
+    664,
+    679,
+    698,
+    740,
+    740,
+    761,
+    857,
+    892,
+    913,
+    934,
+    934,
+    990,
+    1005,
+    1005,
+    1036,
+    1078,
+    1113,
+    1113,
+    1143,
+    1194,
+    1194,
+    1200,
+    1222,
+    1238,
+    1317,
+    1339,
+    1348,
+    1371,
+    1392,
+    1410,
+    1422,
+    1500,
+    1529,
+    1611,
+    1671,
+    1681,
+    1681,
+    1697,
+    1730,
+    1752,
+    1767,
+    1776,
+    1776,
+    1815,
+    1861,
+    1894,
+    1918,
+    1933,
+    1955,
+    1972,
+    1980
+   ],
+   "home": [
+    0,
+    2,
+    2,
+    5,
+    8,
+    10,
+    10,
+    12,
+    13,
+    14,
+    14,
+    16,
+    16,
+    18,
+    18,
+    18,
+    20,
+    20,
+    21,
+    22,
+    22,
+    22,
+    24,
+    25,
+    25,
+    25,
+    27,
+    27,
+    28,
+    29,
+    31,
+    31,
+    31,
+    32,
+    33,
+    33,
+    36,
+    39,
+    39,
+    40,
+    41,
+    41,
+    42,
+    43,
+    45,
+    45,
+    46,
+    47,
+    49,
+    50,
+    51,
+    51,
+    51,
+    53,
+    55,
+    55,
+    56,
+    56,
+    58,
+    58,
+    60,
+    60,
+    60,
+    60,
+    62,
+    62,
+    62,
+    64,
+    64,
+    64,
+    65,
+    65,
+    65,
+    67,
+    67,
+    67,
+    69,
+    69,
+    69,
+    72,
+    72
+   ],
+   "away": [
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    6,
+    6,
+    8,
+    8,
+    10,
+    12,
+    12,
+    14,
+    14,
+    14,
+    16,
+    18,
+    18,
+    18,
+    20,
+    21,
+    21,
+    23,
+    23,
+    23,
+    23,
+    25,
+    27,
+    27,
+    27,
+    29,
+    29,
+    29,
+    31,
+    31,
+    31,
+    33,
+    33,
+    33,
+    33,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    37,
+    38,
+    38,
+    38,
+    40,
+    40,
+    43,
+    43,
+    45,
+    45,
+    47,
+    48,
+    51,
+    51,
+    53,
+    54,
+    54,
+    57,
+    59,
+    59,
+    61,
+    62,
+    62,
+    65,
+    67,
+    67,
+    69,
+    71,
+    71,
+    71
+   ],
+   "periods": [
+    {
+     "label": "Q1",
+     "start": 0,
+     "end": 600
+    },
+    {
+     "label": "Q2",
+     "start": 600,
+     "end": 1200
+    },
+    {
+     "label": "Q3",
+     "start": 1200,
+     "end": 1800
+    },
+    {
+     "label": "Q4",
+     "start": 1800,
+     "end": 2400
+    }
+   ],
+   "regulation": 2400,
+   "runs": [
+    {
+     "side": "home",
+     "points": 8,
+     "start": 47,
+     "end": 155
+    }
+   ],
+   "largestLead": {
+    "home": 17,
+    "away": 2
+   },
+   "leadChanges": 2,
+   "ties": 3
+  },
+  "statGroups": [
+   {
+    "title": "Top stats",
+    "stats": [
+     {
+      "label": "Field goal %",
+      "home": "44%",
+      "away": "46%",
+      "homeValue": 44,
+      "awayValue": 46
+     },
+     {
+      "label": "3-point %",
+      "home": "23%",
+      "away": "21%",
+      "homeValue": 23,
+      "awayValue": 21
+     },
+     {
+      "label": "Rebounds",
+      "home": "32",
+      "away": "27",
+      "homeValue": 32,
+      "awayValue": 27
+     },
+     {
+      "label": "Assists",
+      "home": "14",
+      "away": "20",
+      "homeValue": 14,
+      "awayValue": 20
+     }
+    ]
+   },
+   {
+    "title": "Shooting",
+    "stats": [
+     {
+      "label": "Field goals",
+      "home": "24-54",
+      "away": "31-67",
+      "homeValue": 24,
+      "awayValue": 31
+     },
+     {
+      "label": "3-pointers",
+      "home": "5-22",
+      "away": "4-19",
+      "homeValue": 5,
+      "awayValue": 4
+     },
+     {
+      "label": "Free throws",
+      "home": "19-22",
+      "away": "5-8",
+      "homeValue": 19,
+      "awayValue": 5
+     },
+     {
+      "label": "Free throw %",
+      "home": "86%",
+      "away": "63%",
+      "homeValue": 86,
+      "awayValue": 63
+     }
+    ]
+   },
+   {
+    "title": "Rebounding",
+    "stats": [
+     {
+      "label": "Offensive rebounds",
+      "home": "8",
+      "away": "9",
+      "homeValue": 8,
+      "awayValue": 9
+     },
+     {
+      "label": "Defensive rebounds",
+      "home": "24",
+      "away": "18",
+      "homeValue": 24,
+      "awayValue": 18
+     }
+    ]
+   },
+   {
+    "title": "Ball control",
+    "stats": [
+     {
+      "label": "Turnovers",
+      "home": "12",
+      "away": "9",
+      "homeValue": 12,
+      "awayValue": 9
+     },
+     {
+      "label": "Steals",
+      "home": "6",
+      "away": "7",
+      "homeValue": 6,
+      "awayValue": 7
+     },
+     {
+      "label": "Blocks",
+      "home": "5",
+      "away": "0",
+      "homeValue": 5,
+      "awayValue": 0
+     }
+    ]
+   },
+   {
+    "title": "Fouls",
+    "stats": [
+     {
+      "label": "Fouls",
+      "home": "14",
+      "away": "20",
+      "homeValue": 14,
+      "awayValue": 20
+     }
+    ]
+   }
+  ],
+  "topStats": [
+   {
+    "label": "Field goal %",
+    "home": "44%",
+    "away": "46%",
+    "homeValue": 44,
+    "awayValue": 46
+   },
+   {
+    "label": "3-point %",
+    "home": "23%",
+    "away": "21%",
+    "homeValue": 23,
+    "awayValue": 21
+   },
+   {
+    "label": "Rebounds",
+    "home": "32",
+    "away": "27",
+    "homeValue": 32,
+    "awayValue": 27
+   },
+   {
+    "label": "Assists",
+    "home": "14",
+    "away": "20",
+    "homeValue": 14,
+    "awayValue": 20
+   }
+  ],
+  "form": {
+   "home": [
+    {
+     "result": "L",
+     "score": "67-76",
+     "opponent": "GS",
+     "opponentName": "Golden State Valkyries",
+     "venue": "away",
+     "date": "2026-06-28T23:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "88-99",
+     "opponent": "SEA",
+     "opponentName": "Seattle Storm",
+     "venue": "away",
+     "date": "2026-06-26T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "87-76",
+     "opponent": "LV",
+     "opponentName": "Las Vegas Aces",
+     "venue": "away",
+     "date": "2026-06-24T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "97-98",
+     "opponent": "LA",
+     "opponentName": "Los Angeles Sparks",
+     "venue": "away",
+     "date": "2026-06-22T00:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "83-86",
+     "opponent": "WSH",
+     "opponentName": "Washington Mystics",
+     "venue": "home",
+     "date": "2026-06-19T23:30Z",
+     "competition": "Regular Season"
+    }
+   ],
+   "away": [
+    {
+     "result": "W",
+     "score": "107-99",
+     "opponent": "CHI",
+     "opponentName": "Chicago Sky",
+     "venue": "away",
+     "date": "2026-06-28T20:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "99-84",
+     "opponent": "DAL",
+     "opponentName": "Dallas Wings",
+     "venue": "home",
+     "date": "2026-06-26T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "L",
+     "score": "76-87",
+     "opponent": "NY",
+     "opponentName": "New York Liberty",
+     "venue": "home",
+     "date": "2026-06-24T02:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "92-73",
+     "opponent": "GS",
+     "opponentName": "Golden State Valkyries",
+     "venue": "home",
+     "date": "2026-06-21T20:00Z",
+     "competition": "Regular Season"
+    },
+    {
+     "result": "W",
+     "score": "86-76",
+     "opponent": "PHX",
+     "opponentName": "Phoenix Mercury",
+     "venue": "away",
+     "date": "2026-06-18T02:00Z",
+     "competition": "Regular Season"
+    }
+   ]
+  },
+  "headToHead": {
+   "homeWins": 1,
+   "draws": 0,
+   "awayWins": 0,
+   "meetings": [
+    {
+     "date": "2026-06-24T02:00:00Z",
+     "competition": "Women's National Basketball Association",
+     "host": "away",
+     "homeGoals": 87,
+     "awayGoals": 76,
+     "winner": "home"
+    }
+   ]
+  },
+  "basketballShots": [
+   {
+    "id": "4018573217",
+    "period": 1,
+    "clock": "9:37",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 4
+   },
+   {
+    "id": "4018573218",
+    "period": 1,
+    "clock": "9:13",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Chelsea Gray makes 16-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 16
+   },
+   {
+    "id": "40185732111",
+    "period": 1,
+    "clock": "8:47",
+    "side": "away",
+    "player": "Jewell Loyd",
+    "text": "Jewell Loyd misses 24-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 7
+   },
+   {
+    "id": "40185732117",
+    "period": 1,
+    "clock": "8:30",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu makes 23-foot three pointer (Leonie Fiebich assists)",
+    "made": true,
+    "points": 3,
+    "x": 2,
+    "y": 0
+   },
+   {
+    "id": "40185732119",
+    "period": 1,
+    "clock": "8:20",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 14
+   },
+   {
+    "id": "40185732121",
+    "period": 1,
+    "clock": "8:13",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu makes 24-foot running jump shot (Jonquel Jones assists)",
+    "made": true,
+    "points": 3,
+    "x": 6,
+    "y": 14
+   },
+   {
+    "id": "40185732124",
+    "period": 1,
+    "clock": "7:45",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young misses 25-foot three point shot",
+    "made": false,
+    "points": 3,
+    "x": 40,
+    "y": 20
+   },
+   {
+    "id": "40185732126",
+    "period": 1,
+    "clock": "7:25",
+    "side": "home",
+    "player": "Jonquel Jones",
+    "text": "Jonquel Jones makes driving layup (Breanna Stewart assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 2
+   },
+   {
+    "id": "40185732127",
+    "period": 1,
+    "clock": "7:10",
+    "side": "away",
+    "player": "NaLyssa Smith",
+    "text": "NaLyssa Smith makes 7-foot driving floating jump shot (Jackie Young assists)",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 7
+   },
+   {
+    "id": "40185732128",
+    "period": 1,
+    "clock": "6:56",
+    "side": "home",
+    "player": "Pauline Astier",
+    "text": "Pauline Astier makes driving layup (Jonquel Jones assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "40185732129",
+    "period": 1,
+    "clock": "6:38",
+    "side": "away",
+    "player": "Brianna Turner",
+    "text": "Brianna Turner misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 6
+   },
+   {
+    "id": "40185732131",
+    "period": 1,
+    "clock": "6:24",
+    "side": "home",
+    "player": "Leonie Fiebich",
+    "text": "Leonie Fiebich misses 11-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 15,
+    "y": 6
+   },
+   {
+    "id": "40185732133",
+    "period": 1,
+    "clock": "6:22",
+    "side": "home",
+    "player": "Leonie Fiebich",
+    "text": "Leonie Fiebich misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 2
+   },
+   {
+    "id": "40185732140",
+    "period": 1,
+    "clock": "6:09",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu misses 25-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 12,
+    "y": 21
+   },
+   {
+    "id": "40185732143",
+    "period": 1,
+    "clock": "5:59",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 33,
+    "y": 24
+   },
+   {
+    "id": "40185732153",
+    "period": 1,
+    "clock": "5:38",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter misses 25-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 41,
+    "y": 19
+   },
+   {
+    "id": "40185732155",
+    "period": 1,
+    "clock": "5:32",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter misses layup",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 3
+   },
+   {
+    "id": "40185732157",
+    "period": 1,
+    "clock": "5:26",
+    "side": "away",
+    "player": "NaLyssa Smith",
+    "text": "NaLyssa Smith makes 8-foot driving floating jump shot (Chennedy Carter assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 8
+   },
+   {
+    "id": "40185732159",
+    "period": 1,
+    "clock": "5:05",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 2
+   },
+   {
+    "id": "40185732160",
+    "period": 1,
+    "clock": "4:56",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young misses 25-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 8,
+    "y": 19
+   },
+   {
+    "id": "40185732162",
+    "period": 1,
+    "clock": "4:44",
+    "side": "home",
+    "player": "Jonquel Jones",
+    "text": "Jonquel Jones misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 3
+   },
+   {
+    "id": "40185732166",
+    "period": 1,
+    "clock": "4:38",
+    "side": "away",
+    "player": "Jewell Loyd",
+    "text": "Jewell Loyd makes running layup",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 4
+   },
+   {
+    "id": "40185732176",
+    "period": 1,
+    "clock": "4:21",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart misses 6-foot fade away jump shot",
+    "made": false,
+    "points": 2,
+    "x": 20,
+    "y": 3
+   },
+   {
+    "id": "40185732183",
+    "period": 1,
+    "clock": "3:48",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart makes 12-foot pullup jump shot (Jonquel Jones assists)",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 12
+   },
+   {
+    "id": "40185732185",
+    "period": 1,
+    "clock": "3:35",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Chelsea Gray makes 4-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 2
+   },
+   {
+    "id": "40185732191",
+    "period": 1,
+    "clock": "3:06",
+    "side": "away",
+    "player": "Kierstan Bell",
+    "text": "Kierstan Bell makes 4-foot layup (Jackie Young assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "40185732193",
+    "period": 1,
+    "clock": "2:59",
+    "side": "home",
+    "player": "Marine Johannes",
+    "text": "Marine Johannes makes 4-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "40185732194",
+    "period": 1,
+    "clock": "2:47",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter makes 3-foot layup (Chelsea Gray assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 2
+   },
+   {
+    "id": "40185732196",
+    "period": 1,
+    "clock": "2:27",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart misses layup",
+    "made": false,
+    "points": 2,
+    "x": 21,
+    "y": 2
+   },
+   {
+    "id": "401857321102",
+    "period": 1,
+    "clock": "2:16",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Chelsea Gray misses 27-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 10,
+    "y": 22
+   },
+   {
+    "id": "401857321108",
+    "period": 1,
+    "clock": "1:53",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 30,
+    "y": 4
+   },
+   {
+    "id": "401857321110",
+    "period": 1,
+    "clock": "1:49",
+    "side": "away",
+    "player": "Cheyenne Parker-Tyus",
+    "text": "Cheyenne Parker-Tyus makes 3-foot reverse layup",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 2
+   },
+   {
+    "id": "401857321113",
+    "period": 1,
+    "clock": "1:25",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter makes running layup (Jackie Young assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 2
+   },
+   {
+    "id": "401857321120",
+    "period": 1,
+    "clock": "1:11",
+    "side": "home",
+    "player": "Rebekah Gardner",
+    "text": "Rebekah Gardner misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 2
+   },
+   {
+    "id": "401857321122",
+    "period": 1,
+    "clock": "57.4",
+    "side": "away",
+    "player": "Kierstan Bell",
+    "text": "Kierstan Bell misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 47,
+    "y": 11
+   },
+   {
+    "id": "401857321124",
+    "period": 1,
+    "clock": "47.3",
+    "side": "home",
+    "player": "Rebekah Gardner",
+    "text": "Rebekah Gardner makes driving layup (Pauline Astier assists)",
+    "made": true,
+    "points": 2,
+    "x": 22,
+    "y": 2
+   },
+   {
+    "id": "401857321130",
+    "period": 1,
+    "clock": "31.5",
+    "side": "away",
+    "player": "Cheyenne Parker-Tyus",
+    "text": "Cheyenne Parker-Tyus makes driving layup (Chelsea Gray assists)",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 4
+   },
+   {
+    "id": "401857321135",
+    "period": 1,
+    "clock": "25.0",
+    "side": "home",
+    "player": "Pauline Astier",
+    "text": "Pauline Astier makes 3-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401857321146",
+    "period": 2,
+    "clock": "9:47",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 4
+   },
+   {
+    "id": "401857321147",
+    "period": 2,
+    "clock": "9:26",
+    "side": "home",
+    "player": "Rebekah Gardner",
+    "text": "Rebekah Gardner misses layup",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 2
+   },
+   {
+    "id": "401857321156",
+    "period": 2,
+    "clock": "9:02",
+    "side": "away",
+    "player": "NaLyssa Smith",
+    "text": "Jonquel Jones blocks NaLyssa Smith 's 5-foot layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 5
+   },
+   {
+    "id": "401857321159",
+    "period": 2,
+    "clock": "8:56",
+    "side": "home",
+    "player": "Rebekah Gardner",
+    "text": "Rebekah Gardner makes running layup (Pauline Astier assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "401857321161",
+    "period": 2,
+    "clock": "8:41",
+    "side": "away",
+    "player": "NaLyssa Smith",
+    "text": "NaLyssa Smith makes layup (Cheyenne Parker-Tyus assists)",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 4
+   },
+   {
+    "id": "401857321163",
+    "period": 2,
+    "clock": "8:29",
+    "side": "home",
+    "player": "Jonquel Jones",
+    "text": "Jonquel Jones misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 48,
+    "y": 4
+   },
+   {
+    "id": "401857321165",
+    "period": 2,
+    "clock": "8:22",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter makes running layup (Chelsea Gray assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 1
+   },
+   {
+    "id": "401857321169",
+    "period": 2,
+    "clock": "8:05",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Chelsea Gray misses running pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 9,
+    "y": 20
+   },
+   {
+    "id": "401857321171",
+    "period": 2,
+    "clock": "7:56",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Jonquel Jones blocks Chelsea Gray 's 6-foot driving layup",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 5
+   },
+   {
+    "id": "401857321187",
+    "period": 2,
+    "clock": "7:19",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes 19-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 30,
+    "y": 19
+   },
+   {
+    "id": "401857321188",
+    "period": 2,
+    "clock": "7:09",
+    "side": "home",
+    "player": "Jonquel Jones",
+    "text": "Jonquel Jones misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 40,
+    "y": 19
+   },
+   {
+    "id": "401857321190",
+    "period": 2,
+    "clock": "6:53",
+    "side": "away",
+    "player": "NaLyssa Smith",
+    "text": "NaLyssa Smith misses 10-foot jumper",
+    "made": false,
+    "points": 2,
+    "x": 18,
+    "y": 7
+   },
+   {
+    "id": "401857321192",
+    "period": 2,
+    "clock": "6:43",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart misses 5-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 6
+   },
+   {
+    "id": "401857321194",
+    "period": 2,
+    "clock": "6:24",
+    "side": "away",
+    "player": "Stephanie Talbot",
+    "text": "Stephanie Talbot misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 1,
+    "y": 3
+   },
+   {
+    "id": "401857321196",
+    "period": 2,
+    "clock": "6:03",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu misses 25-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 30,
+    "y": 24
+   },
+   {
+    "id": "401857321205",
+    "period": 2,
+    "clock": "5:43",
+    "side": "home",
+    "player": "Marine Johannes",
+    "text": "Marine Johannes makes 24-foot three pointer (Breanna Stewart assists)",
+    "made": true,
+    "points": 3,
+    "x": 3,
+    "y": 8
+   },
+   {
+    "id": "401857321208",
+    "period": 2,
+    "clock": "5:16",
+    "side": "away",
+    "player": "Cheyenne Parker-Tyus",
+    "text": "Cheyenne Parker-Tyus misses 10-foot turnaround jump shot",
+    "made": false,
+    "points": 2,
+    "x": 16,
+    "y": 6
+   },
+   {
+    "id": "401857321210",
+    "period": 2,
+    "clock": "5:08",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu makes 24-foot three pointer",
+    "made": true,
+    "points": 3,
+    "x": 26,
+    "y": 24
+   },
+   {
+    "id": "401857321213",
+    "period": 2,
+    "clock": "4:47",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes 20-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 10,
+    "y": 14
+   },
+   {
+    "id": "401857321214",
+    "period": 2,
+    "clock": "4:33",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart misses layup",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 2
+   },
+   {
+    "id": "401857321216",
+    "period": 2,
+    "clock": "4:32",
+    "side": "home",
+    "player": "Leonie Fiebich",
+    "text": "Leonie Fiebich misses tip shot",
+    "made": false,
+    "points": 2,
+    "x": 25,
+    "y": 0
+   },
+   {
+    "id": "401857321226",
+    "period": 2,
+    "clock": "4:15",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young misses 25-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 14,
+    "y": 22
+   },
+   {
+    "id": "401857321230",
+    "period": 2,
+    "clock": "4:08",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Chelsea Gray misses 14-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 19,
+    "y": 12
+   },
+   {
+    "id": "401857321232",
+    "period": 2,
+    "clock": "4:00",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 3
+   },
+   {
+    "id": "401857321234",
+    "period": 2,
+    "clock": "3:53",
+    "side": "home",
+    "player": "Marine Johannes",
+    "text": "Marine Johannes misses running pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 34,
+    "y": 24
+   },
+   {
+    "id": "401857321241",
+    "period": 2,
+    "clock": "3:32",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 5
+   },
+   {
+    "id": "401857321245",
+    "period": 2,
+    "clock": "3:30",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes 6-foot layup (Chelsea Gray assists)",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 5
+   },
+   {
+    "id": "401857321251",
+    "period": 2,
+    "clock": "2:58",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 20,
+    "y": 8
+   },
+   {
+    "id": "401857321254",
+    "period": 2,
+    "clock": "2:44",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu makes 6-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 19,
+    "y": 1
+   },
+   {
+    "id": "401857321255",
+    "period": 2,
+    "clock": "2:28",
+    "side": "away",
+    "player": "Jewell Loyd",
+    "text": "Jewell Loyd misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 34,
+    "y": 24
+   },
+   {
+    "id": "401857321265",
+    "period": 2,
+    "clock": "2:02",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter makes 12-foot running pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 34,
+    "y": 8
+   },
+   {
+    "id": "401857321266",
+    "period": 2,
+    "clock": "1:50",
+    "side": "home",
+    "player": "Jonquel Jones",
+    "text": "Jonquel Jones misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 5,
+    "y": 12
+   },
+   {
+    "id": "401857321268",
+    "period": 2,
+    "clock": "1:45",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 18,
+    "y": 2
+   },
+   {
+    "id": "401857321272",
+    "period": 2,
+    "clock": "1:30",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu misses 22-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 0
+   },
+   {
+    "id": "401857321278",
+    "period": 2,
+    "clock": "1:06",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Leonie Fiebich blocks Chennedy Carter 's 12-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 12
+   },
+   {
+    "id": "401857321281",
+    "period": 2,
+    "clock": "56.7",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu makes 7-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 8
+   },
+   {
+    "id": "401857321283",
+    "period": 2,
+    "clock": "37.0",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu misses 27-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 13,
+    "y": 24
+   },
+   {
+    "id": "401857321285",
+    "period": 2,
+    "clock": "28.0",
+    "side": "away",
+    "player": "Jewell Loyd",
+    "text": "Jewell Loyd misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 8
+   },
+   {
+    "id": "401857321287",
+    "period": 2,
+    "clock": "25.6",
+    "side": "away",
+    "player": "NaLyssa Smith",
+    "text": "NaLyssa Smith misses two point shot",
+    "made": false,
+    "points": 2,
+    "x": 29,
+    "y": 2
+   },
+   {
+    "id": "401857321298",
+    "period": 2,
+    "clock": "0.0",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter makes 18-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 40,
+    "y": 10
+   },
+   {
+    "id": "401857321313",
+    "period": 3,
+    "clock": "9:22",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart makes 5-foot layup (Sabrina Ionescu assists)",
+    "made": true,
+    "points": 2,
+    "x": 23,
+    "y": 4
+   },
+   {
+    "id": "401857321315",
+    "period": 3,
+    "clock": "9:00",
+    "side": "away",
+    "player": "Jewell Loyd",
+    "text": "Jewell Loyd misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 8,
+    "y": 15
+   },
+   {
+    "id": "401857321319",
+    "period": 3,
+    "clock": "8:40",
+    "side": "home",
+    "player": "Leonie Fiebich",
+    "text": "Leonie Fiebich misses 23-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 2,
+    "y": 5
+   },
+   {
+    "id": "401857321321",
+    "period": 3,
+    "clock": "8:28",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 42,
+    "y": 18
+   },
+   {
+    "id": "401857321323",
+    "period": 3,
+    "clock": "8:03",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart makes 9-foot pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 9
+   },
+   {
+    "id": "401857321324",
+    "period": 3,
+    "clock": "7:41",
+    "side": "away",
+    "player": "NaLyssa Smith",
+    "text": "NaLyssa Smith makes driving layup (Stephanie Talbot assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 3
+   },
+   {
+    "id": "401857321331",
+    "period": 3,
+    "clock": "7:09",
+    "side": "away",
+    "player": "Jewell Loyd",
+    "text": "Jewell Loyd makes 24-foot three point jumper (NaLyssa Smith assists)",
+    "made": true,
+    "points": 3,
+    "x": 8,
+    "y": 17
+   },
+   {
+    "id": "401857321334",
+    "period": 3,
+    "clock": "6:48",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart makes 6-foot layup (Sabrina Ionescu assists)",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 4
+   },
+   {
+    "id": "401857321340",
+    "period": 3,
+    "clock": "6:30",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes 4-foot layup (Chelsea Gray assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 2
+   },
+   {
+    "id": "401857321342",
+    "period": 3,
+    "clock": "6:18",
+    "side": "home",
+    "player": "Pauline Astier",
+    "text": "Pauline Astier makes driving layup",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 3
+   },
+   {
+    "id": "401857321343",
+    "period": 3,
+    "clock": "6:04",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Chelsea Gray misses 10-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 20,
+    "y": 9
+   },
+   {
+    "id": "401857321345",
+    "period": 3,
+    "clock": "5:44",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu misses 25-foot turnaround jump shot",
+    "made": false,
+    "points": 3,
+    "x": 5,
+    "y": 16
+   },
+   {
+    "id": "401857321347",
+    "period": 3,
+    "clock": "5:41",
+    "side": "home",
+    "player": "Pauline Astier",
+    "text": "Pauline Astier misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 4
+   },
+   {
+    "id": "401857321349",
+    "period": 3,
+    "clock": "5:29",
+    "side": "away",
+    "player": "NaLyssa Smith",
+    "text": "NaLyssa Smith misses layup",
+    "made": false,
+    "points": 2,
+    "x": 28,
+    "y": 5
+   },
+   {
+    "id": "401857321351",
+    "period": 3,
+    "clock": "5:06",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu misses 26-foot three point step back jumpshot",
+    "made": false,
+    "points": 3,
+    "x": 5,
+    "y": 17
+   },
+   {
+    "id": "401857321353",
+    "period": 3,
+    "clock": "5:00",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes running layup (Chelsea Gray assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 2
+   },
+   {
+    "id": "401857321377",
+    "period": 3,
+    "clock": "3:56",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart misses 25-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 33,
+    "y": 24
+   },
+   {
+    "id": "401857321379",
+    "period": 3,
+    "clock": "3:46",
+    "side": "away",
+    "player": "Chennedy Carter",
+    "text": "Chennedy Carter misses 7-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 7
+   },
+   {
+    "id": "401857321385",
+    "period": 3,
+    "clock": "3:24",
+    "side": "home",
+    "player": "Sabrina Ionescu",
+    "text": "Sabrina Ionescu misses 26-foot running jump shot",
+    "made": false,
+    "points": 3,
+    "x": 6,
+    "y": 17
+   },
+   {
+    "id": "401857321388",
+    "period": 3,
+    "clock": "3:09",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Chelsea Gray makes 24-foot three point jumper (Jackie Young assists)",
+    "made": true,
+    "points": 3,
+    "x": 20,
+    "y": 23
+   },
+   {
+    "id": "401857321390",
+    "period": 3,
+    "clock": "2:50",
+    "side": "home",
+    "player": "Marine Johannes",
+    "text": "Marine Johannes misses driving floating jump shot",
+    "made": false,
+    "points": 2,
+    "x": 22,
+    "y": 12
+   },
+   {
+    "id": "401857321392",
+    "period": 3,
+    "clock": "2:44",
+    "side": "away",
+    "player": "Jewell Loyd",
+    "text": "Breanna Stewart blocks Jewell Loyd 's 1-foot running layup",
+    "made": false,
+    "points": 2,
+    "x": 26,
+    "y": 1
+   },
+   {
+    "id": "401857321398",
+    "period": 3,
+    "clock": "2:39",
+    "side": "away",
+    "player": "Cheyenne Parker-Tyus",
+    "text": "Cheyenne Parker-Tyus misses layup",
+    "made": false,
+    "points": 2,
+    "x": 23,
+    "y": 4
+   },
+   {
+    "id": "401857321400",
+    "period": 3,
+    "clock": "2:37",
+    "side": "away",
+    "player": "Cheyenne Parker-Tyus",
+    "text": "Breanna Stewart blocks Cheyenne Parker-Tyus 's 6-foot two point shot",
+    "made": false,
+    "points": 2,
+    "x": 30,
+    "y": 3
+   },
+   {
+    "id": "401857321406",
+    "period": 3,
+    "clock": "2:09",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart makes driving layup (Sabrina Ionescu assists)",
+    "made": true,
+    "points": 2,
+    "x": 21,
+    "y": 4
+   },
+   {
+    "id": "401857321408",
+    "period": 3,
+    "clock": "1:59",
+    "side": "away",
+    "player": "Cheyenne Parker-Tyus",
+    "text": "Cheyenne Parker-Tyus makes 3-foot two point shot (Jackie Young assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 4
+   },
+   {
+    "id": "401857321413",
+    "period": 3,
+    "clock": "1:43",
+    "side": "home",
+    "player": "Breanna Stewart",
+    "text": "Breanna Stewart makes 16-foot jumper (Sabrina Ionescu assists)",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 16
+   },
+   {
+    "id": "401857321415",
+    "period": 3,
+    "clock": "1:19",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Chelsea Gray misses 24-foot three point jumper",
+    "made": false,
+    "points": 3,
+    "x": 4,
+    "y": 12
+   },
+   {
+    "id": "401857321417",
+    "period": 3,
+    "clock": "1:10",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes 25-foot three pointer (Cheyenne Parker-Tyus assists)",
+    "made": true,
+    "points": 3,
+    "x": 42,
+    "y": 19
+   },
+   {
+    "id": "401857321428",
+    "period": 3,
+    "clock": "47.8",
+    "side": "away",
+    "player": "Kierstan Bell",
+    "text": "Kierstan Bell makes layup (Jackie Young assists)",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 2
+   },
+   {
+    "id": "401857321430",
+    "period": 3,
+    "clock": "38.7",
+    "side": "home",
+    "player": "Marine Johannes",
+    "text": "Marine Johannes misses 26-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 5,
+    "y": 18
+   },
+   {
+    "id": "401857321440",
+    "period": 3,
+    "clock": "23.7",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes driving layup (Chelsea Gray assists)",
+    "made": true,
+    "points": 2,
+    "x": 29,
+    "y": 2
+   },
+   {
+    "id": "401857321447",
+    "period": 3,
+    "clock": "6.7",
+    "side": "home",
+    "player": "Marine Johannes",
+    "text": "Marine Johannes misses 26-foot three point pullup jump shot",
+    "made": false,
+    "points": 3,
+    "x": 24,
+    "y": 27
+   },
+   {
+    "id": "401857321455",
+    "period": 4,
+    "clock": "9:45",
+    "side": "home",
+    "player": "Marine Johannes",
+    "text": "Marine Johannes makes 4-foot two point shot",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 3
+   },
+   {
+    "id": "401857321456",
+    "period": 4,
+    "clock": "9:23",
+    "side": "away",
+    "player": "Chelsea Gray",
+    "text": "Chelsea Gray misses 15-foot pullup jump shot",
+    "made": false,
+    "points": 2,
+    "x": 19,
+    "y": 14
+   },
+   {
+    "id": "401857321461",
+    "period": 4,
+    "clock": "8:59",
+    "side": "away",
+    "player": "Kierstan Bell",
+    "text": "Kierstan Bell makes 25-foot three point jumper (Jackie Young assists)",
+    "made": true,
+    "points": 3,
+    "x": 38,
+    "y": 22
+   },
+   {
+    "id": "401857321465",
+    "period": 4,
+    "clock": "8:26",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes 6-foot running pullup jump shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 6
+   },
+   {
+    "id": "401857321468",
+    "period": 4,
+    "clock": "8:02",
+    "side": "home",
+    "player": "Rebekah Gardner",
+    "text": "Rebekah Gardner makes two point shot (Pauline Astier assists)",
+    "made": true,
+    "points": 2,
+    "x": 28,
+    "y": 1
+   },
+   {
+    "id": "401857321471",
+    "period": 4,
+    "clock": "7:47",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes 3-foot layup (Chennedy Carter assists)",
+    "made": true,
+    "points": 2,
+    "x": 27,
+    "y": 3
+   },
+   {
+    "id": "401857321473",
+    "period": 4,
+    "clock": "7:36",
+    "side": "home",
+    "player": "Pauline Astier",
+    "text": "Pauline Astier misses driving layup",
+    "made": false,
+    "points": 2,
+    "x": 27,
+    "y": 3
+   },
+   {
+    "id": "401857321475",
+    "period": 4,
+    "clock": "7:25",
+    "side": "away",
+    "player": "Jackie Young",
+    "text": "Jackie Young makes 12-foot driving floating jump shot",
+    "made": true,
+    "points": 2,
+    "x": 25,
+    "y": 12
+   },
+   {
+    "id": "401857321483",
+    "period": 4,
+    "clock": "7:08",
+    "side": "home",
+    "player": "Pauline Astier",
+    "text": "Pauline Astier makes 26-foot three point jumper (Breanna Stewart assists)",
+    "made": true,
+    "points": 3,
+    "x": 11,
+    "y": 22
+   }
+  ],
+  "pulse": {
+   "value": "46%",
+   "label": "LVA SHOOTING",
+   "caption": "FIELD GOAL %",
+   "side": "away",
+   "statusLabel": "FULL TIME",
+   "subtitle": "2026 WNBA season",
+   "metrics": [
+    {
+     "label": "SCORE",
+     "value": "72 - 71"
+    },
+    {
+     "label": "MARGIN",
+     "value": "1 PTS"
+    }
+   ]
+  }
+ },
+ "homeScore": 72,
+ "awayScore": 71,
+ "liveMinute": 33,
+ "home": {
+  "id": "9",
+  "name": "New York Liberty",
+  "shortName": "NYL",
+  "color": "#86cebc",
+  "secondaryColor": "#000000"
+ },
+ "away": {
+  "id": "17",
+  "name": "Las Vegas Aces",
+  "shortName": "LVA",
+  "color": "#a7a8aa",
+  "secondaryColor": "#000000"
+ },
+ "attach": true
+}

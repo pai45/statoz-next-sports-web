@@ -1,151 +1,452 @@
 /*
- * Who Are Ya on the quiz round system: a search, then rows of clue tiles that
- * flip in one by one. Green is a match, gold is close, slate is a miss.
+ * Who Are Ya in the StatOz games look: a dressing room, the mystery card in
+ * its one lit locker, one plate, and a trail with a coin per guess. One centred
+ * column that fits the screen; the card takes whatever height is left.
+ *
+ * Cyan is for what can be tapped, gold for you. On the clue tiles green is a
+ * match, gold is close and slate is a miss.
  */
 
-.board {
-  width: min(100%, 46rem);
-  margin-inline: auto;
-  display: grid;
-  gap: var(--ds-space-16);
-  padding: clamp(1rem, 4vh, 2.25rem) var(--quiz-gutter) max(var(--ds-space-24), env(safe-area-inset-bottom));
-}
-
-.searchRow { display: flex; align-items: flex-start; gap: var(--ds-space-8); }
-.searchRow > :first-child { flex: 1; }
-.help {
-  display: grid;
-  place-items: center;
-  flex: 0 0 52px;
-  height: 52px;
-  border: 1px solid var(--ds-color-border-strong);
-  background: var(--ds-color-background-secondary);
-  color: var(--arena-accent);
-}
-.help:hover { border-color: var(--arena-accent); }
-
-.empty { margin: 0; color: var(--ds-color-text-muted); font-size: var(--ds-size-p14); text-align: center; padding-block: var(--ds-space-24); }
-
-/* ---- Rows of clues ------------------------------------------------------------- */
-
-.rows { display: grid; gap: var(--ds-space-10); margin: 0; padding: 0; list-style: none; }
-.row {
-  padding: var(--ds-space-10);
-  border: 1px solid var(--ds-color-border-default);
-  background: color-mix(in srgb, var(--ds-color-background-secondary) 88%, transparent);
-}
-.row[data-solved] { border-color: var(--ds-color-success); }
-.rowName {
-  display: flex;
-  align-items: baseline;
-  gap: var(--ds-space-8);
-  margin: 0 0 var(--ds-space-8);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font: var(--ds-weight-bold) var(--ds-size-p14)/1.2 var(--ds-font-body);
-}
-.rowName > span {
-  flex: none;
-  color: var(--ds-color-text-muted);
-  font: var(--ds-weight-bold) var(--ds-size-p11)/1 var(--ds-font-display);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Three to a row on a phone so club names stay whole; one row once wide. */
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-6); }
-@media (width >= 36rem) { .tiles { grid-template-columns: repeat(var(--tiles), minmax(0, 1fr)); } }
-
-.tile {
-  --tile-fill: var(--ds-color-background-muted);
-  --tile-ink: var(--ds-color-text-default);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  min-height: 3.5rem;
-  min-width: 0;
-  padding: var(--ds-space-6) var(--ds-space-4);
+.screen {
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --pop: cubic-bezier(.2, 1.6, .4, 1);
+  --cyan: var(--ds-color-accent-cyan);
+  --gold: var(--ds-color-accent-gold);
+  --hit: var(--ds-color-success);
+  --page: var(--ds-color-background-primary);
+  --line: var(--ds-color-border-strong);
+  --hair: color-mix(in srgb, var(--ds-color-text-muted) 18%, transparent);
+  /* The game's own colour, from its cover on the Quiz tab. */
+  --tone: var(--ds-color-accent-orange);
+  --gap: var(--ds-space-16);
+  /* The most the mystery card grows to, which keeps it inside the lit locker, and the room kept for names in the search. */
+  --card: min(12rem, 22dvh);
+  /* The plate is what the game is played on, so it is sized first, by the height there is: the room
+     between its parts, its own edge, the clue slots, a guess's tiles and the button. */
+  --plate: 34rem;
+  --group: clamp(10px, 2.5dvh, 28px);
+  --edge-room: clamp(12px, 2.7dvh, 32px);
+  --column: 6px;
+  --slot: clamp(3.5rem, 12.6dvh, 8.25rem);
+  --tile: clamp(2.9rem, 8dvh, 5rem);
+  --go: clamp(50px, 7.2dvh, 72px);
+  --names: 12.5rem;
+  --cut-plate: polygon(22px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 5px 100%, 0 calc(100% - 5px), 0 22px);
+  --cut-chip: polygon(9px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 3px 100%, 0 calc(100% - 3px), 0 9px);
+  --cut-tile: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+  position: relative;
+  isolation: isolate;
+  height: var(--visible, 100dvh);
+  translate: 0 var(--pan, 0);
+  /* clip, not hidden: focus must not be able to slide the screen over the art. */
+  overflow: clip;
+  background: var(--page);
+  color: var(--ds-color-text-default);
   text-align: center;
-  background: var(--tile-fill);
-  color: var(--tile-ink);
-  clip-path: var(--ds-clip-hud);
 }
-.tile[data-state="hit"] { --tile-fill: var(--ds-color-success); --tile-ink: var(--ds-color-text-inverse); }
-.tile[data-state="near"] { --tile-fill: var(--ds-color-accent-gold); --tile-ink: var(--ds-color-text-inverse); }
-.tileLabel {
-  font: var(--ds-weight-bold) var(--ds-size-p10)/1 var(--ds-font-display);
-  letter-spacing: var(--ds-tracking-label);
-  opacity: .75;
-}
-.tileValue {
-  display: -webkit-box;
-  width: 100%;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow-wrap: anywhere;
-  font: var(--ds-weight-bold) var(--ds-size-p12)/1.2 var(--ds-font-display);
-  font-variant-numeric: tabular-nums;
-}
+.screen[data-phase="won"] { --tone: var(--gold); }
+.screen[data-phase="lost"] { --tone: var(--ds-color-text-muted); }
+.screen :where(h1, h2, p, dl, dd, ol, ul) { margin: 0; padding: 0; list-style: none; }
+.screen :where(button) { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+.screen :where(button:disabled) { cursor: default; }
+.screen :focus-visible { outline: 2px solid var(--ds-color-text-default); outline-offset: 3px; }
 
-/* ---- Result ----------------------------------------------------------------------- */
+.ground { position: absolute; z-index: -1; inset: 0 0 auto; height: 100dvh; pointer-events: none; }
+/* The lit locker is the middle of the picture, and the card always stands in it. */
+.ground img { object-fit: cover; object-position: 50% 0; }
+.ground::after { position: absolute; inset: 0; background: linear-gradient(to top, var(--page), transparent 22%, transparent 90%, color-mix(in srgb, var(--page) 60%, transparent)); content: ""; }
+/* The name and the line under it stand on the art at the start, so it steps back there. */
+[data-phase="intro"] .ground::after { background: radial-gradient(26rem 13rem at 50% 58%, color-mix(in srgb, var(--page) 82%, transparent) 35%, transparent), linear-gradient(to top, var(--page), transparent 30%); }
+/* While it is played the room goes dim and the photo steps back: the plate is what to look at. */
+.screen[data-phase="play"] { --card: min(11.5rem, 19dvh); }
+.screen:not([data-phase="intro"]) .ground img { filter: brightness(.55) saturate(.85); }
+/* Out of guesses: the lights go down. */
+.screen[data-phase="lost"] .ground img { filter: brightness(.45) saturate(.3); }
 
-.reveal { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--ds-space-20); }
-.reveal[data-won="false"] { --quiz-outline: var(--ds-color-danger); }
-.revealArt {
+/* Only the arrow, and opposite it the way to the practice round. */
+.back, .tool { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top) + 4px); display: grid; place-items: center; min-width: 48px; height: 48px; filter: drop-shadow(0 1px 2px var(--page)); }
+.back { left: calc(env(safe-area-inset-left) + 6px); transition: transform 150ms; }
+.back:hover { transform: translateX(-3px); }
+.screen .tool { right: calc(env(safe-area-inset-right) + 8px); padding-inline: 8px; font-size: var(--ds-size-p15); font-weight: var(--ds-weight-bold); }
+.tool > span { font: var(--ds-weight-black) var(--ds-size-p22)/1 var(--ds-font-display); }
+.tool:hover { color: var(--cyan); }
+
+.game { --between: var(--ds-space-12); container: game / size; display: flex; flex-direction: column; align-items: center; gap: var(--between); height: 100%; padding: env(safe-area-inset-top) max(var(--gap), env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left)); }
+
+.logo {
+  flex: none;
   display: grid;
   place-items: center;
-  width: clamp(6.5rem, 22vw, 9rem);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--arena-accent) 24%, transparent), transparent 70%),
-    var(--ds-color-background-secondary);
-  clip-path: var(--ds-clip-field);
+  min-height: 56px;
+  padding-inline: 40px;
+  color: #fff;
+  font: italic 900 var(--ds-size-p20)/1 var(--ds-font-display);
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--tone) 60%, #000), 0 0 20px color-mix(in srgb, var(--tone) 60%, transparent);
 }
-.revealArt img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.revealName {
-  margin: 0;
-  font: var(--ds-weight-bold) clamp(1.4rem, 4vw, 2.2rem)/1.15 var(--ds-font-display);
-  overflow-wrap: anywhere;
+[data-phase="intro"] .logo { order: 1; min-height: 0; padding: 0; font-size: clamp(2.1rem, 10.5vw, 3.4rem); text-shadow: 0 3px 0 color-mix(in srgb, var(--tone) 60%, #000), 0 0 34px color-mix(in srgb, var(--tone) 65%, transparent); }
+/* Card, name and button stand together in the middle, however tall the screen is. */
+[data-phase="intro"] .game { justify-content: center; }
+[data-phase="intro"] .stage { max-height: var(--card); margin-top: 56px; }
+[data-phase="intro"] :is(.start, .start ~ *) { order: 2; }
+/* The start is the card, the name, one line and the button. */
+.start { display: grid; flex: none; gap: var(--ds-space-20); width: min(100%, 24rem); margin-bottom: var(--ds-space-20); }
+.start p { font-size: var(--ds-size-p17); font-weight: var(--ds-weight-semibold); line-height: 1.3; text-shadow: 0 1px 8px var(--page); text-wrap: balance; }
+
+/* ---- The mystery card ------------------------------------------------------------ */
+
+/* Card and plate stand together in the middle, between the name and the trail. */
+.stage { position: relative; flex: 1 1 0; display: grid; place-items: center; width: 100%; min-height: 76px; max-height: var(--card); margin-top: auto; container-type: size; }
+
+.card {
+  --size: min(100cqh, 100cqw, var(--card));
+  --cut: calc(var(--size) * .085);
+  --shape: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 12px 14px rgb(0 0 0 / 45%)) drop-shadow(0 0 26px color-mix(in srgb, var(--tone) 40%, transparent));
+  /* A press-and-hold menu would open the photo without its blur. */
+  pointer-events: none;
+  user-select: none;
+}
+.card::before, .photo { position: absolute; clip-path: var(--shape); }
+.card::before { inset: 0; background: linear-gradient(135deg, #fff, var(--tone) 14%, color-mix(in srgb, var(--tone) 30%, #1c2740) 44%, color-mix(in srgb, var(--tone) 22%, #1c2740) 68%, var(--tone)); content: ""; }
+.photo { inset: 3px; display: grid; overflow: hidden; background: var(--ds-color-background-secondary); container-type: inline-size; }
+.photo > * { grid-area: 1 / 1; }
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  /* Scaled up so the blur never shows an edge, and lifted so there is always a shape to look at. */
+  scale: calc(1 + var(--blur) * .012);
+  filter: blur(calc(var(--blur) * 1cqi)) grayscale(var(--grey)) brightness(calc(1 + var(--blur) * var(--lift, 0)));
+  -webkit-touch-callout: none;
+}
+/* The game's colour over the grey, thinning as the photo clears. */
+.photo::after { grid-area: 1 / 1; background: linear-gradient(200deg, color-mix(in srgb, var(--tone) 42%, transparent), transparent 60%), repeating-linear-gradient(0deg, rgb(0 0 0 / 16%) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; content: ""; }
+.card[data-revealed] .photo::after { opacity: 0; }
+.mark { z-index: 1; place-self: center; color: #fff; font: italic 900 46cqi/1 var(--ds-font-display); text-shadow: 0 .05em 0 color-mix(in srgb, var(--tone) 65%, #000), 0 0 .5em color-mix(in srgb, var(--tone) 80%, transparent); }
+.mark[data-hidden] { opacity: 0; scale: 1.6; }
+
+/* ---- The line and the plate -------------------------------------------------------- */
+
+/* The line stands on the room, over the plate; the plate holds only what is known and what to press. */
+.board { position: relative; display: flex; flex: none; flex-direction: column; gap: var(--group); width: min(100%, var(--plate)); margin-bottom: auto; }
+
+.panel { position: relative; isolation: isolate; display: flex; flex: none; flex-direction: column; gap: var(--group); padding: var(--edge-room) var(--ds-space-14); border-radius: 22px; box-shadow: 0 0 70px color-mix(in srgb, var(--cyan) 24%, transparent), 0 20px 50px var(--page); }
+.panel::before, .panel::after { position: absolute; z-index: -1; inset: 0; clip-path: var(--cut-plate); background: linear-gradient(135deg, var(--cyan) 0 18%, color-mix(in srgb, var(--cyan) 38%, var(--ds-color-border-default)) 44% 60%, var(--cyan) 84%); content: ""; }
+.panel::after { inset: 1.5px; background: linear-gradient(150deg, var(--ds-color-background-elevated) 0%, var(--page) 82%); }
+[data-phase="won"] .panel { box-shadow: 0 0 70px color-mix(in srgb, var(--gold) 24%, transparent), 0 20px 50px var(--page); }
+[data-phase="won"] .panel::before { background: linear-gradient(135deg, var(--gold) 0, color-mix(in srgb, var(--gold) 30%, var(--ds-color-border-default)) 40%, color-mix(in srgb, var(--gold) 30%, var(--ds-color-border-default)) 66%, var(--gold) 100%); }
+[data-phase="won"] .panel::after { background: radial-gradient(70% 80% at 50% 0, color-mix(in srgb, var(--gold) 16%, transparent), transparent), linear-gradient(150deg, var(--ds-color-background-elevated) 0%, var(--page) 82%); }
+
+.eyebrow { display: flex; align-items: center; justify-content: center; gap: var(--ds-space-12); color: var(--cyan); font-size: var(--ds-size-p13); font-weight: var(--ds-weight-bold); line-height: 1.3; }
+.eyebrow > span { letter-spacing: .12em; text-transform: uppercase; }
+[data-phase="won"] .eyebrow { color: var(--gold); }
+.xp { display: inline-flex; align-items: center; gap: 3px; color: var(--gold); font-size: var(--ds-size-p15); font-variant-numeric: tabular-nums; }
+.say { position: relative; isolation: isolate; display: grid; gap: 4px; text-shadow: 0 1px 2px var(--page), 0 2px 14px var(--page); }
+/* The room fades out behind the line, so nothing on the shelves runs through the words. */
+.say::before { position: absolute; z-index: -1; inset: -12px 0; background: color-mix(in srgb, var(--page) 82%, transparent); mask: linear-gradient(to right, transparent, #000 16% 84%, transparent) intersect, linear-gradient(transparent, #000 30% 70%, transparent); content: ""; }
+.say h2 { font: var(--ds-weight-bold) var(--ds-size-p20)/1.25 var(--ds-font-body); letter-spacing: -.01em; text-wrap: balance; }
+.say h2[data-display] { font: var(--ds-weight-black) var(--ds-size-p20)/1.2 var(--ds-font-display); letter-spacing: 0; }
+.note { color: var(--ds-color-text-subtle); font-size: var(--ds-size-p14); font-variant-numeric: tabular-nums; line-height: 1.4; }
+[data-phase="won"] .say h2, [data-phase="lost"] .say h2 { font: italic 900 clamp(1.5rem, 7vw, 2.1rem)/1.05 var(--ds-font-display); text-transform: uppercase; }
+[data-phase="won"] .say h2 { text-shadow: 0 2px 0 color-mix(in srgb, var(--gold) 55%, #000), 0 0 22px color-mix(in srgb, var(--gold) 55%, transparent); }
+
+/* The one main button: solid, with the lip it presses into. */
+.cta { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: var(--ds-space-12); width: 100%; min-height: var(--go); margin-bottom: 6px; padding: var(--ds-space-8) 62px; color: var(--ds-color-text-inverse) !important; transition: transform 80ms; }
+.cta::before, .cta::after { position: absolute; z-index: -1; inset: 0; clip-path: var(--cut-chip); background: linear-gradient(color-mix(in srgb, var(--cyan) 50%, var(--ds-color-text-default)) 0 3px, color-mix(in srgb, var(--cyan) 90%, var(--ds-color-text-default)) 3px, color-mix(in srgb, var(--cyan) 84%, var(--ds-color-accent-blue))); content: ""; }
+.cta::before { inset: 0 0 -6px; background: color-mix(in srgb, var(--cyan) 46%, var(--page)); }
+.cta:hover::after { filter: brightness(1.08); }
+.cta:active { transform: translateY(5px); }
+.cta:active::before { bottom: -1px; }
+.cta strong { font: var(--ds-weight-black) var(--ds-size-p19)/1.15 var(--ds-font-display); }
+.chase { position: absolute; right: 18px; top: calc(50% - 10px); }
+.ways { display: flex; flex-wrap: wrap; justify-content: center; margin-block: calc(var(--ds-space-8) * -1); }
+.quiet { display: inline-flex; align-items: center; justify-content: center; justify-self: center; align-self: center; min-height: 44px; padding: 0 var(--ds-space-12); color: var(--ds-color-text-subtle); font-size: var(--ds-size-p14) !important; font-weight: var(--ds-weight-semibold) !important; }
+.quiet:hover { color: var(--cyan); }
+.ways .quiet { padding-inline: var(--ds-space-8); }
+
+/* ---- Clues ---------------------------------------------------------------------------- */
+
+/* The slots and the tiles of a guess share the same five columns. */
+.clues, .guess ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--column); }
+.clues > div { --edge: var(--line); --face: var(--ds-color-background-secondary); --ink: var(--ds-color-text-muted); position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; min-height: var(--slot); padding: 9px 2px 8px; container-type: inline-size; }
+.clues > div::before, .clues > div::after { position: absolute; z-index: -1; inset: 0; clip-path: var(--cut-chip); background: var(--edge); transition: background .3s; content: ""; }
+.clues > div::after { inset: 1px; background: linear-gradient(180deg, var(--face), color-mix(in srgb, var(--face) 40%, var(--page))); }
+.clues > [data-state="hit"] { --edge: var(--hit); --ink: var(--hit); --face: color-mix(in srgb, var(--hit) 24%, var(--ds-color-background-secondary)); }
+/* Narrowed down, not certain. Gold is kept for the tiles, where it means close. */
+.clues > [data-state="near"] { --edge: var(--ds-color-text-subtle); --ink: var(--ds-color-text-default); }
+.clues dt { display: grid; justify-items: center; gap: 4px; color: var(--ds-color-text-subtle); font-size: var(--ds-size-p12); font-weight: var(--ds-weight-semibold); line-height: 1; }
+.clues svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.clues > [data-state] dt svg { color: var(--ink); }
+.clues dd { flex: 1; display: grid; place-content: center; color: var(--ink); font: var(--ds-weight-black) var(--ds-size-p18)/1.15 var(--ds-font-display); }
+.clues > div > i { position: absolute; top: -5px; right: -3px; display: grid; place-items: center; width: 19px; height: 19px; background: var(--hit); color: var(--ds-color-text-inverse); clip-path: var(--octagon); }
+.clues > div > i svg { width: 13px; fill: currentColor; stroke: none; }
+
+/* About .6 of the type size per letter and a little air: long names shrink to fit, never under 10px. */
+.value { --most: var(--ds-size-p14); font: var(--ds-weight-bold) clamp(var(--ds-size-p10), calc(100cqi / (var(--longest) * .64)), var(--most))/1.15 var(--ds-font-body); font-variant-numeric: tabular-nums; }
+
+.guess { display: grid; gap: var(--ds-space-8); }
+.guess .avatar { --border: 1.5px; }
+.guess > p { display: flex; align-items: center; justify-content: center; gap: var(--ds-space-8); min-height: 28px; font-size: var(--ds-size-p16); font-weight: var(--ds-weight-bold); line-height: 1.2; }
+.guess li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: var(--tile); padding: 5px 1px; background: linear-gradient(180deg, color-mix(in srgb, var(--fill) 84%, #fff) 0 2px, var(--fill) 2px 50%, color-mix(in srgb, var(--fill) 90%, #000) 50%); color: var(--ds-color-text-inverse); clip-path: var(--cut-tile); container-type: inline-size; transition: opacity .25s; --fill: color-mix(in srgb, var(--ds-color-border-default) 72%, var(--ds-color-border-strong)); }
+.guess li[data-state="hit"] { --fill: var(--hit); }
+.guess li[data-state="near"] { --fill: var(--gold); }
+.guess li[data-state="miss"] { color: var(--ds-color-text-default); }
+.guess small { font-size: var(--ds-size-p11); font-weight: var(--ds-weight-semibold); line-height: 1; white-space: nowrap; }
+.guess > p:has(.key) { flex-wrap: wrap; row-gap: 4px; }
+.key { display: flex; flex-basis: 100%; justify-content: center; gap: var(--ds-space-14); color: var(--ds-color-text-muted); font-size: var(--ds-size-p11); font-weight: var(--ds-weight-semibold); }
+.key i { display: flex; align-items: center; gap: 4px; font-style: normal; }
+.key i::before { width: 8px; height: 8px; background: var(--ds-color-border-strong); content: ""; }
+.key [data-state="hit"]::before { background: var(--hit); }
+.key [data-state="near"]::before { background: var(--gold); }
+
+/* ---- Faces ------------------------------------------------------------------------------ */
+
+/* The border is a larger octagon behind the face, so it follows the cut corners. The colour is the trail's. */
+.avatar { flex: none; display: grid; width: var(--face-size); height: var(--face-size); padding: var(--border, 2px); background: var(--border-ink, var(--cyan)); clip-path: var(--octagon); }
+.avatar > * { display: grid; place-items: center; width: 100% !important; height: 100% !important; min-width: 0; object-fit: cover; object-position: center top; background-color: var(--ds-color-background-muted); clip-path: var(--octagon) !important; }
+
+/* ---- The trail ---------------------------------------------------------------------------- */
+
+.trail { --node: 36px; position: relative; flex: none; width: calc(min(100%, var(--plate)) - var(--node) - 8px); height: 84px; }
+.trail > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trail path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trail path:nth-child(1) { stroke: color-mix(in srgb, var(--page) 85%, transparent); stroke-width: 14; }
+.trail path:nth-child(2) { stroke: var(--ds-color-text-muted); stroke-width: 4; stroke-dasharray: 1 10; }
+.trail path:nth-child(3) { stroke: var(--cyan); stroke-width: 4; }
+[data-phase="won"] .trail path:nth-child(3) { stroke: var(--gold); }
+.coin { --rim: var(--ds-color-border-default); --lip: var(--ds-color-border-subtle); --coin: var(--ds-color-background-secondary); position: absolute; isolation: isolate; display: grid; place-items: center; width: var(--node); height: var(--node); color: var(--ds-color-text-muted); transform: translate(-50%, -50%); transition: transform 180ms var(--pop); }
+/* The coin is smaller than a thumb, so the touch area reaches past it. */
+.coin > span::before { position: absolute; inset: -9px -5px; content: ""; }
+.coin::before, .coin::after, .coin > span { position: absolute; clip-path: var(--octagon); content: ""; }
+.coin::before { z-index: -2; inset: 0 0 -4px; background: var(--lip); }
+.coin::after { z-index: -1; inset: 0; background: var(--rim); }
+.coin > span { inset: 2.5px; display: grid; place-items: center; background: var(--coin); font: var(--ds-weight-black) var(--ds-size-p15)/1 var(--ds-font-display); }
+/* The coin is the border here. */
+.coin .avatar { width: 100%; height: 100%; padding: 0; background: none; clip-path: none; }
+.coin .avatar > * { clip-path: none !important; }
+.coin[data-state="used"] { --rim: var(--cyan); --lip: color-mix(in srgb, var(--cyan) 45%, var(--page)); }
+.coin[data-state="solved"] { --rim: var(--gold); --lip: color-mix(in srgb, var(--gold) 50%, var(--page)); }
+.coin[data-state="next"] { --rim: var(--cyan); --lip: color-mix(in srgb, var(--cyan) 45%, var(--page)); --coin: color-mix(in srgb, var(--cyan) 34%, var(--page)); color: var(--ds-color-text-default); }
+.coin:not(:disabled):hover { transform: translate(-50%, calc(-50% - 3px)); }
+.coin[aria-current] { --rim: var(--ds-color-text-default); transform: translate(-50%, -50%) scale(1.16); }
+
+
+/* ---- Choosing a player ----------------------------------------------------------------------- */
+
+/* The search is the main button until it is pressed, then the field in the same spot.
+   The names open under it, in the room the last guess and the trail give up. */
+.search { position: relative; display: flex; flex-direction: column; min-height: 0; }
+.search > div { flex: 0 1 auto; }
+.search div:has(> input) { min-height: var(--go); padding-inline: var(--ds-space-14) var(--ds-space-4); }
+.search div:has(> input)::before, .search div:has(> input)::after { clip-path: var(--cut-chip); }
+.search input { height: var(--go); text-overflow: ellipsis; }
+.search .chase { display: none; pointer-events: none; }
+.search:has(input:placeholder-shown):not(:has([data-open])) {
+  margin-bottom: 6px;
+  transition: transform 80ms;
+  & div:has(> input) { padding: 0; }
+  & div:has(> input)::before { inset: 0 0 -6px; background: color-mix(in srgb, var(--cyan) 46%, var(--page)); }
+  & div:has(> input)::after { inset: 0; background: linear-gradient(color-mix(in srgb, var(--cyan) 50%, var(--ds-color-text-default)) 0 3px, color-mix(in srgb, var(--cyan) 90%, var(--ds-color-text-default)) 3px, color-mix(in srgb, var(--cyan) 84%, var(--ds-color-accent-blue))); }
+  & div:has(> input) > svg { display: none; }
+  & input { padding: 0; text-align: center; cursor: pointer; caret-color: transparent; }
+  & input::placeholder { color: var(--ds-color-text-inverse); opacity: 1; font: var(--ds-weight-black) var(--ds-size-p19)/var(--go) var(--ds-font-display); }
+  & input:focus-visible { outline: 2px solid var(--ds-color-text-default); outline-offset: 3px; }
+  & .chase { top: calc(var(--go) / 2 - 10px); display: block; color: var(--ds-color-text-inverse); }
+  &:hover div:has(> input)::after { filter: brightness(1.08); }
+  &:active { transform: translateY(5px); }
+}
+.search [role="listbox"], .search [data-open] > [role="status"]:not(:empty) { flex: 0 1 var(--list); height: var(--list); min-height: 0; margin: var(--ds-space-8) 0 0; }
+.search [role="status"] { font-size: var(--ds-size-p14); }
+.search li img, .search li > span:first-child:not([class*="name"]) { border-radius: 0; clip-path: var(--octagon); }
+
+.game:has([data-open]) {
+  & .guess, & .trail { display: none; }
+  & .board, & .panel { flex: 0 1 auto; min-height: 0; }
+  & .board { margin-bottom: var(--ds-space-4); }
+  & .say { flex: none; }
+  & .panel > :not(.search) { flex: none; }
+}
+/* The list is as tall as its names, and what it leaves of their room stays free under the plate: the field never moves while typing. */
+.game:has([data-open]) {
+  --list: var(--names);
+  &:has([role="option"]:first-child:nth-last-child(1)) { --list: 52px; }
+  &:has([role="option"]:first-child:nth-last-child(2)) { --list: 105px; }
+  &:has([role="option"]:first-child:nth-last-child(3)) { --list: 158px; }
+  &:has([data-open] > [role="status"]:not(:empty)) { --list: 1.5rem; }
+  &::after { flex: 0 1000 calc(var(--names) - var(--list)); margin-block: calc(var(--between) * -1) auto; content: ""; }
+}
+.game:has([data-open] > [role="listbox"][hidden] + [role="status"]:empty) {
+  --list: calc((var(--ds-space-8) + var(--ds-space-4)) * -1);
+  & .board, & .panel { flex: none; }
+  & .board { margin-bottom: 0; }
 }
 
-.review { border-top: 1px solid var(--ds-color-border-default); padding-top: var(--ds-space-12); }
-.review summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  font: var(--ds-weight-bold) var(--ds-size-p14)/1.2 var(--ds-font-body);
+/* ---- The practice round's coach ----------------------------------------------------------------- */
+
+/* The board goes dark but for one thing. The dark is cut open there, so only that can be pressed. */
+.coach { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; }
+.dark { position: absolute; inset: 0; background: rgb(3 7 15 / 66%); pointer-events: auto; clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--l) + 8px) var(--t), var(--r) var(--t), var(--r) calc(var(--b) - 8px), calc(var(--r) - 8px) var(--b), var(--l) var(--b), var(--l) calc(var(--t) + 8px), calc(var(--l) + 8px) var(--t)); }
+.coach[data-idle] .dark { background: none; clip-path: none; }
+.coach[data-lost] > * { display: none; }
+.screen .next { position: absolute; inset: 0; width: 100%; outline: none; pointer-events: auto; }
+.bubble { position: absolute; top: var(--y); left: var(--x); display: grid; width: max-content; max-width: min(calc(100% - 16px), 22rem); padding: var(--ds-space-12) var(--ds-space-16) !important; background: var(--ds-color-text-default); clip-path: var(--cut-chip); color: var(--ds-color-text-inverse); font-size: var(--ds-size-p17); font-weight: var(--ds-weight-bold); line-height: 1.25; text-wrap: balance; }
+.bubble:empty { display: none; }
+.bubble > span { display: flex; align-items: center; justify-content: center; gap: var(--ds-space-10); }
+.next:focus-visible ~ .bubble { box-shadow: inset 0 0 0 3px var(--ds-color-accent-blue); }
+.bubble .chase { position: static; flex: none; width: 28px; height: 14px; }
+/* Its point sits outside the bubble, which is cut to shape. */
+.coach::after { position: absolute; top: calc(var(--t) - 15px); left: calc(var(--x) + var(--tail) - 9px); width: 18px; height: 10px; background: var(--ds-color-text-default); clip-path: polygon(0 0, 100% 0, 50% 100%); content: ""; }
+.coach[data-below]::after { top: calc(var(--b) + 5px); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+/* Hidden, not gone: it is still measured, to know when it fits again. */
+.coach[data-quiet] .bubble { visibility: hidden; }
+.coach:is([data-idle], [data-lost], [data-quiet])::after { display: none; }
+.hand { position: absolute; top: calc(var(--b) - 26px); left: calc((var(--l) + var(--r)) / 2 + 6px); width: 58px; height: 58px; overflow: visible; fill: var(--ds-color-text-default); stroke: var(--page); stroke-width: 1.1; paint-order: stroke; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 50%)); }
+.hand circle { fill: none; stroke: var(--ds-color-text-default); stroke-width: 1.4; opacity: 0; transform-origin: 11.5px 7.5px; }
+
+/* ---- The win ------------------------------------------------------------------------------------ */
+
+.confetti { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -14px; left: calc(var(--at) * 4.6% + 1%); width: 8px; height: 12px; background: var(--cyan); }
+.confetti i:nth-child(3n) { background: var(--gold); }
+.confetti i:nth-child(3n + 1) { width: 6px; background: var(--ds-color-text-default); }
+
+/* On the narrowest phones the name needs the room; the practice round has explained the colours. */
+@media (width < 24rem) {
+  .screen { --gap: 10px; }
+  .panel { padding-inline: 10px; }
+  .key { display: none; }
+  .ways .quiet { padding-inline: 5px; font-size: var(--ds-size-p13) !important; }
+  .cta { padding-inline: 48px; }
+  .cta strong { font-size: var(--ds-size-p16); }
+  .chase { right: 12px; width: 32px; }
+  .guess small { font-size: var(--ds-size-p10); }
+  .bubble { padding-inline: var(--ds-space-12) !important; font-size: var(--ds-size-p15); }
 }
-.review[open] summary { margin-bottom: var(--ds-space-10); }
 
-/* ---- Help ------------------------------------------------------------------------- */
+/* ---- Short phones ---- */
 
-.legend { display: grid; gap: var(--ds-space-12); margin: 0; padding: 0; list-style: none; color: var(--ds-color-text-subtle); font-size: var(--ds-size-p14); line-height: 1.45; }
-.legend li { display: flex; align-items: flex-start; gap: var(--ds-space-10); }
-.legend li > span { flex: 0 0 18px; height: 18px; margin-top: 2px; background: var(--ds-color-background-muted); border: 1px solid var(--ds-color-border-default); clip-path: var(--ds-clip-hud); }
-.legend [data-state="hit"] > span { background: var(--ds-color-success); }
-.legend [data-state="near"] > span { background: var(--ds-color-accent-gold); }
-
-@media (width < 30rem) {
-  .reveal { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+@media (height < 44rem) {
+  .game { --between: var(--ds-space-8); }
+  .logo { min-height: 50px; }
+  .say { gap: 1px; }
+  .say h2, .say h2[data-display] { font-size: var(--ds-size-p17); }
+  .clues dt { font-size: var(--ds-size-p11); }
+  .clues dt svg { display: none; }
+  .clues > div > i { top: -8px; right: -4px; width: 15px; height: 15px; }
+  .trail { height: 68px; }
+  /* Looking back at a guess after the game: the guess takes the links' place. */
+  .panel:has(.guess) .ways { display: none; }
+  [data-phase="intro"] .stage { margin-top: 50px; }
 }
+
+/* ---- The keyboard is up: the clues, the search and the names are what is needed ---- */
+
+@container game (height < 34rem) {
+  .board:has([data-open]) { --group: 8px; --edge-room: 10px; --slot: 3.5rem; }
+  .board:has([data-open]) :is(.say, .clues dt svg) { display: none; }
+}
+/* Small phones: the names matter more than the title, and on its side a phone has room for the search alone. */
+@container game (height < 28rem) {
+  .logo:has(~ .board [data-open]) { display: none; }
+  .stage:has(~ .board [data-open]) { margin-top: 6px; }
+}
+@container game (height < 21rem) and (orientation: portrait) {
+  .logo:has(~ .board [data-open]) { display: grid; min-height: 48px; }
+  .stage:has(~ .board [data-open]) { display: none; }
+}
+@container game (height < 17rem) and (orientation: landscape) {
+  .panel:has([data-open]) > :not(.search) { display: none; }
+}
+@container game (30rem < height < 34rem) {
+  .stage:has(~ .board [data-open]) { min-height: 104px; }
+}
+
+/* ---- Wide: the same column, with more air ---- */
+
+@media (width >= 48rem) and (height >= 44rem) {
+  .game { --between: var(--ds-space-16); padding-block: max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-bottom)); }
+  .back { top: 18px; left: 18px; }
+  .screen .tool { top: 18px; right: 18px; }
+  .logo { font-size: 1.75rem; }
+  .panel { padding-inline: var(--edge-room); }
+  .eyebrow { font-size: var(--ds-size-p15); }
+  .xp { font-size: var(--ds-size-p18); }
+  .say h2, .say h2[data-display] { font-size: clamp(1.3125rem, 3.2dvh, 2rem); }
+  .clues dt { gap: 7px; font-size: var(--ds-size-p15); }
+  .clues svg { width: clamp(22px, 3.2dvh, 32px); }
+  .clues dd { font-size: 1.5rem; }
+  .clues > div > i { top: -7px; right: -5px; width: 24px; height: 24px; }
+  .value { --most: var(--ds-size-p20); }
+  .guess { gap: var(--ds-space-10); }
+  .guess > p { font-size: var(--ds-size-p19); }
+  .guess small { font-size: var(--ds-size-p14); }
+  .key { flex-basis: auto; gap: var(--ds-space-12); margin-left: var(--ds-space-10); font-size: var(--ds-size-p14); }
+  .cta strong, .search input::placeholder { font-size: var(--ds-size-p21) !important; }
+  .trail { --node: 46px; height: clamp(84px, 10.4dvh, 100px); }
+  .coin > span { font-size: var(--ds-size-p18); }
+  .screen { --plate: 50rem; --column: 12px; --names: 17rem; --card: min(14rem, 22dvh); }
+  .screen[data-phase="play"] { --card: min(12.5rem, 19dvh); }
+  /* Clear of the name above it. */
+  .ground { top: 14px; }
+}
+
+/* ---- A phone on its side: the card stands beside the plate ---- */
+
+@media (orientation: landscape) and (height < 32rem) {
+  .game { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, .7fr) minmax(0, 1.3fr); gap: 4px var(--ds-space-16); place-items: center; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .logo, [data-phase="intro"] .logo { grid-area: 1 / 1; min-height: 44px; font-size: var(--ds-size-p17); }
+  .stage, [data-phase="intro"] .stage { grid-area: 2 / 1; height: 100%; max-height: none; margin: 0; }
+  .board { grid-area: 1 / 2 / 4 / 3; min-height: 0; max-height: 100%; margin: 0; }
+  .start { grid-area: 1 / 2 / 4 / 3; margin: 0; }
+  .trail { --node: 30px; grid-area: 3 / 1; width: calc(100% - 44px); height: 56px; }
+  .game:has([data-open]) .board { align-self: start; margin-bottom: 0; }
+  .game:has([data-open])::after { display: none; }
+  /* The room slides over, so its lit locker is behind the card. */
+  .screen, .screen[data-phase="play"] { --card: 12rem; }
+  .ground { left: -65%; }
+  [data-phase="intro"] .ground::after { background: linear-gradient(to right, transparent 62%, color-mix(in srgb, var(--page) 60%, transparent) 76%); }
+  /* The field reaches the corner here, and its own X stands where the "?" was. */
+  .screen:has([data-open]) .tool { display: none; }
+}
+
+/* ---- Movement ---- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .row[data-fresh] .tile {
-    animation: tile-flip 360ms var(--quiz-ease) both;
-    animation-delay: calc(var(--i) * 90ms);
-  }
-  .row[data-fresh][data-solved] { animation: solved 600ms var(--quiz-ease) 600ms both; }
+  .ground img { transition: filter .6s; }
+  .photo img { transition: filter .9s ease-out, scale .9s ease-out; }
+  .photo::after, .mark { transition: opacity .6s, scale .6s; }
+  .panel { animation: plate 320ms var(--ease) both; }
+  .say h2 { animation: line-in 260ms var(--ease) both; }
+  .clues > [data-state] dd { animation: pop 380ms var(--pop) both; }
+  .clues > div > i { animation: pop 320ms var(--pop) both; }
+  .guess li { animation: flip 360ms var(--ease) backwards; animation-delay: calc(var(--i) * 90ms); }
+  .chase path { animation: chase 1.2s infinite; }
+  .chase path:nth-child(1) { animation-delay: -.4s; }
+  .chase path:nth-child(2) { animation-delay: -.2s; }
+  .coin[data-state="used"], .coin[data-state="solved"] { animation: coin 420ms var(--pop); }
+  .dark { transition: background .25s; }
+  .bubble > span, .coach:not([data-idle])::after { animation: line-in 240ms var(--ease) both; }
+  .hand { animation: tap 1.3s infinite; transform-origin: 40% 10%; }
+  .hand circle { animation: ring 1.3s infinite; }
+  [data-phase="won"] .card { animation: win 900ms var(--ease); }
+  .confetti i { animation: fall 1700ms calc(var(--at) * 37ms) cubic-bezier(.3, .1, .6, 1) both; }
+  .confetti i:nth-child(even) { animation-duration: 2100ms; }
 }
-@keyframes tile-flip {
-  from { opacity: 0; transform: perspective(400px) rotateX(-90deg); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes solved {
-  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ds-color-success) 60%, transparent); }
-  to { box-shadow: 0 0 0 12px transparent; }
-}
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+@keyframes plate { from { opacity: .2; transform: translateY(10px); } }
+@keyframes line-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes pop { from { opacity: 0; transform: scale(1.8); } }
+@keyframes flip { from { opacity: 0; transform: perspective(400px) rotateX(-90deg); } }
+@keyframes tap { 0%, 55%, 100% { transform: translateY(6px); } 25% { transform: translateY(0) scale(.92); } }
+@keyframes ring { 0%, 20% { opacity: 0; transform: scale(.4); } 32% { opacity: .9; } 70%, 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes chase { 0%, 60%, 100% { opacity: .35; } 25% { opacity: 1; } }
+@keyframes coin { from { transform: translate(-50%, -50%) scale(1.5); } }
+@keyframes win { 0% { transform: perspective(900px) rotateY(180deg) scale(.86); } 60% { transform: perspective(900px) rotateY(-8deg) scale(1.05); } 100% { transform: none; } }
+@keyframes fall { 80% { opacity: 1; } to { opacity: 0; transform: translateY(105dvh) rotate(620deg); } }

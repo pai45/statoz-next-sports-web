@@ -4,6 +4,7 @@ import { useMemo, useSyncExternalStore } from "react";
 
 import {
   ScoreAnswer,
+  boardPointsFor,
   defaultPredictionQuizId,
   isContestQuiz,
   isQuizSettleable,
@@ -58,17 +59,40 @@ const listeners = new Set<() => void>();
 /* ---- The demo card --------------------------------------------------------- */
 
 /**
- * One sealed card on a fixture that has already finished.
+ * Sealed cards on a fixture that has already finished and on one being played.
  *
  * The app's fixtures move through their own lifecycle, so a card entered before
- * kickoff is still there to be revealed afterwards. The web's are static: a
- * scheduled fixture never becomes a finished one, and without this the reveal —
- * and the contest payout behind it — could never be reached. So the demo starts
- * with one locked card, the way the picks demo starts with settled positions.
+ * kickoff is still there to be followed and revealed afterwards. The web's are
+ * static: a scheduled fixture never kicks off, and without these neither the
+ * reveal — and the contest payout behind it — nor a card in play could ever be
+ * reached. So the demo starts with them, the way the picks demo starts with
+ * settled positions.
  */
 const seededMatchId = "fifa_fra_eng_result";
+const liveMatchId = "401878753";
+const liveCards: Record<string, Pick<UserPrediction, "answers" | "multipliersByQuestion">> = {
+  main: {
+    answers: { exact_score: ScoreAnswer.encode(1, 2), match_result_mcq: 1, first_goal_window_mcq: 1, team_yellow_card_b: 0 },
+    multipliersByQuestion: { match_result_mcq: "x2" },
+  },
+  events: { answers: { q1: 1, q2: 1, q3: 1 }, multipliersByQuestion: { q2: "x2" } },
+};
+/** Raised when a demo card is added, so a browser that already has entries gets it too. */
+const seedVersion = 2;
 
 function seededPredictions(): Record<string, UserPrediction> {
+  return { ...liveSeeds(), ...finishedSeed() };
+}
+
+function liveSeeds(): Record<string, UserPrediction> {
+  const match = matchById(liveMatchId);
+  if (!match) return {};
+  return Object.fromEntries(Object.entries(liveCards).map(([quizId, card]) => [predictionStorageKey(match.id, quizId), {
+    ...card, matchId: match.id, quizId, submittedAt: match.kickoff, status: "locked", rewardEarned: 0, contestPrizeOz: 0,
+  } satisfies UserPrediction]));
+}
+
+function finishedSeed(): Record<string, UserPrediction> {
   const match = matchById(seededMatchId);
   if (!match) return {};
   const quiz = quizzesForMatch(match).find((entry) => entry.id === defaultPredictionQuizId);
@@ -142,7 +166,10 @@ function load(): PredictionsSnapshot {
   let predictions = seededPredictions();
   try {
     const raw = window.localStorage.getItem(storageKey);
-    if (raw) predictions = coerce((JSON.parse(raw) as { predictions?: unknown }).predictions);
+    if (raw) {
+      const stored = JSON.parse(raw) as { predictions?: unknown; seeds?: number };
+      predictions = { ...(stored.seeds === seedVersion ? {} : predictions), ...coerce(stored.predictions) };
+    }
   } catch {
     // A private window refusing storage keeps this session in memory.
   }
@@ -162,7 +189,7 @@ function notify(): void {
 function write(predictions: Record<string, UserPrediction>): PredictionsSnapshot {
   current = { ...getSnapshot(), hydrated: true, predictions };
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify({ version: 1, predictions }));
+    window.localStorage.setItem(storageKey, JSON.stringify({ version: 1, seeds: seedVersion, predictions }));
   } catch {
     // Storage refused; the value still stands for this session.
   }
@@ -321,6 +348,16 @@ export type SettlementOutcome = {
   beatenShare: number | null;
 };
 
+/**
+ * Where a score lands on a quiz's board. The contest, the leaderboard and the
+ * match page all rank by these points, so they can never disagree.
+ */
+export function boardPlaceFor(match: SportMatch, quiz: PredictionQuiz, correct: number, answered: number): { points: number; rank: number; fieldSize: number } {
+  const rivals = matchBoardRivals(match.id, quiz.id, quiz.questions.length);
+  const points = boardPointsFor(correct, scorableCount(quiz), answered);
+  return { points, rank: rivals.filter((rival) => rival.points >= points).length + 1, fieldSize: rivals.length + 1 };
+}
+
 /** What a sealed card is worth, without crediting it. */
 export function settlementFor(
   match: SportMatch,
@@ -328,22 +365,14 @@ export function settlementFor(
   prediction: UserPrediction,
 ): SettlementOutcome {
   const marked = settleQuiz(quiz, prediction);
-  const rivals = matchBoardRivals(match.id, quiz.id);
-  const scorable = scorableCount(quiz);
-  const ahead = rivals.filter(
-    (rival) => Math.min(rival.correct, scorable) > marked.correctCount,
-  ).length;
-  const rank = ahead + 1;
-  const beaten = rivals.filter(
-    (rival) => marked.correctCount >= Math.min(rival.correct, scorable),
-  ).length;
+  const { rank, fieldSize } = boardPlaceFor(match, quiz, marked.correctCount, Object.keys(prediction.answers).length);
   return {
     ...marked,
-    scorable,
+    scorable: scorableCount(quiz),
     rank: isContestQuiz(quiz) ? rank : 0,
     prizeOz: isContestQuiz(quiz) ? scorelineContestPrizeFor(rank) : 0,
-    fieldSize: rivals.length + 1,
-    beatenShare: rivals.length === 0 ? null : beaten / rivals.length,
+    fieldSize,
+    beatenShare: fieldSize === 1 ? null : (fieldSize - rank) / (fieldSize - 1),
   };
 }
 

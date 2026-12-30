@@ -21,4 +21,4 @@ export function matchDetailFor(match: SportMatch): MatchDetailData {
   return detail;
 }
 
-export { belgianGpReport, italianGpReport, qatarGpReport, abuDhabiGpReport, bahrainGp2027Report, f1RaceReports } from "./f1";
+export { belgianGpReport, italianGpReport, qatarGpReport, abuDhabiGpReport, bahrainGp2027Report, dutchGpReport, f1RaceReports } from "./f1";

@@ -2,81 +2,50 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { totalTrackXp } from "@/domain/progression";
 import { sportModuleFor } from "@/domain/sports";
 import { settleCoinReward, spendCoins, useEconomy } from "@/features/economy";
-import { collectionFromIds } from "@/features/packs";
+import { sportForGame } from "@/mocks/games";
+import { modeAccent, modeLabels } from "@/mocks/games/quiz";
 
 import type { GameLauncherProps } from "../../components/game-launcher";
 import { GameLandingAd } from "../../shared/components/game-landing-ad";
 import { useGameReturn } from "../../shared/hooks/use-game-return";
-import { sportForGame } from "@/mocks/games";
-import { useGameCareer } from "../../state/game-career";
-import { entryCost, modeRewards, quizModes, setCount } from "../constants";
-import { modeLabels } from "@/mocks/games/quiz";
-import {
-  authoredSetCount,
-  buildQuizSet,
-  ensureLoaded,
-} from "../state/question-bank";
-import {
-  entryCostFor,
-  isSetUnlocked,
-  modeProgressOf,
-  setProgressOf,
-  starRewardsFor,
-} from "../state/ladder";
-import {
-  progressForSport,
-  recordSetResult,
-  useIsQuizHydrated,
-  useQuizRecord,
-} from "../state/quiz-progress";
+import { entryCost, modeRewards, quizModes, setCount, twoStarScore } from "../constants";
+import { continueTarget } from "../state/continue-target";
+import { entryCostFor, isSetUnlocked, modeProgressOf, nextChallenge, setProgressOf, starRewardsFor } from "../state/ladder";
+import { authoredSetCount, buildQuizSet, ensureLoaded } from "../state/question-bank";
+import { progressForSport, recordSetResult, useIsQuizHydrated, useQuizRecord } from "../state/quiz-progress";
 import type { AnswerResult, QuizMode, SetOutcome, TriviaQuestion } from "../types";
-
-import { QuizBriefing } from "./quiz-briefing";
-import { QuizLadder } from "./quiz-ladder";
-import { QuizLobby } from "./quiz-lobby";
 import { QuizPlay } from "./quiz-play";
-import { QuizReveal } from "./quiz-reveal";
-import { ArenaBackdrop, ArenaHeader, arenaTheme } from "./arena-shell";
-import { canContinue, continueTarget } from "../state/continue-target";
-import styles from "./arena.module.css";
+import { QuizResult } from "./quiz-result";
+import { QuizStart } from "./quiz-start";
+import { Arena } from "./stage";
 
 /**
- * One sport's Knowledge Arena, end to end.
+ * One sport's Knowledge Arena, end to end: one arena, and what stands in it.
+ * The start holds the four paths and their sets, so there is no second page to
+ * choose from and no dialog on the way into a set.
  *
- * The app spreads this across three pushed routes; here it is one screen with
- * four views, because a game owns the whole window and there is nothing to
- * navigate away to. Backing out of a ladder returns to the categories rather
- * than leaving the quiz.
- *
- * The question pool is fetched when a mode is opened, not when the sport is —
- * four files is 400 KB, and nobody plays four ladders at once.
+ * A path's questions are fetched when it is chosen, not when the sport is: four
+ * files is 400 KB, and nobody plays four paths at once.
  */
 
-
+type Run = { mode: QuizMode; setNumber: number; questions: TriviaQuestion[]; paid: number };
 
 type View =
-  | { name: "lobby" }
-  | { name: "ladder"; mode: QuizMode }
-  | { name: "play"; mode: QuizMode; setNumber: number; questions: TriviaQuestion[] }
-  | {
-      name: "reveal";
-      mode: QuizMode;
-      setNumber: number;
+  | { name: "start" }
+  | ({ name: "play" } & Run)
+  | ({
+      name: "result";
       results: AnswerResult[];
-      totalXp: number;
-      xpBefore: number;
+      xp: number;
       outcome: SetOutcome;
-      bestStreak: number;
       /** Oz paid for stars earned for the first time on this run. */
-      coinsEarned: number;
-    };
+      coins: number;
+    } & Run);
 
 /** `?mode=easy&set=7` from a hub link, read once the screen is in the browser. */
 function readLaunchParams(): { mode: QuizMode | null; set: number | null } {
-  if (typeof window === "undefined") return { mode: null, set: null };
   const params = new URLSearchParams(window.location.search);
   const mode = params.get("mode");
   const set = Number(params.get("set"));
@@ -89,194 +58,176 @@ function readLaunchParams(): { mode: QuizMode | null; set: number | null } {
 export function SportQuiz({ game }: GameLauncherProps) {
   const sport = sportForGame(game);
   const hydrated = useIsQuizHydrated();
-  const record = useQuizRecord();
-  const progress = progressForSport(record, sport);
+  const progress = progressForSport(useQuizRecord(), sport);
   const economy = useEconomy();
-  const career = useGameCareer();
-  const goBack = useGameReturn();
+  const leave = useGameReturn();
 
-  const [view, setView] = useState<View>({ name: "lobby" });
-  const [authored, setAuthored] = useState<Record<string, number>>({});
-  const [loadingMode, setLoadingMode] = useState<QuizMode | null>(null);
-  const [briefing, setBriefing] = useState<{ mode: QuizMode; setNumber: number } | null>(
-    null,
-  );
+  const [view, setView] = useState<View>({ name: "start" });
+  // Until a path is chosen, it is the one to continue.
+  const [chosenMode, setChosenMode] = useState<QuizMode | null>(null);
+  const [chosenSet, setChosenSet] = useState<number | null>(null);
+  /** Sets with questions behind them, per path; none means the file did not load. */
+  const [authored, setAuthored] = useState<Partial<Record<QuizMode, number>>>({});
+  const [opening, setOpening] = useState(false);
 
-  /**
-   * The same fold the profile does, minus the achievements: every track the
-   * games have earned, plus what opening packs was worth. The quiz repeats it
-   * rather than reading the profile because a game must not depend on the
-   * dossier that reports on it.
-   */
-  const totalXp =
-    totalTrackXp(career.xpByTrack) +
-    collectionFromIds(economy.owned.playerCardIds, economy.owned.actionCardIds).xp;
+  const mode = chosenMode ?? continueTarget(progress).mode;
+  const ladder = modeProgressOf(progress, mode);
+  const sets = authored[mode] || setCount;
+  const set = chosenSet ?? nextChallenge(ladder, sets);
 
-  /**
-   * Opening a mode fetches its pool first, so the ladder can say how many of
-   * the fifty sets actually exist rather than offering ten that do not.
-   */
-  const opening = useRef(false);
-  const paying = useRef(false);
-  async function openMode(mode: QuizMode) {
-    if (opening.current) return false;
-    opening.current = true;
-    setLoadingMode(mode);
-    await ensureLoaded(sport, mode);
-    setAuthored((current) => ({
-      ...current,
-      [mode]: authoredSetCount(sport, mode),
-    }));
-    setLoadingMode(null);
-    setView({ name: "ladder", mode });
-    opening.current = false;
-    return true;
+  async function load(which: QuizMode) {
+    await ensureLoaded(sport, which);
+    const count = authoredSetCount(sport, which);
+    setAuthored((current) => ({ ...current, [which]: count }));
+    return count;
   }
 
-  async function continueArena() {
-    const target = continueTarget(progress);
-    if (!await openMode(target.mode)) return;
-    if (canContinue(progress, target.mode, target.set, authoredSetCount(sport, target.mode))) openSet(target.mode, target.set);
+  // The chosen path's questions come early, so the button answers at once.
+  useEffect(() => {
+    if (!hydrated) return;
+    let live = true;
+    void ensureLoaded(sport, mode).then(() => {
+      if (live) setAuthored((current) => ({ ...current, [mode]: authoredSetCount(sport, mode) }));
+    });
+    return () => {
+      live = false;
+    };
+  }, [hydrated, sport, mode]);
+
+  function toStart(which: QuizMode, setNumber: number | null = null) {
+    setChosenMode(which);
+    setChosenSet(setNumber);
+    setView({ name: "start" });
   }
 
-  function startSet(mode: QuizMode, setNumber: number) {
-    const questions = buildQuizSet(sport, mode, setNumber);
-    if (questions.length === 0) return;
-    setBriefing(null);
-    setView({ name: "play", mode, setNumber, questions });
-  }
+  // Held from the press until the set is on, so two quick presses cannot pay twice.
+  const busy = useRef(false);
+  useEffect(() => {
+    busy.current = false;
+  }, [view]);
 
-  /**
-   * Opens a set: straight into play when it is free (its first play), via the
-   * briefing when it costs, so the price is always stated before it is taken.
-   */
-  function openSet(mode: QuizMode, setNumber: number) {
-    const ladder = modeProgressOf(progress, mode);
-    if (!isSetUnlocked(ladder, setNumber) || buildQuizSet(sport, mode, setNumber).length === 0) return;
-    if (entryCostFor(setProgressOf(ladder, setNumber)) === 0) {
-      startSet(mode, setNumber);
+  /** Opens a set, paying for a replay. The price has been on the button. */
+  async function open(which: QuizMode, setNumber: number) {
+    if (busy.current) return;
+    busy.current = true;
+    setOpening(true);
+    await load(which);
+    setOpening(false);
+    const on = modeProgressOf(progress, which);
+    const questions = buildQuizSet(sport, which, setNumber);
+    const cost = entryCostFor(setProgressOf(on, setNumber));
+    const ready = questions.length > 0 && isSetUnlocked(on, setNumber);
+    const paid =
+      ready &&
+      (cost === 0 ||
+        spendCoins({
+          id: `quiz-${sport}-${which}-${setNumber}`,
+          coins: cost,
+          title: `${sportModuleFor(sport).label.toUpperCase()} QUIZ REPLAY`,
+          subtitle: `${modeLabels[which]} SET ${setNumber}`,
+        }).ok);
+    if (!paid) {
+      busy.current = false;
       return;
     }
-    // The briefing sits over the ladder, so show the ladder under it even when
-    // the request came from the reveal.
-    setView((current) => (current.name === "ladder" && current.mode === mode ? current : { name: "ladder", mode }));
-    setBriefing({ mode, setNumber });
-  }
-
-  function confirmEntry() {
-    if (!briefing || paying.current || buildQuizSet(sport, briefing.mode, briefing.setNumber).length === 0) return;
-    paying.current = true;
-    const cost = entryCostFor(setProgressOf(modeProgressOf(progress, briefing.mode), briefing.setNumber));
-    if (cost > 0) {
-      const paid = spendCoins({
-        id: `quiz-${sport}-${briefing.mode}-${briefing.setNumber}`,
-        coins: cost,
-        title: `${sportModuleFor(sport).label.toUpperCase()} QUIZ REPLAY`,
-        subtitle: `${modeLabels[briefing.mode]} SET ${briefing.setNumber}`,
-      });
-      if (!paid.ok) { paying.current = false; return; }
-    }
-    startSet(briefing.mode, briefing.setNumber);
+    setChosenMode(which);
+    setChosenSet(null);
+    setView({ name: "play", mode: which, setNumber, questions, paid: cost });
   }
 
   /** Pays each star earned for the first time on this set, once ever. */
-  function payStars(mode: QuizMode, setNumber: number, outcome: SetOutcome): number {
+  function payStars(which: QuizMode, setNumber: number, outcome: SetOutcome): number {
     let coins = 0;
-    for (const reward of starRewardsFor(`${sport}:${mode}:${setNumber}`, outcome)) {
+    for (const reward of starRewardsFor(`${sport}:${which}:${setNumber}`, outcome)) {
       if (reward.coins <= 0) continue;
       const before = economy.settledRewardIds.includes(reward.id);
       settleCoinReward({
         id: reward.id,
         coins: reward.coins,
         title: `${sportModuleFor(sport).label.toUpperCase()} QUIZ STAR`,
-        subtitle: `${modeLabels[mode]} SET ${setNumber} · STAR ${reward.star}`,
+        subtitle: `${modeLabels[which]} SET ${setNumber} · STAR ${reward.star}`,
       });
       if (!before) coins += reward.coins;
     }
     return coins;
   }
 
-  useEffect(() => { paying.current = false; }, [view]);
+  function finish(run: Run, results: AnswerResult[]) {
+    const correct = results.filter((result) => result.correct).length;
+    // Recorded before the result reads it, so the outcome shown is the one saved.
+    const outcome = recordSetResult(sport, run.mode, run.setNumber, correct);
+    const coins = payStars(run.mode, run.setNumber, outcome);
+    // Quiz XP is held as each set's best score, so a replay only banks the
+    // answers it adds over that best. Show what was really banked.
+    const xp = Math.max(0, correct - outcome.bestBefore) * modeRewards[run.mode];
+    setView({ ...run, name: "result", results, xp, outcome, coins });
+  }
 
-  // A hub link can name a path (`?mode=`) and a set (`?set=`): open that
-  // ladder, and start the set if it is open, so CONTINUE is one tap.
+  // A hub link can name a path and a set. A free set starts at once; a replay
+  // waits on the start with its price.
   const launched = useRef(false);
   useEffect(() => {
     if (!hydrated || launched.current) return;
     launched.current = true;
-    const { mode, set } = readLaunchParams();
-    if (!mode) return;
-    void (async () => {
-      if (await openMode(mode) && set) openSet(mode, set);
-    })();
+    const { mode: which, set: setNumber } = readLaunchParams();
+    if (!which) return;
+    const on = modeProgressOf(progress, which);
+    const playable = setNumber !== null && isSetUnlocked(on, setNumber);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable in the browser
+    toStart(which, playable ? setNumber : null);
+    if (playable && entryCostFor(setProgressOf(on, setNumber)) === 0) void open(which, setNumber);
     // Runs once, the first time the record is readable.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated]);
 
   if (view.name === "play") {
     return (
-      <QuizPlay
-        key={`${view.mode}-${view.setNumber}-${view.questions[0]?.id}`}
-        sport={sport}
-        mode={view.mode}
-        setNumber={view.setNumber}
-        questions={view.questions}
-        onExit={() => setView({ name: "ladder", mode: view.mode })}
-        onFinish={({ results, correct, bestStreak }) => {
-          // Recorded before the reveal reads it, so the outcome the summary
-          // plays is the one that was actually saved.
-          const outcome = recordSetResult(sport, view.mode, view.setNumber, correct);
-          const coinsEarned = payStars(view.mode, view.setNumber, outcome);
-          // Quiz XP is held as each set's best score, so a replay only banks
-          // the answers it adds over that best. Show what was really banked.
-          const bankedXp = Math.max(0, correct - outcome.bestBefore) * modeRewards[view.mode];
-          setView({
-            name: "reveal",
-            mode: view.mode,
-            setNumber: view.setNumber,
-            results,
-            totalXp: bankedXp,
-            xpBefore: totalXp,
-            outcome,
-            bestStreak,
-            coinsEarned,
-          });
-        }}
-      />
+      <Arena sport={sport} phase="play" tone={modeAccent(view.mode)}>
+        <QuizPlay mode={view.mode} setNumber={view.setNumber} questions={view.questions} paid={view.paid} onExit={() => toStart(view.mode)} onFinish={(results) => finish(view, results)} />
+      </Arena>
     );
   }
 
-  if (view.name === "reveal") {
+  if (view.name === "result") {
+    const next = nextChallenge(modeProgressOf(progress, view.mode), sets);
+    const right = view.results.filter((result) => result.correct).length;
     return (
-      <QuizReveal
-        sport={sport}
-        mode={view.mode}
-        setNumber={view.setNumber}
-        results={view.results}
-        totalXp={view.totalXp}
-        xpBefore={view.xpBefore}
-        outcome={view.outcome}
-        bestStreak={view.bestStreak}
-        coinsEarned={view.coinsEarned}
-        replayCost={entryCost}
-        hasNextSet={view.setNumber < Math.min(setCount, authored[view.mode] ?? setCount)}
-        onNext={() => openSet(view.mode, view.setNumber + 1)}
-        onReplay={() => openSet(view.mode, view.setNumber)}
-        onDone={() => setView({ name: "ladder", mode: view.mode })}
-      />
+      <Arena sport={sport} phase="result" tone={right >= twoStarScore ? "var(--ds-color-accent-gold)" : modeAccent(view.mode)}>
+        <QuizResult
+          sport={sport}
+          mode={view.mode}
+          setNumber={view.setNumber}
+          questions={view.questions}
+          results={view.results}
+          xp={view.xp}
+          coins={view.coins}
+          outcome={view.outcome}
+          replayCost={entryCost}
+          next={setProgressOf(modeProgressOf(progress, view.mode), next).completed ? null : next}
+          onNext={(setNumber) => void open(view.mode, setNumber)}
+          onReplay={() => toStart(view.mode, view.setNumber)}
+          onDone={() => toStart(view.mode)}
+        />
+      </Arena>
     );
   }
 
-  const ladderMode = view.name === "ladder" ? view.mode : null;
-  return <>
-    {!hydrated ? <section className={styles.arena} style={arenaTheme(sport)}><ArenaHeader sport={sport} title="Knowledge Arena" onBack={goBack} /><p className={styles.content} role="status">Opening your arena...</p></section> : ladderMode ?
-      <section className={styles.arena} style={arenaTheme(sport)}>
-        <ArenaBackdrop sport={sport} />
-        <ArenaHeader sport={sport} title={`${modeLabels[ladderMode]} sets`} onBack={() => setView({ name: "lobby" })}><span className={styles.wallet}>{economy.coins} Oz</span></ArenaHeader>
-        <QuizLadder sport={sport} mode={ladderMode} progress={modeProgressOf(progress, ladderMode)} authoredSets={authored[ladderMode] ?? 0} launchingSet={briefing?.setNumber ?? null} onOpenSet={set => openSet(ladderMode, set)} />
-        {briefing && <QuizBriefing sport={sport} mode={briefing.mode} setNumber={briefing.setNumber} coins={economy.coins} onCancel={() => setBriefing(null)} onStart={confirmEntry} />}
-      </section> :
-      <QuizLobby sport={sport} progress={progress} loadingMode={loadingMode} onPickMode={mode => { void openMode(mode); }} onContinue={() => { void continueArena(); }} onLeave={goBack} />}
-    {view.name === "lobby" && hydrated && <GameLandingAd />}
-  </>;
+  return (
+    <Arena sport={sport} phase="start" tone={modeAccent(mode)}>
+      <QuizStart
+        sport={sport}
+        mode={mode}
+        progress={ladder}
+        set={set}
+        authored={sets}
+        coins={economy.coins}
+        state={!hydrated ? "waiting" : opening ? "opening" : authored[mode] === 0 ? "failed" : "ready"}
+        onMode={(which) => toStart(which)}
+        onSet={setChosenSet}
+        onPlay={() => void open(mode, set)}
+        onLeave={leave}
+      />
+      <GameLandingAd />
+    </Arena>
+  );
 }

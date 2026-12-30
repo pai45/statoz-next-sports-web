@@ -77,3 +77,33 @@ Visibility clarification (2026-10-17): the top featured winner-Picks carousel re
 ## Match header and kickoff placement (2026-10-18)
 
 Upcoming match cards show the local 24-hour kickoff clock at 16px / Space Grotesk 500 in the centre, replacing VS, with no separate Starts line. The sport-tab card removes the entire league/icon metadata row and divider, retaining only the flush lifecycle dock and minimal clearance so cards become thinner. Trends keeps its league/icon row. Upcoming cricket, basketball and Tennis use opposing identities with the same centred clock; live/finished scoreboards keep their existing sport structure. Upcoming motorsport places the clock beneath the race identity. No trading-volume figure is added. Invalid web timing shows an unavailable dash, never an invented clock. Card names, navigation, motion, locks and live clock tags remain intact.
+
+## Web Trending in the match page's look (2026-12-30)
+
+Web only. Flutter keeps the cards described above, so the two look different on purpose. The selection did not change: `selectFeaturedPicks`, then one `useEditorialCycles` entry per sport, with the same order, frozen IDs, omission rules and labelled demo championships. `components/trending-feed.tsx` only arranges those cards.
+
+- Top: the winner Picks rail under a "Trending picks" heading. Swipe, dots, keys and the stored slide work as before.
+- Each sport: a centred heading that opens the sport's tab, then one row each of matches (`matches` and `compact`), picks (`events` and `future`) and games (the sport quiz and the open XP missions). A short row stands in the middle; no card stretches across the page. Below 960px picks and games become swipe rows.
+- Matches: one ticket for all four sports, `match-ticket.tsx`, sized by its own width. `ticket.ts` decides the one line on its stub. A result still to be revealed shows "? – ?", never the score.
+- Picks: the match page's `PickCover`, a small ticket with its answers side by side, five across in the rail and in the rows. `pick-titles.ts` shortens the question, here, on the ticket sheet and on the pick's own page.
+- Games: `play-covers.tsx`. A cover never shows a quiz question.
+- Background: StatOz blue and violet for Trending and the sport tabs.
+- A pick on who wins has no title on its card: its sides and chances say it. The full question is still read out.
+- Sport tabs: `components/sport-match-feed.tsx` with `sport-days.ts`. Day tiles for the days with matches, in the player's own time (a live match is always today's), then a heading and tickets per league, results still to reveal from other days, one row of picks and one of games. Both pages share `feed-parts.tsx` and `home-feed.module.css`.
+
+No card on the home page is an `editorial-*` card any more. Those still serve match search, league and team pages and the reveal cards. `EditorialMission` and `EditorialSportQuiz` are on no page now; they stay with the library.
+
+Check: `node --import ./tests/helpers/register-stats.mjs --test tests/trending-home.test.tsx`.
+
+## The Picks pages in the same look (2026-12-30)
+
+Web only. `/picks`, `/picks/[marketId]`, the ticket sheet, the filters and the two full-screen moments no longer use the `editorial-*` cards or the wording of shares and prices.
+
+- All Picks: the small tickets (`PickCover`), a gold plate that reveals every waiting result at once, the four kinds as tabs and the rest in the filters.
+- A pick's page: the same ticket at full size. The sides are on top, your coins and one button on the stub, then the odds and four more picks. Staking, adding, claiming and refunds all happen on the page.
+- One step costs the side's chance and pays 100 Oz. `snapStake` keeps a typed amount on whole steps within the balance.
+- `market-detail-presentation.ts` holds the names, headings, colours and chart maths. The draw's line is steel or white, whichever is further from both sides.
+- `usePickTrading().overlays` attaches itself to the page body, so a result covers the top bar on every page that uses it.
+- League and team pages and tennis matches still show `PickMarketCard`; they open the new ticket and result screens.
+
+Check: `npm run test:picks`.

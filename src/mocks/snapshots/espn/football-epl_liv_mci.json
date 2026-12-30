@@ -1,0 +1,161 @@
+{
+ "id": "epl_liv_mci",
+ "sport": "football",
+ "leagueId": "epl",
+ "status": "scheduled",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401879264",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879264",
+  "date": "2026-10-11T15:30Z",
+  "fetchedAt": "2026-12-30T06:45:17.715Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "PRE-MATCH"
+   },
+   {
+    "label": "SCHEDULED",
+    "value": "11 Oct 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Anfield"
+   },
+   {
+    "label": "FORM",
+    "value": "WWDWW - WWWWW"
+   }
+  ],
+  "intel": {
+   "competition": "English Premier League",
+   "season": "2026-27 English Premier League",
+   "venue": "Anfield // Liverpool, England",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "11 Oct 2026"
+    },
+    {
+     "label": "FORM (LAST 5)",
+     "value": "LIV WWDWW // MCI WWWWW"
+    },
+    {
+     "label": "HEAD TO HEAD",
+     "value": "MCI leads series 3-2"
+    }
+   ]
+  },
+  "preview": true,
+  "stats": [
+   {
+    "label": "LEAGUE POSITION",
+    "home": "5th",
+    "away": "2nd",
+    "homeValue": 16,
+    "awayValue": 19
+   },
+   {
+    "label": "POINTS",
+    "home": "30",
+    "away": "35",
+    "homeValue": 30,
+    "awayValue": 35
+   },
+   {
+    "label": "WINS",
+    "home": "8",
+    "away": "10",
+    "homeValue": 8,
+    "awayValue": 10
+   },
+   {
+    "label": "DRAWS",
+    "home": "6",
+    "away": "5",
+    "homeValue": 6,
+    "awayValue": 5
+   },
+   {
+    "label": "LOSSES",
+    "home": "3",
+    "away": "3",
+    "homeValue": 3,
+    "awayValue": 3
+   },
+   {
+    "label": "GOAL DIFFERENCE",
+    "home": "+7",
+    "away": "+12",
+    "homeValue": 7,
+    "awayValue": 12
+   }
+  ],
+  "pulse": {
+   "value": "2nd",
+   "label": "MCI IN THE TABLE",
+   "caption": "LEAGUE POSITION",
+   "side": "away",
+   "statusLabel": "PRE-MATCH",
+   "subtitle": "2026-27 English Premier League",
+   "metrics": [
+    {
+     "label": "POINTS",
+     "value": "30 - 35"
+    },
+    {
+     "label": "H2H",
+     "value": "MCI leads series 3-2"
+    }
+   ]
+  },
+  "scoreRows": [
+   {
+    "label": "LEAGUE POSITION",
+    "home": "5th",
+    "away": "2nd"
+   },
+   {
+    "label": "POINTS",
+    "home": "30",
+    "away": "35"
+   },
+   {
+    "label": "WINS",
+    "home": "8",
+    "away": "10"
+   }
+  ],
+  "homeLineup": {
+   "formation": "TBC",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "TBC",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "timeline": [],
+  "commentary": []
+ },
+ "home": {
+  "id": "364",
+  "name": "Liverpool",
+  "shortName": "LIV",
+  "color": "#d11317",
+  "secondaryColor": "#ffffff"
+ },
+ "away": {
+  "id": "382",
+  "name": "Manchester City",
+  "shortName": "MCI",
+  "color": "#99c5ea",
+  "secondaryColor": "#000000"
+ },
+ "attach": true
+}

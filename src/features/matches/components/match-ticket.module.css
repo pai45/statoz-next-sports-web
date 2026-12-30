@@ -1,0 +1,157 @@
+/*
+ * The match ticket: each side lights it from its own edge, the tear line is the
+ * match clock, and the stub under it carries the games. Sized by the room it is
+ * given, so the same ticket stands three across a desktop and two across a phone.
+ */
+.place { container: ticket / inline-size; min-width: 0; }
+.ticket {
+  --stub: 52px; --red: #ff4d4d; --gold: var(--ds-color-accent-gold); --display: var(--ds-font-display);
+  /* Cut corners, and a notch in each side where the stub tears off. */
+  --shape: polygon(14px 0, 100% 0, 100% calc(100% - var(--stub) - 7px), calc(100% - 7px) calc(100% - var(--stub)), 100% calc(100% - var(--stub) + 7px), 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 calc(100% - var(--stub) + 7px), 7px calc(100% - var(--stub)), 0 calc(100% - var(--stub) - 7px), 0 14px);
+  position: relative; isolation: isolate; display: flex; flex-direction: column; height: 224px;
+  color: #f8fafc; font: 400 15px/1.4 var(--ds-font-body); text-decoration: none; transition: translate .18s ease-out, filter .18s;
+}
+.ticket::before, .ticket::after { content: ""; position: absolute; clip-path: var(--shape); }
+.ticket::before { inset: 0; z-index: -3; background: linear-gradient(105deg, var(--a), color-mix(in srgb, var(--a) 24%, #33425f) 26%, #33425f 50%, color-mix(in srgb, var(--b) 24%, #33425f) 74%, var(--b)); }
+.ticket::after {
+  inset: 1.5px; z-index: -2;
+  background:
+    linear-gradient(180deg, transparent calc(100% - var(--stub)), rgb(5 9 17 / 66%) calc(100% - var(--stub))),
+    linear-gradient(107deg, transparent 49.6%, rgb(255 255 255 / 15%) 49.7% 50.1%, transparent 50.2%),
+    radial-gradient(64% 96% at 0 26%, color-mix(in srgb, var(--a) 62%, transparent), transparent 78%),
+    radial-gradient(64% 96% at 100% 26%, color-mix(in srgb, var(--b) 62%, transparent), transparent 78%), #0f1728;
+}
+.world { position: absolute; inset: 1.5px 1.5px var(--stub); z-index: -1; background: var(--world) 50% 62% / cover no-repeat; mix-blend-mode: screen; opacity: .2; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px); }
+.graph { position: absolute; inset: auto 1.5px var(--stub); z-index: -1; width: calc(100% - 3px); height: 66px; opacity: .44; }
+.ticket:hover { translate: 0 -3px; filter: drop-shadow(0 10px 22px rgb(0 0 0 / 40%)); }
+.ticket:focus-visible { outline: none; filter: drop-shadow(0 0 3px var(--ds-color-accent-cyan)) drop-shadow(0 0 3px var(--ds-color-accent-cyan)); }
+
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 30px; padding: 10px 0 0 18px; color: #dbe3ef; font-size: 13px; line-height: 1.2; white-space: nowrap; }
+.top em { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; margin: -2px 9px 0 auto; padding: 0 10px; background: #2b3750; color: #dbe3ef; font: 800 12px/1 var(--display); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+.top [data-kind="live"] { background: var(--red); color: #fff; }
+.top [data-kind="live"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.4s infinite; }
+
+/* ---- Two sides ---- */
+.main { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; padding: 0 20px 10px; }
+.side { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 7px; }
+.side > span { filter: drop-shadow(0 6px 10px rgb(0 0 0 / 45%)); }
+.side b { overflow: hidden; max-width: 100%; font-size: 16px; font-weight: 600; line-height: 1.25; text-overflow: ellipsis; text-shadow: 0 1px 6px #0a0e17; white-space: nowrap; }
+.figures { display: grid; justify-items: center; gap: 3px; min-width: 84px; margin-bottom: 24px; }
+.figures time { font: 800 32px/1 var(--display); }
+.figures strong { display: flex; align-items: center; gap: 12px; font: 900 50px/1 var(--display); }
+/* The display face runs "17" together, so figures get a little air. */
+.figures i { margin-right: -.04em; font-style: normal; letter-spacing: .04em; }
+.figures u { width: 15px; height: 4px; background: currentColor; opacity: .5; }
+.figures [data-lost] { opacity: .5; }
+.figures small { max-width: 132px; color: #e6ecf5; font: 600 14px/1.25 var(--ds-font-body); text-align: center; text-wrap: balance; }
+.ticket[data-sport="basketball"] .figures strong { font-size: 40px; }
+.ticket[data-sport="basketball"] .figures[data-long] strong { gap: 9px; font-size: 32px; }
+/* Two innings, one over the other: the home side's reads from its own edge, the other's from the other. */
+.figures[data-innings] { width: 138px; margin-bottom: 0; }
+.figures[data-innings] strong { display: grid; justify-self: stretch; gap: 6px; font-size: 27px; }
+.figures[data-innings] i:last-child { justify-self: end; }
+.figures[data-innings] small { max-width: none; margin-top: 4px; color: #ffb3b3; }
+.ticket[data-status="finished"] .figures[data-innings] small { color: #e6ecf5; }
+
+/* ---- A race ---- */
+.race { position: relative; isolation: isolate; display: grid; flex: 1; align-content: center; justify-items: center; gap: 6px; padding: 0 16px 14px; text-align: center; }
+.race strong { font: italic 900 32px/1.04 var(--display); text-transform: uppercase; text-wrap: balance; }
+.race small { display: flex; align-items: center; gap: 9px; color: #e6ecf5; font-size: 16px; font-weight: 600; }
+.race small b { color: #fff; font: 800 26px/1 var(--display); }
+.race :is(strong, small) { text-shadow: 0 0 10px #0a0e17, 0 0 20px #0a0e17, 0 0 30px #0a0e17; }
+.circuit { position: absolute; inset: 0 0 auto; z-index: -1; height: calc(100% - 6px); opacity: .5; filter: drop-shadow(0 0 4px var(--a)) drop-shadow(0 0 12px var(--a)); }
+.circuit::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--a) 30%, #fff); mask: var(--track) 50% / contain no-repeat; }
+
+/* ---- The stub ---- */
+.stub { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: var(--stub); padding: 0 16px 0 15px; }
+.stub:not(:has(.word)) { justify-content: center; }
+/* The tear line is the match clock: it fills as the match goes on. */
+.stub::before { content: ""; position: absolute; inset: -1px 11px auto; height: 2px; background: linear-gradient(90deg, var(--red) 0 var(--done), rgb(255 255 255 / 30%) var(--done)); mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 12px); }
+.ticket[data-status="finished"] .stub::before { background: rgb(255 255 255 / 30%); }
+
+.trail { --coin: 28px; display: flex; gap: 7px; }
+.trail > span { --tone: var(--ds-color-accent-cyan); position: relative; isolation: isolate; display: grid; place-items: center; width: var(--coin); height: calc(var(--coin) * 1.1); }
+.trail > [data-tone="gold"] { --tone: var(--gold); } .trail > [data-tone="violet"] { --tone: var(--ds-color-accent-violet); }
+.trail > span::before, .trail > span::after { content: ""; position: absolute; clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); }
+.trail > span::before { inset: 0; z-index: -2; background: linear-gradient(150deg, #fff, color-mix(in srgb, var(--tone) 70%, #fff) 14%, var(--tone) 44%, color-mix(in srgb, var(--tone) 42%, #000) 78%, var(--tone)); }
+.trail > span::after { inset: 2px; z-index: -1; background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 30%, #131c30), #0b111f); }
+.trail svg { width: 56%; fill: none; stroke: var(--tone); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.trail > [data-state="in"]::after { background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 80%, #fff), var(--tone)); }
+.trail > [data-state="in"] svg { stroke: #0b111f; stroke-width: 3.2; }
+.trail > [data-state="off"] { --tone: #8291ab; }
+.trail > [data-state="live"] { animation: pulse 1.8s ease-in-out infinite; }
+
+.word { display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1 var(--display); white-space: nowrap; }
+.word[data-tone="gold"] { color: #ffe48a; } .word[data-tone="gold"] :is(b, svg) { color: var(--gold); }
+.word[data-tone="violet"] { color: var(--ds-color-accent-violet); }
+.word[data-tone="cyan"] { color: var(--ds-color-accent-cyan); font-style: italic; font-weight: 900; text-transform: uppercase; }
+.word b { font: 900 17px/1 var(--display); }
+
+/* You are in this one: gold runs through its edge. */
+.ticket[data-you]::before { background: linear-gradient(105deg, var(--a), #6d5c22 40%, var(--gold) 50%, #6d5c22 60%, var(--b)); }
+/* A result still sealed: the stub is there to be torn off. */
+.tear { display: flex; flex: 1; align-items: center; align-self: stretch; justify-content: center; gap: 13px; margin: 0 -14.5px 0 -13.5px; background: repeating-linear-gradient(115deg, var(--gold) 0 11px, #dcab00 11px 22px); color: #0b111f; font: 900 16px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; clip-path: polygon(0 7px, 6px 1px, calc(100% - 6px) 1px, 100% 7px, 100% calc(100% - 15px), calc(100% - 14px) calc(100% - 1.5px), 0 calc(100% - 1.5px)); }
+.tear i { width: 19px; height: 15px; background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 8px, rgb(11 17 31 / 55%) 8px 11px, transparent 11px 16px, rgb(11 17 31 / 26%) 16px); transform: skewX(-18deg); }
+.ticket[data-reveal] { filter: drop-shadow(0 0 14px rgb(253 199 0 / 28%)); }
+.ticket[data-reveal]::before { background: linear-gradient(105deg, #fff4c4, var(--gold) 30%, #8a6d10 60%, var(--gold)); }
+.ticket[data-reveal] .figures strong { color: var(--gold); }
+/* Over and done with, so it steps back. */
+.ticket[data-status="finished"]:not([data-reveal])::before, .ticket[data-status="finished"]:not([data-reveal])::after { filter: saturate(.4) brightness(.78); }
+
+@keyframes blink { 50% { opacity: .3; } }
+@keyframes pulse { 50% { opacity: .55; } }
+
+/* ---- Three across a tablet ---- */
+@container ticket (max-width: 349px) {
+  .main { padding: 0 10px 10px; }
+  .side b { font-size: 14.5px; }
+  .figures strong { gap: 9px; font-size: 42px; } .figures time { font-size: 28px; }
+  .ticket[data-sport="basketball"] .figures strong { gap: 8px; font-size: 32px; } .ticket[data-sport="basketball"] .figures[data-long] strong { gap: 6px; font-size: 26px; }
+  .figures[data-innings] { width: 118px; } .figures[data-innings] strong { font-size: 23px; } .figures small { font-size: 13px; }
+  .race strong { font-size: 28px; }
+}
+/* ---- Two across a phone ---- */
+@container ticket (max-width: 279px) {
+  .ticket { --stub: 42px; height: 158px; }
+  .graph { height: 48px; }
+  .top { min-height: 22px; padding-left: 13px; font-size: 12px; }
+  .top em { min-height: 21px; margin-right: 6px; padding: 0 7px; font-size: 11px; }
+  .main { padding: 0 8px 5px; }
+  .side { gap: 5px; }
+  /* The crest shrinks as a whole, so its letters start larger to stay readable. */
+  .side > span { --team-badge-font-size: 17px !important; zoom: .63; }
+  /* A long name grows towards the middle, never off the ticket. */
+  .side b { overflow: visible; justify-self: start; width: max-content; min-width: 100%; max-width: none; font-size: 12.5px; line-height: 1.2; text-align: center; }
+  .side:last-child b { justify-self: end; }
+  .figures, .figures[data-innings] { width: auto; min-width: 0; margin-bottom: 20px; }
+  .figures strong { gap: 6px; font-size: 27px; } .figures u { width: 8px; height: 3px; }
+  .figures time { font-size: 17px; } .figures small { font-size: 12px; } .figures[data-innings] small { display: none; }
+  .figures[data-innings] strong { gap: 3px; justify-items: center; font-size: 16px; } .figures[data-innings] i:last-child { justify-self: center; }
+  .ticket[data-sport="basketball"] .figures strong { gap: 3px; font-size: 18px; } .ticket[data-sport="basketball"] .figures[data-long] strong { gap: 3px; font-size: 16px; }
+  .race { gap: 4px; padding: 0 8px 8px; } .race strong { font-size: 18px; } .race small { gap: 7px; font-size: 12px; } .race small b { font-size: 14px; }
+  .stub { gap: 3px; padding: 0 10px 0 8px; }
+  .trail { --coin: 22px; gap: 2px; }
+  .word { gap: 4px; font-size: 12px; } .word b { font-size: 14px; }
+  /* A long question takes two lines, never the ticket next door. */
+  .word[data-tone="cyan"] { line-height: 1.12; text-align: right; text-wrap: balance; white-space: normal; }
+  .tear { margin: 0 -8.5px 0 -6.5px; font-size: 14px; }
+}
+@container ticket (max-width: 175px) {
+  .main { padding-inline: 6px; }
+  .side > span { --team-badge-font-size: 17.5px !important; zoom: .58; }
+  .figures strong { font-size: 26px; }
+  .side b { font-size: 12px; }
+  .figures time { font-size: 16px; }
+  .ticket[data-sport="basketball"] .figures strong { font-size: 17px; } .ticket[data-sport="basketball"] .figures[data-long] strong { font-size: 15px; }
+  .trail { --coin: 20px; gap: 1px; }
+  .word { gap: 3px; font-size: 11px; } .word b { font-size: 13px; }
+}
+@container ticket (max-width: 155px) {
+  .top { padding-left: 11px; } .top em { padding: 0 5px; }
+  .side > span { --team-badge-font-size: 20px !important; zoom: .5; }
+  .side b { font-size: 11px; }
+  .figures strong { gap: 4px; font-size: 22px; } .figures time { font-size: 14px; } .figures[data-innings] strong { font-size: 14px; }
+  .ticket[data-sport="basketball"] .figures strong { gap: 3px; font-size: 14px; } .ticket[data-sport="basketball"] .figures[data-long] strong { gap: 2px; font-size: 12px; }
+  .race strong { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ticket, .ticket *, .ticket *::before { animation: none !important; transition: none !important; } .ticket:hover { translate: none; } }

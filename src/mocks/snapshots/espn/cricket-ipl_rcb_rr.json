@@ -1,0 +1,235 @@
+{
+ "id": "ipl_rcb_rr",
+ "sport": "cricket",
+ "leagueId": "ipl",
+ "status": "scheduled",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "1527689",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/cricket/8048/summary?event=1527689",
+  "date": "2026-04-10T14:00Z",
+  "fetchedAt": "2026-12-30T08:45:50.936Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "PRE-MATCH"
+   },
+   {
+    "label": "SCHEDULED",
+    "value": "10 Apr 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "M.Chinnaswamy Stadium, Bengaluru"
+   }
+  ],
+  "intel": {
+   "competition": "Indian Premier League // 16th Match",
+   "season": "IPL 2026",
+   "venue": "M.Chinnaswamy Stadium, Bengaluru",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "10 Apr 2026"
+    },
+    {
+     "label": "TOSS",
+     "value": "Rajasthan Royals, elected to field first"
+    },
+    {
+     "label": "FORMAT",
+     "value": "Twenty20"
+    }
+   ]
+  },
+  "preview": true,
+  "stats": [
+   {
+    "label": "TABLE POSITION",
+    "home": "1st",
+    "away": "4th",
+    "homeValue": 6,
+    "awayValue": 3
+   },
+   {
+    "label": "PLAYED",
+    "home": "14",
+    "away": "14",
+    "homeValue": 14,
+    "awayValue": 14
+   },
+   {
+    "label": "WON",
+    "home": "9",
+    "away": "8",
+    "homeValue": 9,
+    "awayValue": 8
+   },
+   {
+    "label": "LOST",
+    "home": "5",
+    "away": "6",
+    "homeValue": 5,
+    "awayValue": 6
+   },
+   {
+    "label": "POINTS",
+    "home": "18",
+    "away": "16",
+    "homeValue": 18,
+    "awayValue": 16
+   },
+   {
+    "label": "NET RUN RATE",
+    "home": "0.783",
+    "away": "0.189",
+    "homeValue": 0.783,
+    "awayValue": 0.189
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "TABLE POSITION",
+    "home": "1st",
+    "away": "4th"
+   },
+   {
+    "label": "PLAYED",
+    "home": "14",
+    "away": "14"
+   },
+   {
+    "label": "WON",
+    "home": "9",
+    "away": "8"
+   }
+  ],
+  "table": {
+   "groups": [
+    {
+     "title": "Indian Premier League",
+     "total": 10,
+     "columns": [
+      "M",
+      "W",
+      "L",
+      "NRR",
+      "Pts"
+     ],
+     "rows": [
+      {
+       "position": 1,
+       "teamId": "335970",
+       "name": "Royal Challengers Bengaluru",
+       "values": [
+        "14",
+        "9",
+        "5",
+        "0.783",
+        "18"
+       ]
+      },
+      {
+       "position": 2,
+       "teamId": "1298769",
+       "name": "Gujarat Titans",
+       "values": [
+        "14",
+        "9",
+        "5",
+        "0.695",
+        "18"
+       ]
+      },
+      {
+       "position": 3,
+       "teamId": "628333",
+       "name": "Sunrisers Hyderabad",
+       "values": [
+        "14",
+        "9",
+        "5",
+        "0.524",
+        "18"
+       ]
+      },
+      {
+       "position": 4,
+       "teamId": "335977",
+       "name": "Rajasthan Royals",
+       "values": [
+        "14",
+        "8",
+        "6",
+        "0.189",
+        "16"
+       ]
+      },
+      {
+       "position": 5,
+       "teamId": "335973",
+       "name": "Punjab Kings",
+       "values": [
+        "14",
+        "7",
+        "6",
+        "0.309",
+        "15"
+       ]
+      }
+     ]
+    }
+   ],
+   "asOf": "2026-12-30T08:45:50.936Z"
+  },
+  "homeLineup": {
+   "formation": "SQUAD",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "SQUAD",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "pulse": {
+   "value": "1st",
+   "label": "RCB IN THE TABLE",
+   "caption": "LEAGUE POSITION",
+   "side": "home",
+   "statusLabel": "PRE-MATCH",
+   "subtitle": "IPL 2026",
+   "metrics": [
+    {
+     "label": "POINTS",
+     "value": "18 - 16"
+    },
+    {
+     "label": "VENUE",
+     "value": "Barsapara Cricket Stadium, Guwahati"
+    }
+   ]
+  },
+  "timeline": [],
+  "commentary": []
+ },
+ "home": {
+  "id": "335970",
+  "name": "Royal Challengers Bengaluru",
+  "shortName": "RCB",
+  "color": "#5cdfff",
+  "secondaryColor": "#ffffff"
+ },
+ "away": {
+  "id": "335977",
+  "name": "Rajasthan Royals",
+  "shortName": "RR",
+  "color": "#5cdfff",
+  "secondaryColor": "#ffffff"
+ },
+ "attach": true
+}

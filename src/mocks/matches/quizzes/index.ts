@@ -1,16 +1,27 @@
 import type { SportMatch } from "@/domain/matches";
 import {
   ScoreAnswer,
+  basketballMarker,
+  cricketMarker,
+  footballMarker,
+  footballRecord,
+  otherDriver,
+  pointOptions,
   quizMaxReward,
+  raceMarker,
   scorelineContestPrizes,
   scorelineQuizEntryFee,
+  type FootballRecord,
   type MatchPredictionLeaderboardEntry,
   type PredictionQuiz,
   type PredictionVoteBreakdown,
+  type QuizMarker,
   type QuizQuestion,
 } from "@/domain/predictions";
 
 import { matchDetailRivals } from "../detail-rivals";
+import { f1RaceReports } from "../details/f1";
+import { espnScoreboardFor } from "../espn";
 import { buildFootballQuiz, questionBackground, quizSeed } from "./football-bank";
 
 /**
@@ -19,11 +30,10 @@ import { buildFootballQuiz, questionBackground, quizSeed } from "./football-bank
  * The app authors one quiz per fixture in its mock repository, with the
  * finished fixtures carrying real settled answers so the reveal cinematic has
  * something to reveal. This does the same, except that a finished fixture's
- * answers are read out of the fixture itself wherever the scoreline decides
- * them — the mock never has to restate a result it already holds. Anything the
- * fixture cannot decide (corners, cards, the toss) is marked void, which is the
- * app's own escape hatch: it counts as settled so the quiz can be revealed, but
- * scores nothing either way.
+ * answers are read out of the match itself: its score, its log and its
+ * published figures. Anything the match cannot decide is marked void, the app's own
+ * escape hatch: it counts as settled so the quiz can be revealed, but scores
+ * nothing either way.
  */
 
 /* ---- Quiz sets ------------------------------------------------------------- */
@@ -140,7 +150,7 @@ function basketballQuizzes(match: SportMatch): PredictionQuiz[] {
         matchId: match.id,
         questions: [
           mcq("q1", "Who will win the game?", [home, away], 100),
-          mcq("q2", "Total points scored?", ["Under 150", "150 - 164", "165 - 179", "180 or more"], 90),
+          mcq("q2", "Total points scored?", pointOptions(match), 90),
           mcq("q3", "Winning margin?", ["1 - 5", "6 - 10", "11 - 15", "16 or more"], 75),
         ],
       },
@@ -149,35 +159,33 @@ function basketballQuizzes(match: SportMatch): PredictionQuiz[] {
   ];
 }
 
-const grandPrixField = [
-  "Max Verstappen",
-  "Charles Leclerc",
-  "Lando Norris",
-  "George Russell",
-];
+/** Four to choose from in each series, and everyone else. */
+const raceFields: Record<string, string[]> = {
+  f1: ["Kimi Antonelli", "Max Verstappen", "Lando Norris", "George Russell", otherDriver],
+  indy: ["Álex Palou", "Kyle Kirkwood", "Christian Lundgaard", "Pato O'Ward", otherDriver],
+};
 
 function motorsportQuizzes(match: SportMatch): PredictionQuiz[] {
-  const eventName = match.home.name;
   return [
     withMeta(
       {
         matchId: match.id,
         questions: [
-          mcq("q1", `Who will win the ${eventName}?`, grandPrixField, 100),
-          mcq("q2", "Will there be a safety car?", ["Yes", "No"], 50),
+          mcq("q1", `Who will win the ${match.home.name}?`, raceFields[match.leagueId] ?? raceFields.f1, 100),
+          mcq("pole_wins", "Will the driver on pole win?", ["Yes", "No"], 50),
         ],
       },
-      { title: "Race Predictions", subtitle: "Race winner and safety-car call" },
+      { title: "Race Quiz", subtitle: "The winner, and whether pole pays off" },
     ),
     withMeta(
       {
         matchId: match.id,
         questions: [
-          mcq("b1", "Who takes pole position?", grandPrixField, 75),
-          mcq("b2", "Who sets the fastest lap?", grandPrixField, 75),
+          mcq("retirements", "How many cars retire?", ["0 - 1", "2 - 3", "4 - 5", "6 or more"], 75),
+          mcq("winning_gap", "How big is the winning gap?", ["Under 5 seconds", "5 - 10 seconds", "10 - 20 seconds", "Over 20 seconds"], 75),
         ],
       },
-      { id: "bonus", title: "Bonus Predictions", subtitle: "Pole position and the fastest lap" },
+      { id: "bonus", title: "Bonus Quiz", subtitle: "Retirements and the gap at the flag" },
     ),
   ];
 }
@@ -206,31 +214,6 @@ export function quizForMatch(match: SportMatch, quizId: string): PredictionQuiz 
 
 /* ---- Settlement ------------------------------------------------------------ */
 
-type Scoreline = { home: number; away: number };
-
-/** Football and basketball fixtures carry plain numbers. */
-function numericScore(match: SportMatch): Scoreline | null {
-  const home = Number(match.homeScore);
-  const away = Number(match.awayScore);
-  if (!Number.isFinite(home) || !Number.isFinite(away)) return null;
-  return { home, away };
-}
-
-/** Cricket fixtures read `202/6 (20 ov)`; the runs and wickets both matter. */
-function cricketInnings(score: SportMatch["homeScore"]): { runs: number; wickets: number } | null {
-  if (typeof score !== "string") return null;
-  const parsed = /^(\d+)\/(\d+)/.exec(score.trim());
-  if (!parsed) return null;
-  return { runs: Number(parsed[1]), wickets: Number(parsed[2]) };
-}
-
-function bucket(value: number, bounds: number[]): number {
-  for (let index = 0; index < bounds.length; index += 1) {
-    if (value <= bounds[index]) return index;
-  }
-  return bounds.length;
-}
-
 /** True/False questions answer 0 for True. */
 function truth(value: boolean): number {
   return value ? 0 : 1;
@@ -254,88 +237,31 @@ function settleQuestion(question: QuizQuestion, quizId: string, match: SportMatc
   return settled(question, answer);
 }
 
-function resolve(question: QuizQuestion, quizId: string, match: SportMatch): number | null {
+/** Whatever can mark this match's answers, live or finished. Null before there is anything to mark. */
+export function quizMarkerFor(match: SportMatch): QuizMarker | null {
   switch (match.sport) {
-    case "football":
-      return resolveFootball(question, quizId, match);
-    case "cricket":
-      return resolveCricket(question, quizId, match);
-    case "basketball":
-      return resolveBasketball(question, match);
-    case "tennis":
-      return resolveTennis(question, match);
-    case "motorsport":
-      return resolveMotorsport(question, match);
-  }
-}
-
-function resolveFootball(question: QuizQuestion, quizId: string, match: SportMatch): number | null {
-  const score = numericScore(match);
-  if (!score) return null;
-  const total = score.home + score.away;
-
-  if (quizId === "events") {
-    // Winner, then the two event calls the fixture cannot decide on its own.
-    if (question.id === "q1") {
-      return score.home > score.away ? 0 : score.home < score.away ? 2 : 1;
+    case "football": {
+      const record = footballRecordFor(match);
+      return record && footballMarker(record);
     }
-    return null;
-  }
-
-  switch (question.id) {
-    case "exact_score":
-      return ScoreAnswer.encode(score.home, score.away);
-    case "match_result_mcq":
-      return score.home > score.away ? 0 : score.home < score.away ? 1 : 2;
-    case "match_three_or_more_goals":
-      return truth(total >= 3);
-    case "match_ends_in_draw":
-      return truth(score.home === score.away);
-    case "both_teams_to_score":
-      return truth(score.home > 0 && score.away > 0);
-    case "total_goals_range_mcq":
-      return bucket(total, [1, 3, 5]);
-    case "team_goals_range_mcq":
-      return bucket(score.home, [0, 1, 2]);
-    case "team_wins_match":
-      return truth(score.home > score.away);
-    case "team_clean_sheet":
-      return truth(score.away === 0);
-    case "team_scores_two_plus":
-      return truth(score.away >= 2);
-    default:
+    case "cricket":
+      return cricketMarker(match, espnScoreboardFor(match));
+    case "basketball":
+      return basketballMarker(match, espnScoreboardFor(match));
+    case "motorsport":
+      return raceMarker(f1RaceReports.find((report) => report.id === match.id));
+    case "tennis":
       return null;
   }
 }
 
-function resolveCricket(question: QuizQuestion, quizId: string, match: SportMatch): number | null {
-  const home = cricketInnings(match.homeScore);
-  const away = cricketInnings(match.awayScore);
-  if (!home || !away) return null;
-
-  if (quizId === "events") {
-    if (question.id === "q2") return truth(home.wickets + away.wickets > 12.5);
-    return null;
-  }
-  if (question.id === "q3") {
-    return home.runs > away.runs ? 0 : home.runs < away.runs ? 2 : 1;
-  }
-  return null;
+function resolve(question: QuizQuestion, quizId: string, match: SportMatch): number | null {
+  return match.sport === "tennis" ? resolveTennis(question, match) : quizMarkerFor(match)?.answer(quizId, question) ?? null;
 }
 
-function resolveBasketball(question: QuizQuestion, match: SportMatch): number | null {
-  const score = numericScore(match);
-  if (!score) return null;
-  switch (question.id) {
-    case "q1":
-      return score.home > score.away ? 0 : 1;
-    case "q2":
-      return bucket(score.home + score.away, [149, 164, 179]);
-    case "q3":
-      return bucket(Math.abs(score.home - score.away), [5, 10, 15]);
-    default:
-      return null;
-  }
+/** What happened in a football match, from its ESPN report where it has one. */
+export function footballRecordFor(match: SportMatch): FootballRecord | null {
+  return footballRecord(match, espnScoreboardFor(match));
 }
 
 function resolveTennis(question: QuizQuestion, match: SportMatch): number | null {
@@ -357,23 +283,6 @@ function resolveTennis(question: QuizQuestion, match: SportMatch): number | null
     default:
       return null;
   }
-}
-
-/**
- * A finished race weekend keeps only its headline in the fixture, so the winner
- * and pole settle from that one line and the rest of the card is void.
- */
-function resolveMotorsport(question: QuizQuestion, match: SportMatch): number | null {
-  const result = match.resultLine;
-  if (!result) return null;
-  const winner = grandPrixField.findIndex((driver) => {
-    const surname = driver.split(" ").at(-1) ?? driver;
-    return result.toLowerCase().includes(surname.toLowerCase());
-  });
-  if (winner < 0) return null;
-  if (question.id === "q1") return winner;
-  if (question.id === "b1" && result.toLowerCase().includes("from pole")) return winner;
-  return null;
 }
 
 /* ---- The crowd ------------------------------------------------------------- */
@@ -430,6 +339,7 @@ export function votesForQuestion(
 export function matchBoardRivals(
   matchId: string,
   quizId: string,
+  questionCount: number,
 ): MatchPredictionLeaderboardEntry[] {
   const seed = quizSeed(`${matchId}:${quizId}`);
   return Array.from({ length: 6 }, (_, index) => {
@@ -437,11 +347,13 @@ export function matchBoardRivals(
     // Index 0 is the player's slot in the app's field, so a rival at position
     // `index` here sits at `index + 1` on that curve.
     const slot = index + 1;
+    const points = 620 - slot * 47 + ((seed + slot * 13) % 31);
     return {
       rank: slot,
       name: rival.name,
-      points: 620 - slot * 47 + ((seed + slot * 13) % 31),
-      correct: 5 - (slot % 3),
+      points,
+      // `boardPointsFor` read backwards, so nobody has more right for fewer points.
+      correct: Math.min(questionCount, Math.max(0, Math.round(((points - questionCount * 6) * questionCount) / 620))),
       movement: rival.movement,
       badge: "badge" in rival ? rival.badge : undefined,
       isUser: false,

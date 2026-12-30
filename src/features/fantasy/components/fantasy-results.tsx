@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-import { AdaptiveDrawer, BoltIcon, BrandIcon, CheckIcon, ChevronRightIcon, FilterChips, TrophyIcon } from "@statoz/design-system/web";
+import { AdaptiveDrawer, BoltIcon, BrandIcon, CheckIcon, ChevronRightIcon, TrophyIcon } from "@statoz/design-system/web";
 import {
   armbandOf, indexPlayers, playerPoints, pointsBreakdown, teamPoints, withArmband,
   type FantasyContest, type FantasyPlayer, type FantasyTeam, type PlayerIndex, type RankedEntrant,
@@ -21,7 +21,7 @@ import { FantasyPitch } from "./fantasy-pitch";
 import { Shirt } from "./shirt";
 import styles from "./fantasy.module.css";
 
-const tabNames = { team: "MY TEAM", board: "LEADERBOARD", best: "BEST XI", players: "PLAYERS" } as const;
+const tabNames = { team: "My team", board: "Leaderboard", best: "Best XI", players: "Players" } as const;
 type ResultTab = keyof typeof tabNames;
 
 /** After full time: what the team scored, where it finished, and every player's points. */
@@ -51,7 +51,9 @@ export function FantasyResults({ match, contest, entry }: { match: SportMatch; c
     <div className={styles.resultGrid} data-split={(wide && Boolean(team)) || undefined}>
       {wide ? pitch : null}
       <div>
-        <FilterChips label="Results" className={styles.chips} options={tabs.map((id) => tabNames[id])} selected={tabNames[active]} onSelect={(value) => setTab(tabs.find((id) => tabNames[id] === value)!)} />
+        <div className={styles.resultTabs} role="group" aria-label="Results">
+          {tabs.map((id) => <button key={id} type="button" aria-pressed={id === active} onClick={() => setTab(id)}>{tabNames[id]}</button>)}
+        </div>
         {active === "team" ? pitch : active === "board" ? <Table table={table} index={index} avatarSrc={standing.avatarSrc} onOpen={setRival} />
           : active === "best" ? <div className={styles.best}>
             <p><b>{teamPoints(contest.best, index)}</b><span>highest possible points</span>{entry?.result ? <Common team={contest.best} mine={mine} /> : null}</p>

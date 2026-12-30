@@ -6,7 +6,7 @@ Decided by the owner on 28 December 2026: demo first (no server), simple limits 
 
 ## The flow
 
-1. A football match has a FANTASY tab.
+1. A football match has a Fantasy card on its Play tab.
 2. Before kick-off: choose a formation, tap a slot, pick a player. Work in progress saves itself.
 3. Enter for 50 Oz. The team can be changed for free until kick-off.
 4. Full time: each player's points are called out in turn, the vice-captain and captain last, then the rank, prize and XP. "Skip" goes straight to the end, and a device set to reduce motion starts there.

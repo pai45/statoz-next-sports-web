@@ -194,7 +194,8 @@ function footballReport({ match, seed, stats }: ReportInput): MatchReport {
 
   const scorers: MatchScorer[] = [];
   if (match.status !== "scheduled") {
-    const minutes = [12, 27, 38, 54, 63, 71, 78, 84, 90];
+    // A goal cannot be later than the clock of a match still being played.
+    const minutes = [12, 27, 38, 54, 63, 71, 78, 84, 90].filter((minute) => minute <= (match.liveMinute ?? 90));
     let cursor = 0;
     for (let goal = 0; goal < homeScore; goal += 1) {
       const minute = minutes[(seed + cursor * 3) % minutes.length];

@@ -1,9 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
-import { BrandIcon, EditIcon, GroupsIcon, NoDataState, PlayArrowIcon, StadiumIcon } from "@statoz/design-system/web";
+import { BrandIcon, EditIcon, GroupsIcon, NoDataState, StadiumIcon } from "@statoz/design-system/web";
 import { Button } from "@/design-system/components/actions/button/button";
 import { fantasyBudget, fantasyEntryFee, fantasyPrizes, indexPlayers, pickedPlayers, teamSize, type FantasyContest, type FantasyPlayer } from "@/domain/fantasy";
 import type { SportMatch } from "@/domain/matches";
@@ -25,7 +26,7 @@ import styles from "./fantasy.module.css";
 const loadFullTime = () => import("./full-time").then((file) => file.FullTime);
 const FullTime = dynamic(loadFullTime);
 
-/** The match page's FANTASY tab: the invitation, then the entered team, then the points. */
+/** The match page's fantasy view, opened from its Play tab: the invitation, then the entered team, then the points. */
 export function MatchFantasyTab({ match, contest }: { match: SportMatch; contest?: FantasyContest }) {
   const session = useAuthSession();
   if (!contest) {
@@ -80,7 +81,7 @@ function Invitation({ match, contest }: { match: SportMatch; contest: FantasyCon
     <ol className={styles.prizes} aria-label="Prizes">
       {fantasyPrizes.map((prize, at) => <li key={prize} data-place={at + 1}><span>{["1st", "2nd", "3rd"][at]}</span><b><BrandIcon name="ozCoins" size={18} alt="" />{prize}</b></li>)}
     </ol>
-    <Button fullWidth size="lg" glow href={`/matches/${match.id}/fantasy`}>{started ? `Continue · ${started} of ${teamSize}` : "Build team"}</Button>
+    <Link className={styles.go} href={`/matches/${match.id}/fantasy`}>{started ? `Continue · ${started} of ${teamSize}` : "Build team"}</Link>
     <p className={styles.inviteFoot}><span>{fantasyEntryFee} Oz to enter</span><span className={styles.crowdIn}><span aria-hidden="true">{contest.rivals.slice(0, 4).map((rival) => <RivalAvatar key={rival.name} name={rival.name} size={24} />)}</span>{contest.rivals.length} teams in</span></p>
     <FantasyRules open={rules} onClose={() => setRules(false)} />
   </section>;
@@ -99,7 +100,7 @@ function Entered({ match, contest, onFullTime }: { match: SportMatch; contest: F
     </div>
     <div className={styles.enteredActions}>
       <Button variant="tonal" href={`/matches/${match.id}/fantasy`} leadingIcon={<EditIcon size={16} />}>Edit</Button>
-      <Button glow fullWidth onClick={onFullTime} leadingIcon={<PlayArrowIcon size={18} />}>Skip to full time</Button>
+      <button type="button" className={styles.go} onClick={onFullTime}>Skip to full time</button>
     </div>
     <p className={styles.demoNote}>Demo: this match has been played, so you can see your points now. Your team locks when you skip.</p>
     <FantasyPitch match={match} contest={contest} index={index} team={team} label="Your entered team" />

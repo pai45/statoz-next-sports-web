@@ -1,0 +1,22 @@
+/*
+ * What the match page's look is made of, for the picks surfaces that stand
+ * outside it: the ticket, the two full-screen moments and the list of picks.
+ */
+.look {
+  --ink: var(--ds-color-text-default, #f8fafc); --soft: #aab6c8; --surface: #131c2e; --line: rgb(148 163 184 / 14%); --display: var(--ds-font-display); --tone: var(--ds-color-accent-gold);
+  --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  --small-cut: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  color: var(--ink); font: 400 15px/1.4 var(--ds-font-body);
+}
+
+/* A name in lights. The display face runs "17" together, so figures get a little air. */
+.lit { margin: 0; color: #fff; font: italic 900 32px/1.08 var(--display); letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 0 color-mix(in srgb, var(--lamp, #28a7c6) 62%, #000), 0 0 22px color-mix(in srgb, var(--lamp, #28a7c6) 60%, transparent); }
+.lit span { letter-spacing: .07em; }
+
+/* What you put in, and what it comes back as. */
+.swap { display: inline-flex; align-items: center; gap: 13px; color: #dbe3ef; font: 800 20px/1 var(--display); letter-spacing: .03em; white-space: nowrap; }
+.swap > * { display: inline-flex; align-items: center; gap: 7px; }
+.swap i { width: 22px; height: 11px; background: currentColor; clip-path: polygon(0 38%, 62% 38%, 62% 0, 100% 50%, 62% 100%, 62% 62%, 0 62%); opacity: .6; }
+.swap b { color: var(--ds-color-accent-gold); font: inherit; font-size: 1.32em; font-weight: 900; }
+.swap[data-end="won"] b { color: var(--ds-color-accent-lime); }
+.swap[data-end="lost"] b { color: #ff7a7a; }

@@ -1,0 +1,171 @@
+/*
+ * Game covers: the Quiz tab's box art, for the games on one match. One colour
+ * per game, the stadium behind it, its name in lights, and a single way in.
+ */
+.covers { --gap: 20px; --across: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+/* Every game is the same upright card; a last row that is short stands in the middle. */
+.covers .cover { flex: 0 0 calc((100% - var(--gap) * (var(--across) - 1)) / var(--across) - .1px); }
+@media (min-width: 768px) { .covers .cover { min-height: 345px; } }
+.covers > p { flex: 0 0 100%; }
+/* Four stand two by two, no wider than in a full row. */
+@media (min-width: 1100px) { .covers[data-four] { --across: 2; width: calc((100% - var(--gap)) * 2 / 3); margin-inline: auto; } }
+
+.cover {
+  --tone: var(--ds-color-accent-cyan);
+  --shape: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; padding: 20px 22px;
+  color: var(--ink); transition: translate .18s ease-out, filter .18s;
+}
+.cover[data-tone="gold"] { --tone: var(--ds-color-accent-gold); }
+.cover[data-tone="violet"] { --tone: var(--ds-color-accent-violet); }
+.cover[data-tone="lime"] { --tone: var(--ds-color-accent-lime); }
+.cover[data-tone="steel"] { --tone: #a9b8d0; }
+/* The edge, and the face inside it. */
+.cover::before, .cover::after { content: ""; position: absolute; z-index: -3; clip-path: var(--shape); }
+.cover::before { inset: 0; background: linear-gradient(135deg, #fff, var(--tone) 12%, color-mix(in srgb, var(--tone) 26%, #1c2740) 42%, color-mix(in srgb, var(--tone) 18%, #1c2740) 70%, var(--tone)); }
+.cover::after {
+  inset: 1.5px; z-index: -2;
+  background:
+    radial-gradient(70% 90% at 100% 100%, color-mix(in srgb, var(--tone) 24%, transparent), transparent 70%),
+    linear-gradient(150deg, color-mix(in srgb, var(--tone) 13%, #141d32), #0b111f 62%);
+}
+.world { position: absolute; inset: 1.5px; z-index: -1; clip-path: var(--shape); background: linear-gradient(180deg, #0b111fb0, transparent 60%), var(--world) 88% 18% / cover no-repeat; opacity: .42; }
+.cover:not([data-kind="shut"]):hover { translate: 0 -3px; filter: drop-shadow(0 10px 22px color-mix(in srgb, var(--tone) 22%, transparent)); }
+
+.cover > header { display: flex; align-items: center; gap: 10px; min-height: 30px; margin-bottom: 18px; }
+/* A cover without a title keeps its tag and its arrow in their corner. */
+.cover > header > :is(.tag, .all):first-child { margin-left: auto; }
+/* The whole cover is the button; its arrow is the only thing drawn. */
+.all { flex: none; width: 18px; height: 32px; margin-right: -4px; padding: 0; border: 0; background: none; }
+.all::before { content: ""; display: block; width: 9px; height: 9px; margin: auto; border: solid var(--tone); border-width: 2px 2px 0 0; rotate: 45deg; }
+.all:not([data-corner])::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.all[data-corner] { display: grid; place-items: center; width: 32px; margin-right: -12px; }
+.cover:has(.all:not([data-corner]):focus-visible) { filter: drop-shadow(0 0 3px var(--ds-color-accent-cyan)) drop-shadow(0 0 3px var(--ds-color-accent-cyan)); }
+.cover h3 {
+  margin-right: auto; padding-right: .15em; color: #fff; font: italic 900 24px/1.02 var(--display); letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance;
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--tone) 60%, #000), 0 0 20px color-mix(in srgb, var(--tone) 55%, transparent);
+}
+/* Among covers of other matches, whose it is comes first and the game under it. */
+.about { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; margin-right: auto; color: #cdd6e3; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.about time { margin-left: 3px; color: #fff; font-weight: 700; white-space: nowrap; }
+.cover > header:has(.about) { position: relative; flex-wrap: wrap; row-gap: 9px; padding-right: 20px; }
+.cover > header:has(.about) .all { position: absolute; top: -1px; right: 0; }
+.cover > header:has(.about) h3 { order: 1; flex: 0 0 calc(100% + 20px); margin: 0; }
+/* The display face runs "17" together, so figures get a little air. */
+.cover h3 span { letter-spacing: .07em; }
+.tag { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 26px; padding: 0 11px; background: var(--tone); color: #0b111f; font: 800 13px/1 var(--display); white-space: nowrap; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
+.cover:is([data-kind="shut"], [data-kind="demo"]) .tag { background: #2b3750; color: #dbe3ef; }
+.cover[data-kind="live"] .tag { background: #ff4d4d; color: #fff; }
+.cover[data-kind="live"] .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: blink 1.4s infinite; }
+.oz { flex: none; width: 1.05em; height: 1em; }
+
+.art { display: grid; flex: 1; gap: 20px; }
+.cover:not([data-tone="cyan"]) > .art { align-items: center; }
+/* A podium stands on the floor, however tall its cover is. */
+.cover[data-tone="steel"] > .art { align-content: end; }
+.cover > footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; margin-top: 20px; }
+.count { display: inline-flex; align-items: center; gap: 7px; color: #cdd6e3; font-size: 15px; line-height: 1.25; }
+.count b { display: inline-flex; align-items: center; gap: 6px; color: var(--tone); font: 800 19px/1 var(--display); }
+.blocked { color: #cdd6e3; font-size: 14px; }
+
+/* ---- The way in ---- */
+.play { display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 46px; border: 0; white-space: nowrap; }
+.play { position: relative; gap: 14px; min-width: 148px; margin-left: auto; padding: 0 20px; overflow: hidden; background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 78%, #fff), var(--tone) 55%, color-mix(in srgb, var(--tone) 82%, #000)); color: #0b111f !important; font: 900 16px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px); }
+.play i { width: 19px; height: 15px; background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 8px, rgb(11 17 31 / 55%) 8px 11px, transparent 11px 16px, rgb(11 17 31 / 26%) 16px); transform: skewX(-18deg); }
+.play::after { content: ""; position: absolute; inset: 0 auto 0 -40%; width: 30%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 60%), transparent); transform: skewX(-18deg); }
+.play:hover::after { left: 120%; transition: left .5s; }
+.play:hover { filter: brightness(1.08); }
+.play:active { translate: 0 1px; }
+/* ---- Scoreboard ---- */
+.board { display: grid; justify-items: center; }
+.tiles { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; }
+/* Keeps the stadium from showing through between the tiles. */
+.tiles::before { content: ""; position: absolute; inset: -26px 0; z-index: -1; background: radial-gradient(closest-side, #111729 62%, transparent); }
+.tiles b {
+  position: relative; display: grid; place-items: center; width: 78px; height: 98px; overflow: hidden;
+  background: linear-gradient(180deg, #232f4b 0 49.2%, #05080f 49.2% 50.8%, #141d32 50.8%); color: #dfe7f3; font: 900 52px/1 var(--display);
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+.tiles b::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgb(0 0 0 / 20%) 0 1px, transparent 1px 3px), linear-gradient(180deg, rgb(255 255 255 / 13%), transparent 46%); }
+.tiles b:first-of-type { margin-left: 5px; } .tiles b:last-of-type { margin-right: 5px; }
+.tiles em { width: 12px; height: 4px; background: #52617d; }
+.tiles i { z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; margin-inline: -14px; border: 2px solid #0b111f; border-radius: 50%; background: var(--tone); }
+.tiles i svg { width: 18px; fill: none; stroke: #0b111f; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.board[data-mark="right"] { --tone: var(--ds-color-accent-lime); } .board:is([data-mark="wrong"], [data-mark="off"]) { --tone: #ff5d5d; }
+.board[data-look="empty"] .tiles b { color: var(--tone); animation: breathe 2.2s ease-in-out infinite; }
+.board[data-look="empty"] .tiles b:last-of-type { animation-delay: .35s; }
+.board:is([data-look="mine"], [data-look="final"]) .tiles b { text-shadow: 0 0 22px color-mix(in srgb, var(--tone) 65%, transparent); }
+.board[data-look="mine"] .tiles b { background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 34%, #1d2842) 0 49.2%, #05080f 49.2% 50.8%, color-mix(in srgb, var(--tone) 20%, #141d32) 50.8%); color: var(--tone); }
+.board[data-look="sealed"] .tiles b { background: repeating-linear-gradient(115deg, var(--tone) 0 9px, color-mix(in srgb, var(--tone) 72%, #000) 9px 18px); color: #0b111f; }
+
+/* ---- Medals ---- */
+.medals { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; }
+/* The light they hang in. */
+.medals::before { content: ""; position: absolute; inset: -30px 0; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 30%, transparent), transparent); }
+.medals li { --mark: var(--tone); --size: 92px; position: relative; isolation: isolate; display: grid; flex: none; place-items: center; width: var(--size); height: calc(var(--size) * 1.1); color: #fff; filter: drop-shadow(0 10px 12px rgb(0 0 0 / 45%)); animation: pop .5s cubic-bezier(.2, 1.4, .4, 1) calc(.1s + var(--i) * 90ms) both; }
+.medals li:nth-child(2):nth-last-child(2) { --size: 122px; }
+/* Four or more share the width of the card. */
+.medals:has(> :nth-child(4)) { gap: 8px; } .medals:has(> :nth-child(4)) li { flex: 0 1 76px; width: auto; min-width: 0; height: auto; aspect-ratio: 1 / 1.1; }
+.medals li::before, .medals li::after { content: ""; position: absolute; clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); }
+.medals li::before { inset: 0; z-index: -2; background: linear-gradient(150deg, #fff, color-mix(in srgb, var(--mark) 70%, #fff) 14%, var(--mark) 44%, color-mix(in srgb, var(--mark) 42%, #000) 78%, var(--mark)); }
+.medals li::after { inset: 5px; z-index: -1; background: linear-gradient(115deg, rgb(255 255 255 / 20%) 0 38%, transparent 38.6%), radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--mark) 62%, #131c30), color-mix(in srgb, var(--mark) 20%, #0b111f) 78%); }
+.medals li > svg { width: 46%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 9px color-mix(in srgb, var(--mark) 90%, transparent)); }
+.medals li:is([data-mark="in"], [data-mark="on"]) { --mark: var(--ds-color-accent-gold); }
+.medals li[data-mark="right"] { --mark: var(--ds-color-accent-lime); }
+.medals li:is([data-mark="wrong"], [data-mark="off"]) { --mark: #ff5d5d; }
+.medals li[data-mark="sealed"]::after { background: repeating-linear-gradient(115deg, var(--ds-color-accent-gold) 0 9px, color-mix(in srgb, var(--ds-color-accent-gold) 72%, #000) 9px 18px); }
+.medals li[data-mark="sealed"] { --mark: var(--ds-color-accent-gold); color: #0b111f; } .medals li[data-mark="sealed"] > svg { filter: none; }
+.cover[data-kind="shut"] .medals li:is([data-mark="todo"], [data-mark="unknown"]) { --mark: color-mix(in srgb, var(--tone) 34%, #56657f); color: #c4cedd; }
+/* How it stands, in shape as well as colour. */
+.medals li > i { position: absolute; bottom: -3px; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid #0b111f; border-radius: 50%; background: var(--mark); }
+.medals li > i svg { width: 18px; fill: none; stroke: #0b111f; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- Fantasy pitch ---- */
+.pitch { position: relative; flex: 1; min-height: 196px; margin-top: -8px; }
+.pitch > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgb(255 255 255 / 45%); stroke-width: 1.5; background: repeating-linear-gradient(0deg, #14664a 0 12.5%, #187453 12.5% 25%); clip-path: polygon(17% 0, 83% 0, 100% 100%, 0 100%); }
+.pitch > svg * { vector-effect: non-scaling-stroke; }
+/* Further away is smaller and closer to the middle, as the turf is drawn. */
+.pitch > span { --far: calc((100 - var(--y)) / 100); position: absolute; left: calc(50% + (var(--x) - 50) * (1 - var(--far) * .34) * 1%); top: calc(var(--y) * 1%); display: grid; width: calc(38px - var(--far) * 9px); translate: -50% -62%; filter: drop-shadow(0 5px 3px rgb(0 0 0 / 40%)); animation: pop .4s cubic-bezier(.2, 1.3, .4, 1) calc(var(--i) * 40ms) both; }
+.pitch > span > svg { grid-area: 1 / 1; fill: rgb(255 255 255 / 10%); stroke: rgb(255 255 255 / 80%); stroke-width: 1.4; stroke-dasharray: 2.5 2; }
+.pitch > [data-side] > svg { stroke-dasharray: none; }
+.pitch > [data-side="home"] > svg { fill: var(--h1); stroke: var(--h2); }
+.pitch > [data-side="away"] > svg { fill: var(--a1); stroke: var(--a2); }
+.pitch > span > b { grid-area: 1 / 1; place-self: center; margin-top: 4px; min-width: 20px; padding: 2px 3px; border-radius: 2px; background: rgb(8 12 22 / 82%); color: #fff; font: 800 12px/1 var(--display); text-align: center; }
+.pitch > [data-star] > b { background: var(--ds-color-accent-gold); color: #0b111f; }
+.pitch > [data-star] { z-index: 1; filter: drop-shadow(0 0 9px var(--ds-color-accent-gold)); }
+
+@keyframes breathe { 50% { color: color-mix(in srgb, var(--tone) 40%, #0b111f); } }
+@keyframes blink { 50% { opacity: .3; } }
+@keyframes pop { from { scale: .3; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cover, .cover *, .cover *::before, .cover *::after { animation: none !important; transition: none !important; } .cover:hover { translate: none !important; } }
+
+/* Four across a page. */
+@container (max-width: 320px) {
+  .cover { padding: 16px; }
+  .cover h3 { font-size: 19px; }
+  .cover > header { margin-bottom: 14px; }
+  .cover .play { min-width: 128px; padding: 0 16px; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .cover h3 { font-size: 21px; }
+  .covers { --across: 2; }
+}
+@media (max-width: 767px) {
+  .covers { --gap: 12px; --across: 1; }
+  .cover { padding: 16px; } .cover h3 { font-size: clamp(18px, 5.4vw, 22px); } .cover > header { margin-bottom: 14px; } .cover > footer { margin-top: 16px; }
+  .tiles { gap: 8px; } .tiles b { width: 68px; height: 84px; font-size: 45px; } .tiles > :is(:first-child, :last-child) { zoom: .9; }
+  .medals li { --size: 78px; } .medals li:nth-child(2):nth-last-child(2) { --size: 98px; }
+  .pitch { min-height: 200px; }
+}
+/* The smallest phones. */
+@media (max-width: 359px) {
+  .cover > footer { gap: 8px; } .count { gap: 5px; font-size: 13px; white-space: nowrap; } .count b { font-size: 16px; }
+  .cover .play { gap: 10px; min-width: 112px; padding: 0 12px; font-size: 15px; }
+  .tiles { gap: 5px; } .tiles b { width: 58px; height: 74px; font-size: 39px; }
+  .medals { gap: 8px; } .medals li { --size: 70px; } .medals li:nth-child(2):nth-last-child(2) { --size: 92px; }
+}
+/* Medals share what the cover has, on any screen. */
+@container (max-width: 371px) { .medals { gap: 10px; } .medals li { --size: 84px; } .medals li:nth-child(2):nth-last-child(2) { --size: 108px; } }
+@container (max-width: 340px) { .medals { gap: 9px; } .medals li { --size: 74px; } .medals li:nth-child(2):nth-last-child(2) { --size: 98px; } }
+@container (max-width: 299px) { .medals { gap: 6px; } .medals li { --size: 68px; } .medals li:nth-child(2):nth-last-child(2) { --size: 88px; } }
+@container (max-width: 260px) { .medals li { --size: 58px; } .medals li:nth-child(2):nth-last-child(2) { --size: 76px; } }

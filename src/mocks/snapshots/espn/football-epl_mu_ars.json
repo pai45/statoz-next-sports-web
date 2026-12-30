@@ -1,0 +1,161 @@
+{
+ "id": "epl_mu_ars",
+ "sport": "football",
+ "leagueId": "epl",
+ "status": "scheduled",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "401878697",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878697",
+  "date": "2027-02-28T16:30Z",
+  "fetchedAt": "2026-12-30T06:45:17.229Z"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "PRE-MATCH"
+   },
+   {
+    "label": "SCHEDULED",
+    "value": "28 Feb 2027 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "Old Trafford"
+   },
+   {
+    "label": "FORM",
+    "value": "WDLLW - DLWWD"
+   }
+  ],
+  "intel": {
+   "competition": "English Premier League",
+   "season": "2026-27 English Premier League",
+   "venue": "Old Trafford // Manchester, England",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "28 Feb 2027"
+    },
+    {
+     "label": "FORM (LAST 5)",
+     "value": "MUN WDLLW // ARS DLWWD"
+    },
+    {
+     "label": "HEAD TO HEAD",
+     "value": "Series tied 2-2-1"
+    }
+   ]
+  },
+  "preview": true,
+  "stats": [
+   {
+    "label": "LEAGUE POSITION",
+    "home": "17th",
+    "away": "1st",
+    "homeValue": 4,
+    "awayValue": 20
+   },
+   {
+    "label": "POINTS",
+    "home": "14",
+    "away": "38",
+    "homeValue": 14,
+    "awayValue": 38
+   },
+   {
+    "label": "WINS",
+    "home": "3",
+    "away": "11",
+    "homeValue": 3,
+    "awayValue": 11
+   },
+   {
+    "label": "DRAWS",
+    "home": "5",
+    "away": "5",
+    "homeValue": 5,
+    "awayValue": 5
+   },
+   {
+    "label": "LOSSES",
+    "home": "9",
+    "away": "1",
+    "homeValue": 9,
+    "awayValue": 1
+   },
+   {
+    "label": "GOAL DIFFERENCE",
+    "home": "-12",
+    "away": "+14",
+    "homeValue": -12,
+    "awayValue": 14
+   }
+  ],
+  "pulse": {
+   "value": "1st",
+   "label": "ARS IN THE TABLE",
+   "caption": "LEAGUE POSITION",
+   "side": "away",
+   "statusLabel": "PRE-MATCH",
+   "subtitle": "2026-27 English Premier League",
+   "metrics": [
+    {
+     "label": "POINTS",
+     "value": "14 - 38"
+    },
+    {
+     "label": "H2H",
+     "value": "Series tied 2-2-1"
+    }
+   ]
+  },
+  "scoreRows": [
+   {
+    "label": "LEAGUE POSITION",
+    "home": "17th",
+    "away": "1st"
+   },
+   {
+    "label": "POINTS",
+    "home": "14",
+    "away": "38"
+   },
+   {
+    "label": "WINS",
+    "home": "3",
+    "away": "11"
+   }
+  ],
+  "homeLineup": {
+   "formation": "TBC",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "TBC",
+   "confirmed": false,
+   "players": [],
+   "substitutes": []
+  },
+  "timeline": [],
+  "commentary": []
+ },
+ "home": {
+  "id": "360",
+  "name": "Manchester United",
+  "shortName": "MUN",
+  "color": "#da020e",
+  "secondaryColor": "#4169e1"
+ },
+ "away": {
+  "id": "359",
+  "name": "Arsenal",
+  "shortName": "ARS",
+  "color": "#e20520",
+  "secondaryColor": "#003399"
+ },
+ "attach": true
+}

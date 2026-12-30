@@ -346,7 +346,7 @@ function LineupColumn({
               return (
                 <li key={player.playerId ?? player.name}>
                   <span>{sport === "cricket" && !player.number ? "–" : player.number}</span>
-                  {player.playerId ? (
+                  {player.playerId && !player.noProfile ? (
                     <Link className={detail.playerLink} href={playerPath(sport,player.playerId)} prefetch={false}
                       aria-label={`View full profile for ${player.name}`}>{label}</Link>
                   ) : <div>{label}</div>}

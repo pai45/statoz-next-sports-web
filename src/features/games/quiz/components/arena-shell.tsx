@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
-import { ArrowLeftIcon, CloseIcon, StarIcon, StarOutlineIcon, accentVar } from "@statoz/design-system/web";
+import { CloseIcon, accentVar } from "@statoz/design-system/web";
 import { sportModuleFor, type Sport } from "@/domain/sports";
 import { publicAsset } from "@/shared/config";
 import styles from "./arena.module.css";
@@ -10,22 +10,11 @@ import styles from "./arena.module.css";
 export const sportNames: Record<Sport, string> = { football: "Football", cricket: "Cricket", basketball: "Basketball", tennis: "Tennis", motorsport: "Motorsport" };
 export function arenaTheme(sport: Sport): CSSProperties { return { "--arena-accent": accentVar(sportModuleFor(sport).accent) } as CSSProperties; }
 
-export function ArenaBackdrop({ sport, hero = false }: { sport: Sport; hero?: boolean }) {
-  return <div className={hero ? styles.heroArt : styles.backdrop} aria-hidden="true" data-sport={sport}>
-    <Image src={publicAsset(`/assets/backgrounds/hub/${sport}-wide.svg`)} alt="" fill unoptimized sizes="100vw" loading={hero ? "eager" : "lazy"} className={styles.world} />
-    {hero && <Image src={publicAsset(`/assets/games/discovery/${sport}-quiz-subject.svg`)} alt="" fill unoptimized sizes="(min-width: 900px) 60vw, 100vw" className={styles.subject} />}
+export function ArenaBackdrop({ sport }: { sport: Sport }) {
+  return <div className={styles.backdrop} aria-hidden="true" data-sport={sport}>
+    <Image src={publicAsset(`/assets/backgrounds/hub/${sport}-wide.svg`)} alt="" fill unoptimized sizes="100vw" loading="lazy" className={styles.world} />
     <div className={styles.artVeil} />
   </div>;
-}
-
-export function ArenaHeader({ sport, title, onBack, children }: { sport: Sport; title: string; onBack: () => void; children?: ReactNode }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [title]);
-  return <header className={styles.header}>
-    <button className={styles.iconButton} onClick={onBack} aria-label={title === "Knowledge Arena" ? "Leave the quiz" : "Back to categories"}><ArrowLeftIcon size={21} /></button>
-    <div className={styles.headerIdentity}><span>{sportNames[sport]} / Quiz</span><h1 ref={heading} tabIndex={-1}>{title}</h1></div>
-    <div className={styles.headerActions}>{children}</div>
-  </header>;
 }
 
 export function ArenaDialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -50,10 +39,4 @@ export function ArenaDialog({ title, onClose, children }: { title: string; onClo
       {children}
     </div>
   </dialog>;
-}
-
-export function ArenaStars({ count, large = false }: { count: number; large?: boolean }) {
-  return <span className={`${styles.stars} ${large ? styles.largeStars : ""}`} aria-label={`${count} of 3 mastery stars`}>
-    {[0, 1, 2].map(index => <span key={index} aria-hidden="true" data-earned={index < count}>{index < count ? <StarIcon size={large ? 38 : 14} /> : <StarOutlineIcon size={large ? 38 : 14} />}</span>)}
-  </span>;
 }

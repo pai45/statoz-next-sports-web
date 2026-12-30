@@ -21,9 +21,9 @@ export function editorialMatchAccent(match:SportMatch,followed:boolean,winnerCol
 }
 
 // Use the same contrast decision as the new Flutter percentage plate.
-export function editorialPercentageInk(fill:string):string {
+export function editorialPercentageInk(fill:string,threshold:number=matchDiscovery.appearance.percentageInkThreshold):string {
   const hex=fill.replace('#','');if(!/^[0-9a-f]{6}$/i.test(hex))return 'var(--ds-color-text-default)';
   const channel=(value:number)=>value/255<=0.03928?value/255/12.92:((value/255+0.055)/1.055)**2.4;
   const luminance=.2126*channel(parseInt(hex.slice(0,2),16))+.7152*channel(parseInt(hex.slice(2,4),16))+.0722*channel(parseInt(hex.slice(4,6),16));
-  return luminance>matchDiscovery.appearance.percentageInkThreshold?'var(--ds-color-text-inverse)':'var(--ds-color-text-default)';
+  return luminance>threshold?'var(--ds-color-text-inverse)':'var(--ds-color-text-default)';
 }

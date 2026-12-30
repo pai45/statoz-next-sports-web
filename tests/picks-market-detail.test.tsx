@@ -3,7 +3,7 @@ import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { PickMarket, PickOutcome, PickPosition } from "../src/domain/predictions/market";
 import { createPickOrderSubmission, placementError, quotePickOrder } from "../src/features/picks/order";
-import { chartOutcomes, historyForRange, initialOutcome, marketTimestamp, outcomeChartColor } from "../src/features/picks/market-detail-presentation";
+import { historyForRange, initialOutcome, lineColors, marketTimestamp } from "../src/features/picks/market-detail-presentation";
 import { PickOrderForm, type PickOrder } from "../src/features/picks/components/pick-order-form";
 
 const punjab: PickOutcome = { id: "pbks", label: "Punjab", probabilityPercent: 44, color: "#ef3340" };
@@ -71,14 +71,8 @@ test("fresh balances and failed placement leave the order editable", () => {
 test("held outcomes take precedence over the leader; identical team colors remain distinct", () => {
   assert.equal(initialOutcome(market, []).id, "rcb");
   assert.equal(initialOutcome(market, [{ outcomeId: "pbks" } as PickPosition]).id, "pbks");
-  assert.notEqual(outcomeChartColor(market, "pbks"), outcomeChartColor(market, "rcb"));
-  assert.equal(outcomeChartColor(market, "pbks"), outcomeChartColor({ ...market, outcomes: [{ ...punjab, probabilityPercent: 70 }, bengaluru] }, "pbks"));
-});
-
-test("a lower-ranked selection is always plotted with the two leading alternatives", () => {
-  const extra = { id: "other", label: "Another outcome", probabilityPercent: 2 };
-  const many = { ...market, outcomes: [...market.outcomes, { ...extra, id: "third", probabilityPercent: 20 }, extra] };
-  assert.deepEqual(chartOutcomes(many, extra).map((outcome) => outcome.id), ["other", "rcb", "pbks"]);
+  assert.notEqual(lineColors(market).pbks, lineColors(market).rcb);
+  assert.deepEqual(lineColors(market), lineColors({ ...market, outcomes: [{ ...punjab, probabilityPercent: 70 }, bengaluru] }));
 });
 
 test("history ranges sort by timestamp without padding sparse ranges with older prices", () => {
@@ -92,21 +86,22 @@ test("history ranges sort by timestamp without padding sparse ranges with older 
   assert.equal(marketTimestamp("invalid"), "Not available");
 });
 
-test("shared form labels stake, explains total payout, exposes validation and gates guests", () => {
+test("shared form labels the stake, says what it wins, exposes validation and gates guests", () => {
   const order: PickOrder = { stakeOz: 112, setStakeOz() {}, phase: "idle", confirm() {}, quote: quotePickOrder(market, bengaluru, 112, 1000), error: null, balance: 1000, isAuthenticated: false, hydrating: false };
   const html = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={order} />);
   assert.match(html, /<label for=/);
-  assert.match(html, /Log in to confirm/);
-  assert.match(html, /Payout if correct/);
-  assert.match(html, /Profit if correct/);
-  assert.match(html, /Price per share/);
-  assert.doesNotMatch(html, /Balance after|1 share costs/);
-  assert.match(html, /Payout includes your stake/);
+  assert.match(html, /<button[^>]*type="submit"[^>]*>.*?Log in.*?<\/button>/);
+  assert.match(html, /200<\/b> to win/);
+  assert.match(html, /your stake included/);
+  assert.doesNotMatch(html, /Balance after|per share|1 share costs|Payout|Profit/);
   const error = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={{ ...order, error: "Your balance changed." }} />);
   assert.match(error, /role="alert"/);
   assert.match(error, /aria-invalid="true"/);
   const pending = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={{ ...order, phase: "submitting" }} />);
   assert.match(pending, /<button[^>]*type="submit"[^>]*disabled=""[^>]*aria-busy="true"[^>]*>.*?Confirming….*?<\/button>/);
+  const poor = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={{ ...order, isAuthenticated: true, balance: 40, quote: quotePickOrder(market, bengaluru, 56, 40) }} />);
+  assert.match(poor, /href="\/shop\?tab=coins"/);
+  assert.doesNotMatch(poor, /type="submit"/);
   const locked = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={{ ...order, phase: "placed" }} />);
-  assert.match(locked, /<button[^>]*type="submit"[^>]*disabled=""[^>]*>.*?Pick locked.*?<\/button>/);
+  assert.match(locked, /<button[^>]*type="submit"[^>]*disabled=""[^>]*>.*?Locked.*?<\/button>/);
 });

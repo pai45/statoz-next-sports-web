@@ -1,6 +1,8 @@
 import type { AnswerResult, TriviaQuestion } from "../types";
 
 export const revealMs = 350;
+/** How long a verdict stays before the next question comes by itself. A wrong one has an answer to read. */
+export const holdMs = { right: 1300, wrong: 2600 };
 export type RunState = { index: number; picked: number | null; phase: "picking" | "revealing" | "resolved" | "finished"; results: AnswerResult[]; streak: number; bestStreak: number; earnedXp: number };
 export const initialRun: RunState = { index: 0, picked: null, phase: "picking", results: [], streak: 0, bestStreak: 0, earnedXp: 0 };
 export type RunAction = { type: "pick"; option: number; count: number } | { type: "lock" } | { type: "resolve"; question: TriviaQuestion; reward: number } | { type: "next"; count: number; index: number };

@@ -29,7 +29,7 @@ const position: PickPosition = { id: "ticket", marketId: "test", marketQuestion:
 
 const dutchRace = matchById("f1_dutch_gp")!;
 const dutchWeekend = motorsportWeekendFor(dutchRace)!;
-const race = dutchWeekend.sessions[1];
+const race = dutchWeekend.sessions.find((session) => session.fixtureId === dutchRace.id)!;
 const sprint: MotorsportSession = { id: "sprint", label: "Sprint", status: "scheduled", startsAt: "2026-08-29T12:00Z" };
 const qualifying: MotorsportSession = { id: "qual", label: "Qualifying", status: "finished", result: { headline: "Pole · Driver A" } };
 
@@ -58,12 +58,13 @@ test("weekend cards link to the race schedule and keep the main update in compac
   assert.match(html, /Dutch Grand Prix/);
   assert.match(html, /Zandvoort/);
   assert.match(html, /data-status="live">Live/);
-  assert.match(html, /<strong>Practice<\/strong>/);
+  assert.match(html, /<strong>Practice 1<\/strong>/);
   assert.match(html, /30 Aug/);
   assert.match(html, /aria-label="Schedule preview"/);
-  assert.doesNotMatch(html, /Picks open|Lap 38/);
+  assert.match(html, /Picks open/);
+  assert.doesNotMatch(html, /Lap 38/);
   const compact = renderWeekend({}, true);
-  assert.match(compact, /<strong>Practice<\/strong>/);
+  assert.match(compact, /<strong>Practice 1<\/strong>/);
   assert.doesNotMatch(compact, /Schedule preview/);
   const schedule = renderToStaticMarkup(<MotorsportWeekendSchedule weekend={dutchWeekend} currentFixtureId={dutchRace.id} />);
   assert.match(schedule, /id="weekend-schedule"/);

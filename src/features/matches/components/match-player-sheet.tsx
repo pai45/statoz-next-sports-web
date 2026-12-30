@@ -148,7 +148,7 @@ function PlayerCard({
         </span>
       </section>
 
-      {roster.playerId && (
+      {roster.playerId && !roster.noProfile && (
         <Link className={styles.profileLink} href={playerPath("football", roster.playerId)}
           aria-label={`View full profile for ${roster.name}`} onNavigate={() => onProfile(roster)}>
           <span>View full profile</span><ChevronRightIcon size={18}/>

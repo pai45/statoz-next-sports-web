@@ -54,6 +54,10 @@ To rebuild, choose a cache folder outside the repo, put Cricsheet's all_male_jso
 
 `scopes.mjs` lists the competitions and which matches count. Tournament editions from ESPN are listed by match ID in `store.mjs`.
 
+## Matches the app shows as live, 30 December 2026
+
+Mumbai Indians v Chennai Super Kings (fixture 1496576) replays ESPN event 1529287 up to the tenth over of the chase. Its 24 players carry one row for it, marked `partial`, with their figures up to that point. The finished match's row was taken out, because it gave the result away.
+
 ## How pages load it
 
 - `/players-data/<name>.json` is built from these files by src/app/players-data/[file]/route.ts: one list of people, one file a sport or cricket competition, and the rankings.

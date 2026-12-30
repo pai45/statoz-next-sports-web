@@ -12,6 +12,7 @@ import {
   StyleIcon,
   SwapHorizIcon,
 } from "@statoz/design-system/web";
+import { lineupRows } from "@/domain/matches";
 import type {
   MatchDetailLineup,
   MatchDetailPlayer,
@@ -29,9 +30,10 @@ import styles from "./match-pitch.module.css";
  * The team sheet as a board rather than a list: one side at a time, its shape
  * laid out on the surface it plays on, and the bench under it.
  *
- * The formation string is the layout — "4-3-3" is a back four, a midfield
- * three and a front three — so the rows come from the data rather than from a
- * per-fixture arrangement.
+ * The formation string gives the rows — "4-3-3" is a back four, a midfield
+ * three and a front three — and a footballer's own role says which one they
+ * stand in, so the layout comes from the data rather than from a per-fixture
+ * arrangement.
  */
 export function MatchPitchView({
   match,
@@ -181,18 +183,8 @@ function Board({
   players: MatchPlayerDossier[];
   onSelect?: (player: MatchDetailPlayer) => void;
 }) {
-  const shape = lineup.formation.split("-").map((part) => Number.parseInt(part, 10)).filter(count => count > 0);
-  // Basketball formations already describe all five starters; football adds its keeper.
-  const counts = basketball ? shape.reduce((sum, count) => sum + count, 0) === lineup.players.length ? shape : [1, 2, 2] : [1, ...shape];
-  const starters = [...lineup.players].sort((a, b) => (a.formationPlace ?? 999) - (b.formationPlace ?? 999));
-  const rows: MatchDetailPlayer[][] = [];
-  let cursor = 0;
-  for (const count of counts) {
-    const end = Math.min(cursor + count, starters.length);
-    rows.push(starters.slice(cursor, end));
-    cursor = end;
-  }
-  if (cursor < starters.length) rows.push(starters.slice(cursor));
+  // The keeper is drawn at the top, so the team plays towards the reader and its left is on the right.
+  const rows = basketball ? courtRows(lineup) : lineupRows(lineup).map((row) => [...row].reverse());
 
   return (
     <section className={`${styles.panel} ${styles.boardPanel}`} aria-label={`${basketball ? "Court" : "Pitch"} formation ${lineup.formation}`}>
@@ -218,6 +210,22 @@ function Board({
       </div>
     </section>
   );
+}
+
+/** Basketball formations already describe all five starters, in list order. */
+function courtRows(lineup: MatchDetailLineup): MatchDetailPlayer[][] {
+  const shape = lineup.formation.split("-").map((part) => Number.parseInt(part, 10)).filter(count => count > 0);
+  const counts = shape.reduce((sum, count) => sum + count, 0) === lineup.players.length ? shape : [1, 2, 2];
+  const starters = [...lineup.players].sort((a, b) => (a.formationPlace ?? 999) - (b.formationPlace ?? 999));
+  const rows: MatchDetailPlayer[][] = [];
+  let cursor = 0;
+  for (const count of counts) {
+    const end = Math.min(cursor + count, starters.length);
+    rows.push(starters.slice(cursor, end));
+    cursor = end;
+  }
+  if (cursor < starters.length) rows.push(starters.slice(cursor));
+  return rows;
 }
 
 function PitchPlayer({

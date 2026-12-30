@@ -11,7 +11,7 @@
   "eventId": "401879209",
   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879209",
   "date": "2026-12-06T16:30Z",
-  "fetchedAt": "2026-12-06T04:41:33.798Z"
+  "fetchedAt": "2026-12-30T06:45:16.868Z"
  },
  "scoreboard": {
   "facts": [
@@ -55,45 +55,45 @@
   "stats": [
    {
     "label": "LEAGUE POSITION",
-    "home": "10th",
+    "home": "11th",
     "away": "1st",
-    "homeValue": 11,
+    "homeValue": 10,
     "awayValue": 20
    },
    {
     "label": "POINTS",
-    "home": "19",
-    "away": "30",
-    "homeValue": 19,
-    "awayValue": 30
+    "home": "24",
+    "away": "38",
+    "homeValue": 24,
+    "awayValue": 38
    },
    {
     "label": "WINS",
-    "home": "5",
-    "away": "9",
-    "homeValue": 5,
-    "awayValue": 9
+    "home": "6",
+    "away": "11",
+    "homeValue": 6,
+    "awayValue": 11
    },
    {
     "label": "DRAWS",
-    "home": "4",
-    "away": "3",
-    "homeValue": 4,
-    "awayValue": 3
+    "home": "6",
+    "away": "5",
+    "homeValue": 6,
+    "awayValue": 5
    },
    {
     "label": "LOSSES",
-    "home": "4",
+    "home": "6",
     "away": "1",
-    "homeValue": 4,
+    "homeValue": 6,
     "awayValue": 1
    },
    {
     "label": "GOAL DIFFERENCE",
-    "home": "+3",
-    "away": "+10",
-    "homeValue": 3,
-    "awayValue": 10
+    "home": "+1",
+    "away": "+14",
+    "homeValue": 1,
+    "awayValue": 14
    }
   ],
   "pulse": {
@@ -106,7 +106,7 @@
    "metrics": [
     {
      "label": "POINTS",
-     "value": "19 - 30"
+     "value": "24 - 38"
     },
     {
      "label": "H2H",
@@ -117,18 +117,18 @@
   "scoreRows": [
    {
     "label": "LEAGUE POSITION",
-    "home": "10th",
+    "home": "11th",
     "away": "1st"
    },
    {
     "label": "POINTS",
-    "home": "19",
-    "away": "30"
+    "home": "24",
+    "away": "38"
    },
    {
     "label": "WINS",
-    "home": "5",
-    "away": "9"
+    "home": "6",
+    "away": "11"
    }
   ],
   "homeLineup": {

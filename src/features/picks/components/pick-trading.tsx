@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 import { outcomeFor, type PickMarket, type PickOutcome, type PickPosition } from "@/domain/predictions";
 import { useRequireAuth } from "@/features/auth";
+import { pickMarketById } from "@/mocks/picks";
 
+import type { PickTradeSuccess } from "../order";
 import {
   readPicks,
   selectWinStreak,
@@ -19,7 +22,10 @@ import {
   revealForPosition,
   type PickRevealData,
 } from "./pick-overlays";
-import { PickTradeSheet, type PickTradeSuccess } from "./pick-trade-sheet";
+import { PickTradeSheet } from "./pick-trade-sheet";
+
+/** What was just backed, and on which pick, so the moment after can show its side. */
+export type PlacedPick = PickTradeSuccess & { market: PickMarket; outcome: PickOutcome };
 
 /**
  * Buying and claiming, wired once.
@@ -33,13 +39,13 @@ export function usePickTrading(): {
   openTrade: (market: PickMarket, outcomeId: string) => void;
   claim: (position: PickPosition) => void;
   claimAll: () => void;
-  onPlaced: (success: PickTradeSuccess) => void;
+  onPlaced: (placed: PlacedPick) => void;
   overlays: ReactNode;
 } {
   const requireAuth = useRequireAuth();
   const picks = usePicks();
   const [trade, setTrade] = useState<{ market: PickMarket; outcome: PickOutcome } | null>(null);
-  const [locked, setLocked] = useState<PickTradeSuccess | null>(null);
+  const [locked, setLocked] = useState<PlacedPick | null>(null);
   const [reveal, setReveal] = useState<PickRevealData | null>(null);
 
   function openTrade(market: PickMarket, outcomeId: string): void {
@@ -51,7 +57,7 @@ export function usePickTrading(): {
     if (!requireAuth({ intent: "claim a pick", message: "Log in to claim your pick result." })) return;
     const settled = settlePosition(position.id);
     // The coins land before the cinematic, so skipping it costs nothing.
-    if (settled) setReveal(revealForPosition(settled, selectWinStreak(readPicks())));
+    if (settled) setReveal(revealForPosition(settled, pickMarketById(settled.marketId), selectWinStreak(readPicks())));
   }
 
   function claimAll(): void {
@@ -60,27 +66,19 @@ export function usePickTrading(): {
     if (result.settledCount > 0) setReveal(revealForBatch(result, selectWinStreak(readPicks())));
   }
 
-  function onPlaced(success: PickTradeSuccess): void {
+  function onPlaced(placed: PlacedPick): void {
     setTrade(null);
-    setLocked(success);
+    setLocked(placed);
   }
 
-  const overlays = (
+  // A page can be a layer of its own, under the top bar, and these have to cover both.
+  const overlays = typeof document === "undefined" ? null : createPortal(
     <>
-      <PickTradeSheet
-        key={`${trade?.market.id ?? "closed"}:${trade?.outcome.id ?? "none"}`}
-        market={trade?.market ?? null}
-        outcome={trade?.outcome ?? null}
-        onClose={() => setTrade(null)}
-        onPlaced={onPlaced}
-      />
-      <PickLockedOverlay
-        success={locked}
-        winStreak={selectWinStreak(picks)}
-        onDone={() => setLocked(null)}
-      />
+      <PickTradeSheet trade={trade} onClose={() => setTrade(null)} onPlaced={onPlaced} />
+      <PickLockedOverlay placed={locked} winStreak={selectWinStreak(picks)} onDone={() => setLocked(null)} />
       <PickSettlementReveal data={reveal} onClose={() => setReveal(null)} />
-    </>
+    </>,
+    document.body,
   );
 
   return { openTrade, claim, claimAll, onPlaced, overlays };

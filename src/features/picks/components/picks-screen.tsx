@@ -1,122 +1,79 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { BoltIcon, FilterChips, FlashOnIcon, NoDataState, PickIcon, ScheduleIcon, SettingsIcon, TimerIcon, accentVar } from "@statoz/design-system/web";
 import type { PickMarketType } from "@/domain/predictions";
 import { useAuthSession } from "@/features/auth";
-import { HowToPlayButton } from "@/features/how-to-play";
+import { Go, coverStyles as c } from "@/features/matches/match-page/covers";
+import { Back } from "@/features/matches/match-page/parts";
+import { PickCover, pickStyles } from "@/features/matches/match-page/picks";
+import s from "@/features/matches/match-page/match-page.module.css";
+import { pickAbout } from "@/features/matches/pick-titles";
 
-import {
-  resetFilters,
-  selectFilteredMarkets,
-  selectPositionsForMarket,
-  setTypeFilter,
-  usePicks,
-} from "../state/picks-store";
-import { EditorialMarketList } from "./editorial-market-list";
-import { PicksSettingsSheet } from "./picks-settings-sheet";
+import { resetFilters, selectClaimable, selectFilteredMarkets, selectPositionsForMarket, setTypeFilter, usePicks } from "../state/picks-store";
+import { lookStyles as k } from "./pick-parts";
 import { usePickTrading } from "./pick-trading";
-import styles from "./picks.module.css";
+import { PicksSettingsSheet } from "./picks-settings-sheet";
+import p from "./picks-screen.module.css";
 
-const typeFilters: { id: PickMarketType | "all"; label: string }[] = [
-  { id: "all", label: "ALL" },
-  { id: "match", label: "MATCHES" },
-  { id: "event", label: "EVENT" },
-  { id: "future", label: "FUTURES" },
+const types: { id: PickMarketType | "all"; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "match", label: "Matches" },
+  { id: "event", label: "Events" },
+  { id: "future", label: "Futures" },
 ];
 
-const typeFilterLabels = typeFilters.map((filter) => filter.label);
-
-/** Every open market, filtered by type on the strip and by league in the sheet. */
+/** Every open pick as its ticket, bought and claimed in place. */
 export function PicksScreen() {
   const picks = usePicks();
-  const session = useAuthSession();
+  const { isAuthenticated } = useAuthSession();
+  const { openTrade, claim, claimAll, overlays } = usePickTrading();
+  const [filtering, setFiltering] = useState(false);
   const markets = selectFilteredMarkets(picks);
-  const [settings, setSettings] = useState(false);
-  const { openTrade, claim, overlays } = usePickTrading();
-
-  const filtered =
-    picks.typeFilter !== "all" ||
-    picks.leagueFilter !== "all" ||
-    picks.sportFilter !== "all" ||
-    picks.statusFilter !== "all";
+  const ready = isAuthenticated ? selectClaimable(picks).length : 0;
+  const filtered = picks.leagueFilter !== "all" || picks.statusFilter !== "open" || picks.sort !== "start";
 
   return (
-    <main className={styles.page}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>ALL PICKS</h1>
-        <div className={styles.headerActions}>
-          <HowToPlayButton mode="pick" />
-          <button
-            type="button"
-            className={styles.settingsButton}
-            aria-label="Filter and sort picks"
-            onClick={() => setSettings(true)}
-          >
-            <SettingsIcon size={17} />
-          </button>
+    <div className={`${k.look} ${p.page}`} data-picks-page>
+      <header className={p.top}>
+        <Leave />
+        <h1 className={k.lit}>All picks</h1>
+        <div className={p.icons}>
+          <Link href="/how-to-play/pick" aria-label="How to play picks" title="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.6c-.8.4-1.3 1-1.3 1.9v.2M12 17h.01" /></svg></Link>
+          <button type="button" aria-label={filtered ? "Filter and sort picks, filters on" : "Filter and sort picks"} title="Filter" data-on={filtered || undefined} onClick={() => setFiltering(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9" /><circle cx="15.5" cy="7" r="2.5" /><circle cx="8.5" cy="17" r="2.5" /></svg></button>
         </div>
+      </header>
+
+      {ready ? (
+        <section className={`${s.yours} ${p.plate}`} aria-label="Your results" data-glow><div className={s.yoursInner}>
+          <strong>{ready > 1 ? <><b>{ready}</b> results are in</> : "Your result is in"}</strong>
+          <button type="button" className={c.play} onClick={claimAll}><Go>Reveal</Go></button>
+        </div></section>
+      ) : null}
+
+      <div className={p.tabs} role="group" aria-label="Kind of pick">
+        {types.map(({ id, label }) => <button key={id} type="button" aria-pressed={picks.typeFilter === id} onClick={() => setTypeFilter(id)}>{label}</button>)}
       </div>
 
-      <FilterChips
-        options={typeFilterLabels}
-        selected={typeFilters.find((filter) => filter.id === picks.typeFilter)?.label ?? "ALL"}
-        onSelect={(label) => {
-          const filter = typeFilters.find((option) => option.label === label);
-          if (filter) setTypeFilter(filter.id);
-        }}
-        label="Pick types"
-        className={styles.typeFilters}
-      />
-
       {!picks.hydrated ? (
-        <PicksSkeleton />
+        <div className={pickStyles.line} aria-label="Loading picks" aria-busy="true">{Array.from({ length: 10 }, (_, index) => <span key={index} className={p.blank} />)}</div>
       ) : markets.length ? (
-        <EditorialMarketList markets={markets} positionsFor={id => session.isAuthenticated ? selectPositionsForMarket(picks, id) : []} onPick={openTrade} onClaim={claim} />
-      ) : filtered ? (
-        <NoDataState
-          icon={PickIcon}
-          spark={ScheduleIcon}
-          title="No picks found"
-          message="Try another league, market type, or clear filters."
-          action={
-            <button type="button" className={styles.clearAction} onClick={resetFilters}>
-              <TimerIcon size={16} aria-hidden="true" />
-              CLEAR FILTERS
-            </button>
-          }
-        />
-      ) : picks.positions.length > 0 ? (
-        <NoDataState
-          icon={ScheduleIcon}
-          spark={BoltIcon}
-          title="No live picks"
-          message="Fresh pick markets will appear here soon."
-        />
+        <div className={pickStyles.line}>
+          {markets.map((market) => <PickCover key={market.id} market={market} about={pickAbout(market)} positions={isAuthenticated ? selectPositionsForMarket(picks, market.id) : []} onPick={openTrade} onClaim={claim} />)}
+        </div>
       ) : (
-        <NoDataState
-          icon={PickIcon}
-          spark={FlashOnIcon}
-          accent={accentVar("lime")}
-          title="Be the 1st to pick"
-          message="No one has submitted a pick yet. Make the opening call."
-        />
+        <div className={p.empty}><h2 className={k.lit}>No picks here</h2><button type="button" className={c.play} onClick={resetFilters}><Go>Show all</Go></button></div>
       )}
 
-      <PicksSettingsSheet open={settings} onClose={() => setSettings(false)} picks={picks} />
+      <PicksSettingsSheet open={filtering} onClose={() => setFiltering(false)} picks={picks} count={markets.length} />
       {overlays}
-    </main>
+    </div>
   );
 }
 
-/** Four pulsing plates while the markets hydrate, as the app shows. */
-function PicksSkeleton() {
-  return (
-    <div className={styles.skeleton} aria-label="Loading picks" aria-busy="true">
-      {[76, 138, 138, 138].map((height, index) => (
-        <span key={index} className={styles.skeletonPlate} style={{ height }} />
-      ))}
-    </div>
-  );
+function Leave() {
+  const router = useRouter();
+  return <button type="button" className={s.back} aria-label="Go back" onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))}><Back /></button>;
 }

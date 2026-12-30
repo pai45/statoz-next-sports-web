@@ -1,0 +1,4493 @@
+{
+ "id": "1496576",
+ "sport": "cricket",
+ "leagueId": "ipl",
+ "status": "live",
+ "source": {
+  "provider": "ESPN",
+  "eventId": "1529287",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/cricket/8048/summary?event=1529287",
+  "date": "2026-05-02T14:00Z",
+  "fetchedAt": "2026-12-30T08:49:49.401Z",
+  "freeze": {
+   "innings": 2,
+   "balls": 60
+  },
+  "freezeNote": "Chennai Super Kings 92/2 after 10 overs"
+ },
+ "scoreboard": {
+  "facts": [
+   {
+    "label": "STATUS",
+    "value": "LIVE"
+   },
+   {
+    "label": "PLAYED",
+    "value": "2 May 2026 (ESPN)"
+   },
+   {
+    "label": "VENUE",
+    "value": "MA Chidambaram Stadium, Chepauk, Chennai"
+   }
+  ],
+  "intel": {
+   "competition": "Indian Premier League // 44th Match",
+   "season": "IPL 2026",
+   "venue": "MA Chidambaram Stadium, Chepauk, Chennai // India",
+   "facts": [
+    {
+     "label": "ESPN DATE",
+     "value": "2 May 2026"
+    },
+    {
+     "label": "TOSS",
+     "value": "Mumbai Indians, elected to bat first"
+    },
+    {
+     "label": "FORMAT",
+     "value": "Twenty20"
+    }
+   ],
+   "resultNote": "Chennai Super Kings need 68 from 60 balls"
+  },
+  "innings": [
+   {
+    "team": "Mumbai Indians",
+    "side": "home",
+    "score": "159/7",
+    "overs": "20 ov",
+    "runRate": "7.95",
+    "topBat": "Naman Dhir 57 (37)",
+    "topBowl": "Anshul Kamboj 3/32",
+    "batting": [
+     {
+      "name": "Will Jacks",
+      "dismissal": "c Ghosh b Kamboj",
+      "runs": 1,
+      "balls": 5,
+      "fours": 0,
+      "sixes": 0
+     },
+     {
+      "name": "Ryan Rickelton",
+      "dismissal": "c Patel b Noor Ahmad",
+      "runs": 37,
+      "balls": 24,
+      "fours": 0,
+      "sixes": 5
+     },
+     {
+      "name": "Naman Dhir",
+      "dismissal": "c sub (SN Khan) b Overton",
+      "runs": 57,
+      "balls": 37,
+      "fours": 4,
+      "sixes": 3
+     },
+     {
+      "name": "Suryakumar Yadav",
+      "dismissal": "c Brevis b Ghosh",
+      "runs": 21,
+      "balls": 12,
+      "fours": 3,
+      "sixes": 1
+     },
+     {
+      "name": "Tilak Varma",
+      "dismissal": "c Gaikwad b Noor Ahmad",
+      "runs": 5,
+      "balls": 8,
+      "fours": 0,
+      "sixes": 0
+     },
+     {
+      "name": "Hardik Pandya",
+      "dismissal": "c Brevis b Kamboj",
+      "runs": 18,
+      "balls": 23,
+      "fours": 2,
+      "sixes": 0
+     },
+     {
+      "name": "Robin Minz",
+      "dismissal": "b Kamboj",
+      "runs": 5,
+      "balls": 3,
+      "fours": 1,
+      "sixes": 0
+     },
+     {
+      "name": "Krish Bhagat",
+      "runs": 3,
+      "balls": 6,
+      "fours": 0,
+      "sixes": 0
+     },
+     {
+      "name": "Trent Boult",
+      "runs": 7,
+      "balls": 2,
+      "fours": 0,
+      "sixes": 1
+     }
+    ],
+    "bowling": [
+     {
+      "name": "Mukesh Choudhary",
+      "overs": "3",
+      "maidens": 0,
+      "runs": 25,
+      "wickets": 0
+     },
+     {
+      "name": "Anshul Kamboj",
+      "overs": "4",
+      "maidens": 0,
+      "runs": 32,
+      "wickets": 3
+     },
+     {
+      "name": "Prashant Veer",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 25,
+      "wickets": 0
+     },
+     {
+      "name": "Noor Ahmad",
+      "overs": "4",
+      "maidens": 0,
+      "runs": 26,
+      "wickets": 2
+     },
+     {
+      "name": "Ramakrishna Ghosh",
+      "overs": "3",
+      "maidens": 0,
+      "runs": 24,
+      "wickets": 1
+     },
+     {
+      "name": "Jamie Overton",
+      "overs": "4",
+      "maidens": 0,
+      "runs": 23,
+      "wickets": 1
+     }
+    ]
+   },
+   {
+    "team": "Chennai Super Kings",
+    "side": "away",
+    "score": "92/2",
+    "overs": "10 ov",
+    "runRate": "9.20",
+    "topBat": "Ruturaj Gaikwad 39 (25)",
+    "topBowl": "Jasprit Bumrah 1/13",
+    "batting": [
+     {
+      "name": "Sanju Samson",
+      "dismissal": "b Bumrah",
+      "runs": 11,
+      "balls": 9,
+      "fours": 2,
+      "sixes": 0
+     },
+     {
+      "name": "Ruturaj Gaikwad",
+      "runs": 39,
+      "balls": 25,
+      "fours": 2,
+      "sixes": 2
+     },
+     {
+      "name": "Urvil Patel",
+      "dismissal": "b Ghazanfar",
+      "runs": 24,
+      "balls": 12,
+      "fours": 2,
+      "sixes": 2
+     },
+     {
+      "name": "Kartik Sharma",
+      "runs": 16,
+      "balls": 14,
+      "fours": 1,
+      "sixes": 1
+     }
+    ],
+    "bowling": [
+     {
+      "name": "Trent Boult",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 24,
+      "wickets": 0
+     },
+     {
+      "name": "Jasprit Bumrah",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 13,
+      "wickets": 1
+     },
+     {
+      "name": "Krish Bhagat",
+      "overs": "1",
+      "maidens": 0,
+      "runs": 18,
+      "wickets": 0
+     },
+     {
+      "name": "AM Ghazanfar",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 18,
+      "wickets": 1
+     },
+     {
+      "name": "Raghu Sharma",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 12,
+      "wickets": 0
+     },
+     {
+      "name": "Hardik Pandya",
+      "overs": "1",
+      "maidens": 0,
+      "runs": 7,
+      "wickets": 0
+     }
+    ],
+    "target": 160
+   }
+  ],
+  "scoreRows": [
+   {
+    "label": "1ST INNINGS",
+    "home": "159/7 (20)",
+    "away": "—"
+   },
+   {
+    "label": "2ND INNINGS",
+    "home": "—",
+    "away": "92/2 (10)"
+   }
+  ],
+  "stats": [
+   {
+    "label": "RUNS",
+    "home": "159",
+    "away": "92",
+    "homeValue": 159,
+    "awayValue": 92
+   },
+   {
+    "label": "WICKETS LOST",
+    "home": "7",
+    "away": "2",
+    "homeValue": 7,
+    "awayValue": 2
+   },
+   {
+    "label": "RUN RATE",
+    "home": "7.95",
+    "away": "9.20",
+    "homeValue": 7.95,
+    "awayValue": 9.2
+   },
+   {
+    "label": "FOURS",
+    "home": "10",
+    "away": "7",
+    "homeValue": 10,
+    "awayValue": 7
+   },
+   {
+    "label": "SIXES",
+    "home": "10",
+    "away": "5",
+    "homeValue": 10,
+    "awayValue": 5
+   },
+   {
+    "label": "DOT BALLS",
+    "home": "50",
+    "away": "20",
+    "homeValue": 50,
+    "awayValue": 20
+   },
+   {
+    "label": "EXTRAS",
+    "home": "5",
+    "away": "2",
+    "homeValue": 5,
+    "awayValue": 2
+   }
+  ],
+  "trace": {
+   "title": "INNINGS RACE",
+   "unit": "RUNS",
+   "ticks": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "home": [
+    1,
+    5,
+    20,
+    29,
+    47,
+    57,
+    63,
+    70,
+    77,
+    90,
+    100,
+    106,
+    110,
+    113,
+    120,
+    124,
+    135,
+    142,
+    146,
+    159
+   ],
+   "away": [
+    7,
+    13,
+    30,
+    37,
+    55,
+    62,
+    69,
+    80,
+    85,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92
+   ],
+   "markers": [
+    {
+     "index": 1,
+     "label": "MI wicket 1.2",
+     "side": "home"
+    },
+    {
+     "index": 6,
+     "label": "MI wicket 6.4",
+     "side": "home"
+    },
+    {
+     "index": 10,
+     "label": "MI wicket 10.4",
+     "side": "home"
+    },
+    {
+     "index": 12,
+     "label": "MI wicket 12.5",
+     "side": "home"
+    },
+    {
+     "index": 16,
+     "label": "MI wicket 16.5",
+     "side": "home"
+    },
+    {
+     "index": 17,
+     "label": "MI wicket 17.2",
+     "side": "home"
+    },
+    {
+     "index": 19,
+     "label": "MI wicket 19.3",
+     "side": "home"
+    },
+    {
+     "index": 1,
+     "label": "CSK wicket 2.0",
+     "side": "away"
+    },
+    {
+     "index": 5,
+     "label": "CSK wicket 5.4",
+     "side": "away"
+    }
+   ]
+  },
+  "runRate": [
+   {
+    "innings": 1,
+    "teamId": "335978",
+    "points": [
+     {
+      "over": 0.167,
+      "actual": 0
+     },
+     {
+      "over": 0.333,
+      "actual": 0
+     },
+     {
+      "over": 0.5,
+      "actual": 2
+     },
+     {
+      "over": 0.667,
+      "actual": 1.5
+     },
+     {
+      "over": 0.833,
+      "actual": 1.2
+     },
+     {
+      "over": 1,
+      "actual": 1
+     },
+     {
+      "over": 1.167,
+      "actual": 0.86
+     },
+     {
+      "over": 1.333,
+      "actual": 0.75,
+      "wicket": true
+     },
+     {
+      "over": 1.5,
+      "actual": 0.67
+     },
+     {
+      "over": 1.667,
+      "actual": 3,
+      "boundary": 4
+     },
+     {
+      "over": 1.833,
+      "actual": 2.73
+     },
+     {
+      "over": 2,
+      "actual": 2.5
+     },
+     {
+      "over": 2.167,
+      "actual": 2.31
+     },
+     {
+      "over": 2.333,
+      "actual": 4.71,
+      "boundary": 6
+     },
+     {
+      "over": 2.5,
+      "actual": 6.8,
+      "boundary": 6
+     },
+     {
+      "over": 2.667,
+      "actual": 6.38
+     },
+     {
+      "over": 2.833,
+      "actual": 6.35
+     },
+     {
+      "over": 3,
+      "actual": 6.67
+     },
+     {
+      "over": 3.167,
+      "actual": 6.63
+     },
+     {
+      "over": 3.333,
+      "actual": 8.1,
+      "boundary": 6
+     },
+     {
+      "over": 3.5,
+      "actual": 8
+     },
+     {
+      "over": 3.667,
+      "actual": 7.64
+     },
+     {
+      "over": 3.833,
+      "actual": 7.3
+     },
+     {
+      "over": 4,
+      "actual": 7.25
+     },
+     {
+      "over": 4.167,
+      "actual": 6.96
+     },
+     {
+      "over": 4.333,
+      "actual": 6.69
+     },
+     {
+      "over": 4.5,
+      "actual": 7.78,
+      "boundary": 6
+     },
+     {
+      "over": 4.667,
+      "actual": 7.5
+     },
+     {
+      "over": 4.833,
+      "actual": 8.48,
+      "boundary": 6
+     },
+     {
+      "over": 5,
+      "actual": 9.4,
+      "boundary": 6
+     },
+     {
+      "over": 5.167,
+      "actual": 9.1
+     },
+     {
+      "over": 5.333,
+      "actual": 9.94,
+      "boundary": 6
+     },
+     {
+      "over": 5.5,
+      "actual": 9.82
+     },
+     {
+      "over": 5.667,
+      "actual": 9.88
+     },
+     {
+      "over": 5.833,
+      "actual": 9.6
+     },
+     {
+      "over": 6,
+      "actual": 9.5
+     },
+     {
+      "over": 6.167,
+      "actual": 9.41
+     },
+     {
+      "over": 6.333,
+      "actual": 9.32
+     },
+     {
+      "over": 6.5,
+      "actual": 9.08
+     },
+     {
+      "over": 6.667,
+      "actual": 8.85,
+      "wicket": true
+     },
+     {
+      "over": 6.833,
+      "actual": 9.22,
+      "boundary": 4
+     },
+     {
+      "over": 7,
+      "actual": 9
+     },
+     {
+      "over": 7.167,
+      "actual": 8.79
+     },
+     {
+      "over": 7.333,
+      "actual": 9.14,
+      "boundary": 4
+     },
+     {
+      "over": 7.5,
+      "actual": 9.07
+     },
+     {
+      "over": 7.667,
+      "actual": 8.87
+     },
+     {
+      "over": 7.833,
+      "actual": 8.81
+     },
+     {
+      "over": 8,
+      "actual": 8.75
+     },
+     {
+      "over": 8.167,
+      "actual": 8.69
+     },
+     {
+      "over": 8.333,
+      "actual": 8.52
+     },
+     {
+      "over": 8.5,
+      "actual": 8.82,
+      "boundary": 4
+     },
+     {
+      "over": 8.667,
+      "actual": 8.65
+     },
+     {
+      "over": 8.833,
+      "actual": 8.6
+     },
+     {
+      "over": 9,
+      "actual": 8.56
+     },
+     {
+      "over": 9.167,
+      "actual": 8.51
+     },
+     {
+      "over": 9.333,
+      "actual": 8.79,
+      "boundary": 4
+     },
+     {
+      "over": 9.5,
+      "actual": 9.26,
+      "boundary": 6
+     },
+     {
+      "over": 9.667,
+      "actual": 9.21
+     },
+     {
+      "over": 9.833,
+      "actual": 9.05
+     },
+     {
+      "over": 10,
+      "actual": 9
+     },
+     {
+      "over": 10.167,
+      "actual": 9.25,
+      "boundary": 4
+     },
+     {
+      "over": 10.333,
+      "actual": 9.48,
+      "boundary": 4
+     },
+     {
+      "over": 10.5,
+      "actual": 9.43
+     },
+     {
+      "over": 10.667,
+      "actual": 9.28,
+      "wicket": true
+     },
+     {
+      "over": 10.833,
+      "actual": 9.23
+     },
+     {
+      "over": 11,
+      "actual": 9.09
+     },
+     {
+      "over": 11.167,
+      "actual": 8.96
+     },
+     {
+      "over": 11.333,
+      "actual": 8.91
+     },
+     {
+      "over": 11.5,
+      "actual": 9.04
+     },
+     {
+      "over": 11.667,
+      "actual": 8.91
+     },
+     {
+      "over": 11.833,
+      "actual": 8.96
+     },
+     {
+      "over": 12,
+      "actual": 8.83
+     },
+     {
+      "over": 12.167,
+      "actual": 8.71
+     },
+     {
+      "over": 12.333,
+      "actual": 8.68
+     },
+     {
+      "over": 12.5,
+      "actual": 8.64
+     },
+     {
+      "over": 12.667,
+      "actual": 8.61
+     },
+     {
+      "over": 12.833,
+      "actual": 8.49,
+      "wicket": true
+     },
+     {
+      "over": 13,
+      "actual": 8.46
+     },
+     {
+      "over": 13.167,
+      "actual": 8.43
+     },
+     {
+      "over": 13.333,
+      "actual": 8.4
+     },
+     {
+      "over": 13.5,
+      "actual": 8.3
+     },
+     {
+      "over": 13.667,
+      "actual": 8.2
+     },
+     {
+      "over": 13.833,
+      "actual": 8.1
+     },
+     {
+      "over": 14,
+      "actual": 8.07
+     },
+     {
+      "over": 14.167,
+      "actual": 8.26,
+      "boundary": 4
+     },
+     {
+      "over": 14.333,
+      "actual": 8.16
+     },
+     {
+      "over": 14.5,
+      "actual": 8.14
+     },
+     {
+      "over": 14.667,
+      "actual": 8.05
+     },
+     {
+      "over": 14.833,
+      "actual": 8.02
+     },
+     {
+      "over": 15,
+      "actual": 8
+     },
+     {
+      "over": 15.167,
+      "actual": 7.98
+     },
+     {
+      "over": 15.333,
+      "actual": 7.96
+     },
+     {
+      "over": 15.5,
+      "actual": 7.87
+     },
+     {
+      "over": 15.667,
+      "actual": 7.85
+     },
+     {
+      "over": 15.833,
+      "actual": 7.83
+     },
+     {
+      "over": 16,
+      "actual": 7.75
+     },
+     {
+      "over": 16.167,
+      "actual": 7.79
+     },
+     {
+      "over": 16.333,
+      "actual": 7.78
+     },
+     {
+      "over": 16.5,
+      "actual": 7.76
+     },
+     {
+      "over": 16.667,
+      "actual": 8.04,
+      "boundary": 6
+     },
+     {
+      "over": 16.833,
+      "actual": 7.96,
+      "wicket": true
+     },
+     {
+      "over": 17,
+      "actual": 7.94
+     },
+     {
+      "over": 17.167,
+      "actual": 8.1,
+      "boundary": 4
+     },
+     {
+      "over": 17.333,
+      "actual": 8.02,
+      "wicket": true
+     },
+     {
+      "over": 17.5,
+      "actual": 7.94
+     },
+     {
+      "over": 17.667,
+      "actual": 7.92
+     },
+     {
+      "over": 17.833,
+      "actual": 7.91
+     },
+     {
+      "over": 18,
+      "actual": 7.89
+     },
+     {
+      "over": 18.167,
+      "actual": 7.82
+     },
+     {
+      "over": 18.333,
+      "actual": 7.8
+     },
+     {
+      "over": 18.5,
+      "actual": 7.73
+     },
+     {
+      "over": 18.667,
+      "actual": 7.66
+     },
+     {
+      "over": 18.833,
+      "actual": 7.7
+     },
+     {
+      "over": 19,
+      "actual": 7.68
+     },
+     {
+      "over": 19.167,
+      "actual": 7.88
+     },
+     {
+      "over": 19.333,
+      "actual": 7.81
+     },
+     {
+      "over": 19.5,
+      "actual": 7.74,
+      "wicket": true
+     },
+     {
+      "over": 19.667,
+      "actual": 7.98,
+      "boundary": 6
+     },
+     {
+      "over": 19.833,
+      "actual": 7.97
+     },
+     {
+      "over": 20,
+      "actual": 7.95
+     }
+    ]
+   },
+   {
+    "innings": 2,
+    "teamId": "335974",
+    "points": [
+     {
+      "over": 0.167,
+      "actual": 6,
+      "required": 8.02
+     },
+     {
+      "over": 0.333,
+      "actual": 3,
+      "required": 8.08
+     },
+     {
+      "over": 0.5,
+      "actual": 4,
+      "required": 8.1
+     },
+     {
+      "over": 0.667,
+      "actual": 3,
+      "required": 8.17
+     },
+     {
+      "over": 0.833,
+      "actual": 7.2,
+      "required": 8.03,
+      "boundary": 4
+     },
+     {
+      "over": 1,
+      "actual": 7,
+      "required": 8.05
+     },
+     {
+      "over": 1.167,
+      "actual": 6,
+      "required": 8.12
+     },
+     {
+      "over": 1.333,
+      "actual": 6,
+      "required": 8.14
+     },
+     {
+      "over": 1.5,
+      "actual": 6,
+      "required": 8.16
+     },
+     {
+      "over": 1.667,
+      "actual": 5.4,
+      "required": 8.24
+     },
+     {
+      "over": 1.833,
+      "actual": 7.09,
+      "required": 8.09,
+      "boundary": 4
+     },
+     {
+      "over": 2,
+      "actual": 6.5,
+      "required": 8.17,
+      "wicket": true
+     },
+     {
+      "over": 2.167,
+      "actual": 7.85,
+      "required": 8.02,
+      "boundary": 4
+     },
+     {
+      "over": 2.333,
+      "actual": 8.14,
+      "required": 7.98
+     },
+     {
+      "over": 2.5,
+      "actual": 8,
+      "required": 8
+     },
+     {
+      "over": 2.667,
+      "actual": 7.5,
+      "required": 8.08
+     },
+     {
+      "over": 2.833,
+      "actual": 8.47,
+      "required": 7.92,
+      "boundary": 4
+     },
+     {
+      "over": 3,
+      "actual": 10,
+      "required": 7.65,
+      "boundary": 6
+     },
+     {
+      "over": 3.167,
+      "actual": 10.11,
+      "required": 7.6
+     },
+     {
+      "over": 3.333,
+      "actual": 9.6,
+      "required": 7.68
+     },
+     {
+      "over": 3.5,
+      "actual": 10.29,
+      "required": 7.52,
+      "boundary": 4
+     },
+     {
+      "over": 3.667,
+      "actual": 9.82,
+      "required": 7.59
+     },
+     {
+      "over": 3.833,
+      "actual": 9.39,
+      "required": 7.67
+     },
+     {
+      "over": 4,
+      "actual": 9.25,
+      "required": 7.69
+     },
+     {
+      "over": 4.167,
+      "actual": 10.32,
+      "required": 7.39,
+      "boundary": 6
+     },
+     {
+      "over": 4.333,
+      "actual": 10.85,
+      "required": 7.21,
+      "boundary": 4
+     },
+     {
+      "over": 4.5,
+      "actual": 10.67,
+      "required": 7.23
+     },
+     {
+      "over": 4.667,
+      "actual": 10.5,
+      "required": 7.24
+     },
+     {
+      "over": 4.833,
+      "actual": 10.14,
+      "required": 7.32
+     },
+     {
+      "over": 5,
+      "actual": 11,
+      "required": 7,
+      "boundary": 6
+     },
+     {
+      "over": 5.167,
+      "actual": 10.65,
+      "required": 7.08
+     },
+     {
+      "over": 5.333,
+      "actual": 11.44,
+      "required": 6.75,
+      "boundary": 6
+     },
+     {
+      "over": 5.5,
+      "actual": 11.27,
+      "required": 6.76
+     },
+     {
+      "over": 5.667,
+      "actual": 10.94,
+      "required": 6.84,
+      "wicket": true
+     },
+     {
+      "over": 5.833,
+      "actual": 10.63,
+      "required": 6.92
+     },
+     {
+      "over": 6,
+      "actual": 10.33,
+      "required": 7
+     },
+     {
+      "over": 6.167,
+      "actual": 10.22,
+      "required": 7.01
+     },
+     {
+      "over": 6.333,
+      "actual": 9.95,
+      "required": 7.1
+     },
+     {
+      "over": 6.5,
+      "actual": 10.31,
+      "required": 6.89,
+      "boundary": 4
+     },
+     {
+      "over": 6.667,
+      "actual": 10.2,
+      "required": 6.9
+     },
+     {
+      "over": 6.833,
+      "actual": 10.1,
+      "required": 6.91
+     },
+     {
+      "over": 7,
+      "actual": 9.86,
+      "required": 7
+     },
+     {
+      "over": 7.167,
+      "actual": 9.77,
+      "required": 7.01
+     },
+     {
+      "over": 7.333,
+      "actual": 9.68,
+      "required": 7.03
+     },
+     {
+      "over": 7.5,
+      "actual": 9.73,
+      "required": 6.96
+     },
+     {
+      "over": 7.667,
+      "actual": 9.65,
+      "required": 6.97
+     },
+     {
+      "over": 7.833,
+      "actual": 9.45,
+      "required": 7.07
+     },
+     {
+      "over": 8,
+      "actual": 10,
+      "required": 6.67,
+      "boundary": 6
+     },
+     {
+      "over": 8.167,
+      "actual": 9.8,
+      "required": 6.76
+     },
+     {
+      "over": 8.333,
+      "actual": 9.84,
+      "required": 6.69
+     },
+     {
+      "over": 8.5,
+      "actual": 9.76,
+      "required": 6.7
+     },
+     {
+      "over": 8.667,
+      "actual": 9.58,
+      "required": 6.79
+     },
+     {
+      "over": 8.833,
+      "actual": 9.51,
+      "required": 6.81
+     },
+     {
+      "over": 9,
+      "actual": 9.44,
+      "required": 6.82
+     },
+     {
+      "over": 9.167,
+      "actual": 9.38,
+      "required": 6.83
+     },
+     {
+      "over": 9.333,
+      "actual": 9.43,
+      "required": 6.75
+     },
+     {
+      "over": 9.5,
+      "actual": 9.37,
+      "required": 6.76
+     },
+     {
+      "over": 9.667,
+      "actual": 9.31,
+      "required": 6.77
+     },
+     {
+      "over": 9.833,
+      "actual": 9.25,
+      "required": 6.79
+     },
+     {
+      "over": 10,
+      "actual": 9.2,
+      "required": 6.8
+     }
+    ]
+   }
+  ],
+  "worm": {
+   "maxBalls": 120,
+   "innings": [
+    {
+     "side": "home",
+     "team": "Mumbai Indians",
+     "runs": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      5,
+      5,
+      5,
+      5,
+      11,
+      17,
+      17,
+      18,
+      20,
+      21,
+      27,
+      28,
+      28,
+      28,
+      29,
+      29,
+      29,
+      35,
+      35,
+      41,
+      47,
+      47,
+      53,
+      54,
+      56,
+      56,
+      57,
+      58,
+      59,
+      59,
+      59,
+      63,
+      63,
+      63,
+      67,
+      68,
+      68,
+      69,
+      70,
+      71,
+      71,
+      75,
+      75,
+      76,
+      77,
+      78,
+      82,
+      88,
+      89,
+      89,
+      90,
+      94,
+      98,
+      99,
+      99,
+      100,
+      100,
+      100,
+      101,
+      104,
+      104,
+      106,
+      106,
+      106,
+      107,
+      108,
+      109,
+      109,
+      110,
+      111,
+      112,
+      112,
+      112,
+      112,
+      113,
+      117,
+      117,
+      118,
+      118,
+      119,
+      120,
+      121,
+      122,
+      122,
+      123,
+      124,
+      124,
+      126,
+      127,
+      128,
+      134,
+      134,
+      135,
+      139,
+      139,
+      139,
+      140,
+      141,
+      142,
+      142,
+      143,
+      143,
+      143,
+      145,
+      146,
+      151,
+      151,
+      151,
+      157,
+      158,
+      159
+     ],
+     "wickets": [
+      {
+       "ball": 8,
+       "score": "1/1",
+       "player": "Will Jacks",
+       "over": "1.2"
+      },
+      {
+       "ball": 40,
+       "score": "59/2",
+       "player": "Ryan Rickelton",
+       "over": "6.4"
+      },
+      {
+       "ball": 64,
+       "score": "99/3",
+       "player": "Suryakumar Yadav",
+       "over": "10.4"
+      },
+      {
+       "ball": 77,
+       "score": "109/4",
+       "player": "Tilak Varma",
+       "over": "12.5"
+      },
+      {
+       "ball": 101,
+       "score": "134/5",
+       "player": "Naman Dhir",
+       "over": "16.5"
+      },
+      {
+       "ball": 104,
+       "score": "139/6",
+       "player": "Robin Minz",
+       "over": "17.2"
+      },
+      {
+       "ball": 117,
+       "score": "151/7",
+       "player": "Hardik Pandya",
+       "over": "19.3"
+      }
+     ]
+    },
+    {
+     "side": "away",
+     "team": "Chennai Super Kings",
+     "runs": [
+      1,
+      1,
+      2,
+      2,
+      6,
+      7,
+      7,
+      8,
+      9,
+      9,
+      13,
+      13,
+      17,
+      19,
+      20,
+      20,
+      24,
+      30,
+      32,
+      32,
+      36,
+      36,
+      36,
+      37,
+      43,
+      47,
+      48,
+      49,
+      49,
+      55,
+      55,
+      61,
+      62,
+      62,
+      62,
+      62,
+      63,
+      63,
+      67,
+      68,
+      69,
+      69,
+      70,
+      71,
+      73,
+      74,
+      74,
+      80,
+      80,
+      82,
+      83,
+      83,
+      84,
+      85,
+      86,
+      88,
+      89,
+      90,
+      91,
+      92
+     ],
+     "wickets": [
+      {
+       "ball": 12,
+       "score": "13/1",
+       "player": "Sanju Samson",
+       "over": "2.0"
+      },
+      {
+       "ball": 34,
+       "score": "62/2",
+       "player": "Urvil Patel",
+       "over": "5.4"
+      }
+     ],
+     "target": 160
+    }
+   ]
+  },
+  "statGroups": [
+   {
+    "title": "Top stats",
+    "stats": [
+     {
+      "label": "Run rate",
+      "home": "7.95",
+      "away": "9.20",
+      "homeValue": 7.95,
+      "awayValue": 9.2
+     },
+     {
+      "label": "Fours",
+      "home": "10",
+      "away": "7",
+      "homeValue": 10,
+      "awayValue": 7
+     },
+     {
+      "label": "Sixes",
+      "home": "10",
+      "away": "5",
+      "homeValue": 10,
+      "awayValue": 5
+     },
+     {
+      "label": "Dot balls faced",
+      "home": "50",
+      "away": "20",
+      "homeValue": 50,
+      "awayValue": 20
+     }
+    ]
+   },
+   {
+    "title": "Batting",
+    "stats": [
+     {
+      "label": "Runs",
+      "home": "159",
+      "away": "92",
+      "homeValue": 159,
+      "awayValue": 92
+     },
+     {
+      "label": "Wickets lost",
+      "home": "7",
+      "away": "2",
+      "homeValue": 7,
+      "awayValue": 2
+     },
+     {
+      "label": "Runs in boundaries",
+      "home": "63%",
+      "away": "63%",
+      "homeValue": 63,
+      "awayValue": 63
+     },
+     {
+      "label": "Extras received",
+      "home": "5",
+      "away": "2",
+      "homeValue": 5,
+      "awayValue": 2
+     }
+    ]
+   },
+   {
+    "title": "Bowling",
+    "stats": [
+     {
+      "label": "Wickets taken",
+      "home": "2",
+      "away": "7",
+      "homeValue": 2,
+      "awayValue": 7
+     },
+     {
+      "label": "Economy rate",
+      "home": "9.20",
+      "away": "7.95",
+      "homeValue": 9.2,
+      "awayValue": 7.95
+     },
+     {
+      "label": "Maidens",
+      "home": "0",
+      "away": "0",
+      "homeValue": 0,
+      "awayValue": 0
+     },
+     {
+      "label": "Extras conceded",
+      "home": "2",
+      "away": "5",
+      "homeValue": 2,
+      "awayValue": 5
+     }
+    ]
+   }
+  ],
+  "topStats": [
+   {
+    "label": "Run rate",
+    "home": "7.95",
+    "away": "9.20",
+    "homeValue": 7.95,
+    "awayValue": 9.2
+   },
+   {
+    "label": "Fours",
+    "home": "10",
+    "away": "7",
+    "homeValue": 10,
+    "awayValue": 7
+   },
+   {
+    "label": "Sixes",
+    "home": "10",
+    "away": "5",
+    "homeValue": 10,
+    "awayValue": 5
+   },
+   {
+    "label": "Dot balls faced",
+    "home": "50",
+    "away": "20",
+    "homeValue": 50,
+    "awayValue": 20
+   }
+  ],
+  "feed": [
+   {
+    "marker": "4.2",
+    "text": "Krish Bhagat to Patel, FOUR // Urvil chances his arm once more, and somehow gets it down to long-on! Back of a length and not even a bad ball, but somehow he hoicks a lofted drive down the ground",
+    "kind": "score",
+    "teamId": "335974"
+   },
+   {
+    "marker": "4.3",
+    "text": "Krish Bhagat to Patel, 1 run // Full-ish and slows it down. On the stumps and he flicks this down to long-on, reaching for it as it comes to him later than he expected",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "4.4",
+    "text": "Krish Bhagat to Gaikwad, 1 run // Back of a length outside off. He glides this down deep backward point",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "4.5",
+    "text": "Krish Bhagat to Patel, no run // Back of a length outside off, bunted down to mid-wicket",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "4.6",
+    "text": "Krish Bhagat to Patel, SIX // Helicopters a stunning flick over deep midwicket! On a length, following the batter down into the leg side. His wrists do immense work here as he just middles this one over the ropes",
+    "kind": "score",
+    "teamId": "335974"
+   },
+   {
+    "marker": "5.1",
+    "text": "Ghazanfar to Gaikwad, no run // On a length and driven down to the covers",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "5.2",
+    "text": "Ghazanfar to Gaikwad, SIX // Gaikwad reminds us he's got the big hits too! CSK bossing the powerplay so far. On a length and rising at him. He gets on one knee and sweeps him over the deep square ropes",
+    "kind": "score",
+    "teamId": "335974"
+   },
+   {
+    "marker": "5.3",
+    "text": "Ghazanfar to Gaikwad, 1 run // On a length at the stumps. A nonchalant flick down to mid-on",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "5.4",
+    "text": "Ghazanfar to Patel, OUT // Urvil's show comes to an end. He was down on one knee, looking for another big swing to this length ball outside off. But it catches his bottom edge and rifles straight into the stumps",
+    "kind": "wicket",
+    "teamId": "335974"
+   },
+   {
+    "marker": "5.5",
+    "text": "Ghazanfar to Kartik Sharma, no run // Back of a length and outside off. Spins back in and bunted down to mid-on",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "5.6",
+    "text": "Ghazanfar to Kartik Sharma, no run // Back of a length and keeps low-ish once more. Cut to point on the back foot but can't get it past the fielder",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "6.1",
+    "text": "Sharma to Gaikwad, 1 run // On a length outside off, driven down to covers",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "6.2",
+    "text": "Sharma to Kartik Sharma, no run // On a length outside off. Goes on the backfoot and down to covers",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "6.3",
+    "text": "Sharma to Kartik Sharma, FOUR // That's one way to get off the mark! On a length, he runs down the pitch and just lofts it down to long-on. Googly but stepping down meant he didn't need to bother too much about the turn",
+    "kind": "score",
+    "teamId": "335974"
+   },
+   {
+    "marker": "6.4",
+    "text": "Sharma to Kartik Sharma, 1 run // Defended towards point. Full-ish and right on the off-stump",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "6.5",
+    "text": "Sharma to Gaikwad, 1 run // Well outside off, cut towards deep cover and they'll pick up any easy single",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "6.6",
+    "text": "Sharma to Kartik Sharma, no run // Keeps lowww once more. On a length and flicked to the right of the bowler, who puts in a big run to dive and stop this",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "7.1",
+    "text": "Ghazanfar to Gaikwad, 1 run // Back of a length and coming back into the right-hander. An aerial flick bunted down to cow corner",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "7.2",
+    "text": "Ghazanfar to Kartik Sharma, 1 run // On a length at the pads. Flicked towards mid-wicket, Rickelton has thoughts behind the stumps once more",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "7.3",
+    "text": "Ghazanfar to Gaikwad, 2 runs // Full-ish at the stumps. Flicked towards backward square. Was slow off the bat and Rickelton ran all the way to the edge of the thirty-yard circle to field this one",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "7.4",
+    "text": "Ghazanfar to Gaikwad, 1 run // On a length and drifting into the pads. Flicked down to deep midwicket",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "7.5",
+    "text": "Ghazanfar to Kartik Sharma, no run // On a length outside off. Kartik steps down the pitch and defends it to the left of the bowler",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "7.6",
+    "text": "Ghazanfar to Kartik Sharma, SIX // Just over Jacks at deep midwicket! Huge bat speed on this one. Back of a length at the stumps, sitting up to be hit. He goes on the backfoot and absolutely boshes this one over the ropes. Jacks is a few yards into the field, off the ropes. Should have been at the ropes and an easy catch...",
+    "kind": "score",
+    "teamId": "335974"
+   },
+   {
+    "marker": "8.1",
+    "text": "Sharma to Gaikwad, no run // On a length and he's getting good grip and low bounce off this pitch",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "8.2",
+    "text": "Sharma to Gaikwad, 2 runs // On a length and now lofted over the in-field, deep midwicket runs in to cut off the boundary",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "8.3",
+    "text": "Sharma to Gaikwad, 1 run // Back of a length again, keeping at the stumps. Pulled towards deep square leg",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "8.4",
+    "text": "Sharma to Kartik Sharma, no run // On a length and the stumps-line is treating him well, the low bounce even more useful. Defended down to mid-off",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "8.5",
+    "text": "Sharma to Kartik Sharma, 1 run // Back of a length and spinning into his pads. Goes on the backfoot and knocks this down to long-on",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "8.6",
+    "text": "Sharma to Gaikwad, 1 run // On a length outside off. Another easy drive on offer. Batter opts for it and gets it to deep extra cover",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "9.1",
+    "text": "Pandya to Gaikwad, 1 run // Back of a length outside off. 120.2 clicks, but not an intentional slower one, just stuck in the pitch. Played out to covers",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "9.2",
+    "text": "Pandya to Kartik Sharma, 1 run // Back of a length and outside off once more. Plays this aerially down to deep covers",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "9.2",
+    "text": "Pandya to Gaikwad, 1 wide // Short, but too short. Sails way over the head of the batter and the umpire spreads his arms - time to reload",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "9.3",
+    "text": "Pandya to Gaikwad, 1 run // Back of a length outside off, now played down to deep cover with a late drive",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "9.4",
+    "text": "Pandya to Kartik Sharma, 1 run // Back of a length and sits up at the hips of the batter. Flicked down to deep midwicket",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "9.5",
+    "text": "Pandya to Gaikwad, 1 run // Sticks to the same length outside off. Easy drive down to long-on",
+    "kind": "note",
+    "teamId": "335974"
+   },
+   {
+    "marker": "9.6",
+    "text": "Pandya to Kartik Sharma, 1 run // Back of a length and rising at his chest. Flicked away to deep midwicket",
+    "kind": "note",
+    "teamId": "335974"
+   }
+  ],
+  "commentary": [
+   {
+    "minute": "0.3",
+    "text": "Boult to Gaikwad, 1 run - On a length, flicked down to long leg. Not the most threatening start from Boult so far",
+    "side": "away"
+   },
+   {
+    "minute": "0.4",
+    "text": "Boult to Samson, no run - On a length and at the pads. Samson tucks a drive down to mid-on",
+    "side": "away"
+   },
+   {
+    "minute": "0.5",
+    "text": "Boult to Samson, FOUR - Crunches a drive through to deep cover! All hands, this, for Sanju Samson. Ball sat up on a length at the stumps, nothing too wrong with it. But Samson gets it away anyway",
+    "side": "away"
+   },
+   {
+    "minute": "0.6",
+    "text": "Boult to Samson, 1 run - Punches a drive to mid-off and runs to the other end now! Smart use of the conditions and not very swinging lines from Boult, who went on a length instead of full-ish like he usually does",
+    "side": "away"
+   },
+   {
+    "minute": "1.1",
+    "text": "Bumrah to Samson, no run - How costly will that blunder be? Will Jacks has put down an absolute sitter at first slip. Bumrah did what Bumrah does: he got the ball to land outside off on a perfect length, jagging back and getting the edge off Samson's prodding defense. Outside edge put down",
+    "side": "away"
+   },
+   {
+    "minute": "1.2",
+    "text": "Bumrah to Samson, 1 run - Samson struggles to get on top of the bounce here. Back of a length and rears up at another defensive prod",
+    "side": "away"
+   },
+   {
+    "minute": "1.3",
+    "text": "Bumrah to Gaikwad, 1 run - Another outside edge! Ball is on a length outside off, Gaikwad goes for a huge booming drive. Flies down to deep backward point",
+    "side": "away"
+   },
+   {
+    "minute": "1.4",
+    "text": "Bumrah to Samson, no run - Banger of an over, this. Another swing and miss: on a length outside off, tempting Samson into a swing down the ground but he misses the line of the delivery once more",
+    "side": "away"
+   },
+   {
+    "minute": "1.5",
+    "text": "Bumrah to Samson, FOUR - How's Sanju put it through the gaps? He is almost a dancing flamingo, on one leg as the front one lifts up from the ground. On a length outside off, he punches this through covers and beats three fielders before bashing into the ropes",
+    "side": "away"
+   },
+   {
+    "minute": "1.6",
+    "text": "Bumrah to Samson, OUT - And this time Bumrah gets the wicket! Back of a length and rising, rising, edged. Samson goes for another waft without much foot movement and can only bunt it back to the keeper. Rickelton puts in an amazing dive to his right to pouch this in his gloves",
+    "side": "away"
+   },
+   {
+    "minute": "2.1",
+    "text": "Boult to Gaikwad, FOUR - Full, too full, right outside off. Gaikwad threads a drive down to long-off with panache",
+    "side": "away"
+   },
+   {
+    "minute": "2.2",
+    "text": "Boult to Gaikwad, 2 runs - Back of a length, and another wristy flick from Gaikwad. Gets it down to deep square leg and burgles two more easy runs",
+    "side": "away"
+   },
+   {
+    "minute": "2.3",
+    "text": "Boult to Gaikwad, no run - On a length and ball is moving away from outside off. Driven down to the covers, more like mistimed into the turf",
+    "side": "away"
+   },
+   {
+    "minute": "2.3",
+    "text": "Boult to Gaikwad, 1 wide - Banged in too short, time to reload",
+    "side": "away"
+   },
+   {
+    "minute": "2.4",
+    "text": "Boult to Gaikwad, no run - Back of a length and rising at the batter. Gaikwad goes for a flick and can't middle this, since it rose at him too much",
+    "side": "away"
+   },
+   {
+    "minute": "2.5",
+    "text": "Boult to Gaikwad, FOUR - Great timing on this one, read the length like a fortune teller! Was too short and rose right in front of his eyes. Swivel-pulls this in front of deep square",
+    "side": "away"
+   },
+   {
+    "minute": "2.6",
+    "text": "Boult to Gaikwad, SIX - And now he's flicked this over the ropes! Is Gaikwad coming to the party here? The ball was on a length but drifting too far down leg, hit from in front of his pads",
+    "side": "away"
+   },
+   {
+    "minute": "3.1",
+    "text": "Bumrah to Patel, 2 runs - Full-ish and drfits onto the pads. Easy flick down to long leg and he'll feel happy about getting off strike",
+    "side": "away"
+   },
+   {
+    "minute": "3.2",
+    "text": "Bumrah to Patel, no run - On a length and swinging into the keeper. Exaggerated bounce on this once more. Defended down to mid-on",
+    "side": "away"
+   },
+   {
+    "minute": "3.3",
+    "text": "Bumrah to Patel, FOUR - Edge but past the keeper! Just needed to get it past the diving Rickelton. Bouncer and drifting into his helmet, 138 clicks. Off the glove and runs down to deep fine leg",
+    "side": "away"
+   },
+   {
+    "minute": "3.4",
+    "text": "Bumrah to Patel, no run - Bumrah is making the ball talk here. Urvil receives a back of a length delivery, keeps lower than he expected. Thuds right into his hips, got to hurt",
+    "side": "away"
+   },
+   {
+    "minute": "3.5",
+    "text": "Bumrah to Patel, no run - Huge swing and miss... Outside off and on a length, swings back into the batter and whistles past the off-stump.",
+    "side": "away"
+   },
+   {
+    "minute": "3.6",
+    "text": "Bumrah to Patel, 1 run - On a length at the pads, flicked down to long leg",
+    "side": "away"
+   },
+   {
+    "minute": "4.1",
+    "text": "Krish Bhagat to Patel, SIX - He's bazookad this over deep fine leg! Back of a length rising at his hips. He just lofts this fine, across the line, and somehow gets it behind him by swiveling his hips. Got under the ball perfectly",
+    "side": "away"
+   },
+   {
+    "minute": "4.2",
+    "text": "Krish Bhagat to Patel, FOUR - Urvil chances his arm once more, and somehow gets it down to long-on! Back of a length and not even a bad ball, but somehow he hoicks a lofted drive down the ground",
+    "side": "away"
+   },
+   {
+    "minute": "4.3",
+    "text": "Krish Bhagat to Patel, 1 run - Full-ish and slows it down. On the stumps and he flicks this down to long-on, reaching for it as it comes to him later than he expected",
+    "side": "away"
+   },
+   {
+    "minute": "4.4",
+    "text": "Krish Bhagat to Gaikwad, 1 run - Back of a length outside off. He glides this down deep backward point",
+    "side": "away"
+   },
+   {
+    "minute": "4.5",
+    "text": "Krish Bhagat to Patel, no run - Back of a length outside off, bunted down to mid-wicket",
+    "side": "away"
+   },
+   {
+    "minute": "4.6",
+    "text": "Krish Bhagat to Patel, SIX - Helicopters a stunning flick over deep midwicket! On a length, following the batter down into the leg side. His wrists do immense work here as he just middles this one over the ropes",
+    "side": "away"
+   },
+   {
+    "minute": "5.1",
+    "text": "Ghazanfar to Gaikwad, no run - On a length and driven down to the covers",
+    "side": "away"
+   },
+   {
+    "minute": "5.2",
+    "text": "Ghazanfar to Gaikwad, SIX - Gaikwad reminds us he's got the big hits too! CSK bossing the powerplay so far. On a length and rising at him. He gets on one knee and sweeps him over the deep square ropes",
+    "side": "away"
+   },
+   {
+    "minute": "5.3",
+    "text": "Ghazanfar to Gaikwad, 1 run - On a length at the stumps. A nonchalant flick down to mid-on",
+    "side": "away"
+   },
+   {
+    "minute": "5.4",
+    "text": "Ghazanfar to Patel, OUT - Urvil's show comes to an end. He was down on one knee, looking for another big swing to this length ball outside off. But it catches his bottom edge and rifles straight into the stumps",
+    "side": "away"
+   },
+   {
+    "minute": "5.5",
+    "text": "Ghazanfar to Kartik Sharma, no run - Back of a length and outside off. Spins back in and bunted down to mid-on",
+    "side": "away"
+   },
+   {
+    "minute": "5.6",
+    "text": "Ghazanfar to Kartik Sharma, no run - Back of a length and keeps low-ish once more. Cut to point on the back foot but can't get it past the fielder",
+    "side": "away"
+   },
+   {
+    "minute": "6.1",
+    "text": "Sharma to Gaikwad, 1 run - On a length outside off, driven down to covers",
+    "side": "away"
+   },
+   {
+    "minute": "6.2",
+    "text": "Sharma to Kartik Sharma, no run - On a length outside off. Goes on the backfoot and down to covers",
+    "side": "away"
+   },
+   {
+    "minute": "6.3",
+    "text": "Sharma to Kartik Sharma, FOUR - That's one way to get off the mark! On a length, he runs down the pitch and just lofts it down to long-on. Googly but stepping down meant he didn't need to bother too much about the turn",
+    "side": "away"
+   },
+   {
+    "minute": "6.4",
+    "text": "Sharma to Kartik Sharma, 1 run - Defended towards point. Full-ish and right on the off-stump",
+    "side": "away"
+   },
+   {
+    "minute": "6.5",
+    "text": "Sharma to Gaikwad, 1 run - Well outside off, cut towards deep cover and they'll pick up any easy single",
+    "side": "away"
+   },
+   {
+    "minute": "6.6",
+    "text": "Sharma to Kartik Sharma, no run - Keeps lowww once more. On a length and flicked to the right of the bowler, who puts in a big run to dive and stop this",
+    "side": "away"
+   },
+   {
+    "minute": "7.1",
+    "text": "Ghazanfar to Gaikwad, 1 run - Back of a length and coming back into the right-hander. An aerial flick bunted down to cow corner",
+    "side": "away"
+   },
+   {
+    "minute": "7.2",
+    "text": "Ghazanfar to Kartik Sharma, 1 run - On a length at the pads. Flicked towards mid-wicket, Rickelton has thoughts behind the stumps once more",
+    "side": "away"
+   },
+   {
+    "minute": "7.3",
+    "text": "Ghazanfar to Gaikwad, 2 runs - Full-ish at the stumps. Flicked towards backward square. Was slow off the bat and Rickelton ran all the way to the edge of the thirty-yard circle to field this one",
+    "side": "away"
+   },
+   {
+    "minute": "7.4",
+    "text": "Ghazanfar to Gaikwad, 1 run - On a length and drifting into the pads. Flicked down to deep midwicket",
+    "side": "away"
+   },
+   {
+    "minute": "7.5",
+    "text": "Ghazanfar to Kartik Sharma, no run - On a length outside off. Kartik steps down the pitch and defends it to the left of the bowler",
+    "side": "away"
+   },
+   {
+    "minute": "7.6",
+    "text": "Ghazanfar to Kartik Sharma, SIX - Just over Jacks at deep midwicket! Huge bat speed on this one. Back of a length at the stumps, sitting up to be hit. He goes on the backfoot and absolutely boshes this one over the ropes. Jacks is a few yards into the field, off the ropes. Should have been at the ropes and an easy catch...",
+    "side": "away"
+   },
+   {
+    "minute": "8.1",
+    "text": "Sharma to Gaikwad, no run - On a length and he's getting good grip and low bounce off this pitch",
+    "side": "away"
+   },
+   {
+    "minute": "8.2",
+    "text": "Sharma to Gaikwad, 2 runs - On a length and now lofted over the in-field, deep midwicket runs in to cut off the boundary",
+    "side": "away"
+   },
+   {
+    "minute": "8.3",
+    "text": "Sharma to Gaikwad, 1 run - Back of a length again, keeping at the stumps. Pulled towards deep square leg",
+    "side": "away"
+   },
+   {
+    "minute": "8.4",
+    "text": "Sharma to Kartik Sharma, no run - On a length and the stumps-line is treating him well, the low bounce even more useful. Defended down to mid-off",
+    "side": "away"
+   },
+   {
+    "minute": "8.5",
+    "text": "Sharma to Kartik Sharma, 1 run - Back of a length and spinning into his pads. Goes on the backfoot and knocks this down to long-on",
+    "side": "away"
+   },
+   {
+    "minute": "8.6",
+    "text": "Sharma to Gaikwad, 1 run - On a length outside off. Another easy drive on offer. Batter opts for it and gets it to deep extra cover",
+    "side": "away"
+   },
+   {
+    "minute": "9.1",
+    "text": "Pandya to Gaikwad, 1 run - Back of a length outside off. 120.2 clicks, but not an intentional slower one, just stuck in the pitch. Played out to covers",
+    "side": "away"
+   },
+   {
+    "minute": "9.2",
+    "text": "Pandya to Kartik Sharma, 1 run - Back of a length and outside off once more. Plays this aerially down to deep covers",
+    "side": "away"
+   },
+   {
+    "minute": "9.2",
+    "text": "Pandya to Gaikwad, 1 wide - Short, but too short. Sails way over the head of the batter and the umpire spreads his arms - time to reload",
+    "side": "away"
+   },
+   {
+    "minute": "9.3",
+    "text": "Pandya to Gaikwad, 1 run - Back of a length outside off, now played down to deep cover with a late drive",
+    "side": "away"
+   },
+   {
+    "minute": "9.4",
+    "text": "Pandya to Kartik Sharma, 1 run - Back of a length and sits up at the hips of the batter. Flicked down to deep midwicket",
+    "side": "away"
+   },
+   {
+    "minute": "9.5",
+    "text": "Pandya to Gaikwad, 1 run - Sticks to the same length outside off. Easy drive down to long-on",
+    "side": "away"
+   },
+   {
+    "minute": "9.6",
+    "text": "Pandya to Kartik Sharma, 1 run - Back of a length and rising at his chest. Flicked away to deep midwicket",
+    "side": "away"
+   }
+  ],
+  "timeline": [
+   {
+    "minute": "1.2",
+    "side": "home",
+    "type": "score",
+    "player": "Will Jacks",
+    "secondary": "c Ghosh b Kamboj",
+    "label": "WICKET",
+    "scoreDisplay": "1/1"
+   },
+   {
+    "minute": "6.4",
+    "side": "home",
+    "type": "score",
+    "player": "Ryan Rickelton",
+    "secondary": "c Patel b Noor Ahmad",
+    "label": "WICKET",
+    "scoreDisplay": "59/2"
+   },
+   {
+    "minute": "10.4",
+    "side": "home",
+    "type": "score",
+    "player": "Suryakumar Yadav",
+    "secondary": "c Brevis b Ghosh",
+    "label": "WICKET",
+    "scoreDisplay": "99/3"
+   },
+   {
+    "minute": "12.5",
+    "side": "home",
+    "type": "score",
+    "player": "Tilak Varma",
+    "secondary": "c Gaikwad b Noor Ahmad",
+    "label": "WICKET",
+    "scoreDisplay": "109/4"
+   },
+   {
+    "minute": "16.5",
+    "side": "home",
+    "type": "score",
+    "player": "Naman Dhir",
+    "secondary": "c sub (SN Khan) b Overton",
+    "label": "WICKET",
+    "scoreDisplay": "134/5"
+   },
+   {
+    "minute": "17.2",
+    "side": "home",
+    "type": "score",
+    "player": "Robin Minz",
+    "secondary": "b Kamboj",
+    "label": "WICKET",
+    "scoreDisplay": "139/6"
+   },
+   {
+    "minute": "19.3",
+    "side": "home",
+    "type": "score",
+    "player": "Hardik Pandya",
+    "secondary": "c Brevis b Kamboj",
+    "label": "WICKET",
+    "scoreDisplay": "151/7"
+   },
+   {
+    "minute": "1.6",
+    "side": "away",
+    "type": "score",
+    "player": "Sanju Samson",
+    "secondary": "b Bumrah",
+    "label": "WICKET",
+    "scoreDisplay": "13/1"
+   },
+   {
+    "minute": "5.4",
+    "side": "away",
+    "type": "score",
+    "player": "Urvil Patel",
+    "secondary": "b Ghazanfar",
+    "label": "WICKET",
+    "scoreDisplay": "62/2"
+   }
+  ],
+  "homeLineup": {
+   "formation": "PLAYING XI",
+   "confirmed": true,
+   "players": [
+    {
+     "playerId": "897549",
+     "name": "Will Jacks",
+     "shortName": "Jacks",
+     "number": 1,
+     "role": "BTA",
+     "captain": false
+    },
+    {
+     "playerId": "605661",
+     "name": "Ryan Rickelton",
+     "shortName": "Rickelton",
+     "number": 2,
+     "role": "WBT",
+     "captain": false
+    },
+    {
+     "playerId": "1287032",
+     "name": "Naman Dhir",
+     "shortName": "Naman Dhir",
+     "number": 3,
+     "role": "MBT",
+     "captain": false
+    },
+    {
+     "playerId": "446507",
+     "name": "Suryakumar Yadav",
+     "shortName": "Suryakumar",
+     "number": 4,
+     "role": "BT",
+     "captain": false
+    },
+    {
+     "playerId": "1170265",
+     "name": "Tilak Varma",
+     "shortName": "Tilak Varma",
+     "number": 5,
+     "role": "BTA",
+     "captain": false
+    },
+    {
+     "playerId": "625371",
+     "name": "Hardik Pandya",
+     "shortName": "Hardik",
+     "number": 6,
+     "role": "AR",
+     "captain": true
+    },
+    {
+     "playerId": "1350762",
+     "name": "Robin Minz",
+     "shortName": "Minz",
+     "number": 7,
+     "role": "WBT",
+     "captain": false
+    },
+    {
+     "playerId": "1454586",
+     "name": "Krish Bhagat",
+     "shortName": "",
+     "number": 8,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "playerId": "277912",
+     "name": "Trent Boult",
+     "shortName": "Boult",
+     "number": 9,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "playerId": "625383",
+     "name": "Jasprit Bumrah",
+     "shortName": "Bumrah",
+     "number": 10,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "playerId": "1326798",
+     "name": "AM Ghazanfar",
+     "shortName": "Ghazanfar",
+     "number": 11,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "playerId": "1122621",
+     "name": "Raghu Sharma",
+     "shortName": "Sharma",
+     "number": 12,
+     "role": "BL",
+     "captain": false
+    }
+   ],
+   "substitutes": []
+  },
+  "awayLineup": {
+   "formation": "PLAYING XI",
+   "confirmed": true,
+   "players": [
+    {
+     "playerId": "425943",
+     "name": "Sanju Samson",
+     "shortName": "Samson",
+     "number": 1,
+     "role": "WBT",
+     "captain": false
+    },
+    {
+     "playerId": "1060380",
+     "name": "Ruturaj Gaikwad",
+     "shortName": "Gaikwad",
+     "number": 2,
+     "role": "BT",
+     "captain": true
+    },
+    {
+     "playerId": "1131570",
+     "name": "Urvil Patel",
+     "shortName": "Urvil Patel",
+     "number": 3,
+     "role": "WBT",
+     "captain": false
+    },
+    {
+     "playerId": "1459392",
+     "name": "Kartik Sharma",
+     "shortName": "Kartik Sharma",
+     "number": 4,
+     "role": "WBT",
+     "captain": false
+    },
+    {
+     "playerId": "1070665",
+     "name": "Dewald Brevis",
+     "shortName": "Brevis",
+     "number": 5,
+     "role": "MBT",
+     "captain": false
+    },
+    {
+     "playerId": "714451",
+     "name": "Shivam Dube",
+     "shortName": "Dube",
+     "number": 6,
+     "role": "AR",
+     "captain": false
+    },
+    {
+     "playerId": "510530",
+     "name": "Jamie Overton",
+     "shortName": "J Overton",
+     "number": 7,
+     "role": "BLA",
+     "captain": false
+    },
+    {
+     "playerId": "1339053",
+     "name": "Ramakrishna Ghosh",
+     "shortName": "Ghosh",
+     "number": 8,
+     "role": "BLA",
+     "captain": false
+    },
+    {
+     "playerId": "1403197",
+     "name": "Prashant Veer",
+     "shortName": "Veer",
+     "number": 9,
+     "role": "BLA",
+     "captain": false
+    },
+    {
+     "playerId": "1182529",
+     "name": "Noor Ahmad",
+     "shortName": "Noor Ahmad",
+     "number": 10,
+     "role": "BL",
+     "captain": false
+    },
+    {
+     "playerId": "1175428",
+     "name": "Anshul Kamboj",
+     "shortName": "Kamboj",
+     "number": 11,
+     "role": "BLA",
+     "captain": false
+    },
+    {
+     "playerId": "1125688",
+     "name": "Mukesh Choudhary",
+     "shortName": "",
+     "number": 12,
+     "role": "BL",
+     "captain": false
+    }
+   ],
+   "substitutes": []
+  },
+  "players": [
+   {
+    "id": "897549",
+    "name": "Will Jacks",
+    "shortName": "Jacks",
+    "teamId": "335978",
+    "role": "Batting allrounder",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "1"
+     },
+     {
+      "label": "BALLS",
+      "value": "5"
+     },
+     {
+      "label": "FOURS",
+      "value": "0"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "20.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Ghosh b Kamboj"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "0.1",
+      "text": "Mukesh Choudhary to Jacks, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "0.2",
+      "text": "Mukesh Choudhary to Jacks, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "0.3",
+      "text": "Mukesh Choudhary to Jacks, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.1",
+      "text": "Kamboj to Jacks, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.1",
+      "text": "Kamboj to Jacks, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.2",
+      "text": "Kamboj to Jacks, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "605661",
+    "name": "Ryan Rickelton",
+    "shortName": "Rickelton",
+    "teamId": "335978",
+    "role": "Wicketkeeper batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "37"
+     },
+     {
+      "label": "BALLS",
+      "value": "24"
+     },
+     {
+      "label": "FOURS",
+      "value": "0"
+     },
+     {
+      "label": "SIXES",
+      "value": "5"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "154.2"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Patel b Noor Ahmad"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "4.1",
+      "text": "Veer to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.2",
+      "text": "Veer to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.3",
+      "text": "Veer to Rickelton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "4.4",
+      "text": "Veer to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.5",
+      "text": "Veer to Rickelton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "4.6",
+      "text": "Veer to Rickelton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "5.4",
+      "text": "Mukesh Choudhary to Rickelton, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "5.5",
+      "text": "Mukesh Choudhary to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.6",
+      "text": "Mukesh Choudhary to Rickelton, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.1",
+      "text": "Noor Ahmad to Rickelton, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.3",
+      "text": "Noor Ahmad to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.4",
+      "text": "Noor Ahmad to Rickelton, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "1287032",
+    "name": "Naman Dhir",
+    "shortName": "Naman Dhir",
+    "teamId": "335978",
+    "role": "Middle-order batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "57"
+     },
+     {
+      "label": "BALLS",
+      "value": "37"
+     },
+     {
+      "label": "FOURS",
+      "value": "4"
+     },
+     {
+      "label": "SIXES",
+      "value": "3"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "154.1"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c sub (SN Khan) b Overton"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "12.1",
+      "text": "Noor Ahmad to Naman Dhir, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.2",
+      "text": "Noor Ahmad to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.4",
+      "text": "Noor Ahmad to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "13.2",
+      "text": "Overton to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.4",
+      "text": "Ghosh to Naman Dhir, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.5",
+      "text": "Ghosh to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.2",
+      "text": "Noor Ahmad to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.5",
+      "text": "Noor Ahmad to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.1",
+      "text": "Overton to Naman Dhir, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "16.2",
+      "text": "Overton to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.4",
+      "text": "Overton to Naman Dhir, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "16.5",
+      "text": "Overton to Naman Dhir, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "446507",
+    "name": "Suryakumar Yadav",
+    "shortName": "Suryakumar",
+    "teamId": "335978",
+    "role": "Batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "21"
+     },
+     {
+      "label": "BALLS",
+      "value": "12"
+     },
+     {
+      "label": "FOURS",
+      "value": "3"
+     },
+     {
+      "label": "SIXES",
+      "value": "1"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "175.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Brevis b Ghosh"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "6.5",
+      "text": "Noor Ahmad to Yadav, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "6.6",
+      "text": "Noor Ahmad to Yadav, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.4",
+      "text": "Veer to Yadav, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.5",
+      "text": "Veer to Yadav, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.2",
+      "text": "Ghosh to Yadav, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.3",
+      "text": "Ghosh to Yadav, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "8.4",
+      "text": "Ghosh to Yadav, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.5",
+      "text": "Ghosh to Yadav, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.2",
+      "text": "Noor Ahmad to Yadav, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "9.3",
+      "text": "Noor Ahmad to Yadav, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "9.4",
+      "text": "Noor Ahmad to Yadav, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.4",
+      "text": "Ghosh to Yadav, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "1170265",
+    "name": "Tilak Varma",
+    "shortName": "Tilak Varma",
+    "teamId": "335978",
+    "role": "Batting allrounder",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "5"
+     },
+     {
+      "label": "BALLS",
+      "value": "8"
+     },
+     {
+      "label": "FOURS",
+      "value": "0"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "62.5"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Gaikwad b Noor Ahmad"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "10.5",
+      "text": "Ghosh to Tilak Varma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.1",
+      "text": "Overton to Tilak Varma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.2",
+      "text": "Overton to Tilak Varma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.4",
+      "text": "Overton to Tilak Varma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "11.5",
+      "text": "Overton to Tilak Varma, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "11.6",
+      "text": "Overton to Tilak Varma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.3",
+      "text": "Noor Ahmad to Tilak Varma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.5",
+      "text": "Noor Ahmad to Tilak Varma, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "625371",
+    "name": "Hardik Pandya",
+    "shortName": "Hardik",
+    "teamId": "335978",
+    "role": "Allrounder",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "18"
+     },
+     {
+      "label": "BALLS",
+      "value": "23"
+     },
+     {
+      "label": "FOURS",
+      "value": "2"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "78.3"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "c Brevis b Kamboj"
+     },
+     {
+      "label": "OVERS",
+      "value": "1"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "7"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "7.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "18.6",
+      "text": "Overton to Pandya, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.1",
+      "text": "Kamboj to Pandya, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "19.1",
+      "text": "Kamboj to Pandya, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "19.2",
+      "text": "Kamboj to Pandya, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.3",
+      "text": "Kamboj to Pandya, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "9.1",
+      "text": "Pandya to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.2",
+      "text": "Pandya to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.2",
+      "text": "Pandya to Gaikwad, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "9.3",
+      "text": "Pandya to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.4",
+      "text": "Pandya to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.5",
+      "text": "Pandya to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.6",
+      "text": "Pandya to Kartik Sharma, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1350762",
+    "name": "Robin Minz",
+    "shortName": "Minz",
+    "teamId": "335978",
+    "role": "Wicketkeeper batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "5"
+     },
+     {
+      "label": "BALLS",
+      "value": "3"
+     },
+     {
+      "label": "FOURS",
+      "value": "1"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "166.7"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "b Kamboj"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "16.6",
+      "text": "Overton to Minz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "17.1",
+      "text": "Kamboj to Minz, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "17.2",
+      "text": "Kamboj to Minz, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "1454586",
+    "name": "Krish Bhagat",
+    "shortName": "",
+    "teamId": "335978",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "3"
+     },
+     {
+      "label": "BALLS",
+      "value": "6"
+     },
+     {
+      "label": "FOURS",
+      "value": "0"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "50.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "not out"
+     },
+     {
+      "label": "OVERS",
+      "value": "1"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "18"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "18.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "17.3",
+      "text": "Kamboj to Krish Bhagat, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "17.4",
+      "text": "Kamboj to Krish Bhagat, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "17.6",
+      "text": "Kamboj to Krish Bhagat, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.1",
+      "text": "Overton to Krish Bhagat, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.2",
+      "text": "Overton to Krish Bhagat, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.6",
+      "text": "Kamboj to Krish Bhagat, 1 bye",
+      "kind": "note"
+     },
+     {
+      "marker": "4.1",
+      "text": "Krish Bhagat to Patel, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "4.2",
+      "text": "Krish Bhagat to Patel, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "4.3",
+      "text": "Krish Bhagat to Patel, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.4",
+      "text": "Krish Bhagat to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.5",
+      "text": "Krish Bhagat to Patel, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.6",
+      "text": "Krish Bhagat to Patel, SIX",
+      "kind": "score"
+     }
+    ]
+   },
+   {
+    "id": "277912",
+    "name": "Trent Boult",
+    "shortName": "Boult",
+    "teamId": "335978",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "7"
+     },
+     {
+      "label": "BALLS",
+      "value": "2"
+     },
+     {
+      "label": "FOURS",
+      "value": "0"
+     },
+     {
+      "label": "SIXES",
+      "value": "1"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "350.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "not out"
+     },
+     {
+      "label": "OVERS",
+      "value": "2"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "24"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "12.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "0.2",
+      "text": "Boult to Gaikwad, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "0.3",
+      "text": "Boult to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "0.4",
+      "text": "Boult to Samson, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "0.5",
+      "text": "Boult to Samson, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "0.6",
+      "text": "Boult to Samson, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.1",
+      "text": "Boult to Gaikwad, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "2.2",
+      "text": "Boult to Gaikwad, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "2.3",
+      "text": "Boult to Gaikwad, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.3",
+      "text": "Boult to Gaikwad, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "2.4",
+      "text": "Boult to Gaikwad, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.5",
+      "text": "Boult to Gaikwad, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "2.6",
+      "text": "Boult to Gaikwad, SIX",
+      "kind": "score"
+     }
+    ]
+   },
+   {
+    "id": "625383",
+    "name": "Jasprit Bumrah",
+    "shortName": "Bumrah",
+    "teamId": "335978",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "2"
+     },
+     {
+      "label": "WICKETS",
+      "value": "1"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "13"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "6.50"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "1.1",
+      "text": "Bumrah to Samson, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.2",
+      "text": "Bumrah to Samson, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.3",
+      "text": "Bumrah to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.4",
+      "text": "Bumrah to Samson, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.5",
+      "text": "Bumrah to Samson, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "1.6",
+      "text": "Bumrah to Samson, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "3.1",
+      "text": "Bumrah to Patel, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "3.2",
+      "text": "Bumrah to Patel, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.3",
+      "text": "Bumrah to Patel, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "3.4",
+      "text": "Bumrah to Patel, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.5",
+      "text": "Bumrah to Patel, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.6",
+      "text": "Bumrah to Patel, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1326798",
+    "name": "AM Ghazanfar",
+    "shortName": "Ghazanfar",
+    "teamId": "335978",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "2"
+     },
+     {
+      "label": "WICKETS",
+      "value": "1"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "18"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "9.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "5.1",
+      "text": "Ghazanfar to Gaikwad, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.2",
+      "text": "Ghazanfar to Gaikwad, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "5.3",
+      "text": "Ghazanfar to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.4",
+      "text": "Ghazanfar to Patel, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "5.5",
+      "text": "Ghazanfar to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.6",
+      "text": "Ghazanfar to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.1",
+      "text": "Ghazanfar to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.2",
+      "text": "Ghazanfar to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.3",
+      "text": "Ghazanfar to Gaikwad, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "7.4",
+      "text": "Ghazanfar to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.5",
+      "text": "Ghazanfar to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.6",
+      "text": "Ghazanfar to Kartik Sharma, SIX",
+      "kind": "score"
+     }
+    ]
+   },
+   {
+    "id": "1122621",
+    "name": "Raghu Sharma",
+    "shortName": "Sharma",
+    "teamId": "335978",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "2"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "12"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "6.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "6.1",
+      "text": "Sharma to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.2",
+      "text": "Sharma to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.3",
+      "text": "Sharma to Kartik Sharma, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "6.4",
+      "text": "Sharma to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.5",
+      "text": "Sharma to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.6",
+      "text": "Sharma to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.1",
+      "text": "Sharma to Gaikwad, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.2",
+      "text": "Sharma to Gaikwad, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "8.3",
+      "text": "Sharma to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.4",
+      "text": "Sharma to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.5",
+      "text": "Sharma to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.6",
+      "text": "Sharma to Gaikwad, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "425943",
+    "name": "Sanju Samson",
+    "shortName": "Samson",
+    "teamId": "335974",
+    "role": "Wicketkeeper batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "11"
+     },
+     {
+      "label": "BALLS",
+      "value": "9"
+     },
+     {
+      "label": "FOURS",
+      "value": "2"
+     },
+     {
+      "label": "SIXES",
+      "value": "0"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "122.2"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "b Bumrah"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "0.1",
+      "text": "Boult to Samson, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "0.4",
+      "text": "Boult to Samson, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "0.5",
+      "text": "Boult to Samson, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "0.6",
+      "text": "Boult to Samson, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.1",
+      "text": "Bumrah to Samson, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.2",
+      "text": "Bumrah to Samson, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.4",
+      "text": "Bumrah to Samson, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "1.5",
+      "text": "Bumrah to Samson, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "1.6",
+      "text": "Bumrah to Samson, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "1060380",
+    "name": "Ruturaj Gaikwad",
+    "shortName": "Gaikwad",
+    "teamId": "335974",
+    "role": "Batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "39"
+     },
+     {
+      "label": "BALLS",
+      "value": "25"
+     },
+     {
+      "label": "FOURS",
+      "value": "2"
+     },
+     {
+      "label": "SIXES",
+      "value": "2"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "156.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "not out"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "6.5",
+      "text": "Sharma to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.1",
+      "text": "Ghazanfar to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.3",
+      "text": "Ghazanfar to Gaikwad, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "7.4",
+      "text": "Ghazanfar to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.1",
+      "text": "Sharma to Gaikwad, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.2",
+      "text": "Sharma to Gaikwad, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "8.3",
+      "text": "Sharma to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.6",
+      "text": "Sharma to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.1",
+      "text": "Pandya to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.2",
+      "text": "Pandya to Gaikwad, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "9.3",
+      "text": "Pandya to Gaikwad, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.5",
+      "text": "Pandya to Gaikwad, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1131570",
+    "name": "Urvil Patel",
+    "shortName": "Urvil Patel",
+    "teamId": "335974",
+    "role": "Wicketkeeper batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "24"
+     },
+     {
+      "label": "BALLS",
+      "value": "12"
+     },
+     {
+      "label": "FOURS",
+      "value": "2"
+     },
+     {
+      "label": "SIXES",
+      "value": "2"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "200.0"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "b Ghazanfar"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "3.1",
+      "text": "Bumrah to Patel, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "3.2",
+      "text": "Bumrah to Patel, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.3",
+      "text": "Bumrah to Patel, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "3.4",
+      "text": "Bumrah to Patel, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.5",
+      "text": "Bumrah to Patel, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "3.6",
+      "text": "Bumrah to Patel, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.1",
+      "text": "Krish Bhagat to Patel, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "4.2",
+      "text": "Krish Bhagat to Patel, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "4.3",
+      "text": "Krish Bhagat to Patel, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.5",
+      "text": "Krish Bhagat to Patel, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.6",
+      "text": "Krish Bhagat to Patel, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "5.4",
+      "text": "Ghazanfar to Patel, OUT",
+      "kind": "wicket"
+     }
+    ]
+   },
+   {
+    "id": "1459392",
+    "name": "Kartik Sharma",
+    "shortName": "Kartik Sharma",
+    "teamId": "335974",
+    "role": "Wicketkeeper batter",
+    "stats": [
+     {
+      "label": "RUNS",
+      "value": "16"
+     },
+     {
+      "label": "BALLS",
+      "value": "14"
+     },
+     {
+      "label": "FOURS",
+      "value": "1"
+     },
+     {
+      "label": "SIXES",
+      "value": "1"
+     },
+     {
+      "label": "STRIKE RATE",
+      "value": "114.3"
+     },
+     {
+      "label": "DISMISSAL",
+      "value": "not out"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "6.2",
+      "text": "Sharma to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.3",
+      "text": "Sharma to Kartik Sharma, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "6.4",
+      "text": "Sharma to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "6.6",
+      "text": "Sharma to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.2",
+      "text": "Ghazanfar to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.5",
+      "text": "Ghazanfar to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.6",
+      "text": "Ghazanfar to Kartik Sharma, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "8.4",
+      "text": "Sharma to Kartik Sharma, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "8.5",
+      "text": "Sharma to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.2",
+      "text": "Pandya to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.4",
+      "text": "Pandya to Kartik Sharma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "9.6",
+      "text": "Pandya to Kartik Sharma, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1070665",
+    "name": "Dewald Brevis",
+    "shortName": "Brevis",
+    "teamId": "335974",
+    "role": "Middle-order batter",
+    "stats": [],
+    "inningsTape": []
+   },
+   {
+    "id": "714451",
+    "name": "Shivam Dube",
+    "shortName": "Dube",
+    "teamId": "335974",
+    "role": "Allrounder",
+    "stats": [],
+    "inningsTape": []
+   },
+   {
+    "id": "510530",
+    "name": "Jamie Overton",
+    "shortName": "J Overton",
+    "teamId": "335974",
+    "role": "Bowling allrounder",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "4"
+     },
+     {
+      "label": "WICKETS",
+      "value": "1"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "23"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "5.75"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "16.1",
+      "text": "Overton to Naman Dhir, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "16.2",
+      "text": "Overton to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.3",
+      "text": "Overton to Pandya, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "16.4",
+      "text": "Overton to Naman Dhir, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "16.5",
+      "text": "Overton to Naman Dhir, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "16.6",
+      "text": "Overton to Minz, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.1",
+      "text": "Overton to Krish Bhagat, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.2",
+      "text": "Overton to Krish Bhagat, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.3",
+      "text": "Overton to Pandya, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.4",
+      "text": "Overton to Pandya, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "18.5",
+      "text": "Overton to Pandya, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "18.6",
+      "text": "Overton to Pandya, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1339053",
+    "name": "Ramakrishna Ghosh",
+    "shortName": "Ghosh",
+    "teamId": "335974",
+    "role": "Bowling allrounder",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "3"
+     },
+     {
+      "label": "WICKETS",
+      "value": "1"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "24"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "8.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "10.1",
+      "text": "Ghosh to Naman Dhir, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "10.2",
+      "text": "Ghosh to Naman Dhir, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "10.3",
+      "text": "Ghosh to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.4",
+      "text": "Ghosh to Yadav, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "10.5",
+      "text": "Ghosh to Tilak Varma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "10.6",
+      "text": "Ghosh to Naman Dhir, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.1",
+      "text": "Ghosh to Pandya, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "14.2",
+      "text": "Ghosh to Pandya, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.3",
+      "text": "Ghosh to Pandya, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.4",
+      "text": "Ghosh to Naman Dhir, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.5",
+      "text": "Ghosh to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "14.6",
+      "text": "Ghosh to Pandya, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1403197",
+    "name": "Prashant Veer",
+    "shortName": "Veer",
+    "teamId": "335974",
+    "role": "Bowling allrounder",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "2"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "25"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "12.50"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "4.1",
+      "text": "Veer to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.2",
+      "text": "Veer to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.3",
+      "text": "Veer to Rickelton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "4.4",
+      "text": "Veer to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "4.5",
+      "text": "Veer to Rickelton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "4.6",
+      "text": "Veer to Rickelton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "7.1",
+      "text": "Veer to Naman Dhir, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.2",
+      "text": "Veer to Naman Dhir, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "7.3",
+      "text": "Veer to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.4",
+      "text": "Veer to Yadav, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.5",
+      "text": "Veer to Yadav, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "7.6",
+      "text": "Veer to Naman Dhir, 1 run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1182529",
+    "name": "Noor Ahmad",
+    "shortName": "Noor Ahmad",
+    "teamId": "335974",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "4"
+     },
+     {
+      "label": "WICKETS",
+      "value": "2"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "26"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "6.50"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "12.1",
+      "text": "Noor Ahmad to Naman Dhir, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.2",
+      "text": "Noor Ahmad to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.3",
+      "text": "Noor Ahmad to Tilak Varma, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.4",
+      "text": "Noor Ahmad to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "12.5",
+      "text": "Noor Ahmad to Tilak Varma, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "12.6",
+      "text": "Noor Ahmad to Pandya, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.1",
+      "text": "Noor Ahmad to Pandya, 1 leg bye",
+      "kind": "note"
+     },
+     {
+      "marker": "15.2",
+      "text": "Noor Ahmad to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.3",
+      "text": "Noor Ahmad to Pandya, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.4",
+      "text": "Noor Ahmad to Pandya, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.5",
+      "text": "Noor Ahmad to Naman Dhir, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "15.6",
+      "text": "Noor Ahmad to Pandya, no run",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1175428",
+    "name": "Anshul Kamboj",
+    "shortName": "Kamboj",
+    "teamId": "335974",
+    "role": "Bowling allrounder",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "4"
+     },
+     {
+      "label": "WICKETS",
+      "value": "3"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "32"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "8.00"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "17.2",
+      "text": "Kamboj to Minz, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "17.3",
+      "text": "Kamboj to Krish Bhagat, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "17.4",
+      "text": "Kamboj to Krish Bhagat, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "17.5",
+      "text": "Kamboj to Pandya, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "17.6",
+      "text": "Kamboj to Krish Bhagat, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.1",
+      "text": "Kamboj to Pandya, FOUR",
+      "kind": "score"
+     },
+     {
+      "marker": "19.1",
+      "text": "Kamboj to Pandya, 1 wide",
+      "kind": "note"
+     },
+     {
+      "marker": "19.2",
+      "text": "Kamboj to Pandya, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.3",
+      "text": "Kamboj to Pandya, OUT",
+      "kind": "wicket"
+     },
+     {
+      "marker": "19.4",
+      "text": "Kamboj to Boult, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "19.5",
+      "text": "Kamboj to Boult, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "19.6",
+      "text": "Kamboj to Krish Bhagat, 1 bye",
+      "kind": "note"
+     }
+    ]
+   },
+   {
+    "id": "1125688",
+    "name": "Mukesh Choudhary",
+    "shortName": "",
+    "teamId": "335974",
+    "role": "Bowler",
+    "stats": [
+     {
+      "label": "OVERS",
+      "value": "3"
+     },
+     {
+      "label": "WICKETS",
+      "value": "0"
+     },
+     {
+      "label": "RUNS CONCEDED",
+      "value": "25"
+     },
+     {
+      "label": "ECONOMY",
+      "value": "8.33"
+     }
+    ],
+    "inningsTape": [
+     {
+      "marker": "2.1",
+      "text": "Mukesh Choudhary to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.2",
+      "text": "Mukesh Choudhary to Rickelton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "2.3",
+      "text": "Mukesh Choudhary to Rickelton, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "2.4",
+      "text": "Mukesh Choudhary to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.5",
+      "text": "Mukesh Choudhary to Rickelton, 1 run",
+      "kind": "note"
+     },
+     {
+      "marker": "2.6",
+      "text": "Mukesh Choudhary to Naman Dhir, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "5.1",
+      "text": "Mukesh Choudhary to Naman Dhir, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.2",
+      "text": "Mukesh Choudhary to Naman Dhir, SIX",
+      "kind": "score"
+     },
+     {
+      "marker": "5.3",
+      "text": "Mukesh Choudhary to Naman Dhir, 1 leg bye",
+      "kind": "note"
+     },
+     {
+      "marker": "5.4",
+      "text": "Mukesh Choudhary to Rickelton, 2 runs",
+      "kind": "note"
+     },
+     {
+      "marker": "5.5",
+      "text": "Mukesh Choudhary to Rickelton, no run",
+      "kind": "note"
+     },
+     {
+      "marker": "5.6",
+      "text": "Mukesh Choudhary to Rickelton, 1 run",
+      "kind": "note"
+     }
+    ]
+   }
+  ],
+  "pulse": {
+   "value": "92/2",
+   "label": "CSK INNINGS",
+   "caption": "NEED 68 FROM 60",
+   "side": "away",
+   "statusLabel": "LIVE · 10 OV",
+   "delta": 9.2,
+   "deltaSuffix": "RUN RATE",
+   "deltaDecimals": 2,
+   "subtitle": "IPL 2026",
+   "metrics": [
+    {
+     "label": "OVERS",
+     "value": "10"
+    },
+    {
+     "label": "REQUIRED RATE",
+     "value": "6.80",
+     "gold": true
+    }
+   ]
+  }
+ },
+ "homeScore": "159/7 (20 ov)",
+ "awayScore": "92/2 (10/20 ov, target 160)",
+ "liveMinute": 10,
+ "home": {
+  "id": "335978",
+  "name": "Mumbai Indians",
+  "shortName": "MI",
+  "color": "#5cdfff",
+  "secondaryColor": "#ffffff"
+ },
+ "away": {
+  "id": "335974",
+  "name": "Chennai Super Kings",
+  "shortName": "CSK",
+  "color": "#5cdfff",
+  "secondaryColor": "#ffffff"
+ },
+ "attach": true
+}

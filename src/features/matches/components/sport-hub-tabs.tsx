@@ -19,7 +19,7 @@ export type SportHubTabsProps = {
   searchQuery?: string;
   sports?: Sport[];
 };
-const labelFor = (sport: Sport) => sport === "basketball" ? "Basketball" : sportModuleFor(sport).label;
+export const labelFor = (sport: Sport) => sport === "basketball" ? "Basketball" : sportModuleFor(sport).label;
 
 /** The dashboard's outlined sport chips, with every Sports destination available. */
 export function SportHubTabs({ selected, onSelect, onMore, searchQuery, sports = matchSportOrder }: SportHubTabsProps) {

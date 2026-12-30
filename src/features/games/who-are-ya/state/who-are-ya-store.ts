@@ -123,7 +123,8 @@ export function whoAreYaDayFor(record: WhoAreYaRecord, sport: WhoAreYaSport, day
  */
 export function submitWhoAreYaGuess(sport: WhoAreYaSport, dayKey: string, targetId: string, guessId: string): WhoAreYaDay {
   const current = getSnapshot();
-  const existing = whoAreYaDayFor(current, sport, dayKey) ?? { dayKey, targetId, guessIds: [], status: "playing" as const };
+  // The mystery on screen is the one that counts, even if the saved one has since left the pool.
+  const existing: WhoAreYaDay = { dayKey, guessIds: [], status: "playing", ...whoAreYaDayFor(current, sport, dayKey), targetId };
   if (existing.status !== "playing" || existing.guessIds.includes(guessId)) return existing;
   const guessIds = [...existing.guessIds, guessId];
   const status: WhoAreYaStatus = guessId === existing.targetId ? "won" : guessIds.length >= maxGuesses ? "lost" : "playing";

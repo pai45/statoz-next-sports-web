@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 import { LockIcon } from "@statoz/design-system/web";
@@ -13,7 +12,6 @@ import {
   predictionCardVerdicts,
   type PredictionQuiz,
 } from "@/domain/predictions";
-import { useAuthSession, useRequireAuth } from "@/features/auth";
 import { useEconomy } from "@/features/economy";
 import { matchDemoAnchor, quizzesForMatch, votesForQuestion } from "@/mocks/matches";
 import { holdFullScreenMoment, useDemoNow, usePrefersReducedMotion } from "@/shared/hooks";
@@ -26,6 +24,7 @@ import {
   predictionFor,
   type PredictionsSnapshot,
 } from "../state/prediction-store";
+import { useOpenQuiz } from "../state/use-open-quiz";
 import { useQuizSession } from "../state/use-quiz-session";
 import { Confetti, VerdictLine, suspenseMs, verdictHoldMs } from "./prediction-overlays";
 import { AnswerBoard, AnswerButtons, Cta, LockLine, Panel, ScorePicker, Trail, XpTag, type CoinState, type TrailMove } from "./quiz-flow";
@@ -50,7 +49,6 @@ export function MatchPredictTab({
   match: SportMatch;
   quizzes: PredictionQuiz[];
 }) {
-  const router = useRouter();
   const [notice, setNotice] = useState<string | null>(null);
 
   if (quizzes.length === 0) {
@@ -69,10 +67,6 @@ export function MatchPredictTab({
       quizzes={quizzes}
       notice={notice}
       onNotice={setNotice}
-      onOpen={(quizId) => {
-        setNotice(null);
-        router.push(`/matches/${match.id}/predict/${quizId}`);
-      }}
     />
   );
 }
@@ -84,38 +78,18 @@ function QuizHub({
   quizzes,
   notice,
   onNotice,
-  onOpen,
 }: {
   match: SportMatch;
   quizzes: PredictionQuiz[];
   notice: string | null;
   onNotice: (message: string | null) => void;
-  onOpen: (quizId: string) => void;
 }) {
   const singleColumn=useEditorialSingleColumn();
   const predictions = usePredictions();
   const economy = useEconomy();
-  const session = useAuthSession();
-  const requireAuth = useRequireAuth();
+  const open = useOpenQuiz(match, onNotice);
   const now = useDemoNow(matchDemoAnchor);
   const untilLockMs = Math.max(0, Date.parse(match.kickoff) - (now ?? Date.parse(matchDemoAnchor)));
-
-  const open = (quiz: PredictionQuiz) => {
-    if (session.status === "guest") {
-      requireAuth({
-        intent: "predict",
-        message: "Log in to answer match missions and save your prediction history.",
-      });
-      return;
-    }
-    const entry = predictionFor(predictions, match.id, quiz.id);
-    const communityResults = entry == null && match.status === "finished";
-    if (entry == null && match.status !== "scheduled" && !communityResults) {
-      onNotice("Kickoff has passed. New predictions are closed.");
-      return;
-    }
-    onOpen(quiz.id);
-  };
 
   return (
     <div className={styles.hub}>
@@ -131,7 +105,7 @@ function QuizHub({
             prediction={predictionFor(predictions, match.id, quiz.id)}
             coins={isContestQuiz(quiz) ? economy.coins : undefined}
             now={now ?? undefined}
-            onOpen={() => open(quiz)}
+            onOpen={() => open(quiz.id)}
             onBlocked={onNotice}
           />
         ))}

@@ -4,10 +4,10 @@ import Image from "next/image";
 
 import type { SportMatch, SportTeam } from "@/domain/matches";
 import { TeamBadge } from "@/features/matches/components/team-badge";
+import { useBrowserTimeZone } from "@/features/matches/use-browser-time-zone";
 import { matchDemoAnchor } from "@/mocks/matches";
 import { publicAsset } from "@/shared/config";
 import { useDemoNow } from "@/shared/hooks";
-import { formatKickoffTime } from "@/shared/utils";
 
 import { lockCountdown } from "../lock-countdown";
 import styles from "./predictions.module.css";
@@ -15,6 +15,8 @@ import styles from "./predictions.module.css";
 /** The match in one small line at the top, over the sport's own ground: the art the Quiz tab uses. */
 export function QuizScene({ match, hideScore }: { match: SportMatch; /** The reveal is about to say it. */ hideScore: boolean }) {
   const race = match.sport === "motorsport";
+  // The same local clock as the match page this quiz was opened from.
+  const timeZone = useBrowserTimeZone();
   return (
     <section className={styles.scene} aria-label={race ? "Race summary" : "Match summary"}>
       <h1 className={styles.fixture} data-race={race || undefined}>
@@ -27,7 +29,7 @@ export function QuizScene({ match, hideScore }: { match: SportMatch; /** The rev
         <span className={styles.middle}>
           <strong>
             {race ? match.home.name
-              : match.status === "scheduled" ? formatKickoffTime(match.kickoff)
+              : match.status === "scheduled" ? new Date(match.kickoff).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone })
                 : hideScore ? "v" : `${shortScore(match.homeScore)} – ${shortScore(match.awayScore)}`}
           </strong>
           <SceneStatus match={match} />

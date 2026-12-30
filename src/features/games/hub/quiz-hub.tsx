@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { accentVar, FlameIcon, MenuBookIcon, TimerIcon } from "@statoz/design-system/web";
 import { sportOrder, type Sport } from "@/domain/sports";
 import { AdSlot } from "@/features/ads";
 import { AllSportsSelector, type SportSelectorCount } from "@/features/matches/components/all-sports-selector";
 import { SportHubTabs } from "@/features/matches/components/sport-hub-tabs";
-import { useHomeHubTheme } from "@/features/shell/components/home-hub-surface";
 import { currentStreak, useIsStreakHydrated, useStreakSnapshot } from "@/features/streaks/state/streak-store";
 import { dailyGamesFor, gameCountForSport, gameRegistry, quizPathsGameFor, sportForGame } from "@/mocks/games";
 import { usePrefersReducedMotion } from "@/shared/hooks";
@@ -42,9 +41,6 @@ import { hubHref } from "./links";
 const rotateMs = 9000;
 
 export function QuizHub({ sport }: { sport: Sport | null }) {
-  const publishTheme = useHomeHubTheme();
-  useLayoutEffect(() => publishTheme(sport ?? "trending"), [sport, publishTheme]);
-
   const { countdown, dayKey } = useDailyCountdown();
   const board = useDailyBoard(dayKey);
   const streakSnapshot = useStreakSnapshot();

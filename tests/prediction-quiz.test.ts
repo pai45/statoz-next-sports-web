@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { quizMaxReward, scorableCount, type UserPrediction } from "../src/domain/predictions";
+import { quizMaxReward, rankedBoard, scorableCount, type PredictionQuiz, type UserPrediction } from "../src/domain/predictions";
 import { moveBoost, suggestBoosts } from "../src/features/predictions/boosts";
 import { resolveQuizHubVisual } from "../src/features/predictions/hub-visual";
 import { lockCountdown } from "../src/features/predictions/lock-countdown";
-import { settlementFor } from "../src/features/predictions/state/prediction-store";
-import { matchById, quizForMatch, votesForQuestion } from "../src/mocks/matches";
+import { boardPlaceFor, settlementFor } from "../src/features/predictions/state/prediction-store";
+import { matchBoardRivals, matchById, quizForMatch, votesForQuestion } from "../src/mocks/matches";
 
 function card(matchId: string, quizId: string, answers: Record<string, number>, over: Partial<UserPrediction> = {}) {
   const match = matchById(matchId);
@@ -20,23 +20,41 @@ function card(matchId: string, quizId: string, answers: Record<string, number>, 
   return { match, quiz, prediction };
 }
 
-// CHE 3-0 LIV: the exact score, the winner and "Chelsea win" settle; the first-goal window is void.
+// CHE 3-0 LIV, first goal on 17 minutes: every answer here is right.
 const chelsea = { exact_score: 300, match_result_mcq: 0, first_goal_window_mcq: 1, team_wins_match: 0 };
+
+/** The same quiz with its first-goal question void, as it is when nobody logged the goals. */
+const withVoid = (quiz: PredictionQuiz): PredictionQuiz => ({
+  ...quiz,
+  questions: quiz.questions.map((question) => question.id === "first_goal_window_mcq" ? { ...question, settledOptionIndex: undefined, forcedVoid: true } : question),
+});
 
 test("a score is out of the questions that could be marked, never the void ones", () => {
   const { match, quiz, prediction } = card("401879213", "main", chelsea);
-  assert.equal(quiz.questions.length, 4);
-  assert.equal(scorableCount(quiz), 3);
+  for (const [entry, scorable] of [[quiz, 4], [withVoid(quiz), 3]] as const) {
+    assert.equal(entry.questions.length, 4);
+    assert.equal(scorableCount(entry), scorable);
+    const outcome = settlementFor(match, entry, prediction);
+    assert.deepEqual([outcome.correctCount, outcome.scorable], [scorable, scorable]);
+    assert.equal(outcome.rank, 1);
+    assert.equal(outcome.prizeOz, 2000);
+  }
+});
+
+test("a contest finish is the place the leaderboard shows", () => {
+  const { match, quiz, prediction } = card("401879213", "main", { ...chelsea, exact_score: 200, team_wins_match: 1 });
   const outcome = settlementFor(match, quiz, prediction);
-  assert.deepEqual([outcome.correctCount, outcome.scorable], [3, 3]);
-  assert.equal(outcome.rank, 1);
-  assert.equal(outcome.prizeOz, 2000);
+  const place = boardPlaceFor(match, quiz, outcome.correctCount, 4);
+  const board = rankedBoard([...matchBoardRivals(match.id, quiz.id, quiz.questions.length), { rank: 0, name: "You", points: place.points, correct: 2, movement: 0, isUser: true, isNew: false }]);
+  assert.equal(outcome.rank, board.find((entry) => entry.isUser)?.rank);
+  assert.equal(outcome.fieldSize, board.length);
 });
 
 test("boosts pay only on right answers, and a void answer pays nothing", () => {
-  const { match, quiz, prediction } = card("401879213", "main", { ...chelsea, exact_score: 200 }, {
+  const { match, quiz: full, prediction } = card("401879213", "main", { ...chelsea, exact_score: 200 }, {
     multipliersByQuestion: { match_result_mcq: "x2", exact_score: "x15" },
   });
+  const quiz = withVoid(full);
   const outcome = settlementFor(match, quiz, prediction);
   assert.equal(outcome.correctCount, 2);
   assert.equal(outcome.xp, 90 * 2 + 60);
@@ -44,14 +62,16 @@ test("boosts pay only on right answers, and a void answer pays nothing", () => {
 });
 
 test("the hub card shows the same score as the result", () => {
-  const { match, quiz, prediction } = card("401879213", "main", chelsea, { status: "settled", correctCount: 3, rewardEarned: 275 });
+  const { match, quiz, prediction } = card("401879213", "main", chelsea, { status: "settled", correctCount: 4, rewardEarned: 365 });
   const visual = resolveQuizHubVisual(match, quiz, prediction);
-  assert.equal(visual.ctaText, "3 / 3 CORRECT");
+  assert.equal(visual.ctaText, "4 / 4 CORRECT");
   assert.equal(visual.progress, 1);
 });
 
 test("a quiz with every question void reads as not scored", () => {
-  const { match, quiz, prediction } = card("f1_belgian_gp", "main", { q1: 0, q2: 1 }, { status: "settled", correctCount: 0 });
+  const { match, quiz: marked, prediction } = card("f1_belgian_gp", "main", { q1: 0, pole_wins: 1 }, { status: "settled", correctCount: 0 });
+  assert.equal(scorableCount(marked), marked.questions.length);
+  const quiz = { ...marked, questions: marked.questions.map((question) => ({ ...question, settledOptionIndex: undefined, forcedVoid: true })) };
   assert.equal(scorableCount(quiz), 0);
   assert.equal(settlementFor(match, quiz, prediction).xp, 0);
   assert.equal(resolveQuizHubVisual(match, quiz, prediction).ctaText, "NOT SCORED");

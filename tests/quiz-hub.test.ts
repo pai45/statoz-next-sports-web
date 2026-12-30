@@ -113,62 +113,116 @@ test("every daily is playable without an account; quiz paths are not", () => {
 
 /* ---- Who Are Ya ------------------------------------------------------------ */
 
-import { attributeSpecs, poolFor, whoAreYaSports } from "../src/features/games/who-are-ya/engine/pool";
-import { compareGuess } from "../src/features/games/who-are-ya/engine/compare";
+import { existsSync } from "node:fs";
+import { ageOn, clueSpecs, poolFor, portraitPath, whoAreYaSports, type WhoAthlete } from "../src/features/games/who-are-ya/engine/pool";
+import { clueRulesOut, compareGuess, factsOf, knownSoFar, sentenceFor } from "../src/features/games/who-are-ya/engine/compare";
 import { mysteryFor } from "../src/features/games/who-are-ya/engine/daily";
-import type { WhoAthlete } from "../src/features/games/who-are-ya/engine/pool";
+import { lessonFor, lessonIds, tourOf } from "../src/features/games/who-are-ya/engine/lesson";
 
-function athlete(values: Record<string, string | number>, clubs: string[] = []): WhoAthlete {
-  return { id: JSON.stringify(values), name: "x", values, clubs };
-}
+const dayAfter = (day: number) => {
+  const date = new Date(2026, 0, 1 + day);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+};
 
-test("who are ya pools come only from players with a card and a career route", () => {
+test("who are ya players have every clue, and every portrait named is there", () => {
   for (const sport of whoAreYaSports) {
     const pool = poolFor(sport);
-    assert.ok(pool.length >= 25, `${sport} pool ${pool.length}`);
+    assert.ok(pool.length >= 150, `${sport} pool ${pool.length}`);
+    assert.equal(new Set(pool.map((player) => player.id)).size, pool.length);
     for (const player of pool) {
-      for (const spec of attributeSpecs[sport]) assert.notEqual(player.values[spec.key], undefined, `${player.name} ${spec.key}`);
+      const age = ageOn(player.born, "2026-12-30");
+      assert.ok(age >= 15 && age <= 50, `${player.name} is ${age}`);
+      for (const fact of factsOf(sport, player, "2026-12-30")) {
+        assert.equal(fact.state, "hit", `${player.name} ${fact.label}`);
+        assert.ok(fact.value && !/undefined|NaN/.test(fact.value), `${player.name} ${fact.label} ${fact.value}`);
+      }
+      const thumb = portraitPath(sport, player, "thumbs");
+      if (thumb) assert.ok(existsSync(`public${thumb}`), thumb);
     }
   }
 });
 
-test("who are ya deals one mystery per sport per day, and it is in the pool", () => {
-  for (const sport of whoAreYaSports) {
-    const today = mysteryFor(sport, "2026-11-11");
-    assert.ok(today && poolFor(sport).includes(today));
-    assert.equal(mysteryFor(sport, "2026-11-11")?.id, today?.id);
-  }
-  // No repeat until the pool is used up.
-  const seen = new Set<string>();
-  const size = poolFor("football").length;
-  for (let day = 0; day < size; day += 1) {
-    const date = new Date(2026, 0, 1 + day);
-    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-    seen.add(mysteryFor("football", key)!.id);
-  }
-  assert.equal(seen.size, size);
+test("who are ya has its own ground for every sport", () => {
+  for (const sport of whoAreYaSports) assert.ok(existsSync(`public/assets/backgrounds/who-are-ya/${sport}.svg`), sport);
 });
 
-test("who are ya clues: exact, near by group, overlap, past club and number range", () => {
-  const specs = attributeSpecs.football;
-  const target = athlete({ nation: "ARG", position: "RW/CAM", club: "Inter Miami", debut: 2004, clubs: 3, ovr: 92 }, ["Barcelona", "Paris SG", "Inter Miami"]);
-  const guess = athlete({ nation: "BRA", position: "CAM", club: "Barcelona", debut: 2006, clubs: 6, ovr: 92 });
-  const tiles = Object.fromEntries(compareGuess(specs, guess, target).map((tile) => [tile.key, tile]));
-  assert.equal(tiles.nation.state, "near"); // both South America
-  assert.equal(tiles.position.state, "near"); // shares CAM
-  assert.equal(tiles.club.state, "near"); // the mystery player also played for Barcelona
-  assert.deepEqual([tiles.debut.state, tiles.debut.arrow], ["near", "down"]); // within 2, theirs is earlier
-  assert.deepEqual([tiles.clubs.state, tiles.clubs.arrow], ["miss", "down"]);
-  assert.equal(tiles.ovr.state, "hit");
-  const far = athlete({ nation: "ENG", position: "ST", club: "Chelsea", debut: 2015, clubs: 3, ovr: 80 });
-  const farTiles = Object.fromEntries(compareGuess(specs, far, target).map((tile) => [tile.key, tile]));
-  assert.equal(farTiles.nation.state, "miss");
-  assert.equal(farTiles.club.state, "miss");
-  assert.equal(farTiles.clubs.state, "hit");
-  assert.deepEqual([farTiles.ovr.state, farTiles.ovr.arrow], ["miss", "up"]);
-  // Basketball: same conference is near.
-  const east = Object.fromEntries(compareGuess(attributeSpecs.basketball, athlete({ team: "ATL", position: "PG", debut: 2018, clubs: 1, ovr: 90 }), athlete({ team: "BOS", position: "SF", debut: 2017, clubs: 1, ovr: 94 })).map((t) => [t.key, t]));
-  assert.equal(east.team.state, "near");
+test("who are ya deals one well-known mystery a day, with a photo, and none twice until all are used", () => {
+  for (const sport of whoAreYaSports) {
+    const famous = poolFor(sport).filter((player) => player.famous);
+    assert.ok(famous.length >= 40, `${sport} ${famous.length}`);
+    const seen = new Set<string>();
+    for (let day = 0; day < famous.length; day += 1) {
+      const mystery = mysteryFor(sport, dayAfter(day))!;
+      assert.ok(mystery.famous && existsSync(`public${portraitPath(sport, mystery, "photos")}`), mystery.name);
+      seen.add(mystery.id);
+    }
+    assert.equal(seen.size, famous.length);
+  }
+});
+
+function footballer(country: string, continent: string, team: string, league: string, position: string, part: string, born: string, number: number): WhoAthlete {
+  return { id: `${country}${team}${born}`, name: "x", art: "", famous: false, born, facts: { country, team, position, number }, groups: { country: [continent], team: [league], position: [part] } };
+}
+
+test("who are ya clues: match, close by group or number, and which way to go", () => {
+  const day = "2026-06-10";
+  const target = footballer("Argentina", "South America", "Inter Miami", "MLS", "Winger", "Attack", "1990-06-11", 10);
+  assert.equal(ageOn(target.born, day), 35);
+  assert.equal(ageOn(target.born, "2026-06-11"), 36);
+  const guess = footballer("Brazil", "South America", "Santos", "Brasileirão", "Striker", "Attack", "1992-01-01", 10);
+  const tiles = Object.fromEntries(compareGuess("football", guess, target, day).map((tile) => [tile.key, tile]));
+  assert.deepEqual([tiles.country.state, tiles.team.state, tiles.position.state, tiles.number.state], ["near", "miss", "near", "hit"]);
+  assert.deepEqual([tiles.age.state, tiles.age.arrow, tiles.age.hint], ["near", "up", "Older"]);
+  assert.equal(sentenceFor("football", compareGuess("football", guess, target, day)), "Same shirt number. Look for someone older.");
+
+  const known = (...guesses: WhoAthlete[]) => Object.fromEntries(knownSoFar("football", guesses, target, day).map((clue) => [clue.key, clue.value]));
+  assert.deepEqual(known(), { country: null, team: null, position: null, age: null, number: null });
+  assert.deepEqual(known(guess), { country: "South America", team: null, position: "Attack", age: "35–36", number: "10" });
+  const young = footballer("Spain", "Europe", "Barcelona", "La Liga", "Winger", "Attack", "2006-01-01", 19);
+  assert.deepEqual(known(young), { country: null, team: null, position: "Winger", age: "23+", number: "Under 17" });
+  assert.equal(known(young, guess).age, "35–36");
+  // 34 is just under and 36 just over, so 35 is certain and the line stops pointing.
+  const older = footballer("Brazil", "South America", "Santos", "Brasileirão", "Striker", "Attack", "1990-01-01", 9);
+  assert.equal(known(guess, older).age, "35");
+  assert.equal(sentenceFor("football", compareGuess("football", older, target, day), knownSoFar("football", [guess, older], target, day)), "Same continent.");
+});
+
+test("who are ya never tells the player something untrue about the mystery", () => {
+  for (const sport of whoAreYaSports) {
+    const pool = poolFor(sport);
+    for (let day = 0; day < 40; day += 1) {
+      const key = dayAfter(day);
+      const mystery = mysteryFor(sport, key)!;
+      const guesses = dailySlice(pool.length, `test:${sport}`, day, 5).map((index) => pool[index]);
+      assert.equal(clueRulesOut(sport, mystery, mystery, guesses, key), null, `${mystery.name} on ${key}`);
+    }
+  }
+});
+
+test("who are ya practice rounds show every colour, and few well-known names fit after them", () => {
+  for (const sport of whoAreYaSports) {
+    for (let index = 0; index < 2; index += 1) {
+      // The second round is dealt when the first would give today's answer away.
+      const lesson = lessonFor(sport, index === 0 ? undefined : lessonIds[sport][0].target);
+      assert.equal(lesson.target.id, lessonIds[sport][index].target);
+      for (const day of ["2026-12-30", "2027-07-01", "2028-12-30"]) {
+        const tiles = compareGuess(sport, lesson.guess, lesson.target, day);
+        for (const state of ["hit", "near", "miss"]) assert.ok(tiles.some((tile) => tile.state === state), `${sport} ${index} ${state}`);
+        assert.ok(tiles.some((tile) => tile.state === "miss" && tile.arrow), `${sport} ${index} arrow`);
+        const close = tiles.find((tile) => tile.state === "near")!;
+        assert.ok(clueSpecs[sport].find((spec) => spec.key === close.key)!.close);
+        // Nobody is offered, so the clues have to lead there: the answer fits, and little else that is famous does.
+        const fitting = poolFor(sport).filter((player) => player.famous && !clueRulesOut(sport, player, lesson.target, [lesson.guess], day));
+        assert.ok(fitting.includes(lesson.target) && fitting.length <= 3, `${sport} ${index} ${fitting.map((player) => player.name)}`);
+        // The coach goes through one tile of each colour, and each line is about the tile it points at.
+        const tour = tourOf(sport, tiles);
+        assert.deepEqual(tour.map(({ tile }) => tiles[tile].state), ["hit", "near", "miss"]);
+        assert.match(tour[0].text, /^Green is a match: same \w/);
+        assert.match(tour[1].text, /^Gold is close: \w/);
+        assert.match(tour[2].text, /^Grey is no match: go (older|younger|higher|lower|taller|shorter)$/);
+      }
+    }
+  }
 });
 
 /* ---- Football Grid --------------------------------------------------------- */
