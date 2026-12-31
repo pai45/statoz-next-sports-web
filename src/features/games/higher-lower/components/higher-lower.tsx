@@ -1,365 +1,339 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { ArrowRightIcon, CalendarIcon, InfinityIcon, Monogram, ReplayIcon, UnderlineTabs } from "@statoz/design-system/web";
-import { Button } from "@/design-system/components/actions/button/button";
+import { CheckIcon, CloseIcon, FlameIcon, StarIcon } from "@statoz/design-system/web";
 import type { PlayerCard } from "@/domain/cards";
 import type { Sport } from "@/domain/sports";
-import { portraitForCard } from "@/features/packs/data/portraits";
-import { publicAsset } from "@/shared/config";
-import { useCountUp, usePrefersReducedMotion } from "@/shared/hooks";
 import { sportForGame } from "@/mocks/games";
+import { useFullScreenMoment, usePrefersReducedMotion } from "@/shared/hooks";
 
 import type { GameLauncherProps } from "../../components/game-launcher";
-import { DailyFrame, DailyIntro, DailyNotice, DailyResult, DailyScore, DailyStats } from "../../daily/components/daily-kit";
+import { useDailyLeave } from "../../daily/components/daily-kit";
 import { dailyNumberFor, todayKey } from "../../daily/day";
 import { shareTextFor } from "../../daily/share";
-import { ArenaDialog } from "../../quiz/components/arena-shell";
-import arena from "../../quiz/components/arena.module.css";
-import { RoundMetric, RoundProgress, RoundVerdict } from "../../quiz/components/quiz-round";
-import round from "../../quiz/components/quiz-round.module.css";
+import { After } from "../../shared/stage/after";
+import { buzz, useArmed } from "../../shared/stage/effects";
+import { Climb, Confetti, Cta, Earned, Plate, Quiet, Say, Score, Stage, Start, Trail, Ways, type TrailCoin } from "../../shared/stage/stage";
+import type { GameId } from "../../types";
 import { dailyRounds, higherLowerXp } from "../constants";
 import { chainFromSeed, dailyChain, isRightCall, type Call } from "../engine/chain";
-import {
-  higherLowerDayFor,
-  recordEndlessStreak,
-  recordHigherLowerCall,
-  useHigherLowerRecord,
-} from "../state/higher-lower-store";
+import { longestRun, runAt } from "../engine/runs";
+import { higherLowerDayFor, recordEndlessStreak, recordHigherLowerCall, useHigherLowerRecord } from "../state/higher-lower-store";
+import { Duel, swingMs } from "./duel";
 import styles from "./higher-lower.module.css";
 
 /**
- * Higher or Lower on StatOz card ratings. DAILY is a fixed chain of ten calls,
- * the same for everyone; ENDLESS keeps going until the first wrong call.
+ * Higher or Lower on StatOz card ratings. The day's chain is ten calls, the
+ * same for everyone; endless goes on until the first wrong one.
  *
- * Two cards face off: the known rating on the left, a "?" on the right. The
- * buttons say the rest, so the board carries no instructions; the question
- * is spoken to screen readers and focused each round.
+ * One press is a call and the next pair comes by itself: the lift stops, and
+ * the card that was the question slides over to become the one to beat.
  */
 
-const title = "Higher or Lower";
-const revealMs = 1100;
-type Mode = "daily" | "endless";
-type Reveal = { right: boolean };
+const look = { room: "higher-lower", tone: "var(--ds-color-accent-lime)", title: "Higher or Lower" } as const;
+/** After the lift has stopped: long enough to see it, and longer to see why it was wrong. */
+const holdMs = { hit: 900, miss: 1900 };
 
 export function HigherLower({ game }: GameLauncherProps) {
   const sport = sportForGame(game);
-  const [dayKey] = useState(() => todayKey());
-  const [mode, setMode] = useState<Mode>("daily");
-  // An endless run in progress is lost on leaving it, so that asks first.
-  const [endlessLive, setEndlessLive] = useState(false);
-  const [confirmSwitch, setConfirmSwitch] = useState(false);
-  const modes: Mode[] = ["daily", "endless"];
-
-  const choose = (next: Mode) => {
-    if (next === mode) return;
-    if (mode === "endless" && endlessLive) {
-      setConfirmSwitch(true);
-      return;
-    }
-    setMode(next);
+  const { bestEndless } = useHigherLowerRecord();
+  const [endless, setEndless] = useState(false);
+  /** Sent here from endless to play the day's chain, so it opens on the first pair. */
+  const [begin, setBegin] = useState(false);
+  const best = bestEndless[sport] ?? 0;
+  const leaveEndless = (toChain: boolean) => {
+    setBegin(toChain);
+    setEndless(false);
   };
-
-  return (
-    <DailyFrame sport={sport} title={title} dayKey={mode === "daily" ? dayKey : null}>
-      <div className={styles.tabs}>
-        <UnderlineTabs
-          label="Mode"
-          accent="var(--arena-accent)"
-          activeIndex={modes.indexOf(mode)}
-          onChange={(index) => choose(modes[index])}
-          tabs={[
-            { id: "daily", label: "Daily", icon: <CalendarIcon size={18} />, showLabel: true },
-            { id: "endless", label: "Endless", icon: <InfinityIcon size={18} />, showLabel: true },
-          ]}
-        />
-      </div>
-      {mode === "daily" ? (
-        <Daily game={game} sport={sport} dayKey={dayKey} onEndless={() => setMode("endless")} />
-      ) : (
-        <Endless sport={sport} onLiveChange={setEndlessLive} />
-      )}
-      {confirmSwitch ? (
-        <ArenaDialog title="End this run?" onClose={() => setConfirmSwitch(false)}>
-          <p className={arena.bodyCopy}>Your endless streak ends here. Your best is already saved.</p>
-          <Button size="lg" fullWidth accent="var(--arena-accent)" onClick={() => setConfirmSwitch(false)}>
-            Keep going
-          </Button>
-          <button
-            type="button"
-            className={arena.secondary}
-            onClick={() => {
-              setConfirmSwitch(false);
-              setEndlessLive(false);
-              setMode("daily");
-            }}
-          >
-            Go to daily
-          </button>
-        </ArenaDialog>
-      ) : null}
-    </DailyFrame>
-  );
+  return endless ? <Endless sport={sport} best={best} onLeave={leaveEndless} /> : <Daily sport={sport} game={game} begin={begin} best={best} onEndless={() => setEndless(true)} />;
 }
 
-/* ---- Daily ------------------------------------------------------------------- */
+/* ---- One call ------------------------------------------------------------------------ */
 
-function Daily({ game, sport, dayKey, onEndless }: { game: GameLauncherProps["game"]; sport: Sport; dayKey: string; onEndless: () => void }) {
-  const record = useHigherLowerRecord();
+type Reveal = { call: Call; right: boolean; settled: boolean };
+
+/** A call from the press to the next pair: the lift swings, it stops, it holds, it moves on. */
+function useCall(onNext: (right: boolean) => void) {
   const reduced = usePrefersReducedMotion();
-  const chain = useMemo(() => dailyChain(sport, dayKey), [sport, dayKey]);
-  const calls = higherLowerDayFor(record, sport, dayKey)?.calls ?? [];
-  const [started, setStarted] = useState(false);
-  // The round on screen. It trails the saved calls while a reveal plays.
-  const [shown, setShown] = useState<number | null>(null);
   const [reveal, setReveal] = useState<Reveal | null>(null);
-  const index = shown ?? calls.length;
-
+  const hold = reveal?.right ? holdMs.hit : holdMs.miss;
+  /** Stops the lift, or goes on from where it stopped. */
+  const step = () => {
+    if (!reveal) return;
+    if (reveal.settled) {
+      setReveal(null);
+      onNext(reveal.right);
+    } else {
+      buzz(reveal.right ? "hit" : "miss");
+      setReveal({ ...reveal, settled: true });
+    }
+  };
+  const latest = useRef(step);
+  useEffect(() => {
+    latest.current = step;
+  });
   useEffect(() => {
     if (!reveal) return;
-    const id = window.setTimeout(() => {
-      setReveal(null);
-      setShown(null);
-    }, reduced ? 600 : revealMs);
+    const id = window.setTimeout(() => latest.current(), reveal.settled ? hold : reduced ? 0 : swingMs);
     return () => window.clearTimeout(id);
-  }, [reveal, reduced]);
-
-  if (chain.length < dailyRounds + 1) return <DailyNotice sport={sport}>Today’s chain couldn’t be built.</DailyNotice>;
-
-  if (index >= dailyRounds && !reveal) {
-    const right = calls.filter(Boolean).length;
-    const perfect = right === calls.length;
-    return (
-      <DailyResult
-        sport={sport}
-        heading={perfect ? "Perfect chain" : "Daily chain complete"}
-        nextLabel="Next chain in"
-        shareText={shareTextFor({ game: title, sport, dailyNumber: dailyNumberFor(dayKey), score: `${right}/${calls.length}`, steps: calls })}
-        score={
-          <DailyScore value={right} total={calls.length} caption="Right calls" label={`${right} of ${calls.length} right`} perfect={perfect}>
-            <RoundProgress answers={calls} total={calls.length} />
-            <DailyStats>
-              <RoundMetric label="XP earned" tone="gold">
-                +{higherLowerXp(right, calls.length)}
-              </RoundMetric>
-            </DailyStats>
-          </DailyScore>
-        }
-        actions={
-          <button type="button" className={arena.secondary} onClick={onEndless}>
-            <InfinityIcon size={18} aria-hidden /> Play endless
-          </button>
-        }
-      />
-    );
-  }
-
-  if (calls.length === 0 && !started) {
-    return (
-      <DailyIntro
-        game={game}
-        heading="Higher or lower?"
-        rule={<>Is the next player&apos;s StatOz card rated higher or lower? Same chain for everyone today.</>}
-        facts={[
-          { label: "Calls", value: dailyRounds },
-          { label: "Ratings", value: "Cards" },
-          { label: "Entry", value: "Free" },
-        ]}
-        startLabel="Start today’s chain"
-        onStart={() => setStarted(true)}
-      />
-    );
-  }
-
-  return (
-    <Board
-      previous={chain[index]}
-      next={chain[index + 1]}
-      reveal={reveal}
-      track={
-        <div className={round.track}>
-          <span>
-            Call <strong>{Math.min(index + 1, dailyRounds)}</strong> / {dailyRounds}
-          </span>
-          <RoundProgress answers={calls} total={dailyRounds} current={index} />
-        </div>
-      }
-      onCall={(call) => {
-        const right = isRightCall(chain[index], chain[index + 1], call);
-        // Saved before the reveal, so a reload cannot take the call back.
-        setShown(index);
-        recordHigherLowerCall(sport, dayKey, right);
-        setReveal({ right });
-      }}
-    />
-  );
+  }, [reveal, hold, reduced]);
+  return { reveal, hold, step, start: (call: Call, right: boolean) => setReveal({ call, right, settled: false }) };
 }
 
-/* ---- Endless ----------------------------------------------------------------- */
-
-function Endless({ sport, onLiveChange }: { sport: Sport; onLiveChange: (live: boolean) => void }) {
-  const record = useHigherLowerRecord();
-  const reduced = usePrefersReducedMotion();
-  const [seed, setSeed] = useState(() => `higher-lower:endless:${Date.now()}`);
-  const chain = useMemo(() => chainFromSeed(sport, seed, 300), [sport, seed]);
-  const [index, setIndex] = useState(0);
-  const [reveal, setReveal] = useState<Reveal | null>(null);
-  const [over, setOver] = useState(false);
-  const best = record.bestEndless[sport] ?? 0;
-  // The best as it stood when this run began: the record updates as the run
-  // climbs, so comparing against it live would call a tie a new best.
-  const [bestAtStart, setBestAtStart] = useState(best);
-
-  useEffect(() => onLiveChange(index > 0 && !over), [index, over, onLiveChange]);
-  useEffect(() => () => onLiveChange(false), [onLiveChange]);
-
+/** The pair, the line and the two keys. */
+function Board({ chain, index, run, reveal, onCall, onStep }: { chain: readonly PlayerCard[]; index: number; run: number; reveal: Reveal | null; onCall: (call: Call) => void; onStep: () => void }) {
+  const from = chain[index];
+  const to = chain[index + 1];
+  const board = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!reveal) return;
-    const id = window.setTimeout(() => {
-      if (reveal.right) setIndex((current) => current + 1);
-      else setOver(true);
-      setReveal(null);
-    }, reduced ? 600 : revealMs);
-    return () => window.clearTimeout(id);
-  }, [reveal, reduced]);
-
-  if (chain.length < 2) return <DailyNotice sport={sport}>Not enough players to play endless.</DailyNotice>;
-
-  if (over || index + 1 >= chain.length) {
-    const newBest = index > bestAtStart;
-    return (
-      <div className={round.resultLayout}>
-        <DailyScore value={index} caption={newBest ? "New best streak" : `Streak · best ${best}`} label={`Streak of ${index}`} perfect={newBest} />
-        <div className={round.resultActions}>
-          <h2>{newBest ? "New best" : "Run over"}</h2>
-          <Button
-            size="lg"
-            fullWidth
-            accent="var(--arena-accent)"
-            leadingIcon={<ReplayIcon size={18} />}
-            onClick={() => {
-              setBestAtStart(best);
-              setSeed(`higher-lower:endless:${Date.now()}`);
-              setIndex(0);
-              setOver(false);
-            }}
-          >
-            Play again
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <Board
-      previous={chain[index]}
-      next={chain[index + 1]}
-      reveal={reveal}
-      track={
-        <dl className={`${round.metrics} ${styles.endlessTrack}`}>
-          <RoundMetric label="Streak">{index}</RoundMetric>
-          <RoundMetric label="Best" tone="gold">
-            {Math.max(best, index)}
-          </RoundMetric>
-        </dl>
-      }
-      onCall={(call) => {
-        const right = isRightCall(chain[index], chain[index + 1], call);
-        if (right) recordEndlessStreak(sport, index + 1);
-        setReveal({ right });
-      }}
-    />
-  );
-}
-
-/* ---- The board: two cards and a call ------------------------------------------ */
-
-function Board({
-  previous,
-  next,
-  reveal,
-  track,
-  onCall,
-}: {
-  previous: PlayerCard;
-  next: PlayerCard;
-  reveal: Reveal | null;
-  track: React.ReactNode;
-  onCall: (call: Call) => void;
-}) {
-  const question = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    question.current?.focus({ preventScroll: true });
-  }, [next.id]);
-  const locked = reveal !== null;
+    board.current?.focus({ preventScroll: true });
+  }, [to.id]);
+  const settled = reveal?.settled ?? false;
+  const gap = to.rating - from.rating;
+  const answer: Call = gap > 0 ? "higher" : "lower";
 
   return (
     <div
+      ref={board}
+      tabIndex={-1}
       className={styles.board}
+      role="group"
+      aria-label={`Is ${to.name} rated higher or lower than ${from.name}, who is rated ${from.rating}?`}
       onKeyDown={(event) => {
-        if (locked || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (reveal || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
         const call: Call | null = event.key === "ArrowUp" || event.key === "h" ? "higher" : event.key === "ArrowDown" || event.key === "l" ? "lower" : null;
         if (!call) return;
         event.preventDefault();
         onCall(call);
       }}
     >
-      {track}
-      <h2 ref={question} tabIndex={-1} className="sr-only">
-        Is {next.name} rated higher or lower than {previous.name}, who is rated {previous.rating}?
-      </h2>
-      <div className={styles.duel} key={next.id}>
-        <RatingCard card={previous} rating={previous.rating} tone="known" />
-        <span className={styles.vs} aria-hidden>
-          VS
-        </span>
-        <RatingCard card={next} rating={reveal ? next.rating : null} tone={reveal ? (reveal.right ? "right" : "wrong") : "hidden"} />
+      <Duel chain={chain} index={index} call={reveal?.call ?? null} settled={settled} run={run} />
+      <Say id={`${to.id}-${settled}`} tone={settled ? (reveal?.right ? "hit" : "miss") : undefined}>
+        {settled ? `${reveal?.right ? "Yes" : "No"}, ${Math.abs(gap)} ${answer}` : `Higher or lower than ${from.rating}?`}
+      </Say>
+      <div className={styles.keys}>
+        {(["higher", "lower"] as const).map((call) => {
+          const picked = reveal?.call === call;
+          const state = !reveal ? undefined : !settled ? (picked ? "picked" : "rest") : call === answer ? "hit" : picked ? "miss" : "rest";
+          return (
+            <button key={call} type="button" className={styles.key} data-call={call} data-state={state} disabled={reveal !== null} aria-keyshortcuts={call === "higher" ? "ArrowUp h" : "ArrowDown l"} onClick={() => onCall(call)}>
+              {state === "hit" ? <CheckIcon size={22} aria-label="Right:" /> : state === "miss" ? <CloseIcon size={22} aria-label="Wrong:" /> : <Climb />}
+              {call === "higher" ? "Higher" : "Lower"}
+            </button>
+          );
+        })}
       </div>
-      <div className={styles.calls} role="group" aria-label="Your call">
-        <button type="button" className={styles.call} data-call="higher" disabled={locked} aria-keyshortcuts="ArrowUp h" onClick={() => onCall("higher")}>
-          <ArrowRightIcon size={20} aria-hidden />
-          Higher
-        </button>
-        <button type="button" className={styles.call} data-call="lower" disabled={locked} aria-keyshortcuts="ArrowDown l" onClick={() => onCall("lower")}>
-          <ArrowRightIcon size={20} aria-hidden />
-          Lower
-        </button>
-      </div>
-      <div className={styles.status} role="status" aria-atomic="true">
-        {reveal ? (
-          <RoundVerdict kind={reveal.right ? "correct" : "incorrect"}>
-            {next.name} is rated {next.rating}
-          </RoundVerdict>
-        ) : null}
-      </div>
+      {reveal ? <button type="button" className={styles.skip} aria-label="Next" onClick={onStep} /> : null}
     </div>
   );
 }
 
-function RatingCard({ card, rating, tone }: { card: PlayerCard; rating: number | null; tone: "known" | "hidden" | "right" | "wrong" }) {
-  const portrait = portraitForCard(card);
-  const shown = useCountUp(rating ?? undefined);
+/* ---- The day's chain ---------------------------------------------------------------------- */
+
+function Daily({ sport, game, begin, best, onEndless }: { sport: Sport; game: GameId; begin: boolean; best: number; onEndless: () => void }) {
+  const leave = useDailyLeave(sport);
+  // The day is fixed on open, so a chain crossing midnight finishes its own.
+  const [dayKey] = useState(() => todayKey());
+  const chain = useMemo(() => dailyChain(sport, dayKey), [sport, dayKey]);
+  const record = useHigherLowerRecord();
+  const calls = higherLowerDayFor(record, sport, dayKey)?.calls ?? [];
+  const [started, setStarted] = useState(begin);
+  // The pair on the lifts. It trails the saved calls while a call plays out.
+  const [shown, setShown] = useState<number | null>(null);
+  const [playedHere, setPlayedHere] = useState(false);
+  const [lookBack, setLookBack] = useState<number | null>(null);
+  const { reveal, hold, step, start } = useCall(() => setShown(null));
+  const index = shown ?? calls.length;
+  const stage = { ...look, sport, onBack: leave, backLabel: `Leave ${look.title}` };
+  const endless = <Quiet onPress={onEndless}>{best > 0 ? `Endless, best ${best}` : "Endless"}</Quiet>;
+
+  if (chain.length <= dailyRounds) {
+    return (
+      <Stage {...stage} phase="result">
+        <Say>Today’s chain couldn’t be built.</Say>
+        <Quiet href={`/quiz/${sport}`}>All games</Quiet>
+      </Stage>
+    );
+  }
+
+  if (!started && calls.length === 0) {
+    return (
+      <Stage {...stage} phase="start">
+        <Start name={["Higher", "or Lower"]} line="Is the next card rated higher or lower?" onPlay={() => setStarted(true)}>
+          {endless}
+        </Start>
+      </Stage>
+    );
+  }
+
+  if (index < dailyRounds) {
+    // A call is saved before the lift moves and told once it has stopped.
+    const told = calls.slice(0, reveal?.settled ? index + 1 : index);
+    const coins = Array.from({ length: dailyRounds + 1 }, (_, at): TrailCoin => {
+      if (at === dailyRounds) return { state: "open", label: "Your result", face: <StarIcon size={16} aria-hidden /> };
+      const right = told[at];
+      return right === undefined ? { state: at === index ? "now" : "open", label: `Call ${at + 1}` } : { state: right ? "hit" : "miss", label: `Call ${at + 1}, ${right ? "right" : "wrong"}` };
+    });
+    return (
+      <Stage {...stage} phase="play">
+        <Board
+          chain={chain}
+          index={index}
+          run={runAt(told)}
+          reveal={reveal}
+          onStep={step}
+          onCall={(call) => {
+            const right = isRightCall(chain[index], chain[index + 1], call);
+            setShown(index);
+            setPlayedHere(true);
+            recordHigherLowerCall(sport, dayKey, right);
+            start(call, right);
+          }}
+        />
+        <Trail label={`Calls, ${told.length} of ${dailyRounds} made`} coins={coins} reach={index} wait={reveal?.settled ? hold : null} />
+        {reveal ? <Hold /> : null}
+      </Stage>
+    );
+  }
+
+  const right = calls.filter(Boolean).length;
+  const perfect = right === dailyRounds;
+  const coins: TrailCoin[] = [
+    ...calls.map((hit, stop): TrailCoin => ({ state: hit ? "hit" : "miss", label: `Call ${stop + 1}, ${hit ? "right" : "wrong"}`, onPress: () => setLookBack(stop) })),
+    { state: "goal", label: "Your result", onPress: () => setLookBack(null) },
+  ];
   return (
-    <figure className={styles.card} data-tone={tone}>
-      <div className={styles.portrait}>
-        {portrait ? (
-          // eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp portraits
-          <img src={publicAsset(portrait)} alt="" loading="eager" decoding="async" />
+    <Stage {...stage} phase="result">
+      <div className={styles.result} data-left>
+        {lookBack === null ? (
+          <Plate gold={perfect}>
+            <Score value={right} of={dailyRounds} label={`${right} of ${dailyRounds} right`} />
+            <Best>{perfect ? "Perfect chain" : `Best run ${longestRun(calls)}`}</Best>
+            <Earned xp={higherLowerXp(right, dailyRounds)} fresh={playedHere} />
+          </Plate>
         ) : (
-          <Monogram name={card.name} accent="var(--arena-accent)" size={72} />
+          <Recall key={lookBack} chain={chain} index={lookBack} right={calls[lookBack]} />
         )}
-        <span className={styles.rating} aria-label={rating === null ? "Rating hidden" : `Rated ${rating}`}>
-          {rating === null ? "?" : shown}
-        </span>
       </div>
-      <figcaption>
-        <strong>{card.name}</strong>
-        <span>
-          {card.position} · {card.countryCode}
-        </span>
-      </figcaption>
-    </figure>
+      <After sport={sport} game={game} again="Next chain in" share={shareTextFor({ game: look.title, sport, dailyNumber: dailyNumberFor(dayKey), score: `${right}/${dailyRounds}`, steps: [...calls] })}>
+        {endless}
+      </After>
+      <Trail label="Your calls" coins={coins} reach={dailyRounds} shown={lookBack ?? dailyRounds} />
+      {perfect && playedHere ? <Confetti /> : null}
+    </Stage>
   );
+}
+
+/** Keeps the streak's own celebration back until the call has played out. */
+function Hold() {
+  useFullScreenMoment();
+  return null;
+}
+
+function Best({ children }: { children: ReactNode }) {
+  return (
+    <p className={styles.best}>
+      <FlameIcon size={18} aria-hidden /> {children}
+    </p>
+  );
+}
+
+/** A pair from the day, as it ended. */
+function Recall({ chain, index, right }: { chain: readonly PlayerCard[]; index: number; right: boolean }) {
+  const higher = chain[index + 1].rating > chain[index].rating === right;
+  return (
+    <>
+      <Duel chain={chain} index={index} call={higher ? "higher" : "lower"} settled still />
+      <Say tone={right ? "hit" : "miss"}>You called {higher ? "higher" : "lower"}</Say>
+    </>
+  );
+}
+
+/* ---- Endless ---------------------------------------------------------------------------------- */
+
+const freshSeed = () => `higher-lower:endless:${Date.now()}`;
+
+function Endless({ sport, best, onLeave }: { sport: Sport; best: number; onLeave: (toChain: boolean) => void }) {
+  const record = useHigherLowerRecord();
+  const chainDone = (higherLowerDayFor(record, sport, todayKey())?.calls.length ?? 0) >= dailyRounds;
+  const [seed, setSeed] = useState(freshSeed);
+  const chain = useMemo(() => chainFromSeed(sport, seed, 300), [sport, seed]);
+  const [index, setIndex] = useState(0);
+  const [over, setOver] = useState(false);
+  // The best as it stood when this run began: the record climbs with the run,
+  // so comparing against it live would call a tie a new best.
+  const [toBeat, setToBeat] = useState(best);
+  const { reveal, hold, step, start } = useCall((right) => (right ? setIndex((at) => at + 1) : setOver(true)));
+  const live = index > 0 && !over;
+  const exit = useArmed(() => onLeave(false));
+  const stage = { ...look, sport, onBack: live ? exit.press : () => onLeave(false), backLabel: "Back", warning: live && exit.armed ? "Press again to end this run" : null };
+
+  if (chain.length < 2) {
+    return (
+      <Stage {...stage} phase="result">
+        <Say>Not enough players to play endless.</Say>
+      </Stage>
+    );
+  }
+
+  if (over || index + 1 >= chain.length) {
+    const newBest = index > toBeat;
+    return (
+      <Stage {...stage} phase="result">
+        <div className={styles.result} data-left>
+          <Plate gold={newBest}>
+            <Score value={index} label={`${index} in a row`} />
+            <Best>{newBest ? "New best" : `Best ${best}`}</Best>
+          </Plate>
+        </div>
+        <div className={styles.replay}>
+          <Cta
+            title="Play again"
+            onPress={() => {
+              setToBeat(best);
+              setSeed(freshSeed());
+              setIndex(0);
+              setOver(false);
+            }}
+          />
+          <Ways>
+            {chainDone ? null : <Quiet onPress={() => onLeave(true)}>Today’s chain</Quiet>}
+            <Quiet href={`/quiz/${sport}`}>All games</Quiet>
+          </Ways>
+        </div>
+        <Trail label={`${index} in a row`} coins={climb(index, toBeat, "miss")} reach={index % 10} shown={null} />
+        {newBest ? <Confetti /> : null}
+      </Stage>
+    );
+  }
+
+  const told = reveal?.settled ? (reveal.right ? "hit" : "miss") : "now";
+  return (
+    <Stage {...stage} phase="play">
+      <Board
+        chain={chain}
+        index={index}
+        run={index + (told === "hit" ? 1 : 0)}
+        reveal={reveal}
+        onStep={step}
+        onCall={(call) => {
+          const right = isRightCall(chain[index], chain[index + 1], call);
+          if (right) recordEndlessStreak(sport, index + 1);
+          start(call, right);
+        }}
+      />
+      <Trail label={`${index} in a row, best ${best}`} coins={climb(index, toBeat, told)} reach={index % 10} wait={told === "hit" ? hold : null} />
+    </Stage>
+  );
+}
+
+/** Ten steps of the climb at a time, numbered by the run. The one to beat is gold until it is passed. */
+function climb(index: number, toBeat: number, now: TrailCoin["state"]): TrailCoin[] {
+  const base = Math.floor(index / 10) * 10;
+  return Array.from({ length: 10 }, (_, at) => {
+    const step = base + at + 1;
+    const state = step <= index ? "hit" : step === index + 1 ? now : step === toBeat ? "goal" : "open";
+    return { state, label: step === toBeat ? `${step}, your best` : `${step}`, face: state === "open" || state === "now" ? step : undefined };
+  });
 }

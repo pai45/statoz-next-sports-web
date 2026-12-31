@@ -146,6 +146,10 @@
   .cover > header { margin-bottom: 14px; }
   .cover .play { min-width: 128px; padding: 0 16px; }
 }
+@container (max-width: 260px) {
+  .cover > footer { gap: 8px; }
+  .cover .play { gap: 10px; min-width: 112px; padding: 0 12px; }
+}
 @media (min-width: 768px) and (max-width: 1099px) {
   .cover h3 { font-size: 21px; }
   .covers { --across: 2; }

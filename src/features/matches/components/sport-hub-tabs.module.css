@@ -1,30 +1,47 @@
-.bar { width: 100%; min-width: 0; border-block: 1px solid var(--ds-color-border-subtle); background: color-mix(in srgb, var(--ds-color-background-primary) 92%, transparent); }
-.inner { display: flex; align-items: center; gap: var(--ds-space-8); width: 100%; max-width: 80rem; margin-inline: auto; padding: var(--ds-space-8) var(--ds-dashboard-gutter); }
-.chips {
-  composes: list from "@statoz/design-system/web/components/navigation/filter-chips/filter-chips.module.css";
-  flex: 1;
-  min-width: 0;
-}
-.chips[role="tablist"] {
-  padding-inline: 0;
-  scroll-padding-inline: 0;
-}
-.chip {
-  composes: chip from "@statoz/design-system/web/components/navigation/filter-chips/filter-chips.module.css";
-  display: grid;
-  place-items: center;
-  min-width: 44px;
-}
-.chip[role="tab"] { padding-inline: var(--ds-space-8); }
-.tools { display: flex; flex: none; gap: var(--ds-space-4); }
-.tools button { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--ds-color-text-muted); cursor: pointer; }
-.tools button:hover { color: var(--ds-color-accent-cyan); background: var(--ds-color-background-elevated); }
+/* The match page's tabs, a level up: named, lit from below where you are. */
+.bar { position: relative; width: 100%; min-width: 0; border-bottom: 1px solid var(--ds-color-border-subtle); background: linear-gradient(180deg, rgb(10 14 23 / 62%), rgb(10 14 23 / 30%)); }
+.inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--ds-dashboard-gutter); }
+.tabs { grid-column: 2; display: flex; min-width: 0; }
+.tabs button { position: relative; display: flex; flex: none; align-items: center; justify-content: center; gap: 10px; min-width: 146px; min-height: 56px; padding: 0 14px; border: 0; background: none; color: #b6c2d4; font: 700 14px/1 var(--ds-font-display); cursor: pointer; }
+.tabs button:hover { color: #fff; background: linear-gradient(0deg, rgb(148 163 184 / 12%), transparent 80%); }
+.tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { color: #fff; background: linear-gradient(0deg, rgb(92 223 255 / 20%), transparent 80%); }
+.tabs [aria-selected="true"]::after { content: ""; position: absolute; z-index: 1; inset: auto 0 -1px; height: 3px; background: var(--ds-color-accent-cyan); box-shadow: 0 0 14px var(--ds-color-accent-cyan); }
+.tabs button:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: -4px; }
+.icon { position: relative; display: grid; flex: none; }
+.tabs [aria-selected="true"] .icon { color: var(--ds-color-accent-cyan); }
+/* On right now. The dark ring keeps the dot clear of the icon's own lines. */
+.icon[data-live]::after { content: ""; position: absolute; top: -4px; right: -5px; width: 6px; height: 6px; border: 2px solid #111827; border-radius: 50%; background: #ff4d4d; box-sizing: content-box; }
+.tools { grid-column: 3; display: flex; align-items: center; justify-self: end; }
+.tools button { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: #b6c2d4; cursor: pointer; }
+.tools button:hover { color: var(--ds-color-accent-cyan); }
 
-/* A bar with a search: its icons step aside, left to right, while the field takes their place. */
-.bar[data-search] { position: relative; z-index: 20; }
-.bar[data-search="open"] { position: sticky; top: var(--ds-dashboard-header-height); background: var(--ds-color-background-primary); }
-.bar[data-search] :is(.chip, .tools button) { transition: opacity 240ms ease, transform 320ms cubic-bezier(.22, .9, .24, 1), color 200ms ease; transition-delay: calc(80ms + var(--i, 3) * 28ms); }
-.bar[data-search="open"] :is(.chip, .tools button) { opacity: 0; transform: translateX(-18px); transition-duration: 140ms, 260ms, 0s; transition-delay: calc((5 - var(--i, 5)) * 24ms); }
+@media (max-width: 1023px) { .tabs button { gap: 8px; min-width: 0; padding: 0 clamp(8px, 1.6vw, 16px); font-size: 13px; } }
+/* With something at its end, the bar draws the tabs together to make room for it. */
+@media (min-width: 768px) and (max-width: 1179px) {
+  .bar[data-aside] .inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .bar[data-aside] .tabs { grid-column: 1; justify-content: center; }
+  .bar[data-aside] .tabs button { gap: 6px; min-width: 0; padding: 0 clamp(5px, .9vw, 14px); }
+  .bar[data-aside] .tools { grid-column: 2; }
+}
+/* A phone keeps the chosen sport's name; the others stand as their icons. */
+@media (max-width: 767px) {
+  .inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .tabs { position: relative; grid-column: 1; margin-left: calc(var(--ds-dashboard-gutter) * -1); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 1 0 38px; min-height: 52px; padding: 0; }
+  .tabs [aria-selected="true"] { flex: none; padding: 0 12px; }
+  .tabs [aria-selected="true"]::after { bottom: 0; }
+  .tabs [aria-selected="false"] .name { display: none; }
+  .tools { grid-column: 2; }
+}
+
+/* On the match home the bar stays under the header, so the next sport is never a long scroll away. */
+.bar[data-search] { position: sticky; top: calc(var(--ds-dashboard-header-height) - 1px); z-index: 20; backdrop-filter: blur(18px); }
+.bar[data-search]:is([data-stuck], [data-search="open"]) { background: var(--ds-color-background-primary); backdrop-filter: none; }
+
+/* A bar with a search: its tabs step aside, left to right, while the field takes their place. */
+.bar[data-search] :is(.tabs, .tools) button { transition: opacity 240ms ease, transform 320ms cubic-bezier(.22, .9, .24, 1), color 200ms ease; transition-delay: calc(80ms + var(--i, 3) * 28ms); }
+.bar[data-search="open"] :is(.tabs, .tools) button { opacity: 0; transform: translateX(-18px); transition-duration: 140ms, 260ms, 0s; transition-delay: calc((5 - var(--i, 5)) * 24ms); }
 /* The travelling magnifier stands in for the button's own. */
 .bar[data-search] .tools button[aria-controls] { transition: none; }
 .bar[data-search] .tools button[aria-controls] svg { transition: opacity 0s 290ms; }

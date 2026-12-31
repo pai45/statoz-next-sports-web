@@ -6,12 +6,13 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { Sport } from "@/domain/sports";
 import { publicAsset } from "@/shared/config";
 import type { TriviaQuestion } from "../types";
-import { ArenaBackdrop, arenaTheme } from "./arena-shell";
+import { ArenaBackdrop, arenaTheme, type QuizRoom } from "./arena-shell";
 import arena from "./arena.module.css";
 import styles from "./quiz-round.module.css";
 
-export function RoundFrame({ sport, title, subtitle, onExit, metrics, children, live = false, exitLabel = "Exit quiz" }: {
+export function RoundFrame({ sport, room, title, subtitle, onExit, metrics, children, live = false, exitLabel = "Exit quiz" }: {
   sport: Sport;
+  room?: QuizRoom;
   title: string;
   subtitle?: string;
   onExit: () => void;
@@ -27,7 +28,7 @@ export function RoundFrame({ sport, title, subtitle, onExit, metrics, children, 
 
   return (
     <section className={`${arena.arena} ${styles.frame}`} style={arenaTheme(sport)} data-quiz-round={live || undefined}>
-      <ArenaBackdrop sport={sport} />
+      <ArenaBackdrop sport={sport} room={room} />
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <button type="button" className={styles.exit} aria-label={exitLabel} onClick={onExit}><CloseIcon size={20} aria-hidden /></button>

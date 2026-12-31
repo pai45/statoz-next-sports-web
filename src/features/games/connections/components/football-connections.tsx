@@ -64,7 +64,7 @@ export function FootballConnections() {
 
   if (!puzzle) {
     return (
-      <DailyFrame sport={sport} title={title} dayKey={dayKey}>
+      <DailyFrame sport={sport} room="connections" title={title} dayKey={dayKey}>
         <DailyNotice sport={sport}>No puzzle today.</DailyNotice>
       </DailyFrame>
     );
@@ -76,7 +76,7 @@ export function FootballConnections() {
 
   if (!day && !started) {
     return (
-      <DailyFrame sport={sport} title={title} dayKey={dayKey}>
+      <DailyFrame sport={sport} room="connections" title={title} dayKey={dayKey}>
         <DailyIntro
           game="football-connections"
           heading="Find the four clubs"
@@ -127,7 +127,7 @@ export function FootballConnections() {
   }
 
   return (
-    <DailyFrame sport={sport} title={title} dayKey={dayKey} live>
+    <DailyFrame sport={sport} room="connections" title={title} dayKey={dayKey} live>
       <div className={styles.board}>
         {solved.length + revealed.length > 0 ? (
           <ol className={styles.groups} aria-label="Groups found">
@@ -221,7 +221,7 @@ function Result({ dayKey, puzzle, day }: { dayKey: string; puzzle: ConnectionsPu
   const ordered = [...puzzle.groups].sort((a, b) => a.level - b.level);
 
   return (
-    <DailyFrame sport={sport} title={title} dayKey={dayKey}>
+    <DailyFrame sport={sport} room="connections" title={title} dayKey={dayKey}>
       <DailyResult
         sport={sport}
         heading={perfect ? "Perfect" : won ? "All four found" : "Out of mistakes"}

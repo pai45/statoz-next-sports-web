@@ -80,16 +80,31 @@ Upcoming match cards show the local 24-hour kickoff clock at 16px / Space Grotes
 
 ## Web Trending in the match page's look (2026-12-30)
 
-Web only. Flutter keeps the cards described above, so the two look different on purpose. The selection did not change: `selectFeaturedPicks`, then one `useEditorialCycles` entry per sport, with the same order, frozen IDs, omission rules and labelled demo championships. `components/trending-feed.tsx` only arranges those cards.
+Web only. Flutter keeps the cards described above, so the two look different on purpose. Trending has the sections of web.statoz.in, in its order, with every sport in each of them. `trending.ts` chooses the cards and `components/trending-feed.tsx` arranges them.
 
-- Top: the winner Picks rail under a "Trending picks" heading. Swipe, dots, keys and the stored slide work as before.
-- Each sport: a centred heading that opens the sport's tab, then one row each of matches (`matches` and `compact`), picks (`events` and `future`) and games (the sport quiz and the open XP missions). A short row stands in the middle; no card stretches across the page. Below 960px picks and games become swipe rows.
-- Matches: one ticket for all four sports, `match-ticket.tsx`, sized by its own width. `ticket.ts` decides the one line on its stub. A result still to be revealed shows "? – ?", never the score.
+| Section | What is in it | How it is laid out |
+| --- | --- | --- |
+| Trending Picks | 7 picks on who wins: `carouselSlots` first, then the most coins | rail |
+| Reveal Results | your quiz results still to open, then your picks still to collect | rail; left out when there are none |
+| Trending Matches, More Matches | 6 each: live, then next, your clubs first | 3 across, 2 on a phone |
+| Trending Futures | 6 open futures; a season whose last match is played is left out | rail |
+| Sports Quiz | the four sports' own quizzes | 4 across, 2 on a phone |
+| Trending Races | 3 race weekends, one card each | 3 across, 2 on a phone |
+| Trending Quizzes | 8 matches whose free quiz you have not played | 4 across, a swipe row below 960px |
+| Trending Events | 10 open event picks | 5 across, a swipe row below 960px |
+| Trending Predictions | the next 7 open picks on who wins | rail |
+
+- The sports take turns within a section, and no match or pick is in two sections of its own kind. A short line stands in the middle; no card stretches across the page.
+- The choice is made once per visit (`use-trending.ts`), so a card is where it was when you come back. The cards themselves stay up to date.
+- `rail.tsx` is the one rail: drag, swipe, dots and keys, and it keeps its place.
+- Matches: one ticket for all four sports, `match-ticket.tsx`, sized by its own width. `ticket.ts` decides the one line on its stub. A result still to be revealed shows "? – ?", never the score. In line with picks it takes their shape (`upright`). Nothing is drawn behind the score but the venue; only a race keeps its circuit outline.
 - Picks: the match page's `PickCover`, a small ticket with its answers side by side, five across in the rail and in the rows. `pick-titles.ts` shortens the question, here, on the ticket sheet and on the pick's own page.
-- Games: `play-covers.tsx`. A cover never shows a quiz question.
+- Games: `play-covers.tsx`. A match to predict is a poster of its two sides, or of the circuit. A cover never shows a quiz question.
 - Background: StatOz blue and violet for Trending and the sport tabs.
 - A pick on who wins has no title on its card: its sides and chances say it. The full question is still read out.
 - Sport tabs: `components/sport-match-feed.tsx` with `sport-days.ts`. Day tiles for the days with matches, in the player's own time (a live match is always today's), then a heading and tickets per league, results still to reveal from other days, one row of picks and one of games. Both pages share `feed-parts.tsx` and `home-feed.module.css`.
+- Sport bar: `components/sport-hub-tabs.tsx`, shared with the Quiz tab. Every sport by name, a red light when it has a match on; a phone shows the chosen name and the others as icons. On Matches it stays under the header while you scroll, the day tiles hang from it without a gap, and there is no "all sports" button. Tapping the tab you are on goes to the top.
+- The chosen day is in the address (`&day=2026-08-26`). It is kept from sport to sport and on the way back from a match; Trending clears it.
 
 No card on the home page is an `editorial-*` card any more. Those still serve match search, league and team pages and the reveal cards. `EditorialMission` and `EditorialSportQuiz` are on no page now; they stay with the library.
 

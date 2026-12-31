@@ -36,7 +36,8 @@ import {
  * each. Tapping an option answers it; there is no LOCK IN step, because the
  * clock is the commitment.
  *
- * Answers are saved as they land, so leaving resumes at the next question.
+ * Answers are saved as they land, so leaving resumes at the next question,
+ * behind a screen that waits: no clock starts on its own.
  * Leaving while a question is on screen counts it as a miss, otherwise a peek
  * followed by a fresh clock would be free.
  */
@@ -90,13 +91,13 @@ export function DailyQuiz({ game }: GameLauncherProps) {
     return <DailyResult sport={sport} dayKey={dayKey} day={day} questions={questions} />;
   }
 
-  const resuming = Boolean(day && !day.completed && day.answers.length > 0);
-  if (!playing && !resuming) {
+  if (!playing) {
     return (
       <DailyQuizIntro
         game={game}
         sport={sport}
         dayKey={dayKey}
+        answers={day?.answers ?? []}
         onStart={() => {
           beginDailyQuiz(sport, dayKey, questions.map((question) => question.id));
           setPlaying(true);
@@ -112,7 +113,6 @@ export function DailyQuiz({ game }: GameLauncherProps) {
       questions={questions}
       startAt={day?.answers.length ?? 0}
       previous={day?.answers.map((answer) => answer.correct) ?? []}
-      onBegin={() => setPlaying(true)}
       onDone={() => setPlaying(false)}
     />
   );
@@ -135,7 +135,7 @@ function Frame({ sport, dayKey, children }: {
   children: React.ReactNode;
 }) {
   const leave = useLeave(sport);
-  return <RoundFrame sport={sport} title="Daily Quiz" subtitle={dayKey ? `${sportNames[sport]} · #${dailyNumberFor(dayKey)}` : sportNames[sport]} onExit={leave}>
+  return <RoundFrame sport={sport} room="daily-quiz" title="Daily Quiz" subtitle={dayKey ? `${sportNames[sport]} · #${dailyNumberFor(dayKey)}` : sportNames[sport]} onExit={leave}>
     {children}
   </RoundFrame>;
 }
@@ -147,7 +147,21 @@ function Unavailable({ sport }: { sport: Sport }) {
   </div></Frame>;
 }
 
-function DailyQuizIntro({ game, sport, dayKey, onStart }: { game: GameLauncherProps["game"]; sport: Sport; dayKey: string; onStart: () => void }) {
+function DailyQuizIntro({ game, sport, dayKey, answers, onStart }: { game: GameLauncherProps["game"]; sport: Sport; dayKey: string; answers: DailyQuizDay["answers"]; onStart: () => void }) {
+  if (answers.length > 0) return <Frame sport={sport} dayKey={dayKey}>
+    <DailyIntro
+      game={game}
+      heading="Ready?"
+      rule="The clock starts when you do."
+      facts={[
+        { label: "Question", value: `${answers.length + 1}/${dailyQuizLength}` },
+        { label: "Correct", value: answers.filter((answer) => answer.correct).length },
+        { label: "Per question", value: `${secondsPerQuestion}s` },
+      ]}
+      startLabel="Keep playing"
+      onStart={onStart}
+    />
+  </Frame>;
   return <Frame sport={sport} dayKey={dayKey}>
     <DailyIntro
       game={game}
@@ -174,7 +188,6 @@ function DailyPlay({
   questions,
   startAt,
   previous,
-  onBegin,
   onDone,
 }: {
   sport: Sport;
@@ -182,14 +195,10 @@ function DailyPlay({
   questions: TriviaQuestion[];
   startAt: number;
   previous: boolean[];
-  onBegin: () => void;
   onDone: () => void;
 }) {
   const reduced = usePrefersReducedMotion();
   useFullScreenMoment();
-  // Claim the window on mount, including when resuming a half-played day.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => onBegin(), []);
   const leave = useLeave(sport);
   const [index, setIndex] = useState(startAt);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
@@ -263,7 +272,7 @@ function DailyPlay({
   const secondsLeft = Math.ceil(remainingMs / 1000);
 
   return (
-    <RoundFrame sport={sport} title="Daily Quiz" subtitle={`${sportNames[sport]} · #${dailyNumberFor(dayKey)}`} live
+    <RoundFrame sport={sport} room="daily-quiz" title="Daily Quiz" subtitle={`${sportNames[sport]} · #${dailyNumberFor(dayKey)}`} live
       onExit={() => verdict ? leave() : setConfirmLeave(true)}
     >
       <RoundStage
@@ -318,7 +327,7 @@ function DailyResult({
 
   return (
     <Frame sport={sport} dayKey={dayKey}>
-      <div className={styles.resultLayout}>
+      <div className={styles.resultLayout} data-quiet>
         <RoundScore correct={correct} answers={day.answers.map(answer => answer.correct)}>
           <dl className={styles.scoreStats}>
             <RoundMetric label="Time used">{seconds}s</RoundMetric>

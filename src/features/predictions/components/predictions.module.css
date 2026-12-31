@@ -141,10 +141,9 @@
 
 /* ---- The match ---- */
 
-/* The art is drawn right of centre, for the Quiz tab's covers. Pulled left, it stands behind the plate. */
-.ground { position: absolute; z-index: -1; inset: 0 0 0 -18%; pointer-events: none; }
-.ground img { object-fit: cover; object-position: 60% 50%; filter: brightness(1.45) saturate(1.15); }
-.ground::after { position: absolute; inset: 0; background: linear-gradient(to top, var(--page) 2%, transparent 45%, transparent 80%, var(--page)); content: ""; }
+.ground { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.ground img { object-fit: cover; object-position: 50% 50%; }
+.ground::after { position: absolute; inset: 0; background: linear-gradient(to top, var(--page) 2%, transparent 45%, transparent 72%, var(--page) 98%); content: ""; }
 
 /* Level with the back arrow, and clear of it on both sides so the time is dead centre. */
 .scene { flex: none; width: min(100%, 27rem); padding: 9px 40px 0; }

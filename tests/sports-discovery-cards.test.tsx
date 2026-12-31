@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { renderToStaticMarkup } from "react-dom/server";
 import { pickCardResult, predictionCardVerdicts, type PickMarket, type PickPosition, type UserPrediction } from "../src/domain/predictions";
 import { matchSportOrder } from "../src/domain/sports";
-import { selectEditorialCycles, selectFeaturedPicks } from "../src/features/matches/editorial-cycle";
+import { selectFeaturedPicks, selectTrending } from "../src/features/matches/trending";
 import { teamForMarketOutcome } from "../src/features/matches/market-team";
 import { MatchActivityStrip } from "../src/features/matches/components/card-participation";
 import { summarizeMatchActivity } from "../src/features/matches/card-activity";
@@ -44,11 +44,11 @@ test("motorsport discovery counts and selects weekends once without merging thei
   assert.deepEqual(fixtureCountsBySport().motorsport, { total: 7, live: 1 });
   assert.ok(grouped.some(match => match.id === "indy_gateway_500"));
   assert.equal(grouped.filter(match => match.id === dutchRace.id).length, 1);
-  const [cycle] = selectEditorialCycles(fixtures, [], undefined, match => motorsportWeekendFor(match)?.id ?? match.id);
-  const cards = [...cycle.matches, cycle.compact!].map(id => motorsportWeekendFor(matchById(id)!)?.id);
+  const { races, quizzes } = selectTrending({ fixtures, markets: [], weekendOf: match => motorsportWeekendFor(match)?.id ?? match.id });
+  const cards = races.map(id => motorsportWeekendFor(matchById(id)!)?.id);
   assert.equal(cards[0], dutchWeekend.id);
   assert.equal(new Set(cards).size, cards.length);
-  assert.ok(cycle.missions.includes(dutchRace.id));
+  assert.ok(quizzes.includes(dutchRace.id));
 });
 
 test("weekend cards link to the race schedule and keep the main update in compact layout", () => {

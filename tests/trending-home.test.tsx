@@ -7,17 +7,19 @@ import type { SportMatch } from "../src/domain/matches";
 import { marketCanBuy, type PickPosition } from "../src/domain/predictions";
 import { matchSportOrder } from "../src/domain/sports";
 import { AuthProvider } from "../src/features/auth/components/auth-provider";
+import { freeQuiz } from "../src/features/matches/components/feed-parts";
 import { MatchTicket } from "../src/features/matches/components/match-ticket";
+import { SportHubTabs } from "../src/features/matches/components/sport-hub-tabs";
 import { SportMatchFeed } from "../src/features/matches/components/sport-match-feed";
 import { TrendingFeed } from "../src/features/matches/components/trending-feed";
-import { selectEditorialCycles, selectFeaturedPicks } from "../src/features/matches/editorial-cycle";
 import { picksFor } from "../src/features/matches/match-page/match-picks";
 import { yourMatch, yourQuiz } from "../src/features/matches/match-page/your-match";
 import { isDemoPick, pickAbout, pickTitle } from "../src/features/matches/pick-titles";
 import { byLeague, dayTile, openingDay, picksForDay, sportDays, todayIn } from "../src/features/matches/sport-days";
 import { raceName, shortTeamName } from "../src/features/matches/short-names";
 import { ticketClock, ticketStub } from "../src/features/matches/ticket";
-import { matchById, motorsportWeekendFor, quizMarkerFor, quizzesForMatch, sportFixtures } from "../src/mocks/matches";
+import { selectTrending, trendingSections } from "../src/features/matches/trending";
+import { matchById, motorsportWeekendFor, quizMarkerFor, sportFixtures } from "../src/mocks/matches";
 import { matchDetailFor } from "../src/mocks/matches/details";
 import { pickMarketById, pickMarkets } from "../src/mocks/picks";
 
@@ -25,34 +27,56 @@ const router = { push() {}, replace() {}, refresh() {}, back() {}, forward() {},
 const shell = (node: React.ReactNode) => renderToStaticMarkup(<AppRouterContext.Provider value={router}><AuthProvider>{node}</AuthProvider></AppRouterContext.Provider>);
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 const fixtures = sportFixtures.filter((match) => match.sport !== "tennis");
-const cycles = selectEditorialCycles(sportFixtures, pickMarkets, () => 0, (match) => motorsportWeekendFor(match)?.id ?? match.id);
-const freeQuiz = (match: SportMatch) => quizzesForMatch(match).find(({ entryFee }) => entryFee === 0);
+const trending = selectTrending({ fixtures: sportFixtures, markets: pickMarkets, weekendOf: (match) => motorsportWeekendFor(match)?.id ?? match.id, playable: (match) => freeQuiz(match) != null });
 const page = shell(<TrendingFeed />);
 
-test("Trending shows exactly the cards the selection picks, in its order", () => {
-  const [rail, ...sports] = page.split(/<section /).slice(1);
-  const links = (html: string) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href]) => href).filter((href) => href !== "/picks" && !href.startsWith("/?"));
-  // An arrow to each pick, plus "All n" where its answers did not all fit.
-  const picks = (ids: string[]) => ids.flatMap((id) => [`/picks/${id}`]);
-  const once = (hrefs: string[]) => hrefs.filter((href, index) => href !== hrefs[index - 1]);
-  assert.deepEqual(once(links(rail)), picks(selectFeaturedPicks(pickMarkets).map(({ id }) => id)));
-  assert.deepEqual(sports.map((html) => /data-sport="(\w+)"/.exec(html)?.[1]), cycles.map(({ sport }) => sport));
-  cycles.forEach((cycle, index) => {
-    assert.deepEqual(once(links(sports[index])), [
-      ...[...cycle.matches, cycle.compact].flatMap((id) => (id ? [`/matches/${id}`] : [])),
-      ...picks([...cycle.events, cycle.future].flatMap((id) => id ?? [])),
-      `/play/quiz/${cycle.sport}`,
-      ...cycle.missions.flatMap((id) => { const quiz = freeQuiz(matchById(id)!); return quiz ? [`/matches/${id}/predict/${quiz.id}`] : []; }),
-    ], cycle.sport);
-    assert.ok(sports[index].includes(`href="/?tab=match&amp;sport=${cycle.sport}"`), `${cycle.sport} heading`);
-  });
+test("Trending has the sections of web.statoz.in in its order, each with the cards chosen for it", () => {
+  const sections = page.split(/<section /).slice(1).map((html) => [
+    /aria-label="([^"]+)"/.exec(html)?.[1],
+    // Every card has one way in; the heading's own link is left out.
+    [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href]) => href).filter((href) => !["/picks", "/quiz"].includes(href) && !href.startsWith("/?")),
+  ]);
+  const picks = (ids: string[]) => ids.map((id) => `/picks/${id}`), matches = (ids: string[]) => ids.map((id) => `/matches/${id}`);
+  // Signed out there is no result to reveal, so that section, second in line, is not there.
+  assert.deepEqual(sections, [
+    ["Trending Picks", picks(trending.picks)],
+    ["Trending Matches", matches(trending.matches)],
+    ["Trending Futures", picks(trending.futures)],
+    ["Sports Quiz", matchSportOrder.map((sport) => `/play/quiz/${sport}`)],
+    ["More Matches", matches(trending.more)],
+    ["Trending Races", matches(trending.races)],
+    ["Trending Quizzes", trending.quizzes.map((id) => `/matches/${id}/predict/${freeQuiz(matchById(id)!)!.id}`)],
+    ["Trending Events", picks(trending.events)],
+    ["Trending Predictions", picks(trending.predictions)],
+  ]);
+});
+
+test("the sports take turns in every section, nothing is shown twice, and every pick is still open", () => {
+  const { matches, more, races, quizzes, picks, futures, events, predictions } = trending;
+  for (const ids of [[...matches, ...more, ...races], [...picks, ...futures, ...events, ...predictions], quizzes]) assert.equal(new Set(ids).size, ids.length);
+  assert.ok([...picks, ...futures, ...events, ...predictions].every((id) => marketCanBuy(pickMarketById(id)!)));
+  for (const ids of [futures, events, predictions]) assert.deepEqual(ids.slice(0, 4).map((id) => pickMarketById(id)!.sport), matchSportOrder);
+  assert.deepEqual(quizzes.slice(0, 4).map((id) => matchById(id)!.sport), matchSportOrder);
+  for (const ids of [matches, more]) assert.deepEqual(ids.slice(0, 3).map((id) => matchById(id)!.sport), matchSportOrder.filter((sport) => sport !== "motorsport"));
+});
+
+test("live comes first, then your club, then the next to start, and a season that is over asks for no winner", () => {
+  const [sample] = fixtures.filter(({ sport }) => sport === "football"), title = pickMarketById("laliga_title_2027")!;
+  const match = (id: string, status: SportMatch["status"], day: number, leagueId = "league"): SportMatch => ({ ...sample, id, status, leagueId, kickoff: `2026-09-0${day}T12:00:00.000Z` });
+  const season = [match("played", "finished", 1), match("later", "scheduled", 5), match("next", "scheduled", 4), match("mine", "scheduled", 6), match("live", "live", 3)];
+  const chosen = selectTrending({ fixtures: [...season, match("final", "finished", 2, "cup")], markets: [{ ...title, id: "league", leagueId: "league" }, { ...title, id: "cup", leagueId: "cup" }], yours: ({ id }) => Number(id === "mine") });
+  assert.deepEqual(chosen.matches, ["live", "mine", "next", "later", "final", "played"]);
+  assert.deepEqual(chosen.quizzes, ["mine", "next", "later"]);
+  assert.deepEqual(chosen.futures, ["league"]);
+  const empty = selectTrending({ fixtures: [], markets: [] });
+  assert.ok(trendingSections.every((section) => empty[section].length === 0));
 });
 
 test("Trending tells no quiz question, marks sample championships, and prints nothing broken", () => {
   const words = text(page);
   assert.doesNotMatch(words, /NaN|undefined|Infinity|\[object|null|match intel/i);
-  for (const { missions } of cycles) for (const id of missions) for (const { question } of freeQuiz(matchById(id)!)?.questions ?? []) assert.ok(!words.includes(question), question);
-  const demos = [...selectFeaturedPicks(pickMarkets), ...cycles.flatMap(({ future }) => (future && pickMarketById(future)) || [])].filter(isDemoPick);
+  for (const id of trending.quizzes) for (const { question } of freeQuiz(matchById(id)!)!.questions) assert.ok(!words.includes(question), question);
+  const demos = [...trending.picks, ...trending.futures, ...trending.events, ...trending.predictions].filter((id) => isDemoPick(pickMarketById(id)!));
   assert.ok(demos.length >= 3);
   assert.equal(words.match(/\bDemo\b/g)?.length, demos.length);
 });
@@ -153,4 +177,20 @@ test("the league with a club you follow comes first, and that match first in it"
   const [first] = byLeague(day.matches, (match) => match === last);
   assert.equal(first.matches[0], last);
   assert.equal(byLeague(day.matches, (match) => match === last).flatMap(({ matches }) => matches).length, day.matches.length);
+});
+
+test("the sport bar names every sport and says which are on, with nothing in it twice", () => {
+  const html = shell(<SportHubTabs selected="football" onSelect={() => {}} searchQuery="" live={["football", "cricket"]} />);
+  assert.deepEqual([...html.matchAll(/role="tab" aria-label="([^"]+)" aria-selected="(true|false)"/g)].map(([, label, on]) => [label, on]), [
+    ["Trending", "false"], ["Football, live now", "true"], ["Cricket, live now", "false"], ["Basketball", "false"], ["Motorsport", "false"],
+  ]);
+  for (const name of ["Trending", "Football", "Cricket", "Basketball", "Motorsport"]) assert.ok(text(html).includes(name), name);
+  assert.doesNotMatch(html, /Explore all sports/);
+});
+
+test("a sport's page opens on the day asked for, and on its own day when it has nothing then", () => {
+  const today = todayIn("UTC"), pressed = (sport: "football" | "motorsport", chosen: string) => /aria-pressed="true"[^>]*aria-label="([^":]+)/.exec(shell(<SportMatchFeed sport={sport} chosen={chosen} />))?.[1];
+  const other = sportDays("football", "UTC").find(({ key }) => key !== today)!;
+  assert.equal(pressed("football", other.key), dayTile(other.key, today).full);
+  assert.equal(pressed("motorsport", "2001-01-01"), dayTile(openingDay(sportDays("motorsport", "UTC"), today)!.key, today).full);
 });

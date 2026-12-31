@@ -1,0 +1,58 @@
+/* Three clubs by three. The variables come from the stage it stands on. */
+
+/* The board takes the height that is left, up to its own natural size, so the rest of the screen is laid out first. */
+.hold { flex: 1 1 0; display: grid; place-items: center; width: min(100%, 31rem); min-height: 9rem; max-height: min(97.5cqw, 30rem); container-type: size; }
+.board { --step-in: 6px; --cell: min((100cqw - 3 * var(--step-in)) / 3.76, (100cqh - 3 * var(--step-in)) / 3.24); --tall: clamp(var(--cell) * .86, (100cqh - 3 * var(--step-in) - var(--cell) * .66) / 3, var(--cell)); display: grid; grid-template: calc(var(--cell) * .66) repeat(3, var(--tall)) / calc(var(--cell) * .76) repeat(3, var(--cell)); gap: var(--step-in); }
+
+.club { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; color: var(--ds-color-text-subtle); font-size: clamp(var(--ds-size-p11), calc(var(--cell) * .125), var(--ds-size-p14)); font-weight: var(--ds-weight-semibold); line-height: 1.05; transition: color .2s, opacity .2s, scale .2s var(--ease); }
+.crest { width: calc(var(--cell, 64px) * .36); height: auto; filter: drop-shadow(.8px 0 0 #fff) drop-shadow(-.8px 0 0 #fff) drop-shadow(0 .8px 0 #fff) drop-shadow(0 -.8px 0 #fff) drop-shadow(0 3px 4px rgb(0 0 0 / 50%)); user-select: none; }
+.board:not([data-lit]) .club { color: var(--ds-color-text-default); }
+.board[data-lit] .club:not([data-lit]) { opacity: .74; }
+.club[data-lit] { color: #fff; scale: 1.1; }
+.club[data-line] { color: var(--gold); }
+
+.cell { --edge: color-mix(in srgb, var(--cyan) 42%, var(--ds-color-border-default)); --face: color-mix(in srgb, var(--raised) 86%, transparent); --low: color-mix(in srgb, var(--panel) 90%, transparent); position: relative; isolation: isolate; min-width: 0; padding: 0; container-type: size; transition: transform 90ms; }
+.cell::before, .cell::after { position: absolute; z-index: -1; inset: 0; clip-path: var(--cut-tile); background: var(--edge); transition: background .2s; content: ""; }
+.cell::after { inset: 1.5px; background: linear-gradient(var(--face), var(--low)); }
+.cell[data-path] { --edge: color-mix(in srgb, var(--cyan) 72%, var(--ds-color-border-default)); --face: color-mix(in srgb, var(--cyan) 17%, var(--raised)); }
+.cell[data-state="empty"]:not(:disabled):hover, .cell[data-chosen] { --edge: var(--cyan); --face: color-mix(in srgb, var(--cyan) 38%, var(--page)); --low: color-mix(in srgb, var(--cyan) 22%, var(--page)); }
+.cell:not(:disabled):active { transform: scale(.95); }
+.cell:disabled { cursor: default; }
+
+.face { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqh; width: 100%; height: 100%; padding: 3px; }
+/* About .62 of the type size per letter: long names shrink to fit, never under 10px. */
+.name { font-size: clamp(var(--ds-size-p10), min(92cqw / (var(--longest) * .62), 21cqh), var(--ds-size-p17)); font-weight: var(--ds-weight-bold); line-height: 1.08; }
+
+.cell[data-state="filled"] { --edge: color-mix(in srgb, var(--tone) 55%, #fff); --face: var(--tone); --low: color-mix(in srgb, var(--tone) 78%, #000); color: var(--ds-color-text-inverse); }
+.cell[data-state="ruled"] { --edge: color-mix(in srgb, var(--miss) 60%, var(--page)); --face: color-mix(in srgb, var(--miss) 22%, var(--page)); --low: color-mix(in srgb, var(--miss) 14%, var(--page)); color: color-mix(in srgb, var(--miss) 72%, #fff); }
+.cell[data-state="answer"] { --edge: var(--ds-color-border-strong); --face: var(--panel); --low: var(--page); color: var(--ds-color-text-subtle); }
+.cell[data-state="mine"] { --edge: color-mix(in srgb, var(--cyan) 60%, #fff); --face: var(--cyan); --low: color-mix(in srgb, var(--cyan) 72%, #001a33); color: var(--ds-color-text-inverse); }
+.cell[data-state="theirs"] { --edge: color-mix(in srgb, var(--ds-color-accent-orange) 60%, #fff); --face: var(--ds-color-accent-orange); --low: color-mix(in srgb, var(--ds-color-accent-orange) 74%, #000); color: var(--ds-color-text-inverse); }
+/* A finished line turns to gold. */
+.cell[data-line] { --edge: #fff3c2; --face: #ffd84a; --low: #f0a800; color: #1d1300; }
+.cell:is([data-state="filled"], [data-state="answer"], [data-state="mine"], [data-state="theirs"])[data-chosen] { --edge: #fff; }
+
+.pair { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.pair .crest { width: clamp(30px, 4.6dvh, 40px); }
+.pair i { color: var(--cyan); font: 900 1.25rem/1 var(--ds-font-display); }
+
+@media (width >= 48rem) and (height >= 32rem) { .board { --step-in: 8px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The board is dealt from its top corner. */
+  .cell { animation: deal 340ms calc(var(--step) * 55ms) var(--ease) backwards; }
+  .cell[data-fresh] .face { animation: land 380ms 330ms var(--pop) backwards; }
+  .cell[data-fresh]::after { animation: hold-dark 330ms step-end; }
+  .cell[data-fresh]::before { animation: hold-dark 330ms step-end; }
+  .cell[data-fresh] > :last-child:not(.face) > i { animation-delay: 330ms; }
+  .face[data-shake] { animation: shake 420ms; }
+  /* Then a light runs over it. */
+  .cell[data-line] .face::after { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 85%) 50%, transparent 65%) 130% 0 / 260% 100% no-repeat; clip-path: var(--cut-tile); animation: sweep 640ms calc(.42s + var(--step) * 90ms) ease-out backwards; content: ""; }
+  .club[data-line] { animation: cheer 520ms 420ms var(--pop); }
+}
+@keyframes deal { from { opacity: 0; transform: translateY(10px) scale(.94); } }
+@keyframes land { from { opacity: 0; transform: scale(1.5); } }
+@keyframes hold-dark { from { background: var(--raised); } }
+@keyframes shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+@keyframes sweep { from { background-position: 130% 0; } to { background-position: -60% 0; } }
+@keyframes cheer { 40% { transform: translateY(-6px) scale(1.14); } }

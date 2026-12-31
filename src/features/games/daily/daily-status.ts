@@ -6,7 +6,7 @@ import type { Sport } from "@/domain/sports";
 import { dailyGamesFor, gameRegistry, sportForGame } from "@/mocks/games";
 
 import { dailyQuizDayFor, useDailyQuizRecord } from "../daily-quiz/state/daily-quiz-store";
-import { gridSize } from "../football-bingo/constants";
+import { gridSize, startingLifelines } from "../football-bingo/constants";
 import { useBingoArchive } from "../football-bingo/state/bingo-archive-store";
 import { maxAttempts } from "../guess-player/constants";
 import { archiveFor, useGuessPlayerStore } from "../guess-player/state/guess-player-store";
@@ -130,7 +130,8 @@ export function useDailyBoard(dayKey: string | null): DailyBoard {
         const cells = gridSize * gridSize;
         const solved = day.solvedCellIds.length;
         if (day.completed) return { state: "done", label: `${solved}/${cells}`, won: solved === cells };
-        if (solved === 0 && day.currentIndex === 0) return fresh;
+        // A first try that missed has placed nobody, but it cost a lifeline.
+        if (solved === 0 && day.currentIndex === 0 && day.lifelines >= startingLifelines) return fresh;
         return { state: "in-progress", label: `${solved}/${cells} PLACED` };
       }
 

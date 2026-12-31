@@ -7,6 +7,7 @@ import { publicAsset } from "@/shared/config";
 import type { GameId, GameSceneId } from "../types";
 import { discoveryFamily } from "./game-discovery.generated";
 import { sampleDiscoveryMotion } from "./discovery-motion";
+import { quizArt } from "./quiz-art.generated";
 import styles from "./discovery-card.module.css";
 
 /** Original scene ids remain usable by existing non-card consumers. */
@@ -41,8 +42,8 @@ export function GameScene(props: GameSceneProps) {
   return <CatalogGameScene {...props} />;
 }
 /**
- * The catalogue game whose artwork a web-only id borrows. Daily quizzes wear
- * their sport quiz's scene; the retro previews wear their arcade cousin's.
+ * The catalogue game whose mark a web-only id borrows, and whose scene it wears
+ * when it has none of its own. Every quiz has its own: see quiz-art.generated.
  */
 export function artGameFor(game: GameId): StatozGameId {
   if (game.endsWith("-daily-quiz")) return game.replace("-daily-quiz", "-quiz") as StatozGameId;
@@ -65,7 +66,9 @@ export function artGameFor(game: GameId): StatozGameId {
 
 function CatalogGameScene({ game, opacity = 1, animate = true, locked = false, phase }: GameSceneProps) {
   const root = useRef<HTMLDivElement>(null);
-  const scene = discoveryFamily.games[artGameFor(game)];
+  const own = quizArt[game];
+  const scene = own ?? discoveryFamily.games[artGameFor(game)];
+  const folder = own ? "quiz" : "discovery";
 
   useEffect(() => {
     const element = root.current;
@@ -112,7 +115,7 @@ function CatalogGameScene({ game, opacity = 1, animate = true, locked = false, p
         transformOrigin: `${scene.pivot[0] / 2.2}% ${scene.pivot[1] / 1.6}%`,
         transform: `translate(${pose.x / 2.2}%, ${pose.y / 1.6}%) rotate(${pose.rotate}deg) scale(${pose.scale})`, opacity: pose.opacity,
       }}>
-        <Image src={publicAsset(`/assets/games/discovery/${layer.asset}`)} alt="" fill sizes="(min-width: 1024px) 240px, 50vw" unoptimized className={styles.layerImage} />
+        <Image src={publicAsset(`/assets/games/${folder}/${layer.asset}`)} alt="" fill sizes="(min-width: 1024px) 240px, 50vw" unoptimized className={styles.layerImage} />
       </div>;
     })}
   </div>;

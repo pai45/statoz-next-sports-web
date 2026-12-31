@@ -4,3 +4,29 @@
 .whole[style] > article[data-tone] { --tone: var(--game); }
 .scene { width: min(100%, 236px); margin: -14px auto -10px; }
 .stars { width: 74px; fill: var(--ds-color-accent-gold); filter: drop-shadow(0 0 7px color-mix(in srgb, var(--ds-color-accent-gold) 45%, transparent)); }
+/* Two sides meeting, each lighting the cover in its own colour from its own edge. */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 10px; }
+.versus::before { content: ""; position: absolute; inset: 1.5px; z-index: -1; clip-path: var(--shape); background: radial-gradient(56% 52% at 0 50%, color-mix(in srgb, var(--a) 58%, transparent), transparent), radial-gradient(56% 52% at 100% 50%, color-mix(in srgb, var(--b) 58%, transparent), transparent); }
+.versus::after { content: "VS"; grid-area: 1 / 2; margin-top: 20px; color: #fff; font: italic 900 25px/1 var(--display); text-shadow: 0 2px 0 color-mix(in srgb, var(--tone) 60%, #000), 0 0 18px var(--tone); }
+.versus > span, .circuit { display: grid; justify-items: center; gap: 9px; min-width: 0; }
+.versus > :last-child { grid-area: 1 / 3; }
+.versus > span > span { filter: drop-shadow(0 6px 10px rgb(0 0 0 / 45%)); }
+/* A long name reaches in under the VS rather than being cut. */
+.versus b, .circuit b { color: #fff; font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.circuit { grid-template-rows: 1fr auto; align-self: stretch; }
+.circuit i { width: 100%; min-height: 68px; background: color-mix(in srgb, var(--tone) 60%, #fff); mask: var(--track) 50% / contain no-repeat; }
+@container (min-width: 340px) {
+  .versus > span > span { zoom: 1.35; } .versus::after { margin-top: 28px; font-size: 32px; } .versus b, .circuit b { font-size: 17px; }
+}
+
+/* Four sports on a tablet or a phone: small covers, PLAY from edge to edge. */
+@container (max-width: 220px) {
+  .whole > article:has(.scene) { padding: 13px 13px 14px; }
+  .whole > article:has(.scene) h3 { font-size: 17px; }
+  .whole > article:has(.scene) > header { row-gap: 4px; margin-bottom: 10px; padding: 0; }
+  .whole > article:has(.scene) > header > span { min-height: 20px; font-size: 13px; }
+  .scene { width: min(100%, 150px); margin-block: -8px -6px; }
+  .stars { display: none; }
+  .whole .stars + span { flex: 1; min-width: 0; min-height: 42px; margin: 0; padding: 0 8px; }
+}
+@container (max-width: 160px) { .whole > article:has(.scene) h3 { font-size: 14px; } }

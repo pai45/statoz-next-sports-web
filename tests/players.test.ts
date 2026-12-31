@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { ageOn, callName, careerScopes, cricketGroups, cricketScopes, decodePeople, duelGroups, duelHeadline, duelScore, boardsFor, competitionNames, counted, encodePeople, findPlayers, formSeries, leaders, leadingSide, mainBoards, matchColumns, matchFigure, metric, ordinal, playerPath, roleGroup, ratePer90, scoreKeys, scoreOf, searchPlayers, shapeOf, shortDate, sortByStat, sportOfLeague, statGroups, statsOf, tooThin, withScores, type PeopleFile, type RankingsFile, type StatFile } from "../src/domain/players";
+import { aboutPlayer, ageOn, arcStats, callName, careerArc, courtShots, gameNotes, heatGrid, inOrder, mainSpots, pitchFilters, pitchShots, seasonTiles, spotPlaces, strongFoot, careerScopes, cricketGroups, cricketScopes, decodePeople, duelGroups, duelHeadline, duelScore, boardsFor, competitionNames, counted, encodePeople, findPlayers, formSeries, leaders, leadingSide, mainBoards, matchColumns, matchFigure, metric, ordinal, playerPath, roleGroup, ratePer90, scoreKeys, scoreOf, searchPlayers, shapeOf, shortDate, sortByStat, sportOfLeague, statGroups, statsOf, tooThin, withScores, type PeopleFile, type RankingsFile, type StatFile } from "../src/domain/players";
 import { coercePlayerLists } from "../src/features/players/state/player-list-store";
-import { careerFor, dataFiles, iccRanksOf, inClubColours, matchUps, openingBoards, players, directory, playerByPath, similarPlayers, standingsFor, teamRoster, viewsOf } from "../src/mocks/players";
+import { careerFor, dataFiles, iccRanksOf, inClubColours, mapFor, matchUps, openingBoards, players, directory, playerByPath, recordFor, similarPlayers, standingsFor, teamRoster, viewsOf } from "../src/mocks/players";
 import { leaguesForQuery, matchesForQuery, teamsForQuery, type SearchDirectory } from "../src/features/matches/match-search";
 import { allLeaguePlayerParams, leagueHubById, leagueHubSnapshots, leagueTeamById } from "../src/mocks/leagues";
 import { espnPackFiles } from "../src/mocks/snapshots/espn";
@@ -169,7 +169,8 @@ test("standings compare a player with their own position and league", () => {
   }
   assert.ok(shaped > 900, String(shaped));
   const lionel = players.find(p => p.name === "Lionel Messi")!;
-  assert.equal(standingsFor(lionel), undefined, "MLS is only partly covered, so nobody is ranked in it");
+  assert.equal(standingsFor(lionel)!.peers, "MLS forwards");
+  assert.ok(standingsFor(lionel)!.total.Goals.of > 80, "ranked against the whole of MLS, not only the players with a page");
 });
 
 test("leader boards show the league's best and leave small samples out", () => {
@@ -220,6 +221,59 @@ test("careers follow a player across clubs", () => {
   const career = careerFor(haaland)!;
   assert.ok(career.seasons!.some(s => s.team === "Borussia Dortmund"));
   assert.ok(career.competitions!.some(c => c.name.includes("Champions League")));
+});
+
+test("season maps agree with the season and stay on the pitch", () => {
+  let full = 0, mapped = 0, heated = 0;
+  for (const p of players) {
+    const map = mapFor(p);
+    if (!map) continue;
+    const played = new Set(p.matches.map(m => m.id));
+    assert.ok(Object.keys(gameNotes(map)).every(id => played.has(id)), p.name + " has a map of a match that is not in the list");
+    if (p.sport === "basketball") {
+      const shots = courtShots(map);
+      assert.ok(shots.every(s => played.has(s.game) && s.x >= 0 && s.x <= 50), p.name);
+      continue;
+    }
+    const shots = pitchShots(map), goals = shots.filter(s => s.outcome === "goal").length;
+    assert.ok(shots.every(s => played.has(s.game) && s.x >= 0 && s.x <= 100 && s.y >= 0 && s.y <= 100), p.name);
+    assert.ok(goals <= Number(p.stats.Goals ?? 0), `${p.name} ${goals} goals on the map, ${p.stats.Goals} in the season`);
+    if (Number(p.stats.Shots)) { mapped++; if (shots.length === Number(p.stats.Shots)) full++; }
+    if (map.heat) { heated++; assert.equal(map.heat.length, heatGrid.wide * heatGrid.deep, p.name); assert.ok(map.touches! > 0 && map.over! <= Math.max(1, map.games.length), p.name); }
+    assert.ok(mainSpots(map).every(({ spot }) => spotPlaces[spot]), p.name);
+    assert.ok(pitchFilters(shots).every(f => f.count < shots.length && shots.filter(f.test).length === f.count), p.name);
+  }
+  assert.ok(full / mapped > .9 && heated > 850, `${full} of ${mapped} shot maps are complete, ${heated} heat maps`);
+  const lionel = players.find(p => p.name === "Lionel Messi")!;
+  assert.equal(strongFoot(pitchShots(mapFor(lionel)!)), "Left foot");
+  assert.deepEqual(mainSpots(mapFor(lionel)).map(s => s.spot), ["RW", "ST", "AM"]);
+});
+
+test("a career reads in order, with clubs, caps and trophies", () => {
+  const doncic = recordFor(players.find(p => p.name === "Luka Doncic")!)!;
+  assert.deepEqual(doncic.seasons.filter(s => s.season === "2024–25").map(s => s.team), ["Los Angeles Lakers", "Dallas Mavericks"], "newest first, so the club he left comes second");
+  assert.deepEqual(inOrder([{ season: "2", team: "C" }, { season: "2", team: "B" }, { season: "1", team: "C" }]).map(r => r.team), ["B", "C", "C"]);
+  const lionel = players.find(p => p.name === "Lionel Messi")!, record = recordFor(lionel)!;
+  assert.deepEqual(record.clubs.map(c => c.name), ["Inter Miami", "Paris Saint-Germain", "Barcelona"]);
+  assert.equal(record.national[0].name, "Argentina");
+  assert.match(record.trophies.at(-1)!.team!, /U-?\d\d/, "youth titles come last");
+  assert.equal(record.seasons[0].stats.Goals, lionel.stats.Goals, "the table and the page agree on this season");
+  const goals = careerArc(record.seasons, arcStats("football", "Forward"))[0];
+  assert.equal(goals.stat, "Goals");
+  assert.equal(Math.max(...goals.points.map(p => p.value)), 50);
+  assert.deepEqual(careerArc(record.seasons.slice(0, 2), ["Goals"]), [], "two seasons are not a line");
+  for (const p of players) for (const shelf of recordFor(p)?.trophies ?? []) assert.ok(shelf.won.length && shelf.won.every(w => w.name && w.seasons.length), p.name);
+});
+
+test("season tiles and the summary suit the position", () => {
+  const raya = players.find(p => p.name === "David Raya")!, haaland = players.find(p => p.name === "Erling Haaland")!;
+  assert.deepEqual(seasonTiles("football", haaland.role, haaland.stats).map(t => t.label), ["Goals", "Assists", "Started", "Matches", "Minutes", "Shots", "Yellow cards", "Red cards"]);
+  assert.equal(seasonTiles("football", raya.role, raya.stats)[0].label, "Clean sheets");
+  assert.match(aboutPlayer(raya, { season: raya.season, stats: raya.stats })[1], /clean sheets? and \d+ saves? in \d+ match/);
+  for (const p of players) {
+    const text = aboutPlayer(p, { season: p.season, record: recordFor(p), career: careerFor(p), stats: p.stats }).join(" ");
+    assert.doesNotMatch(text, /undefined|NaN|classs| a (8|18|NBA)|(?<![\d.])1 (goals|assists|matches|saves|trophies)\b/, p.name + ": " + text);
+  }
 });
 
 test("crest letters stay readable on pale club colours", () => {

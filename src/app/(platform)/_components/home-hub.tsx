@@ -65,7 +65,9 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
   const [gamesSport, setGamesSport] = useState<SportHubSelection>(
     initialTab === 1 ? initialSport : null,
   );
-  const [selectorMode, setSelectorMode] = useState<"matches" | "games" | null>(null);
+  const [selectorOpen, setSelectorOpen] = useState(false);
+  // The day stays with you from sport to sport, and in the address, so coming back from a match finds it again.
+  const [day, setDay] = useState(searchParams.get("day"));
   useEffect(() => {
     const node = matchScroll.current;
     if (!node || tab !== 0 || matchSport !== null) return;
@@ -97,23 +99,35 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
     return () => {cancelAnimationFrame(first);cancelAnimationFrame(second);reconnect?.disconnect();window.removeEventListener('popstate',returning);owners.forEach(owner => owner.removeEventListener('scroll', save));window.removeEventListener('scroll', save);};
   }, [tab, matchSport]);
   const matchCounts = fixtureCountsBySport();
+  const liveSports = sportOrder.filter((sport) => matchCounts[sport].live);
   const gameCounts = Object.fromEntries(
     sportOrder.map((sport) => [sport, { total: gameCountForSport(sport) }]),
   ) as Record<Sport, SportSelectorCount>;
-  const visibleSelectorMode = selectorMode ?? (tab === 0 ? "matches" : "games");
 
   function persistBrowseState(nextTab: number, sport: SportHubSelection) {
     const params = new URLSearchParams();
     params.set("tab", nextTab === 0 ? "match" : "games");
     if (sport !== null) params.set("sport", sport);
+    if (nextTab === 0 && sport !== null && day) params.set("day", day);
     router.replace(`${mode === "games" && true ? "/quiz" : "/"}?${params.toString()}`);
   }
 
 
 
+  function chooseDay(next: string | null) {
+    setDay(next);
+    const params = new URLSearchParams(window.location.search);
+    if (next) params.set("day", next); else params.delete("day");
+    window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
+  }
+
   function selectSport(mode: "matches" | "games", selection: SportHubSelection) {
-    if (mode === "matches") setMatchSport(selection);
-    else setGamesSport(selection);
+    if (mode === "matches") {
+      // The tab you are on takes you back to its top.
+      if (selection === matchSport) { window.scrollTo({ top: 0 }); return; }
+      setMatchSport(selection);
+      if (selection === null) setDay(null);
+    } else setGamesSport(selection);
     persistBrowseState(mode === "matches" ? 0 : 1, selection);
   }
 
@@ -125,7 +139,7 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
           <SportHubTabs
             selected={matchSport}
             onSelect={(selection) => selectSport("matches", selection)}
-            onMore={() => setSelectorMode("matches")}
+            live={liveSports}
             searchQuery={searchParams.get("q") ?? ""}
           />
           <div ref={matchScroll} onClickCapture={event => {
@@ -140,9 +154,9 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
             if(!sport || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             selectSport('matches', sport);
-          }} className="@container flex-1 overflow-y-auto py-3">
+          }} className={`@container flex-1 overflow-y-auto pb-3 ${matchSport === null ? "pt-3" : ""}`}>
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-              {matchSport === null ? matchFeed : <SportMatchFeed key={matchSport} sport={matchSport} />}
+              {matchSport === null ? matchFeed : <SportMatchFeed key={matchSport} sport={matchSport} chosen={day} onChoose={chooseDay} />}
               <div className="px-5"><AdSlot placement="home-feed" /></div>
             </div>
           </div>
@@ -153,7 +167,7 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
             selected={gamesSport}
             sports={sportOrder}
             onSelect={(selection) => selectSport("games", selection)}
-            onMore={() => setSelectorMode("games")}
+            onMore={() => setSelectorOpen(true)}
           />
           <div className="flex-1 overflow-y-auto px-4 py-3">
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
@@ -164,16 +178,8 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
         </div>
       )}
 
-      <AllSportsSelector
-        open={selectorMode !== null}
-        mode={visibleSelectorMode}
-        selected={visibleSelectorMode === "matches" ? matchSport : gamesSport}
-        counts={visibleSelectorMode === "matches" ? matchCounts : gameCounts}
-        onSelect={(selection) => {
-          selectSport(visibleSelectorMode, selection);
-        }}
-        onClose={() => setSelectorMode(null)}
-      />
+      {/* Every sport of the match home is in its bar already. */}
+      {tab === 1 && <AllSportsSelector open={selectorOpen} mode="games" selected={gamesSport} counts={gameCounts} onSelect={(selection) => selectSport("games", selection)} onClose={() => setSelectorOpen(false)} />}
     </div>
   );
 }

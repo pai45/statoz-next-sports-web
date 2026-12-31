@@ -10,6 +10,9 @@ import { entryCost, starCoinRewards } from "../src/features/games/quiz/constants
 import type { QuizMode, TriviaQuestion } from "../src/features/games/quiz/types";
 import { dailyGamesFor, gameEntryFor, gameRegistry, playableGameHrefs, quizPathsGameFor, sportGameDecks } from "../src/mocks/games";
 import { sportOrder } from "../src/domain/sports";
+import { quizName, quizzesFor, tallyOf, trendingRows } from "../src/features/games/hub/rows";
+import type { GameId } from "../src/features/games/types";
+import { quizArt } from "../src/features/games/components/quiz-art.generated";
 
 function pool(mode: QuizMode, size = 500): TriviaQuestion[] {
   return Array.from({ length: size }, (_, index) => ({
@@ -103,6 +106,29 @@ test("every sport has a daily quiz and a quiz path; hidden games have no tile or
   assert.ok(playableGameHrefs().includes("/play/daily-quiz/tennis"));
 });
 
+test("the hub gives every quiz one podium, and moves the half-played ones to Keep Playing", () => {
+  const all = sportOrder.flatMap(quizzesFor);
+  const fresh = trendingRows(() => ({ state: "new" }));
+  assert.deepEqual(fresh.map((row) => row.title), ["Daily Quiz", "Who Are Ya?", "Higher or Lower", "Guess the Player", "Football Puzzles", "Knowledge Arena"]);
+  assert.deepEqual(fresh.flatMap((row) => row.games).sort(), [...all].sort());
+  assert.deepEqual(fresh.at(-1)!.games, sportOrder.map(quizPathsGameFor));
+
+  const started = ["football-who-are-ya", "cricket-who-are-ya", "basketball-who-are-ya", "cricket-daily-quiz"];
+  const rows = trendingRows((game) => started.includes(game) ? { state: "in-progress", label: "2/8 GUESSES" } : { state: "new" });
+  assert.deepEqual(rows.map((row) => row.title).slice(0, 3), ["Daily Quiz", "Keep Playing", "Higher or Lower"]);
+  assert.deepEqual([...rows[1].games].sort(), [...started].sort());
+  assert.deepEqual(rows.flatMap((row) => row.games).sort(), [...all].sort());
+
+  assert.deepEqual(["football-bingo", "football-quiz", "guess-player"].map((id) => quizName(id as GameId)), ["BINGO", "Knowledge Arena", "GUESS THE PLAYER"]);
+});
+
+test("a coin counts what the game counts, and shows no number for a result without one", () => {
+  assert.deepEqual(tallyOf({ state: "in-progress", label: "3/5 ANSWERED" }), { count: 3, of: 5 });
+  assert.deepEqual(tallyOf({ state: "done", label: "SOLVED 3/8", won: true }), { count: 3, of: 8 });
+  assert.equal(tallyOf({ state: "done", label: "MISSED", won: false }), null);
+  assert.equal(tallyOf({ state: "new" }), null);
+});
+
 test("every daily is playable without an account; quiz paths are not", () => {
   for (const sport of sportOrder) {
     for (const id of dailyGamesFor(sport)) assert.equal(gameRegistry[id].guestPlayable, true, id);
@@ -144,6 +170,20 @@ test("who are ya players have every clue, and every portrait named is there", ()
 
 test("who are ya has its own ground for every sport", () => {
   for (const sport of whoAreYaSports) assert.ok(existsSync(`public/assets/backgrounds/who-are-ya/${sport}.svg`), sport);
+});
+
+test("every quiz on the hub has its own cover, and its own room to play in", () => {
+  const rooms = ["daily-quiz", "guess-player", "higher-lower", "grid", "connections", "bingo"];
+  for (const sport of sportOrder) {
+    const paths = quizPathsGameFor(sport);
+    for (const id of [...dailyGamesFor(sport), ...(paths ? [paths] : [])]) {
+      const scene = quizArt[id];
+      assert.ok(scene, `${id} borrows another game's cover`);
+      for (const layer of scene.layers) assert.ok(existsSync(`public/assets/games/quiz/${layer.asset}`), layer.asset);
+      const room = rooms.find((name) => id.endsWith(name));
+      if (room) assert.ok(existsSync(`public/assets/backgrounds/quiz/${room}-${sport}.svg`), `${id} has no room`);
+    }
+  }
 });
 
 test("who are ya deals one well-known mystery a day, with a photo, and none twice until all are used", () => {

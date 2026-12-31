@@ -30,7 +30,8 @@
   clip-path: inset(0 0 0 calc(100% + 38.5px));
   transition: clip-path var(--glide);
 }
-.search[data-open] .input { clip-path: inset(0 0 0 27px); }
+/* Its own visibility, because the field takes the focus within the tap. Under reduced motion every wrapper still has a sliver of a transition to pass on. */
+.search[data-open] .input { visibility: visible; clip-path: inset(0 0 0 27px); }
 .input::-webkit-search-cancel-button { appearance: none; }
 .input::placeholder { color: var(--ds-color-text-muted); opacity: 1; }
 
@@ -50,7 +51,7 @@
 .panel {
   position: absolute;
   inset: 100% 0 auto;
-  max-height: calc(100dvh - var(--ds-dashboard-header-height) - 74px - var(--platform-nav-height, 0px));
+  max-height: calc(100dvh - var(--ds-dashboard-header-height) - 53px - var(--platform-nav-height, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;

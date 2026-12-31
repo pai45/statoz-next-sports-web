@@ -29,3 +29,15 @@ export function useDailyCountdown(): { countdown: string; dayKey: string | null 
 
   return state;
 }
+
+/** Only the day. It rolls over at midnight, and nothing redraws until then. */
+export function useDayKey(): string | null {
+  const [dayKey, setDayKey] = useState<string | null>(null);
+  useEffect(() => {
+    const tick = () => setDayKey(todayKey());
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return dayKey;
+}

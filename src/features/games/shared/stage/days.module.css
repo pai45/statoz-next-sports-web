@@ -1,0 +1,19 @@
+/* A calendar of coins, scrolling on its own under the title. */
+
+.calendar { flex: 1 1 0; width: min(100%, 25rem); min-height: 0; margin-block: auto; padding: 4px 2px 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; align-content: center; mask: linear-gradient(transparent, #000 10px calc(100% - 24px), transparent); }
+.week, .calendar ol { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
+.week { color: var(--ds-color-text-muted); font-size: var(--ds-size-p12); font-weight: var(--ds-weight-semibold); }
+.calendar h2 { margin-block: 14px 8px; font-size: var(--ds-size-p15); font-weight: var(--ds-weight-bold); }
+.calendar ol { row-gap: 10px; }
+.day { --rim: var(--ds-color-border-default); --lip: transparent; --coin: var(--panel); position: relative; isolation: isolate; display: grid; place-items: center; width: 42px; height: 46px; padding: 0 0 4px; color: var(--ds-color-text-muted); transition: transform 180ms var(--pop); }
+.day::before, .day::after { position: absolute; inset: 0 0 4px; clip-path: var(--octagon); content: ""; }
+.day::before { z-index: -2; translate: 0 4px; background: var(--lip); }
+.day::after { z-index: -1; background: var(--rim); }
+.day > span { display: grid; place-items: center; width: calc(100% - 5px); height: calc(100% - 5px); background: var(--coin); clip-path: var(--octagon); font: var(--ds-weight-black) var(--ds-size-p14)/1 var(--ds-font-display); }
+.day:not(:disabled):hover { transform: translateY(-3px); }
+.day[data-state="won"] { --rim: color-mix(in srgb, var(--gold) 55%, #fff); --lip: color-mix(in srgb, var(--gold) 50%, var(--page)); --coin: var(--gold); color: var(--ds-color-text-inverse); }
+.day[data-state="lost"] { --rim: color-mix(in srgb, var(--miss) 60%, #fff); --lip: color-mix(in srgb, var(--miss) 40%, var(--page)); --coin: color-mix(in srgb, var(--miss) 62%, #000); color: #fff; }
+.day[data-state="part"] { --rim: var(--gold); --lip: color-mix(in srgb, var(--gold) 45%, var(--page)); color: var(--ds-color-text-default); }
+.day[data-state="today"] { --rim: var(--cyan); --lip: color-mix(in srgb, var(--cyan) 45%, var(--page)); --coin: color-mix(in srgb, var(--cyan) 34%, var(--page)); color: #fff; }
+.day:not(:disabled)[data-state="none"] { --rim: var(--ds-color-border-strong); --lip: var(--ds-color-border-subtle); color: var(--ds-color-text-subtle); }
+@media (orientation: landscape) and (height < 32rem) { .calendar { grid-column: 1 / 3 !important; height: 100dvh; padding-top: 44px; } }

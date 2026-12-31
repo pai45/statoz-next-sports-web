@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { FilterChips } from "@statoz/design-system/web";
 import { counted, matchFigure, ordinal, shortDate, type FormSeries, type PlayerMatch } from "@/domain/players";
 import type { Sport } from "@/domain/sports";
 import { Panel } from "./panel";
+import { Switch } from "./parts";
 import s from "./players.module.css";
 
 export const results:Record<string,string> = {W:"Won",L:"Lost",D:"Drew"};
@@ -21,7 +21,7 @@ export function fixtureName(m:PlayerMatch) {
 }
 
 /** One stat over the last matches. The readout follows the pointer or focus and rests on the latest match. */
-export function FormChart({sport, series, order}: {sport:Sport; series:FormSeries[]; order?:number}) {
+export function FormChart({sport, series, order, className}: {sport:Sport; series:FormSeries[]; order?:number; className?:string}) {
   const useful = series.find(x=>x.points.filter(p=>p.value).length>=3) ?? series[0];
   const [stat,setStat] = useState(useful.stat);
   const [active,setActive] = useState<number|null>(null);
@@ -40,8 +40,8 @@ export function FormChart({sport, series, order}: {sport:Sport; series:FormSerie
   const unit = places ? "races" : points.some(p=>p.match.id.includes("/")) ? "innings" : "matches";
   const averageText = average.toFixed(1).replace(/\.0$/,"");
 
-  return <Panel title={`Last ${points.length} ${unit}`} order={order}
-    aside={series.length>1?<FilterChips options={series.map(x=>x.stat)} selected={stat} label="Chart stat" onSelect={setStat} accent="var(--sport)" className={s.miniChips}/>:undefined}>
+  return <Panel title={`Last ${points.length} ${unit}`} order={order} className={className}
+    aside={series.length>1?<Switch options={series.map(x=>x.stat)} value={stat} label="Chart stat" onChange={setStat}/>:undefined}>
     <p className={s.readout} aria-live="polite"><b>{figure(at)}</b><span>{counted(figure(at),stat)}<small>{fixtureName(shown.match)} · {shortDate(shown.match.date)}{shown.match.score?" · "+shown.match.score:""}</small></span><em>Avg {averageText}</em></p>
     <div className={s.form} data-places={places||undefined} onPointerLeave={()=>setActive(null)}>
       <i className={s.average} style={{bottom:height(average)+"%"}} aria-hidden/>

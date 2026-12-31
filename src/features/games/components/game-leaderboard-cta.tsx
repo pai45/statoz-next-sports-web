@@ -10,7 +10,7 @@ export function GameLeaderboardCta({ sport, gameId }: { sport: Sport; gameId: Ga
   return (
     <Link
       href={`/leaderboard?type=games&sport=${sport}&mode=${gameId}`}
-      className="flex min-h-11 w-full items-center justify-center gap-2 border border-default bg-elevated px-4 font-display text-2xs font-black tracking-label text-default transition-colors hover:border-strong hover:bg-overlay-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
+      className="flex min-h-11 w-full items-center justify-center gap-2 border border-line-strong bg-surface-elevated px-4 font-display text-2xs font-black tracking-label text-foreground transition-colors hover:border-accent hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
     >
       <TrophyIcon size={17} aria-hidden="true" />
       VIEW LEADERBOARD

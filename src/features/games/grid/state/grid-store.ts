@@ -20,7 +20,11 @@ export type GridDay = {
   cells: Record<number, string>;
   guessesUsed: number;
   done: boolean;
+  /** Every guess in order. Days played before this was kept do not have it. */
+  tries?: GridTry[];
 };
+
+export type GridTry = { cell: number; id: string };
 
 export type GridRecord = { days: Record<string, GridDay>; settled: string[] };
 
@@ -54,7 +58,8 @@ function coerce(value: unknown): GridRecord {
         }
       }
       const guessesUsed = typeof day.guessesUsed === "number" ? Math.min(gridGuesses, Math.max(0, Math.floor(day.guessesUsed))) : 0;
-      days[dayKey] = { dayKey, cells, guessesUsed, done: day.done === true };
+      const tries = Array.isArray(day.tries) ? day.tries.filter((one): one is GridTry => typeof one === "object" && one !== null && Number.isInteger(one.cell) && one.cell >= 0 && one.cell < 9 && typeof one.id === "string").slice(0, gridGuesses) : undefined;
+      days[dayKey] = { dayKey, cells, guessesUsed, done: day.done === true, ...(tries ? { tries } : {}) };
     }
   }
   const settled = Array.isArray(raw.settled) ? raw.settled.filter((id): id is string => typeof id === "string") : [];
@@ -112,12 +117,12 @@ export function gridDayFor(record: GridRecord, dayKey: string): GridDay | null {
  */
 export function spendGridGuess(dayKey: string, cell: number, careerId: string, correct: boolean): GridDay {
   const current = getSnapshot();
-  const day = gridDayFor(current, dayKey) ?? { dayKey, cells: {}, guessesUsed: 0, done: false };
+  const day = gridDayFor(current, dayKey) ?? { dayKey, cells: {}, guessesUsed: 0, done: false, tries: [] };
   if (day.done || day.cells[cell] !== undefined) return day;
   const cells = correct ? { ...day.cells, [cell]: careerId } : day.cells;
   const guessesUsed = day.guessesUsed + 1;
   const done = Object.keys(cells).length >= 9 || guessesUsed >= gridGuesses;
-  const next: GridDay = { dayKey, cells, guessesUsed, done };
+  const next: GridDay = { dayKey, cells, guessesUsed, done, ...(day.tries ? { tries: [...day.tries, { cell, id: careerId }] } : {}) };
   const settleId = `football-grid:${dayKey}`;
   const settle = done && !current.settled.includes(settleId);
   write({ days: { ...current.days, [dayKey]: next }, settled: settle ? [...current.settled, settleId].slice(-400) : current.settled });
@@ -141,6 +146,18 @@ function spendRemaining(current: GridRecord, day: GridDay): void {
     settled: settle ? [...current.settled, settleId].slice(-400) : current.settled,
   });
   if (settle && parseDayKey(day.dayKey)) recordStreakActivity("grid");
+}
+
+/** The day's nine guesses as they went. Without a kept order the right ones come first; guesses given up stay open. */
+export function gridGuessLog(day: GridDay | null): { state: "hit" | "miss" | "open"; cell?: number; id?: string }[] {
+  const filled = Object.entries(day?.cells ?? {}).map(([cell, id]) => ({ cell: Number(cell), id }));
+  const tries = day?.tries ?? filled;
+  const spent = day?.tries ? tries.length : (day?.guessesUsed ?? 0);
+  return Array.from({ length: gridGuesses }, (_, index) => {
+    const one = tries[index];
+    if (one) return { state: day?.cells[one.cell] === one.id ? "hit" : "miss", cell: one.cell, id: one.id };
+    return { state: index < spent ? "miss" : "open" };
+  });
 }
 
 export type GridStats = { played: number; cellsFilled: number; xp: number };

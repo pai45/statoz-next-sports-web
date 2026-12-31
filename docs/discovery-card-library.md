@@ -6,7 +6,7 @@ The recent Match Trending cards share a presentation contract and reusable primi
 
 - Numerical source: card_game/design/match-discovery.json. Generate Flutter, web and Designer adapters explicitly; each app builds using its local files.
 - Flutter compatibility import: lib/widgets/cyber/match_discovery.dart. Its parts separate presentation, plate/motion, status, primitives, outcomes, fixture, Events, market, mission, layout and reveal. Reuse EditorialOutcomeRow, EditorialTeamName and EditorialVersus rather than copying controls.
-- Web feature adapters: src/features/matches/components/editorial-*.tsx and featured-picks.tsx. The editorial-discovery.tsx facade preserves existing callers.
+- Web feature adapters: src/features/matches/components/editorial-*.tsx. The editorial-discovery.tsx facade preserves existing callers.
 - React primitives: src/design-system/components/data-display/discovery-card. No feature/domain/router imports. Native buttons/anchors keep their semantics; use discoveryPlateClass and DiscoveryChrome on interactive roots. DiscoveryPlate is a static container and must not wrap an interactive root in another button.
 - Designer ships a byte-checked local copy, displays specimens in Brand > Components and includes the library in Assets > Design kit.
 

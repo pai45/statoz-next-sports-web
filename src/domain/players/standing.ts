@@ -17,7 +17,7 @@ export type PlayerStandings = {
 
 /** Counts that grow with time on the pitch, so they can be read per 90 minutes. */
 const perNinety = new Set([
-  "Goals", "Shots", "On target", "Headed goals", "Penalty goals", "Big chances missed", "Offsides", "Assists", "Chances created", "Big chances created", "Touches in box", "Crosses",
+  "Goals", "Expected goals", "xG on target", "Shots", "On target", "Headed goals", "Penalty goals", "Big chances missed", "Offsides", "Assists", "Chances created", "Big chances created", "Touches in box", "Crosses",
   "Passes completed", "Long balls", "Touches", "Progressive carries", "Duels won", "Fouls won", "Tackles", "Interceptions", "Clearances", "Recoveries", "Fouls", "Saves", "Conceded",
   "Big chance saves", "Crosses claimed", "Punches",
 ]);
@@ -44,7 +44,7 @@ const shapes: Record<string, string[]> = {
 const batting = new Set(["Runs", "Batting average", "Strike rate", "Highest score", "Balls faced", "Fours", "Sixes", "50+ scores", "Hundreds", "Not outs"]);
 const bowling = new Set(["Wickets", "Bowling average", "Economy", "Best bowling", "Overs", "Balls bowled", "Dot balls", "Dot ball %", "Maidens", "Conceded", "Five-wicket hauls"]);
 const unranked = new Set(["Highest score", "Best bowling", "Shots faced", "Rank", "Best weekend", "Sub ins", "Balls faced", "Balls bowled", "Not outs", "Stumpings", "Races", "Matches", "Innings", "Appearances", "Starts", "Minutes", "Games", "Minutes / game", "Fouls", "Offsides", "Yellow cards", "Red cards"]);
-const leaguePeers: Record<string, string> = Object.fromEntries(["epl", "laliga", "nba", "f1", ...cricketScopes].map(key => [key, competitionNames[key]]));
+const leaguePeers: Record<string, string> = Object.fromEntries(["epl", "laliga", "mls", "nba", "f1", ...cricketScopes].map(key => [key, competitionNames[key]]));
 
 type Pool = { peers: string; members: Player[] };
 /** Balls faced and balls bowled before a cricketer's averages count. */

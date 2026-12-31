@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 
 import type { MatchDetailScoreboard, SportMatch } from "@/domain/matches";
 import { useAuthSession } from "@/features/auth";
@@ -31,7 +31,7 @@ import s from "./match-ticket.module.css";
  * the match goes on, and a stub that says what there is to play and how you
  * are doing. It sizes itself by the room it is given.
  */
-export function MatchTicket({ match, placed = false }: { match: SportMatch; /** It stands under its league and its day, so it says neither. */ placed?: boolean }) {
+export function MatchTicket({ match, placed = false, upright = false }: { match: SportMatch; /** It stands under its league and its day, so it says neither. */ placed?: boolean; /** The shape and size of a pick, to stand in line with them. */ upright?: boolean }) {
   const { isAuthenticated } = useAuthSession();
   const predictions = usePredictions();
   const picks = usePicks();
@@ -63,7 +63,7 @@ export function MatchTicket({ match, placed = false }: { match: SportMatch; /** 
 
   return (
     <div className={s.place}>
-      <Link href={reveal ?? `/matches/${match.id}`} className={s.ticket} data-sport={match.sport} data-status={match.status} data-reveal={sealed || undefined} data-you={word?.kind === "right" || word?.kind === "coins" || word?.kind === "in" || undefined}
+      <Link href={reveal ?? `/matches/${match.id}`} className={s.ticket} data-sport={match.sport} data-status={match.status} data-reveal={sealed || undefined} data-upright={upright || undefined} data-you={word?.kind === "right" || word?.kind === "coins" || word?.kind === "in" || undefined}
         aria-label={[name, when, league, !sealed && word && wordText(word, live)].filter(Boolean).join(", ")}
         style={css({ "--a": colors.home, "--b": colors.away, "--done": `${over ? 100 : Math.round((clock?.done ?? (live ? 1 : 0)) * 100)}%` })}>
         <span className={s.world} style={css({ "--world": `url("${publicAsset(`/assets/backgrounds/hub/${match.sport}-wide.svg`)}")` })} />
@@ -71,7 +71,6 @@ export function MatchTicket({ match, placed = false }: { match: SportMatch; /** 
           {placed ? null : <span>{league}</span>}
           {clock ? <em data-kind="live">{clock.text}</em> : over ? <em>{match.sport === "football" || match.sport === "basketball" ? "Full time" : "Finished"}</em> : null}
         </span>
-        {live ? <Graph scoreboard={scoreboard} /> : null}
         {race ? (
           <span className={s.race}>
             <Circuit match={match} />
@@ -147,44 +146,4 @@ function wordText(word: TicketWord, live: boolean): string {
   if (word.kind === "in") return "you’re in";
   if (word.kind === "prize") return word.coins ? `${word.coins} coins to win` : `${word.xp} XP to win`;
   return `open pick: ${word.text}`;
-}
-
-/* ---- The match's own graph --------------------------------------------------- */
-
-/** One side above the line, the other below, as far as the match has got. */
-function split(values: number[], span: number, sign: 1 | -1): string {
-  const points = values.map((value, index) => [(index / span) * 1000, 100 - sign * Math.max(0, value * sign) * 0.9] as const);
-  const curve = points.slice(1).map(([x, y], index) => {
-    const [fromX, fromY] = points[index], middle = (fromX + x) / 2;
-    return `C${middle.toFixed(1)} ${fromY.toFixed(1)} ${middle.toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join("");
-  return `M0 100L0 ${points[0][1].toFixed(1)}${curve}L${points[points.length - 1][0].toFixed(1)} 100Z`;
-}
-
-const fullMatch = 101, gameSteps = 72, smallestLead = 8;
-
-/** Pressure by the minute in football, the lead through the game in basketball. */
-function Graph({ scoreboard: { momentum, flow } }: { scoreboard: MatchDetailScoreboard }) {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  let values: number[] = [], span = fullMatch;
-  if (momentum) {
-    values = momentum.values;
-    span = Math.max(fullMatch, values.length);
-  } else if (flow && flow.t.length > 1) {
-    const now = flow.t[flow.t.length - 1], whole = Math.max(flow.regulation, now);
-    const leads = flow.t.map((_, index) => flow.home[index] - flow.away[index]);
-    const most = Math.max(smallestLead, ...leads.map(Math.abs));
-    span = gameSteps;
-    values = Array.from({ length: Math.round((now / whole) * gameSteps) + 1 }, (_, step) => (leads[Math.max(0, flow.t.findLastIndex((second) => second <= (step / gameSteps) * whole))] / most) * 100);
-  }
-  if (!values.length) return null;
-  return (
-    <svg className={s.graph} viewBox="0 0 1000 200" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id={`${id}a`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--a)" /><stop offset="1" stopColor="var(--a)" stopOpacity=".2" /></linearGradient>
-        <linearGradient id={`${id}b`} x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="var(--b)" /><stop offset="1" stopColor="var(--b)" stopOpacity=".2" /></linearGradient>
-      </defs>
-      <path d={split(values, span, 1)} fill={`url(#${id}a)`} /><path d={split(values, span, -1)} fill={`url(#${id}b)`} />
-    </svg>
-  );
 }

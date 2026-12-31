@@ -82,7 +82,7 @@ export function Skeleton({kind}: {kind:"boards"|"list"|"duel"}) {
 export function LoadFailed({onRetry}: {onRetry:()=>void}) {
   return <div className={s.empty} role="alert"><p>The numbers didn’t load.</p><button type="button" onClick={onRetry}>Try again</button></div>;
 }
-/** Cricsheet's licence asks for the credit wherever its figures appear. */
-export function Sources({cricket}: {cricket?:boolean}) {
-  return <p className={s.source}>ESPN{cricket&&<> · <a href="https://cricsheet.org" target="_blank" rel="noreferrer">Cricsheet</a> · Wikipedia</>} · 28 Dec 2026</p>;
+/** Cricsheet's licence asks for this credit wherever its figures appear. */
+export function CricketCredit() {
+  return <p className={s.source}>Cricket data: <a href="https://cricsheet.org" target="_blank" rel="noreferrer">Cricsheet</a></p>;
 }

@@ -3,6 +3,7 @@
 // Safe to repeat: node scripts/build-player-data.mjs <cacheDir>
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { footballSeason, percent } from "./football-season.mjs";
 
 const cache = process.argv[2];
 if (!cache) throw Error("Usage: build-player-data.mjs <cacheDir>");
@@ -36,7 +37,6 @@ const iso = value => {
 };
 const plural = (n, word) => `${n} ${word}${Number(n) === 1 ? "" : "s"}`;
 const pair = value => value.split("-").map(Number);
-const percent = (part, whole) => whole ? String(Math.round(100 * part / whole)) : undefined;
 /** Drops what is empty or zero, so a match row carries only what happened. */
 const packed = line => Object.fromEntries(Object.entries(line).filter(([, v]) => v !== undefined && v !== "" && v !== 0 && v !== "0"));
 
@@ -54,25 +54,6 @@ function cricketRow(summary) {
   return { ...(bat ? { Runs: +bat[1], Balls: +bat[3], ...(bat[2] ? { "Not out": 1 } : {}) } : {}), ...(bowl ? { Wickets: +bowl[1], Conceded: +bowl[2] } : {}) };
 }
 
-/** The season figures behind the position comparisons. ESPN's own save and pass percentages are unreliable, so they are worked out here. */
-function footballSeason(p, s) {
-  const n = key => s[key] ?? 0;
-  // Some leagues report minutes but no touches: those numbers would read as zeros.
-  const tracked = n("touches") > 0;
-  const keeper = /goalkeeper/i.test(p.role ?? "");
-  // The roster table and this feed can differ by a save. The profile keeps the first it was given.
-  const saves = +(p.stats.Saves ?? n("saves")), conceded = +(p.stats.Conceded ?? n("goalsConceded"));
-  const out = { Minutes: n("minutes"), Starts: n("starts"), "Clean sheets": n("cleanSheet"), Conceded: keeper ? conceded : undefined };
-  if (keeper) Object.assign(out, { Saves: saves, "Save %": percent(saves, saves + conceded), "Big chance saves": n("bigChanceSaves"), "Crosses claimed": n("crossesCaught"), Punches: n("punches") });
-  else Object.assign(out, { "Shots on target %": percent(n("shotsOnTarget"), n("totalShots")), "Headed goals": n("headedGoals"), "Penalty goals": n("penaltyKickGoals") });
-  if (tracked) Object.assign(out, {
-    "Chances created": n("shotAssists"), "Big chances created": n("bigChanceCreated"), "Big chances missed": keeper ? undefined : n("bigChanceMissed"), "Touches in box": keeper ? undefined : n("touchesInOppBox"),
-    Touches: n("touches"), "Passes completed": n("accuratePasses"), "Pass %": percent(n("accuratePasses"), n("totalPasses")), "Long balls": n("accurateLongBalls"), "Long balls %": percent(n("accurateLongBalls"), n("totalLongBalls")), Crosses: keeper ? undefined : n("accurateCrosses"),
-    "Progressive carries": n("progressiveCarries"), "Duels won": n("duelsWon"), "Duels won %": percent(n("duelsWon"), n("duelsWon") + n("duelsLost")), "Fouls won": n("foulsSuffered"),
-    Tackles: n("totalTackles"), Interceptions: n("interceptions"), Clearances: n("totalClearance"), Recoveries: n("recoveries"),
-  });
-  return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)]));
-}
 function basketballSeason(s) {
   const n = (key, digits = 1) => (s[key] ?? 0).toFixed(digits);
   return {
@@ -120,7 +101,7 @@ function careerOf(p) {
   const at = name => split?.names.indexOf(name);
   const keys = keeper ? [["Starts", "starts"], ["Clean sheets", "cleanSheet"], ["Saves", "saves"], ["Conceded", "goalsConceded"]] : [["Starts", "starts"], ["Goals", "totalGoals"], ["Assists", "goalAssists"], ["Shots", "totalShots"]];
   const competitions = (split?.splits ?? []).map(s => ({
-    name: s.name.replace(/^\d{4}(-\d{2})? /, "").replace(/^(English|Spanish|Italian|German|French) (?=Premier|LALIGA|Serie|Bundesliga|Ligue|FA|Carabao|Copa)/, "").replace("LALIGA", "La Liga"),
+    name: s.name.replace(/^\d{4}(-\d{2})? /, "").replace(/^(English|Spanish|Italian|German|French) (?=Premier|LALIGA|Serie|Bundesliga|Ligue|FA|Carabao|Copa)/, "").replace("LALIGA", "La Liga").replace("Turkish Super Lig", "Süper Lig").replace("Futebol Brasileiro", "Brasileirão"),
     ...(s.team !== p.teams[0].id ? { team: (bio?.teams ?? []).find(t => t.id === s.team)?.name } : {}),
     stats: Object.fromEntries(keys.filter(([, k]) => at(k) >= 0).map(([label, k]) => [label, s.stats[at(k)]])),
   })).filter(c => Object.values(c.stats).some(Number)).sort((a, b) => b.stats.Starts - a.stats.Starts);

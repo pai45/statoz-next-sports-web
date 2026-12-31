@@ -2,56 +2,52 @@
 
 import type { ReactNode } from "react";
 
-import type { PickMarket } from "@/domain/predictions";
-import type { Sport } from "@/domain/sports";
-import { usePredictions } from "@/features/predictions/state/prediction-store";
-import { useProfileIdentity } from "@/features/profile/state/profile-identity";
+import type { PickMarketType } from "@/domain/predictions";
+import { matchSportOrder } from "@/domain/sports";
+import { setTypeFilter } from "@/features/picks/state/picks-store";
 import { matchById } from "@/mocks/matches";
-import { pickMarketById, pickMarkets } from "@/mocks/picks";
+import { pickMarketById } from "@/mocks/picks";
 
-import { selectFeaturedPicks } from "../editorial-cycle";
-import { Heading, Row, useOpenPredictions, usePickCovers } from "./feed-parts";
-import { FeaturedPicks } from "./featured-picks";
+import { Heading, Row, useOpenPredictions, usePickCovers, useSealedResults } from "./feed-parts";
 import { MatchTicket } from "./match-ticket";
 import { PredictionCover, SportQuizCover } from "./play-covers";
-import { labelFor } from "./sport-hub-tabs";
-import { SportIcon } from "./sport-icon";
-import { useEditorialCycles } from "./use-editorial-cycles";
+import { Rail } from "./rail";
+import { useTrending } from "./use-trending";
 import s from "./home-feed.module.css";
 
-type Cycle = ReturnType<typeof useEditorialCycles>[number];
-
 /**
- * Trending: the picks everyone is on, then each sport in turn with its
- * matches, its picks and its games. Which cards show, and in which order, is
- * decided in `editorial-cycle.ts`, as in the phone app; this only arranges them.
+ * Trending, section by section as on web.statoz.in: every kind of card has a
+ * place of its own, with all the sports in it. What each section holds is
+ * decided in `trending.ts`; this only arranges it. An empty section is left out.
  */
 export function TrendingFeed() {
-  const cycles = useEditorialCycles(useProfileIdentity(), usePredictions());
-  const { cover, overlays } = usePickCovers();
+  const trending = useTrending();
+  const { cover, waiting, overlays } = usePickCovers();
+  const sealed = useSealedResults();
+  const quizzes = useOpenPredictions(trending.quizzes.flatMap((id) => matchById(id) ?? []));
+  const picks = (ids: string[]) => ids.flatMap((id) => pickMarketById(id) ?? []).map(cover);
+  // A result still to be revealed has its ticket at the top, and only there.
+  const tickets = (ids: string[]) => ids.flatMap((id) => matchById(id) ?? []).filter((match) => !sealed.includes(match)).map((match) => <MatchTicket key={match.id} match={match} />);
   return (
     <div className={s.feed} data-testid="match-trending-feed">
-      <FeaturedPicks heading={<Heading href="/picks">Trending picks</Heading>}>{selectFeaturedPicks(pickMarkets).map(cover)}</FeaturedPicks>
-      {cycles.map((cycle) => <SportCards key={cycle.sport} cycle={cycle} cover={cover} />)}
+      <Rail id="picks" title="Trending Picks" noun="pick" heading={<AllPicks of="all">Trending Picks</AllPicks>}>{picks(trending.picks)}</Rail>
+      <Rail id="results" title="Reveal Results" noun="result" heading={<Heading>Reveal Results</Heading>}>{[...sealed.map((match) => <MatchTicket key={match.id} match={match} upright />), ...waiting.map(cover)]}</Rail>
+      <Section title="Trending Matches" kind="matches">{tickets(trending.matches)}</Section>
+      <Rail id="futures" title="Trending Futures" noun="future" heading={<AllPicks of="future">Trending Futures</AllPicks>}>{picks(trending.futures)}</Rail>
+      <Section title="Sports Quiz" href="/quiz" kind="sports">{matchSportOrder.map((sport) => <SportQuizCover key={sport} sport={sport} short />)}</Section>
+      <Section title="More Matches" kind="matches">{tickets(trending.more)}</Section>
+      <Section title="Trending Races" href="/?tab=match&sport=motorsport" kind="matches">{tickets(trending.races)}</Section>
+      <Section title="Trending Quizzes" kind="quizzes">{quizzes.map(({ match, quiz }) => <PredictionCover key={match.id} match={match} quiz={quiz} />)}</Section>
+      <Section title="Trending Events" heading={<AllPicks of="event">Trending Events</AllPicks>} kind="picks">{picks(trending.events)}</Section>
+      <Rail id="predictions" title="Trending Predictions" noun="pick" heading={<AllPicks of="match">Trending Predictions</AllPicks>}>{picks(trending.predictions)}</Rail>
       {overlays}
     </div>
   );
 }
 
-function SportCards({ cycle, cover }: { cycle: Cycle; cover: (market: PickMarket) => ReactNode }) {
-  const sport = cycle.sport as Sport;
-  const matches = [...cycle.matches, cycle.compact].flatMap((id) => (id && matchById(id)) || []);
-  const markets = [...cycle.events, cycle.future].flatMap((id) => (id && pickMarketById(id)) || []);
-  const predict = useOpenPredictions(cycle.missions.flatMap((id) => matchById(id) ?? []));
-  return (
-    <section aria-label={labelFor(sport)} data-sport={sport}>
-      <Heading href={`/?tab=match&sport=${sport}`}><SportIcon sport={sport} size={26} aria-hidden />{labelFor(sport)}</Heading>
-      <Row id={`trending:${sport}`} kind="matches">{matches.map((match) => <MatchTicket key={match.id} match={match} />)}</Row>
-      <Row id={`trending:${sport}`} kind="picks">{markets.map(cover)}</Row>
-      <Row id={`trending:${sport}`} kind="games">
-        <SportQuizCover key="quiz" sport={sport} />
-        {predict.map(({ match, quiz }) => <PredictionCover key={match.id} match={match} quiz={quiz} />)}
-      </Row>
-    </section>
-  );
+function Section({ title, href, heading = <Heading href={href}>{title}</Heading>, kind, children }: { title: string; href?: string; heading?: ReactNode; kind: Parameters<typeof Row>[0]["kind"]; children: ReactNode[] }) {
+  return children.length ? <section aria-label={title}>{heading}<Row id={`trending:${title}`} kind={kind}>{children}</Row></section> : null;
 }
+
+/** A heading that opens All Picks on the kind of pick it stands over. */
+const AllPicks = ({ of, children }: { of: PickMarketType | "all"; children: ReactNode }) => <Heading href="/picks" onOpen={() => setTypeFilter(of)}>{children}</Heading>;

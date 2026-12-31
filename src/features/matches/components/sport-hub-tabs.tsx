@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 
-import { accentVar, MoreIcon, SearchIcon, TrendingUpIcon } from "@statoz/design-system/web";
+import { MoreIcon, SearchIcon, TrendingUpIcon } from "@statoz/design-system/web";
 import { sportModuleFor, matchSportOrder, type Sport } from "@/domain/sports";
 import { HubSearch, keepSearch, prepareSearch, SearchScrim } from "./hub-search";
 import { SportIcon } from "./sport-icon";
@@ -15,21 +15,45 @@ export type SportHubTabsProps = {
   selected: SportHubSelection;
   onSelect: (selection: SportHubSelection) => void;
   onMore?: () => void;
+  /** Stands at the end of the bar, where the tools are. */
+  aside?: ReactNode;
   /** Adds the search. The bar opens as one when the page came with a query. */
   searchQuery?: string;
   sports?: Sport[];
+  /** Sports with a match on right now. */
+  live?: Sport[];
 };
 export const labelFor = (sport: Sport) => sport === "basketball" ? "Basketball" : sportModuleFor(sport).label;
 
-/** The dashboard's outlined sport chips, with every Sports destination available. */
-export function SportHubTabs({ selected, onSelect, onMore, searchQuery, sports = matchSportOrder }: SportHubTabsProps) {
+/** Every sport by name, as tabs. A phone has room for one name, so there the chosen sport shows it. */
+export function SportHubTabs({ selected, onSelect, onMore, aside, searchQuery, sports = matchSportOrder, live = [] }: SportHubTabsProps) {
   const options = [null, ...sports];
   const selectedIndex = options.indexOf(selected);
-  const accent = accentVar(selected ? sportModuleFor(selected).accent : "cyan");
 
   const [searching, setSearching] = useState(Boolean(searchQuery));
   const searchInput = useRef<HTMLInputElement>(null);
   const searchButton = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const tabs = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+
+  // At rest the page's light comes through the bar. Once cards pass behind it, it needs a ground of its own.
+  useEffect(() => {
+    const node = bar.current;
+    if (!node || getComputedStyle(node).position !== "sticky") return;
+    const line = Math.ceil(parseFloat(getComputedStyle(node).top)) + 1;
+    const watch = new IntersectionObserver(([entry]) => setStuck(entry.intersectionRatio < 1), { rootMargin: `-${line}px 0px 0px`, threshold: 1 });
+    watch.observe(node);
+    return () => watch.disconnect();
+  }, []);
+  useEffect(() => {
+    // The narrowest phones scroll the tabs. The chosen one stays whole, also once its font has loaded.
+    const list = tabs.current, tab = list?.querySelector<HTMLElement>("[aria-selected=true]");
+    if (!list || !tab) return;
+    const watch = new ResizeObserver(() => { list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.clientWidth) / 2; });
+    watch.observe(tab);
+    return () => watch.disconnect();
+  }, [selectedIndex]);
 
   function openSearch() {
     // Focus has to follow within the tap, or phones keep the keyboard closed.
@@ -55,42 +79,40 @@ export function SportHubTabs({ selected, onSelect, onMore, searchQuery, sports =
     }
 
     event.preventDefault();
-    const tabs = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-    tabs?.[nextIndex]?.focus();
+    tabs.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]?.focus();
     onSelect(options[nextIndex]);
   }
 
   return (
     <>
     {searchQuery !== undefined && <SearchScrim open={searching} onClose={() => closeSearch(false)} />}
-    <div className={styles.bar} data-search={searchQuery === undefined ? undefined : searching ? "open" : "closed"}>
+    <div ref={bar} className={styles.bar} data-stuck={stuck || undefined} data-aside={aside ? true : undefined} data-search={searchQuery === undefined ? undefined : searching ? "open" : "closed"}>
       <div className={styles.inner} inert={searching}>
-        <div role="tablist" aria-label="Browse by sport" className={styles.chips}>
+        <div ref={tabs} role="tablist" aria-label="Browse by sport" className={styles.tabs}>
           {options.map((sport, index) => {
             const label = sport ? labelFor(sport) : "Trending";
-            const active = index === selectedIndex;
+            const isLive = sport !== null && live.includes(sport);
 
             return (
               <button
                 key={sport ?? "trending"}
                 type="button"
                 role="tab"
-                aria-label={label}
-                title={label}
-                aria-selected={active}
+                aria-label={isLive ? `${label}, live now` : label}
+                aria-selected={index === selectedIndex}
                 tabIndex={index === Math.max(selectedIndex, 0) ? 0 : -1}
                 onClick={() => onSelect(sport)}
                 onKeyDown={(event) => moveSelection(event, index)}
-                className={styles.chip}
-                data-active={active || undefined}
-                style={{ "--filter-chip-accent": accent, "--i": index } as CSSProperties}
+                style={{ "--i": index } as CSSProperties}
               >
-                {sport ? <SportIcon sport={sport} size={21} aria-hidden /> : <TrendingUpIcon size={21} aria-hidden />}
+                <span className={styles.icon} data-live={isLive || undefined}>{sport ? <SportIcon sport={sport} size={21} aria-hidden /> : <TrendingUpIcon size={21} aria-hidden />}</span>
+                <span className={styles.name}>{label}</span>
               </button>
             );
           })}
         </div>
         <div className={styles.tools}>
+          {aside}
           {onMore && <button type="button" onClick={onMore} aria-label="Explore all sports" title="Explore all sports"><MoreIcon size={21} /></button>}
           {searchQuery !== undefined && <button ref={searchButton} type="button" onClick={openSearch} onPointerEnter={prepareSearch} onFocus={prepareSearch} aria-expanded={searching} aria-controls="hub-search" aria-label="Search players, teams and leagues" title="Search players, teams and leagues"><SearchIcon size={21} /></button>}
         </div>

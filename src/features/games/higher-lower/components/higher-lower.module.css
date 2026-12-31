@@ -1,153 +1,106 @@
 /*
- * Higher or Lower: two portrait cards face off over a rating. Built on the quiz
- * round system's arena frame (--arena-accent, --quiz-gutter, --quiz-ease), with
- * the same two-layer cut-corner plates. Tokens only.
+ * Higher or Lower: two cards on two lifts. The right one rides with its rating.
+ * The variables come from the stage it stands on.
  */
 
-.tabs {
-  width: min(100%, 44rem);
-  margin-inline: auto;
-  padding: var(--ds-space-8) var(--quiz-gutter) 0;
-}
+.board { --card: min(45cqw, 21dvh, 10.75rem); --travel: clamp(12px, 3dvh, 30px); position: relative; display: flex; flex: none; flex-direction: column; align-items: center; gap: var(--between); width: 100%; margin-block: auto; outline: none !important; }
 
-.board {
-  width: min(100%, 44rem);
-  margin-inline: auto;
-  display: grid;
-  gap: var(--ds-space-16);
-  padding: clamp(1rem, 4vh, 2.25rem) var(--quiz-gutter) max(var(--ds-space-24), env(safe-area-inset-bottom));
-}
-.board > h2:focus { outline: none; }
+/* ---- The lifts ------------------------------------------------------------------------ */
 
-.endlessTrack { justify-content: flex-start; }
-.endlessTrack > div:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.duel { --apart: clamp(14px, 4cqw, 56px); position: relative; margin-top: 14px; width: calc(var(--card) * 2 + var(--apart)); height: calc(var(--card) * 1.24 + var(--travel) * 2 + 30px); clip-path: inset(-20rem -50vw 0); }
+.lift { --slot: 0; --move: calc(var(--slot) * (var(--card) + var(--apart))); position: absolute; top: var(--travel); left: 0; width: var(--card); transform: translate(var(--move), calc(var(--level) * -1 * var(--travel))); }
+.lift[data-side="right"] { --slot: 1; }
+.lift[data-side="gone"] { --slot: -1.4; opacity: 0; }
 
-/* ---- Duel ------------------------------------------------------------------ */
+.card { --edge: var(--tone); position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: end; height: calc(var(--card) * 1.24); filter: drop-shadow(0 10px 16px rgb(0 0 0 / 45%)); }
+.card::before, .photo, .card::after { position: absolute; clip-path: var(--cut-plate); content: ""; }
+.card::before { inset: 0; background: linear-gradient(150deg, color-mix(in srgb, var(--edge) 55%, #fff), var(--edge) 16%, color-mix(in srgb, var(--edge) 34%, #1c2740) 46% 68%, var(--edge)); transition: background .25s; }
+.photo { inset: 2.5px; display: grid; place-items: center; background: linear-gradient(#22304f, #101a30); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; -webkit-touch-callout: none; }
+.card::after { inset: 45% 2.5px 2.5px; background: linear-gradient(transparent, rgb(6 10 20 / 82%) 52%, rgb(6 10 20 / 94%)); }
+.card figcaption { position: relative; z-index: 1; display: grid; gap: 1px; padding: 0 8px 11px; }
+.card strong { font-size: clamp(.875rem, 1.9dvh, 1.0625rem); font-weight: var(--ds-weight-bold); line-height: 1.12; text-wrap: balance; }
+.card small { overflow: hidden; color: var(--ds-color-text-subtle); font-size: var(--ds-size-p12); line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 
-.duel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(.4rem, 2vw, 1.25rem);
-}
-.vs {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--ds-color-border-default);
-  background: var(--ds-color-background-secondary);
-  clip-path: var(--ds-clip-octagon);
-  color: var(--ds-color-text-muted);
-  font: var(--ds-weight-bold) var(--ds-size-p11)/1 var(--ds-font-display);
-  letter-spacing: var(--ds-tracking-label);
-}
+/* The rating is the question, so it is the largest thing on the card. */
+.rating { position: absolute; z-index: 2; top: -23px; left: 50%; display: grid; place-items: center; min-width: 62px; height: 40px; padding-inline: 10px; background: linear-gradient(#fff, #dfe8f5); clip-path: var(--cut-chip); color: #0b1222; font: 900 1.625rem/1 var(--ds-font-display); font-variant-numeric: tabular-nums; transform: translateX(-50%); transition: background .2s, color .2s; }
+.rating[data-hidden] { background: var(--cyan); }
 
-.card {
-  --card-cut: 14px;
-  --card-edge: color-mix(in srgb, var(--arena-accent) 52%, var(--ds-color-border-default));
-  --card-shape: polygon(var(--card-cut) 0, 100% 0, 100% calc(100% - var(--card-cut)), calc(100% - var(--card-cut)) 100%, 0 100%, 0 var(--card-cut));
-  position: relative;
-  isolation: isolate;
-  min-width: 0;
-  margin: 0;
-  padding: 1px;
-}
-.card::before, .card::after { position: absolute; inset: 0; z-index: -1; content: ""; clip-path: var(--card-shape); }
-.card::before { background: var(--card-edge); }
-.card::after { inset: 1px; background: var(--ds-gradient-fixture-card); }
-.card[data-tone="hidden"] { --card-edge: var(--ds-color-border-strong); }
-.card[data-tone="right"] { --card-edge: var(--ds-color-success); }
-.card[data-tone="wrong"] { --card-edge: var(--ds-color-danger); }
+/* The disc the card stands on and the post under it. The posts go on below the floor, so a high lift never shows an end. */
+.post { position: absolute; top: calc(100% - 9px); left: 6%; right: 6%; height: 12rem; color: color-mix(in srgb, var(--cyan) 75%, #fff); }
+.post::before { position: absolute; z-index: 1; inset: 0 0 auto; height: 21px; border: 2.5px solid var(--cyan); border-radius: 50%; background: linear-gradient(#33507f, #16233f); box-shadow: 0 6px 0 -1px #0b1326, 0 0 20px color-mix(in srgb, var(--cyan) 35%, transparent); content: ""; }
+.post::after { position: absolute; inset: 14px 24% 0; background: linear-gradient(to right, #0f1a31, #2b4169 32%, #22365a 60%, #0c1528); content: ""; }
+.post svg { position: absolute; z-index: 1; top: 26px; left: calc(50% - 10px); opacity: 0; }
+.lift[data-way="lower"] .post svg { rotate: 180deg; }
+.lift[data-verdict="hit"] { --cyan: var(--hit); }
+.lift[data-verdict="miss"] { --cyan: var(--miss); }
+.lift[data-verdict] .card { --edge: var(--cyan); }
+.lift[data-verdict="hit"] .rating { background: var(--hit); }
+.lift[data-verdict="miss"] .rating { background: color-mix(in srgb, var(--miss) 82%, #000); color: #fff; }
 
-.portrait {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--arena-accent) 22%, transparent), transparent 70%),
-    var(--ds-color-background-secondary);
-  clip-path: polygon(var(--card-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--card-cut));
-}
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.portrait::after {
-  position: absolute;
-  inset: 45% 0 0;
-  content: "";
-  background: linear-gradient(0deg, color-mix(in srgb, var(--ds-color-background-primary) 92%, transparent), transparent);
-}
-.rating {
-  position: absolute;
-  right: var(--ds-space-10);
-  bottom: var(--ds-space-8);
-  z-index: 1;
-  font: var(--ds-weight-bold) clamp(2.1rem, 8vw, 3.4rem)/1 var(--ds-font-display);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.03em;
-  color: var(--ds-color-text-default);
-}
-.card[data-tone="known"] .rating { color: var(--arena-accent); }
-.card[data-tone="hidden"] .rating { color: var(--ds-color-text-muted); }
-.card[data-tone="right"] .rating { color: var(--ds-color-success); }
-.card[data-tone="wrong"] .rating { color: var(--ds-color-danger); }
+/* Right calls in a row, between the cards. */
+.run { position: absolute; z-index: 3; top: calc(var(--travel) + var(--card) * .62 - 24px); left: calc(50% - 25px); display: grid; place-content: center; justify-items: center; width: 50px; height: 50px; background: linear-gradient(#ffb03a, #ff6a00); clip-path: var(--octagon); color: #1a0d00; font: 900 1.0625rem/1 var(--ds-font-display); font-variant-numeric: tabular-nums; }
 
-.card figcaption { display: grid; gap: 2px; padding: var(--ds-space-10) var(--ds-space-12) var(--ds-space-12); min-width: 0; }
-.card figcaption strong {
-  font: var(--ds-weight-bold) clamp(.9rem, 2.4vw, 1.1rem)/1.25 var(--ds-font-body);
-  overflow-wrap: anywhere;
-}
-.card figcaption span { color: var(--ds-color-text-muted); font-size: var(--ds-size-p12); }
+/* ---- The keys -------------------------------------------------------------------------- */
 
-/* ---- The call ---------------------------------------------------------------- */
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(100%, 24rem); }
+.key { --edge: color-mix(in srgb, var(--cyan) 62%, var(--ds-color-border-strong)); --face: var(--raised); --low: var(--panel); --lip: color-mix(in srgb, var(--cyan) 26%, var(--page)); position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: clamp(50px, 6.6dvh, 60px); padding: 6px 10px; font: var(--ds-weight-black) var(--ds-size-p16)/1.1 var(--ds-font-display); filter: drop-shadow(0 4px 0 var(--lip)); transition: transform 90ms; }
+.key::before, .key::after { position: absolute; z-index: -1; inset: 0; clip-path: var(--cut-chip); background: var(--edge); content: ""; }
+.key::after { inset: 1.5px; background: linear-gradient(var(--face), var(--low)); }
+.key svg { flex: none; color: var(--cyan); }
+.key[data-call="lower"]:not([data-state="hit"], [data-state="miss"]) svg { rotate: 180deg; }
+.key:not(:disabled):hover { --edge: var(--cyan); --face: color-mix(in srgb, var(--cyan) 24%, var(--raised)); }
+.key:not(:disabled):active { transform: translateY(3px); }
+.key[data-state="picked"] { --edge: #fff; --face: color-mix(in srgb, var(--cyan) 46%, var(--page)); --low: color-mix(in srgb, var(--cyan) 30%, var(--page)); }
+.key[data-state="picked"] svg { color: #fff; }
+.key[data-state="hit"] { --edge: color-mix(in srgb, var(--hit) 60%, #fff); --face: var(--hit); --low: color-mix(in srgb, var(--hit) 86%, #000); --lip: color-mix(in srgb, var(--hit) 50%, #000); color: var(--ds-color-text-inverse); }
+.key[data-state="miss"] { --edge: color-mix(in srgb, var(--miss) 70%, #fff); --face: color-mix(in srgb, var(--miss) 62%, #000); --low: color-mix(in srgb, var(--miss) 48%, #000); --lip: color-mix(in srgb, var(--miss) 30%, #000); }
+.key:is([data-state="hit"], [data-state="miss"]) svg { color: inherit; }
+.key[data-state="rest"] { --edge: var(--ds-color-border-default); --face: var(--panel); --low: var(--page); --lip: var(--page); color: var(--ds-color-text-muted); }
+.key[data-state="rest"] svg { color: inherit; }
+/* Anywhere on the screen goes on. */
+.skip { position: fixed; z-index: 2; inset: 0; outline: none !important; }
 
-.calls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-10); }
-.call {
-  --call-ink: var(--arena-accent);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ds-space-10);
-  min-height: 58px;
-  border: 0;
-  background: transparent;
-  color: var(--ds-color-text-default);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
-}
-/* Two classes deep: the arena resets every button's font to inherit. */
-.calls .call { font: var(--ds-weight-bold) var(--ds-size-p15)/1 var(--ds-font-display); }
-.call::before, .call::after { position: absolute; inset: 0; z-index: -1; content: ""; clip-path: var(--ds-clip-field); }
-.call::before { background: color-mix(in srgb, var(--call-ink) 62%, var(--ds-color-border-default)); }
-.call::after { inset: 1px; background: color-mix(in srgb, var(--call-ink) 12%, var(--ds-color-background-primary)); }
-.call svg { color: var(--call-ink); }
-.call[data-call="higher"] svg { transform: rotate(-90deg); }
-.call[data-call="lower"] svg { transform: rotate(90deg); }
-.call:not(:disabled):hover::after { background: color-mix(in srgb, var(--call-ink) 22%, var(--ds-color-background-primary)); }
-.call:disabled { opacity: .5; }
+/* ---- The result ---------------------------------------------------------------------------- */
 
-.status { min-height: 3rem; }
+/* As tall as a pair, so looking back at one moves nothing. */
+.result { --card: min(38cqw, 17dvh, 9rem); --travel: clamp(8px, 2dvh, 20px); display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: calc(var(--card) * 1.24 + var(--travel) * 2 + 30px + 3rem); margin-top: auto; }
+.best { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: clamp(1rem, 2.1dvh, 1.125rem); font-weight: var(--ds-weight-bold); }
+.best svg { color: #ff9a2e; }
+.replay { display: grid; flex: none; justify-items: center; gap: 6px; width: 100%; margin-bottom: auto; }
 
-@media (width >= 48rem) {
-  .portrait { aspect-ratio: 1; }
-}
-@media (width < 30rem) {
-  .vs { width: 1.75rem; height: 1.75rem; font-size: var(--ds-size-p10); }
-  .card { --card-cut: 10px; }
-  .card figcaption { padding: var(--ds-space-8) var(--ds-space-8) var(--ds-space-10); }
+@media (width >= 48rem) and (height >= 32rem) {
+  .board { --card: min(24dvh, 13rem); }
+  .result { --card: min(18.5dvh, 10rem); }
+  .run { left: calc(50% - 29px); width: 58px; height: 58px; font-size: 1.25rem; }
 }
 @media (orientation: landscape) and (height < 32rem) {
-  .portrait { aspect-ratio: 16 / 9; }
+  .board { --card: min(20cqw, 36dvh); display: contents; }
+  .board > :not(.duel) { grid-column: 2; }
+  .board .duel[data-left] { width: calc(var(--card) * 2 + var(--apart)); margin-inline: auto; }
+  .result { --card: min(18cqw, 32dvh); }
 }
 
+/* ---- Movement ---- */
+
 @media (prefers-reduced-motion: no-preference) {
-  .duel { animation: deal-in 220ms var(--quiz-ease) both; }
-  .card[data-tone="right"], .card[data-tone="wrong"] { animation: verdict-flash 420ms var(--quiz-ease); }
-  .call { transition: transform 130ms var(--quiz-ease); }
-  .call:not(:disabled):active { transform: scale(.98); }
+  /* The slide across, and the lift coming level again. While the rating swings the lift follows it frame by frame. */
+  .lift { transition: transform 460ms var(--ease), opacity 260ms; }
+  .lift[data-swinging] { transition: none; }
+  .duel:not([data-still]) .lift[data-side="right"] { animation: from-right 480ms var(--ease) backwards; }
+  .duel:not([data-still]) .lift[data-side="left"][data-first] { animation: from-left 480ms var(--ease) backwards; }
+  .lift[data-side="right"]:not([data-swinging], [data-verdict]) .rating { animation: ask 1.7s infinite ease-in-out; }
+  .lift[data-swinging] .post svg { animation: climb 420ms infinite; }
+  .duel:not([data-still]) .lift[data-verdict="hit"] .rating { animation: stamp 380ms var(--pop); }
+  .duel:not([data-still]) .lift[data-verdict="miss"] .card { animation: shake 420ms; }
+  .run { animation: stamp-run 420ms var(--pop); }
+  .key:is([data-state="hit"], [data-state="miss"]) { animation: stamp-key 320ms var(--pop); }
 }
-@keyframes deal-in { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes verdict-flash { from { filter: brightness(1.5); transform: scale(1.02); } to { filter: none; transform: none; } }
+@keyframes from-right { from { opacity: 0; transform: translate(calc(var(--move) + 60%), 0) rotate(5deg); } }
+@keyframes from-left { from { opacity: 0; transform: translate(-60%, 0) rotate(-5deg); } }
+@keyframes ask { 50% { transform: translateX(-50%) scale(1.09); } }
+@keyframes climb { 0% { opacity: 0; transform: translateY(9px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-7px); } }
+@keyframes stamp { from { transform: translateX(-50%) scale(1.55); } }
+@keyframes stamp-run { from { opacity: 0; transform: scale(2) rotate(-14deg); } }
+@keyframes stamp-key { from { transform: scale(1.06); } }
+@keyframes shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }

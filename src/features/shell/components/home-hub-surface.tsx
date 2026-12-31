@@ -7,8 +7,7 @@ import styles from "./home-hub-surface.module.css";
 
 /**
  * Home and All Picks share one ground, painted over the whole page. The QUIZ
- * tab paints its sport worlds inside its own spotlight and covers, so a second
- * world behind the page would only compete with them.
+ * tab stands its podiums in front of its own arena, so it paints that itself.
  */
 const lit = /^\/(?:picks\/?)?$/;
 

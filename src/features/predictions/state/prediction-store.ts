@@ -59,7 +59,7 @@ const listeners = new Set<() => void>();
 /* ---- The demo card --------------------------------------------------------- */
 
 /**
- * Sealed cards on a fixture that has already finished and on one being played.
+ * Sealed cards on fixtures that have already finished and on one being played.
  *
  * The app's fixtures move through their own lifecycle, so a card entered before
  * kickoff is still there to be followed and revealed afterwards. The web's are
@@ -68,7 +68,7 @@ const listeners = new Set<() => void>();
  * reached. So the demo starts with them, the way the picks demo starts with
  * settled positions.
  */
-const seededMatchId = "fifa_fra_eng_result";
+const finishedMatchIds = ["fifa_fra_eng_result", "401909452"];
 const liveMatchId = "401878753";
 const liveCards: Record<string, Pick<UserPrediction, "answers" | "multipliersByQuestion">> = {
   main: {
@@ -78,10 +78,10 @@ const liveCards: Record<string, Pick<UserPrediction, "answers" | "multipliersByQ
   events: { answers: { q1: 1, q2: 1, q3: 1 }, multipliersByQuestion: { q2: "x2" } },
 };
 /** Raised when a demo card is added, so a browser that already has entries gets it too. */
-const seedVersion = 2;
+const seedVersion = 3;
 
 function seededPredictions(): Record<string, UserPrediction> {
-  return { ...liveSeeds(), ...finishedSeed() };
+  return Object.assign(liveSeeds(), ...finishedMatchIds.map(finishedSeed));
 }
 
 function liveSeeds(): Record<string, UserPrediction> {
@@ -92,8 +92,8 @@ function liveSeeds(): Record<string, UserPrediction> {
   } satisfies UserPrediction]));
 }
 
-function finishedSeed(): Record<string, UserPrediction> {
-  const match = matchById(seededMatchId);
+function finishedSeed(matchId: string): Record<string, UserPrediction> {
+  const match = matchById(matchId);
   if (!match) return {};
   const quiz = quizzesForMatch(match).find((entry) => entry.id === defaultPredictionQuizId);
   if (!quiz) return {};

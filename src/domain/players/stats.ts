@@ -17,7 +17,7 @@ type Stats = Record<string, string>;
 const groups: Partial<Record<Sport, [title: string, keys: string[], shownWhen?: string[]][]>> = {
   football: [
     ["Goalkeeping", ["Saves", "Save %", "Clean sheets", "Conceded", "Big chance saves", "Crosses claimed", "Punches", "Shots faced"], ["Saves"]],
-    ["Shooting", ["Goals", "Shots", "On target", "Shots on target %", "Headed goals", "Penalty goals", "Big chances missed", "Offsides"]],
+    ["Shooting", ["Goals", "Expected goals", "xG on target", "Shots", "On target", "Shots on target %", "Headed goals", "Penalty goals", "Big chances missed", "Offsides"]],
     ["Creating", ["Assists", "Chances created", "Big chances created", "Touches in box", "Crosses"]],
     ["Passing", ["Passes completed", "Pass %", "Long balls", "Long balls %"]],
     ["On the ball", ["Touches", "Progressive carries", "Duels won", "Duels won %", "Fouls won"]],
@@ -84,6 +84,16 @@ export function headlineStats(sport: Sport, role: string | undefined, stats: Sta
   const known = keys.filter(key => stats[key] !== undefined);
   const lead = known.slice(0, 3), rest = known.slice(3).filter(key => sport === "motorsport" || Number(stats[key]) !== 0);
   return [...lead, ...(rest.length >= 3 ? rest.slice(0, 3) : [])].map(key => [key, stats[key]]);
+}
+
+const tileNames: Record<string, string> = { Appearances: "Matches", Starts: "Started", Races: "Races" };
+/** What the season card shows: for a footballer goals to cards, for the rest the numbers they are judged on. */
+export function seasonTiles(sport: Sport, role: string | undefined, stats: Stats): { stat: string; label: string; value: string }[] {
+  const tile = ([stat, value]: [string, string]) => ({ stat, label: tileNames[stat] ?? stat, value });
+  if (sport !== "football") return headlineStats(sport, role, stats).map(tile);
+  const keys = roleGroup(sport, role) === "Goalkeeper" ? ["Clean sheets", "Saves", "Starts", "Appearances", "Minutes", "Save %", "Conceded", "Yellow cards", "Red cards"]
+    : ["Goals", "Assists", "Starts", "Appearances", "Minutes", "Shots", "Yellow cards", "Red cards"];
+  return keys.filter(key => stats[key] !== undefined).slice(0, 8).map(key => tile([key, stats[key]]));
 }
 
 /** The one number worth a list row. A zero says nothing, so it falls through to the next. */

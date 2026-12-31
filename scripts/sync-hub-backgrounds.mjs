@@ -54,11 +54,8 @@ export function writeOrCheck(files, check) {
   if(stale.length)throw Error('Stale hub backgrounds; run npm run backgrounds:sync'+(stale.some(p=>p.includes('hub_backgrounds.g.dart'))?' -- --flutter-root <card_game>':'')+'\n'+stale.join('\n'));
 }
 
+// Retired: the sport grounds are drawn by scripts/draw-illustrations.mjs, and
+// running this would put the old artwork back over them.
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
-  const index=process.argv.indexOf('--flutter-root');
-  if(index>=0&&!process.argv[index+1])throw Error('--flutter-root needs the Flutter checkout path');
-  const flutterRoot=index>=0?path.resolve(process.argv[index+1]):null;
-  const result=generateHubBackgrounds(root,flutterRoot);
-  writeOrCheck(result.files,process.argv.includes('--check'));
-  console.log(`Hub backgrounds: ${Object.keys(result.data.themes).length} themes, ${result.files.size} local outputs ${process.argv.includes('--check')?'verified':'generated'}.`);
+  throw Error('Retired. Run node scripts/draw-illustrations.mjs instead.');
 }

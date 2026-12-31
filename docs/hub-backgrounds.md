@@ -1,54 +1,59 @@
-# Illustrated Matches and Games backgrounds
+# StatOz illustrations: sport grounds, quiz covers and quiz rooms
 
-The home hub shares six original vector worlds across Matches and Games:
-Trending, Football, Cricket, Basketball, Motorsport and Tennis. All scenes
-have portrait and wide compositions. The current tab publishes its sport to
-the home shell, keeping the existing independent selections and scroll state.
-The artwork extends behind the header and feed, ignores input and semantics,
-and stays stationary. Artwork stays sharp beneath three pronounced dark navy
-gradients: a diagonal sweep, asymmetric edge shading, and a gently eased bottom fade.
-The centre retains a strong navy veil rather than a transparent window, so
-playing surfaces and equipment stay subdued behind the feed on app and web.
-A shared transparent cyber overlay uses 36.8% of its original intensity for faint cyan-tinted diagonal facets,
-chamfered navy plates and sparse segmented HUD edge marks. It has no blur,
-glow or animation. The shared source generates matching CSS, Flutter gradients
-and the bundled overlay SVG. Themes crossfade for 240 ms; reduced motion disables the
-transition. Other routes retain their existing backgrounds.
+All three sets are drawn by code, in the repo, from one small kit. Nothing is
+imported: no photographs, club badges, athletes or fonts.
 
-`scripts/hub-background-source` owns geometry and the presentation manifest.
-Colours resolve from the existing design-system CSS tokens at generation time.
-SVG outputs include their colours and need no fonts, images or network access.
+| Set | Files | Shown on |
+| --- | --- | --- |
+| Sport grounds | `public/assets/backgrounds/hub/<sport>-<wide\|portrait>.svg` | Quiz hub, match covers and tickets, the prediction quiz, player pages |
+| Quiz covers | `public/assets/games/quiz/<game>-<setting\|subject\|action>.svg` | Every quiz tile, through `GameScene` |
+| Quiz rooms | `public/assets/backgrounds/quiz/<room>-<sport>.svg` | Behind a quiz while it is played, through `ArenaBackdrop` |
 
-Run `npm run backgrounds:sync` after changing artwork, presentation settings or
-their colour tokens. To explicitly update the Flutter library as well, run:
+Who Are Ya (`backgrounds/who-are-ya`) and Knowledge Arena
+(`backgrounds/knowledge-arena`) have their own scenes and scripts.
 
-```powershell
-npm run backgrounds:sync -- --flutter-root ../flutter_projects/card_game
-npm run backgrounds:sync -- --flutter-root ../flutter_projects/card_game --check
+## Changing a drawing
+
+The source is `scripts/illustrations`. Never edit the files in `public`.
+
+```
+node scripts/draw-illustrations.mjs            write every file that changed
+node scripts/draw-illustrations.mjs --check    fail if any file is out of date
+node --test tests/hub-backgrounds.test.mjs     check the files themselves
 ```
 
-Ordinary builds use local files only. `npm run backgrounds:check` rejects stale
-web outputs, and `npm run test:backgrounds` verifies self-contained scenes and
-the generator's platform parity. Flutter uses `CyberHubBackground`, exported
-through its shared cyber catalog, and bundles the generated assets separately.
-No imported club or athlete artwork is used.
+- `kit.mjs`: the camera (metres; x right, y up, z away), crowds and balls
+- `props.mjs`, `people.mjs`: equipment, blank crests and faceless players
+- `worlds.mjs`: the six sport grounds
+- `covers.mjs`: the 24 quiz covers, with their movement
+- `scenes.mjs`: the 16 quiz rooms
 
-## Filled illustration direction
+`scripts/sync-hub-backgrounds.mjs` drew the previous grounds. It is retired and
+refuses to run, because it would put the old art back.
 
-The six worlds use original solid isometric dioramas: raised turf/court/track
-platforms, faceted equipment, shaded sides and cast shadows. The game-card
-illustrations inspire the material vocabulary; their scenes are not copied or
-used as enlarged backgrounds. Football has a goal and ball, Cricket a bat and
-wicket, Basketball a hoop and ball, Motorsport an open-wheel car, Tennis a racket
-and net, and Trending an app-wide collectible/play arena. Material colours reuse
-the existing generated game-art tokens. Sport identity remains the canonical
-accent. The layered dark gradient overlay protects foreground contrast without blur.
+## Rules the drawings follow
 
-The racing car follows the road centreline. Football goal posts sit on the
-projected end line, with net depth extending outside the pitch. Goal geometry
-uses the court projection, rather than an independently positioned rectangle.
+- **Grounds** (night venues). The subject sits low and in the middle, so it shows
+  under a centred panel. Pages fade the art themselves; do not brighten it in CSS.
+- **Covers** are 220 by 160. The tile crops the right and bottom edges and prints
+  the title top left, so keep the subject inside x 0–202 and y 0–140. The first
+  and last frames of every layer match, so the loop never jumps.
+- **Rooms** are 1440 by 960, anchored to the bottom. A phone sees only x 498–942,
+  with the game over the top two thirds, so the best part sits at y 640–900.
+- People have no faces and crests are blank. No text is drawn into a picture.
 
-The complete car footprint uses an affine projection into the road plane: its
-length follows the road and its width follows the road cross-section. Tyres,
-curbs and the chequered line share that projection; all four tyre footprints
-remain inside the asphalt. A screen-space rotation alone is insufficient.
+## Text over a room
+
+A room shows at full strength, so text must not sit straight on it. Give a line
+its own plate, as the Grid hint and the Connections "Mistakes" row have. A screen
+with words all the way down, such as a result or an archive, sets `data-quiet` on
+its root and the room dims behind it.
+
+## Adding a quiz
+
+1. Add its cover to `covers` in `covers.mjs`, under the quiz's game id.
+2. Add its room to `scenes` in `scenes.mjs` as `<room>-<sport>`, and the room name
+   to `QuizRoom` in `arena-shell.tsx`.
+3. Pass that `room` to the quiz's frame, then run the generator.
+
+`tests/quiz-hub.test.ts` fails if a quiz on the hub has no cover or room.

@@ -8,7 +8,7 @@ import { boardLeagues, boardRole, boardsFor, callName, careerScopes, competition
 import { sportOrder, type Sport } from "@/domain/sports";
 import { loadPlayerData, usePeople, usePlayerData } from "../state/player-data";
 import { usePlayerLists } from "../state/player-list-store";
-import { Back, LoadFailed, PlayerRows, Portrait, Skeleton, Sources, sports, theme } from "./identity";
+import { Back, CricketCredit, LoadFailed, PlayerRows, Portrait, Skeleton, sports, theme } from "./identity";
 import s from "./players.module.css";
 
 const pageSize = 30;
@@ -241,6 +241,6 @@ export function PlayerDirectory({opening}: {opening:Filled[]}) {
         {(sport||active>0)&&query&&<button type="button" onClick={()=>update({q:query,sport:scope?"cricket":""},true)}>{scope?"Search all cricketers":"Search every sport"}</button>}</div>}
       {results.length>shown && <button className={s.more} onClick={()=>update({shown:String(shown+pageSize)})}>Show more players</button>}
     </>}
-    <Sources cricket={!sport||cricket}/>
+    {(!sport||cricket)&&<CricketCredit/>}
   </div>;
 }

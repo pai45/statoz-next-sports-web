@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cardGamePortraitFor } from "@/features/packs/data/portrait-assets.card-game.generated";
-import { careerScopes, competitionNames, createStandings, cricketScopes, encodePeople, headlineStat, mainBoards, leaders, normalizeName, playerPath, scoreKeys, statGroups, thumbPath, withScores, type Board, type Player, type PlayerCareer, type PlayerRank, type PlayerStandings, type PlayerSummary, type PlayerView, type StatFile, type StatRow } from "@/domain/players";
-import type { SportTeam } from "@/domain/matches";
+import { careerScopes, competitionNames, createStandings, cricketScopes, encodePeople, headlineStat, inOrder, mainBoards, leaders, normalizeName, playerPath, roleGroup, sameTeam, scoreKeys, statGroups, thumbPath, withScores, type Board, type ClubSpell, type Player, type PlayerCareer, type PlayerMap, type PlayerRecord, type TrophyShelf, type PlayerRank, type PlayerStandings, type PlayerSummary, type PlayerView, type StatFile, type StatRow } from "@/domain/players";
+import { crestForSport, type SportTeam } from "@/domain/matches";
 import { sportOrder, type Sport } from "@/domain/sports";
 import type { SearchDirectory } from "@/features/matches/match-search";
 import { leagueHubSnapshots } from "@/mocks/leagues";
@@ -12,7 +12,18 @@ import { careerStats, careerThin, cricketCareer, cricketViews, formatsOf, iccRan
 export { iccRanksOf } from "./cricket";
 
 // Build-only. Keep full biographies, split stats and match logs out of the search payload.
-const records: Player[] = withCricketers(JSON.parse(readFileSync(join(process.cwd(), "src/mocks/players/espn.json"), "utf8")));
+const read = <T,>(name: string): T => JSON.parse(readFileSync(join(process.cwd(), "src/mocks/players", name), "utf8"));
+const maps = read<Record<string, PlayerMap>>("maps.json");
+/** Season detail for the MLS players here, and everyone else in that league to rank them against. */
+const mls = read<{ detail: Record<string, Record<string, string>>; peers: { id: string; role?: string; stats: Record<string, string> }[] }>("mls.json");
+const records: Player[] = withCricketers(read<Player[]>("espn.json")).map(p => {
+  if (p.sport !== "football") return p;
+  const xg = maps["football/" + p.id]?.xg;
+  // A few come with a spot from one line-up, such as "Center Right Forward".
+  return { ...p, role: roleGroup("football", p.role) ?? p.role, stats: { ...p.stats, ...mls.detail[p.id], ...(xg ? { "Expected goals": xg[0].toFixed(1), "xG on target": xg[1].toFixed(1) } : {}) } };
+});
+const mlsSeason = records.find(p => p.teams[0].league === "mls" && p.season)?.season;
+const mlsPeers: Player[] = mls.peers.map(({ id, role, stats }) => ({ sport: "football", id, name: "", role, teams: [{ league: "mls", team: "", code: "" }], bio: {}, season: mlsSeason, stats, matches: [] }));
 
 /** Card art is filed by shirt name, so it is matched through the card's full name and country. */
 const footballArt = new Map(footballPlayerCards.map(card => [normalizeName(card.name) + "|" + normalizeName(card.country), cardGamePortraitFor("football", card.shortName)]));
@@ -77,7 +88,7 @@ export const players: Player[] = records.map(record => {
 const byPath = new Map(players.map(p => [playerPath(p.sport, p.id), p]));
 export function playerByPath(path: string) { return byPath.get(path); }
 const cricketers = new Map(players.filter(p => p.sport === "cricket").map(p => [p.id, p]));
-const standings = createStandings(players);
+const standings = createStandings([...players, ...mlsPeers]);
 /** Every format and competition of a cricketer, and the one played most recently. */
 export const viewsOf = (p: Player): { views: PlayerView[]; opening?: string } => p.sport === "cricket" ? cricketViews(p, cricketers, () => standings.of(p)) : { views: [] };
 
@@ -157,15 +168,44 @@ export function similarPlayers(p: Player): PlayerSummary[] {
   const pool = opening && opening !== "ipl" ? poolOf(opening, cricketers) : undefined, entry = pool?.entries.get(p.id);
   // Someone in the same form in the format they play now, or in the IPL.
   const near = entry ? pool!.similar(entry).filter(o => cricketers.has(o.id)) : [];
-  return (near.length ? near : standings.similar(p)).map(o => ({ ...summaries.get(playerPath(o.sport, o.id))!, scores: undefined }));
+  return (near.length ? near : standings.similar(p, 40)).flatMap(o => summaries.get(playerPath(o.sport, o.id)) ?? []).slice(0, 4).map(o => ({ ...o, scores: undefined }));
 }
 
 let careers: Record<string, PlayerCareer> | undefined;
 /** Read on demand: only a profile needs it. */
 export function careerFor(p: Player): PlayerCareer | undefined {
   if (p.sport === "cricket") return cricketCareer(p);
-  careers ??= JSON.parse(readFileSync(join(process.cwd(), "src/mocks/players/career.json"), "utf8")) as Record<string, PlayerCareer>;
+  careers ??= read<Record<string, PlayerCareer>>("career.json");
   return careers[p.sport + "/" + p.id];
+}
+
+export const mapFor = (p: Player): PlayerMap | undefined => maps[p.sport + "/" + p.id];
+
+type Spell = Omit<ClubSpell, "badge">;
+const honours = read<Record<string, { clubs: Spell[]; national?: Spell[]; trophies?: { team: string; won: { name: string; seasons: string[] }[] }[] }>>("honours.json");
+const clubLooks = read<Record<string, [code: string, color: string, alt?: string]>>("clubs.json");
+/** A club anywhere in the world as a badge: its own code and colours, or initials on slate. */
+function clubBadge(name: string, sport: Sport): SportTeam {
+  const [code, color, alt] = clubLooks[name] ?? [name.replace(/[^\p{L} ]/gu, "").split(" ").filter(Boolean).map((w, _, all) => all.length > 1 ? w[0] : w.slice(0, 3)).join("").slice(0, 3).toUpperCase(), "3b4a66", "8494ad"];
+  return inClubColours("", { id: name, name, shortName: code.slice(0, 4), color: "#" + color, secondaryColor: alt ? "#" + alt : undefined, crest: crestForSport(sport) });
+}
+const nbaBadges = new Map((leagueHubSnapshots.find(league => league.id === "nba")?.groups ?? []).flatMap(g => g.rows).map(r => [r.competitor.name, r.competitor]));
+const nbaBadge = (name: string) => { const found = [...nbaBadges].find(([own]) => sameTeam(name, own) || normalizeName(name).endsWith(normalizeName(own)))?.[1]; return found ? inClubColours("nba", found) : clubBadge(name, "basketball"); };
+const youth = /\bU-?\d\d\b/, reserves = /\s(B|C|II|III|2|3)$/;
+/** Clubs, caps, trophies and seasons, ready to draw. */
+export function recordFor(p: Player): PlayerRecord | undefined {
+  if (p.sport !== "football" && p.sport !== "basketball") return undefined;
+  const badge = (name: string) => p.sport === "basketball" ? nbaBadge(name) : clubBadge(name, "football");
+  const career = careerFor(p), own = honours[p.id], football = p.sport === "football";
+  const seasons = inOrder((career?.seasons ?? []).flatMap(s => s.team ? [{ season: s.season, team: s.team, badge: badge(s.team), stats: s.stats }] : []));
+  const latest = <T extends { years: string }>(list: T[]) => [...list].reverse();
+  // Second teams and youth caps only tell the story of someone with nothing above them yet.
+  const first = own?.clubs.filter(c => !reserves.test(c.name) && c.apps !== undefined) ?? [], senior = own?.national?.filter(c => !youth.test(c.name)) ?? [];
+  const clubs = football ? latest(first.length ? first : own?.clubs ?? []) : (career?.teams ?? []).map(t => ({ name: t.name, years: t.years.replace(/\*/g, "") }));
+  const national = football ? (senior.length ? latest(senior) : latest(own?.national ?? []).slice(0, 1)) : [];
+  const trophies: TrophyShelf[] = football ? [...own?.trophies ?? []].sort((a, b) => Number(youth.test(a.team)) - Number(youth.test(b.team))).map(t => ({ team: t.team, badge: badge(t.team), won: t.won })) : career?.honours?.length ? [{ won: career.honours.map(h => ({ name: h.name, seasons: h.seasons })) }] : [];
+  if (!clubs.length && !seasons.length && !trophies.length) return undefined;
+  return { clubs: clubs.map(c => ({ ...c, badge: badge(c.name) })), national: national.map(c => ({ ...c, badge: badge(c.name) })), trophies, seasons };
 }
 
 const kits = new Map(records.filter(p => p.kit?.[0]).map(p => [p.teams[0].league + "/" + p.teams[0].code, p.kit!]));

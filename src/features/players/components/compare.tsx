@@ -7,7 +7,7 @@ import { CloseIcon, FilterChips, PlusIcon, SearchField, SwapHorizIcon } from "@s
 import { callName, careerScopes, competitionNames, cricketScopes, duelGroups, duelHeadline, duelScore, findPlayers, playerPath, roleGroup, shapeOf, statsOf, type DuelRow, type PlayerSummary, type StatFile } from "@/domain/players";
 import { loadPlayerData, usePlayerData } from "../state/player-data";
 import { Panel } from "./panel";
-import { Back, LoadFailed, Portrait, Skeleton, Sources, sports, theme } from "./identity";
+import { Back, CricketCredit, LoadFailed, Portrait, Skeleton, sports, theme } from "./identity";
 import { DuelRadar } from "./radar";
 import s from "./players.module.css";
 
@@ -138,6 +138,6 @@ export function PlayerCompare({pairs}: {pairs:[PlayerSummary,PlayerSummary][]}) 
       </>}
       {a&&b&&!key.length&&<p className={s.empty}>No numbers to compare yet.</p>}
     </>}
-    <Sources cricket={!sport||sport==="cricket"}/>
+    {sport==="cricket"&&<CricketCredit/>}
   </div>;
 }

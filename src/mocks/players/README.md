@@ -31,13 +31,13 @@ Static demo data captured 28 December 2026. No sync on page load, build or sched
 - `competitions` covers ESPN's current period, so the summer World Cup sits beside the league season.
 - Formula 1 results stop at the Italian Grand Prix, where the standings in the app stop. The Dutch Grand Prix is left out because the app still shows it as upcoming.
 - Places and strengths compare a player with the same position in the same league, and need enough minutes or games. They are worked out in src/domain/players/standing.ts, not downloaded.
-- Not in the source: match ratings, expected goals, shot and heat maps, market value, contracts, preferred foot, football trophies and minutes per match.
+- Not in the sources: match ratings, market value and contracts.
 
 ## Cricket records, 29 December 2026
 
 cricket.json holds men's international, ICC, league and domestic records. Only the server reads it.
 
-- Match figures come from [Cricsheet](https://cricsheet.org), under the Open Data Commons Attribution licence. The credit and link at the foot of the player pages must stay.
+- Match figures come from [Cricsheet](https://cricsheet.org), under the Open Data Commons Attribution licence. The licence asks for that credit, so the Cricsheet link at the foot of the cricket player pages must stay.
 - ESPN scorecards fill the matches Cricsheet lacks. ESPN also supplies names, countries, roles and styles.
 - Test, ODI and T20I careers start from the dated totals in each player's Wikipedia infobox, and later matches are added. Older careers can lack balls faced, fours or sixes. A missing figure stays missing and nobody leads on it.
 - ICC rankings are the top tens on 22 December 2026.
@@ -57,6 +57,19 @@ To rebuild, choose a cache folder outside the repo, put Cricsheet's all_male_jso
 ## Matches the app shows as live, 30 December 2026
 
 Mumbai Indians v Chennai Super Kings (fixture 1496576) replays ESPN event 1529287 up to the tenth over of the chase. Its 24 players carry one row for it, marked `partial`, with their figures up to that point. The finished match's row was taken out, because it gave the result away.
+
+## Maps, careers and trophies, 31 December 2026
+
+The profile page draws these. Only the server reads the files; a profile carries its own share of them.
+
+- maps.json holds where a player was on the ball this season: a heat map of 36 by 24 cells, every shot, minutes and position by match, and starts by position. It comes from ESPN's play feed. Turkey and Saudi Arabia have no feed. Some MLS matches only have text, so they give shots but no touches, and a map says how many matches or shots it covers.
+- Expected goals appear only when every shot of the season was measured.
+- honours.json holds league matches and goals by club, caps and trophies for footballers, from Wikipedia. A player is matched by ESPN number or by birth date and name, and left out when the article does not name their club. Only figures and names are taken, never article text, and the page shows no source line.
+- career.json was corrected for seasons played in stages: ESPN's table keeps only the last stage, so Messi had no goals in 2026. MLS counts second assists, which are taken out.
+- mls.json holds MLS season detail and everyone else in the league, so MLS players are ranked against a whole league. clubs.json holds the code and colours of every club a career names.
+- "Shoots with" comes from the shots of the season, not from a biography.
+
+To rebuild, choose a cache folder outside the repo and run these in order: `build-player-data.mjs`, `player-seasons.mjs`, `player-honours.mjs`, `player-leagues.mjs`, `player-maps.mjs`. The last three take `fetch` and then `build` before the folder.
 
 ## How pages load it
 

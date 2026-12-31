@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { SportTeam } from "@/domain/matches";
 import { ageOn, competitionNames, sameTeam, type Player } from "@/domain/players";
 import { PlayerProfile, type NextMatch, type ProfileTeam } from "@/features/players";
-import { careerFor, iccRanksOf, inClubColours, players, playerByPath, similarPlayers, standingsFor, viewsOf } from "@/mocks/players";
+import { careerFor, iccRanksOf, inClubColours, mapFor, players, playerByPath, recordFor, similarPlayers, standingsFor, viewsOf } from "@/mocks/players";
 import { leagueHubById, leagueTeamById } from "@/mocks/leagues";
 import { sportFixtures } from "@/mocks/matches";
 
@@ -47,5 +47,5 @@ export default async function PlayerPage(props: Props) {
   const { views, opening } = viewsOf(player);
   // The formats carry a cricketer's figures and matches, so the player need not send them again.
   return <PlayerProfile player={views.length ? { ...player, stats: {}, matches: [], ranks: undefined } : player} views={views} opening={opening} icc={player.sport === "cricket" ? iccRanksOf(player.id) : undefined} teams={player.teams.map(t => profileTeam(player, t))} age={ageOn(player.bio.Born, new Date())} next={nextMatch(player)}
-    standings={views.length ? undefined : standingsFor(player)} career={careerFor(player)} similar={similarPlayers(player)} crests={opponentCrests(views.length ? views.flatMap(v => v.matches) : player.matches)} />;
+    standings={views.length ? undefined : standingsFor(player)} career={careerFor(player)} record={recordFor(player)} map={mapFor(player)} similar={similarPlayers(player)} crests={opponentCrests(views.length ? views.flatMap(v => v.matches) : player.matches)} />;
 }

@@ -19,8 +19,8 @@
   .frame:has([data-match-detail]) { height: 100dvh; overflow: hidden; }
   .main:has([data-match-detail]) { min-height: 0; }
 }
-/* A match, a pick and All Picks have their own way back, over their header. */
-.frame:has(:is([data-match-page], [data-pick-page], [data-picks-page])) nav[aria-label="Breadcrumb"] { display: none; }
+/* A match, a pick, All Picks and a player have their own way back, over their header. The Quiz tab has its sport bar. */
+.frame:has(:is([data-match-page], [data-pick-page], [data-picks-page], [data-player-page], [data-quiz-hub])) nav[aria-label="Breadcrumb"] { display: none; }
 .skip { position: fixed; top: var(--ds-space-8); left: var(--ds-space-16); z-index: 100; transform: translateY(-200%); padding: var(--ds-space-12); background: var(--ds-color-accent-cyan); color: var(--ds-color-text-inverse); }
 .skip:focus { transform: none; }
 .main :is(a, button, input, select, textarea, [tabindex]) { scroll-margin-top: 8rem; }

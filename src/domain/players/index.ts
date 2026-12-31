@@ -9,6 +9,8 @@ export * from "./matches";
 export * from "./table";
 export * from "./compare";
 export * from "./files";
+export * from "./season-map";
+export * from "./about";
 
 export type PlayerTeam = { league: string; team: string; code: string; id?: string };
 export type PlayerMatch = {

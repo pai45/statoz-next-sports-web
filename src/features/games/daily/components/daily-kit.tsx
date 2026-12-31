@@ -11,6 +11,7 @@ import { useAuthSession, useRequireAuth } from "@/features/auth";
 import { useCountUp } from "@/shared/hooks/use-count-up";
 
 import { GameScene } from "../../components/game-scenes";
+import type { QuizRoom } from "../../quiz/components/arena-shell";
 import arena from "../../quiz/components/arena.module.css";
 import { RoundFrame, RoundMetric } from "../../quiz/components/quiz-round";
 import round from "../../quiz/components/quiz-round.module.css";
@@ -39,6 +40,7 @@ export function useDailyLeave(sport: Sport): () => void {
 
 export function DailyFrame({
   sport,
+  room,
   title,
   dayKey,
   live = false,
@@ -47,6 +49,8 @@ export function DailyFrame({
   children,
 }: {
   sport: Sport;
+  /** The game's own room, drawn behind it. */
+  room?: QuizRoom;
   title: string;
   dayKey: string | null;
   /** True during play: the heading keeps still and focus stays on the board. */
@@ -60,6 +64,7 @@ export function DailyFrame({
   return (
     <RoundFrame
       sport={sport}
+      room={room}
       title={title}
       subtitle={dayKey ? `${sportNames[sport]} · #${dailyNumberFor(dayKey)}` : sportNames[sport]}
       onExit={onExit ?? leave}
@@ -191,7 +196,7 @@ export function DailyResult({
 }) {
   const { countdown } = useDailyCountdown();
   return (
-    <div className={round.resultLayout}>
+    <div className={round.resultLayout} data-quiet>
       {score}
       <div className={round.resultActions}>
         <h2>{heading}</h2>

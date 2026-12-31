@@ -82,7 +82,11 @@
   align-items: center;
   justify-content: center;
   gap: var(--ds-space-6);
-  color: var(--ds-color-text-muted);
+  justify-self: center;
+  padding: var(--ds-space-8) var(--ds-space-14);
+  background: color-mix(in srgb, var(--ds-color-background-primary) 82%, transparent);
+  clip-path: var(--ds-clip-hud);
+  color: var(--ds-color-text-subtle);
   font: var(--ds-weight-bold) var(--ds-size-p11)/1 var(--ds-font-display);
   letter-spacing: var(--ds-tracking-label);
   text-transform: uppercase;
@@ -105,7 +109,7 @@
 .actions .textAction { font: var(--ds-weight-bold) var(--ds-size-p14)/1 var(--ds-font-body); }
 .iconAction { padding-inline: 0; color: var(--arena-accent); }
 .iconAction:hover, .textAction:not(:disabled):hover { border-color: var(--arena-accent); color: var(--ds-color-text-default); }
-.textAction:disabled { opacity: .5; cursor: default; }
+.textAction:disabled { border-color: var(--ds-color-border-default); color: var(--ds-color-text-muted); cursor: default; }
 
 /* ---- Result recap ----------------------------------------------------------------------- */
 

@@ -5,4 +5,3 @@ export * from './editorial-match-card';
 export * from './editorial-events-panel';
 export * from './editorial-market-card';
 export * from './editorial-mission';
-export * from './featured-picks';
