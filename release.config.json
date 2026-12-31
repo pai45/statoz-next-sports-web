@@ -4,7 +4,7 @@
   "branch": "main",
   "workflow": "release.yml",
   "kind": "pages",
-  "budgetBytes": 838860800,
+  "budgetBytes": 996147200,
   "artifactDirectory": "out",
   "publicUrl": "https://pai45.github.io/statoz-next-sports-web/",
   "sourceOnlyWorkflow": "source.yml",
