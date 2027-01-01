@@ -1,21 +1,22 @@
-import { notFound } from "next/navigation";
+import Link from "next/link";
 import type { SportTeam } from "@/domain/matches";
 import { ageOn, competitionNames, sameTeam, type Player } from "@/domain/players";
 import { PlayerProfile, type NextMatch, type ProfileTeam } from "@/features/players";
-import { careerFor, iccRanksOf, inClubColours, mapFor, players, playerByPath, recordFor, similarPlayers, standingsFor, viewsOf } from "@/mocks/players";
+import { allPlayers, careerFor, iccRanksOf, inClubColours, mapFor, playerByPath, recordFor, similarPlayers, standingsFor, viewsOf } from "@/mocks/players";
 import { leagueHubById, leagueTeamById } from "@/mocks/leagues";
 import { sportFixtures } from "@/mocks/matches";
 
 type Props = { params: Promise<{ sport: string; playerId: string }> };
 export function generateStaticParams() {
-  return players.map(({sport, id}) => ({sport, playerId:id}));
+  return allPlayers.map(({sport, id}) => ({sport, playerId:id}));
 }
 async function resolvePlayer({params}: Props) {
   const { sport, playerId } = await params;
-  return playerByPath(`/players/${sport}/${playerId}`) ?? notFound();
+  return playerByPath(`/players/${sport}/${playerId}`);
 }
 export async function generateMetadata(props: Props) {
-  return { title: `${(await resolvePlayer(props)).name} · StatOz Sports` };
+  const player = await resolvePlayer(props);
+  return { title: player ? `${player.name} · StatOz Sports` : "Player profile · StatOz Sports" };
 }
 
 function profileTeam(p: Player, { league, id, code, team }: Player["teams"][number]): ProfileTeam {
@@ -44,6 +45,7 @@ function opponentCrests(matches: Player["matches"]): Record<string, SportTeam> {
 
 export default async function PlayerPage(props: Props) {
   const player = await resolvePlayer(props);
+  if (!player) return <main style={{padding:"3rem 1.5rem"}}><h1>Player profile unavailable</h1><p>This profile is not currently available on the published site.</p><Link href="/players">Browse available players</Link></main>;
   const { views, opening } = viewsOf(player);
   // The formats carry a cricketer's figures and matches, so the player need not send them again.
   return <PlayerProfile player={views.length ? { ...player, stats: {}, matches: [], ranks: undefined } : player} views={views} opening={opening} icc={player.sport === "cricket" ? iccRanksOf(player.id) : undefined} teams={player.teams.map(t => profileTeam(player, t))} age={ageOn(player.bio.Born, new Date())} next={nextMatch(player)}

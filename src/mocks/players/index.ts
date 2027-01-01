@@ -7,6 +7,7 @@ import { sportOrder, type Sport } from "@/domain/sports";
 import type { SearchDirectory } from "@/features/matches/match-search";
 import { leagueHubSnapshots } from "@/mocks/leagues";
 import { footballPlayerCards } from "@/mocks/packs/football-cards";
+import { selectPublishedPlayers } from "./publication";
 import { careerStats, careerThin, cricketCareer, cricketViews, formatsOf, iccRanksOf, poolOf, rankings, withCricketers } from "./cricket";
 
 export { iccRanksOf } from "./cricket";
@@ -75,7 +76,7 @@ const sized = (sport: string, art: string, size: "thumbs" | "photos") => {
   const copy = thumbPath(sport, art, size);
   return existsSync(join(process.cwd(), "public", copy)) ? copy : art;
 };
-export const players: Player[] = records.map(record => {
+export const allPlayers: Player[] = records.map(record => {
   const art = portraitFor(record);
   return {
     ...record, image: art && sized(record.sport, art, "photos"), thumb: art && sized(record.sport, art, "thumbs"),
@@ -84,6 +85,10 @@ export const players: Player[] = records.map(record => {
 }).sort((a, b) => a.order - b.order || Number(!!b.image) - Number(!!a.image)
   || Number(b.stats.Appearances ?? b.stats.Games ?? 0) - Number(a.stats.Appearances ?? a.stats.Games ?? 0) || a.name.localeCompare(b.name, "en"))
   .map(({ order, ...player }) => { void order; return player; });
+
+// Local development retains every profile. GitHub Pages publishes the ranked
+// half of each sport to keep its static export within the site's size budget.
+export const players = process.env.GITHUB_PAGES === "true" ? selectPublishedPlayers(allPlayers) : allPlayers;
 
 const byPath = new Map(players.map(p => [playerPath(p.sport, p.id), p]));
 export function playerByPath(path: string) { return byPath.get(path); }
