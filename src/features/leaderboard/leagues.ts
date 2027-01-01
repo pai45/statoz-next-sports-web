@@ -1,33 +1,33 @@
 import type { Sport } from "@/domain/sports";
 
-/** `short` is the code on the league's tile in the board picker. */
-export type LeaderboardLeague = { id: string; label: string; short: string };
+/** A league with a board of its own. The title in lights sets it in capitals itself. */
+export type LeaderboardLeague = { id: string; label: string };
 
 export const leaderboardLeagues: Record<Sport, LeaderboardLeague[]> = {
   football: [
-    { id: "epl", label: "PREMIER LEAGUE", short: "PL" },
-    { id: "laliga", label: "LALIGA", short: "LL" },
-    { id: "serie-a", label: "SERIE A", short: "SA" },
-    { id: "bundesliga", label: "BUNDESLIGA", short: "BL" },
+    { id: "epl", label: "Premier League" },
+    { id: "laliga", label: "LaLiga" },
+    { id: "serie-a", label: "Serie A" },
+    { id: "bundesliga", label: "Bundesliga" },
   ],
   cricket: [
-    { id: "ipl", label: "IPL", short: "IPL" },
-    { id: "t20i", label: "T20I", short: "T20" },
-    { id: "bbl", label: "BIG BASH", short: "BBL" },
+    { id: "ipl", label: "IPL" },
+    { id: "t20i", label: "T20I" },
+    { id: "bbl", label: "Big Bash" },
   ],
   basketball: [
-    { id: "nba", label: "NBA", short: "NBA" },
-    { id: "euroleague", label: "EUROLEAGUE", short: "EL" },
-    { id: "wnba", label: "WNBA", short: "WNBA" },
+    { id: "nba", label: "NBA" },
+    { id: "euroleague", label: "EuroLeague" },
+    { id: "wnba", label: "WNBA" },
   ],
   motorsport: [
-    { id: "f1", label: "FORMULA 1", short: "F1" },
-    { id: "f2", label: "FORMULA 2", short: "F2" },
-    { id: "nascar", label: "NASCAR", short: "NAS" },
-    { id: "indy", label: "INDYCAR", short: "INDY" },
+    { id: "f1", label: "Formula 1" },
+    { id: "f2", label: "Formula 2" },
+    { id: "nascar", label: "NASCAR" },
+    { id: "indy", label: "IndyCar" },
   ],
   tennis: [
-    { id: "atp", label: "ATP", short: "ATP" },
-    { id: "wta", label: "WTA", short: "WTA" },
+    { id: "atp", label: "ATP" },
+    { id: "wta", label: "WTA" },
   ],
 };

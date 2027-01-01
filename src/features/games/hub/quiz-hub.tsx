@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, type CSSProperties, type ReactNode } from "react";
 
-import { accentVar, FlameIcon, MenuBookIcon, TimerIcon } from "@statoz/design-system/web";
+import { accentVar, FlameIcon, GroupsIcon, MenuBookIcon, TimerIcon } from "@statoz/design-system/web";
 import { sportOrder, type Sport } from "@/domain/sports";
 import { AdSlot } from "@/features/ads";
 import { labelFor, SportHubTabs } from "@/features/matches/components/sport-hub-tabs";
@@ -64,6 +64,7 @@ export function QuizHub({ sport }: { sport: Sport | null }) {
         )}
         <nav aria-label="More from Quiz" className={styles.links}>
           <Link href="/streaks"><FlameIcon size={18} />Streak calendar</Link>
+          <Link href={sport ? `/challenge?sport=${sport}` : "/challenge"}><GroupsIcon size={18} />Challenge a friend</Link>
           <Link href="/how-to-play"><MenuBookIcon size={18} />How to play</Link>
         </nav>
         <AdSlot placement="home-feed" className={styles.ad} />

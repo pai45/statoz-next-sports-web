@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 
 import type { InningsLine, MatchDetailScoreboard, SportMatch } from "@/domain/matches";
 
+import { MatchPlayerSheet } from "../../components/match-player-sheet";
 import { Figures, Switch, Table, seasonGroup } from "../figures";
 import { initialName } from "../labels";
 import type { TabProps } from "../match-page";
@@ -37,10 +37,11 @@ const ballsIn = (overs: string) => { const [whole, part = "0"] = overs.split("."
 function Scorecard({ match, innings, scoreboard }: { match: SportMatch; innings: InningsLine[]; scoreboard: MatchDetailScoreboard }) {
   const [shown, setShown] = useState(match.status === "live" ? innings.length - 1 : 0);
   const card = innings[shown];
-  const people = scoreboard.players ?? [];
+  const people = scoreboard.players ?? [], [picked, setPicked] = useState<string | null>(null);
+  const open = people.find((player) => player.id === picked), side = open && people.filter((player) => player.teamId === open.teamId);
   const named = (name: string) => {
     const player = people.find((entry) => entry.name === name || entry.shortName === name);
-    return player ? <Link href={`/matches/${match.id}/players/${player.id}`}>{initialName(name)}</Link> : initialName(name);
+    return player ? <button type="button" onClick={() => setPicked(player.id)}>{initialName(name)}</button> : initialName(name);
   };
   const most = Math.max(1, ...card.batting.map((line) => line.runs)), taken = Math.max(1, ...card.bowling.map((line) => line.wickets));
   return (
@@ -66,6 +67,16 @@ function Scorecard({ match, innings, scoreboard }: { match: SportMatch; innings:
           </tbody>
         </table>
       </div>
+      {open && side ? (
+        <MatchPlayerSheet
+          key={open.id}
+          sport="cricket"
+          team={open.teamId === match.away.id ? match.away : match.home}
+          people={side.map((player) => ({ name: player.name, id: player.id, number: player.number, role: player.role, dossier: player }))}
+          opened={side.indexOf(open)}
+          onClose={() => setPicked(null)}
+        />
+      ) : null}
     </Section>
   );
 }

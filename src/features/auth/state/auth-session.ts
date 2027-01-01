@@ -7,6 +7,19 @@ import type { AuthSessionSnapshot, AuthStatus } from "../types";
 const storageKey = "statoz.next.sports-web.auth.v2";
 const accountDirectoryKey = "statoz.next.sports-web.accounts.v1";
 const activeDataOwnerKey = "statoz.next.sports-web.account-data-owner.v1";
+const streakKey = "statoz.next.sports-web.streaks.v1";
+
+/* The quizzes, which a guest plays as well. */
+const quizKeys = [
+  "statoz.next.sports-web.guessplayer.v1",
+  "statoz.next.sports-web.daily-quiz.v1",
+  "statoz.next.sports-web.higher-lower.v1",
+  "statoz.next.sports-web.who-are-ya.v1",
+  "statoz.next.sports-web.football-grid.v1",
+  "statoz.next.sports-web.connections.v1",
+  "statoz.next.sports-web.footballbingo.v1",
+  "statoz.next.sports-web.duels.v1",
+] as const;
 
 /* Every browser-local record that belongs to a player. Keeping this list here
  * lets the lightweight local auth shim switch accounts without forcing each
@@ -25,8 +38,7 @@ const playerStorageKeys = [
   "statoz.next.sports-web.finalover.v1",
   "statoz.next.sports-web.pitch-duel.v1",
   "statoz.next.sports-web.hoopduel.v1",
-  "statoz.next.sports-web.guessplayer.v1",
-  "statoz.next.sports-web.streaks.v1",
+  streakKey,
   "statoz.next.sports-web.streaks.v1:presented",
   "statoz.next.sports-web.retro-circuit:v1",
   "statoz.next.sports-web.retro-football:v1",
@@ -34,7 +46,14 @@ const playerStorageKeys = [
   "statoz.next.sports-web.retro-hoops.v1",
   "statoz.next.sports-web.players.v1",
   "statoz.next.sports-web.fantasy.v1",
+  "statoz.next.sports-web.predictions.v1",
+  "statoz.next.sports-web.xp-ledger.v1",
+  "statoz.next.sports-web.friends.v1",
+  "statoz.next.sports-web.referrals.v1",
+  ...quizKeys,
 ] as const;
+/** What a guest has when they first log in moves in with them: the days of their streak, and the quizzes behind them. */
+const guestKeys: readonly string[] = [streakKey, ...quizKeys];
 
 const snapshots: Record<Exclude<AuthStatus, "authenticated">, AuthSessionSnapshot> = {
   hydrating: Object.freeze({ status: "hydrating", isAuthenticated: false, email: null, needsOnboarding: false }),
@@ -107,6 +126,9 @@ function switchPlayerData(nextEmail: string): void {
   if (previousEmail === nextEmail) return;
 
   try {
+    // Without an owner the records are a guest's, who is told that logging in keeps the streak.
+    // Nothing that holds coins or cards moves in, so none can be paid out twice.
+    const fromGuest = new Map(previousEmail ? [] : guestKeys.map((key) => [key, window.localStorage.getItem(key)]));
     if (previousEmail) {
       for (const key of playerStorageKeys) {
         const raw = window.localStorage.getItem(key);
@@ -117,7 +139,7 @@ function switchPlayerData(nextEmail: string): void {
     }
 
     for (const key of playerStorageKeys) {
-      const raw = window.localStorage.getItem(accountBackupKey(nextEmail, key));
+      const raw = window.localStorage.getItem(accountBackupKey(nextEmail, key)) ?? fromGuest.get(key) ?? null;
       if (raw === null) window.localStorage.removeItem(key);
       else window.localStorage.setItem(key, raw);
     }

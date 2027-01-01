@@ -89,8 +89,7 @@ export function PlatformNav({
         ...base,
         onSelect: () =>
           requireAuth({
-            intent: "view your profile",
-            message: "Log in to see your profile, history, achievements, and loadouts.",
+            intent: "see your profile",
             returnTo: "/profile",
           }),
       };

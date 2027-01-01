@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import { ProfileHistoryScreen } from "@/features/profile";
-
-export const metadata: Metadata = {
-  title: "Games History | StatOz",
-  description: "Review your StatOz game results and career match archive.",
-};
-
+/** The old address. The history of games is now one of quizzes. */
 export default function GamesHistoryPage() {
-  return <ProfileHistoryScreen section="games" />;
+  redirect("/profile/history/quizzes");
 }

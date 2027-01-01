@@ -7,21 +7,3 @@
   flex: 1;
   flex-direction: column;
 }
-.background { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-/* StatOz's own blue and violet, from the first card to the last: every match brings its own colours. */
-.lights {
-  background:
-    radial-gradient(54% 760px at 0 60px, rgb(40 120 255 / 30%), rgb(40 120 255 / 9%) 50%, transparent),
-    radial-gradient(54% 760px at 100% 60px, rgb(146 84 255 / 30%), rgb(146 84 255 / 9%) 50%, transparent),
-    radial-gradient(50% 620px at 0 100%, rgb(146 84 255 / 15%), transparent),
-    radial-gradient(50% 620px at 100% 100%, rgb(40 120 255 / 15%), transparent),
-    linear-gradient(90deg, rgb(40 120 255 / 6%), transparent 36% 64%, rgb(146 84 255 / 6%)), #0a0e17;
-}
-@media (max-width: 767px) {
-  .lights {
-    background:
-      radial-gradient(80% 540px at 0 50px, rgb(40 120 255 / 30%), rgb(40 120 255 / 9%) 50%, transparent),
-      radial-gradient(80% 540px at 100% 50px, rgb(146 84 255 / 30%), rgb(146 84 255 / 9%) 50%, transparent),
-      linear-gradient(90deg, rgb(40 120 255 / 7%), transparent 36% 64%, rgb(146 84 255 / 7%)), #0a0e17;
-  }
-}

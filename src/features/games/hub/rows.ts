@@ -48,6 +48,9 @@ export function quizName(game: GameId): string {
   return format === "quiz-paths" ? "Knowledge Arena" : title.replace(/^FOOTBALL /, "");
 }
 
+/** The same name as it is read in a sentence or on a button: the registry shouts. */
+export const quizTitle = (game: GameId): string => quizName(game).toLowerCase().replace(/(^|\s)(?!or\b|the\b)\p{L}/gu, (letter) => letter.toUpperCase());
+
 /** "3/5 ANSWERED" as 3 of 5. Null where a result has no count, such as a missed player. */
 export function tallyOf(status: DailyCardStatus): { count: number; of: number } | null {
   const [, count, of] = (status.state !== "new" && /(\d+)\/(\d+)/.exec(status.label)) || [];

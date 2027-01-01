@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 
 import { accentVar, GameIcon, MatchIcon, PickIcon } from "@statoz/design-system/web";
+import { sportOrder } from "@/domain/sports";
 import { AdSlot } from "@/features/ads";
 import { AuthBoundary } from "@/features/auth";
 import { equipCosmetic } from "@/features/economy";
+import { useQuizHistory } from "@/features/games/history/use-quiz-history";
+import { css, Section } from "@/features/matches/match-page/parts";
+import match from "@/features/matches/match-page/match-page.module.css";
 import {
   pickHistoryRecords,
   predictionHistoryRecords,
@@ -25,28 +29,13 @@ import type { ProfileStat } from "../types";
 import { AchievementShowcase } from "./achievement-showcase";
 import { FollowingBand } from "./following-band";
 import { AvatarEditor, BannerEditor } from "./identity-editors";
-
 import { OzCoinTracker } from "./oz-coin-tracker";
 import { ProfileActions } from "./profile-actions";
+import { ProfileTabs, Today, Mastery, type ProfileTab } from "./profile-sections";
 import { ProfileHero } from "./profile-hero";
-import styles from "./profile.module.css";
+import styles from "./clubhouse.module.css";
 import { StatBand } from "./stat-band";
 import { TimeZoneCard } from "./time-zone-card";
-
-/**
- * PROFILE — the player dossier.
- *
- * A player-card hero, the clubs they follow, a derived achievements showcase,
- * and honest career / prediction / picks telemetry, followed by the loadout
- * readout and the settings. All chrome is gradient-free: depth comes from flat
- * fills, cut-corner edges and hard drop shadows, and the only lit things on the
- * page are the hero's level chip and XP meter.
- *
- * The app scrolls one narrow column, because a phone is all it has. Here the
- * same column is the phone layout exactly, and splits into a dossier and a
- * sidebar once the viewport can hold both — the telemetry stays in the reading
- * column, and the things you act on move to the side.
- */
 
 const cyan = accentVar("cyan");
 const lime = accentVar("lime");
@@ -89,18 +78,19 @@ export function ProfileScreen() {
   return (
     <AuthBoundary
       intent="view your profile"
-      message="Log in to see your profile, history, achievements, and loadouts."
+      message="Log in to see your progress, achievements and match history."
       returnTo="/profile"
     >
-      <ProfileDossier />
+      <PlayerProfile />
     </AuthBoundary>
   );
 }
 
-function ProfileDossier() {
+function PlayerProfile() {
   const hydrated = useIsHydrated();
   const identity = useProfileIdentity();
   const progress = usePlayerProgress();
+  const [tab, setTab] = useState<ProfileTab>("Career");
   const [editing, setEditing] = useState<Editing>(null);
 
   /**
@@ -113,7 +103,9 @@ function ProfileDossier() {
     if (hydrated) loadOrCreatePlayerTag();
   }, [hydrated]);
 
-  const { career, achievements } = progress;
+  const { achievements } = progress;
+  const quizzes = useQuizHistory();
+  const sport = sportOrder.includes(identity.primarySport) ? identity.primarySport : "football";
 
   /** The dossier and its history routes project the same demo archive. */
   const predictStats: ProfileStat[] = [
@@ -128,89 +120,58 @@ function ProfileDossier() {
     { label: "ACTIVE", value: activePickRecords },
   ];
 
-  // The app counts draws here. Nothing the web plays can end level, so the
-  // third cell carries the best run instead of a column of permanent zeroes.
-  const gameStats: ProfileStat[] = [
-    { label: "MATCHES", value: career.played },
-    { label: "WIN %", value: career.winRate, suffix: "%" },
-    { label: "BEST RUN", value: career.bestStreak },
+  const quizStats: ProfileStat[] = [
+    { label: "PLAYED", value: quizzes.length },
+    { label: "SOLVED", value: quizzes.filter((play) => play.game !== "duel" && play.tone === "hit").length },
+    { label: "DUELS WON", value: quizzes.filter((play) => play.game === "duel" && play.tone === "hit").length },
   ];
 
   return (
-    <div className="flex flex-1 flex-col pb-7">
-      <div className="mx-auto w-full max-w-160 lg:max-w-260">
-        <ProfileHero
-          progress={progress}
-          displayName={identity.displayName || playerDisplayName}
-          avatarId={identity.avatarId}
-          bannerId={identity.bannerId}
-          playerTag={identity.playerTag}
-          onEditAvatar={() => setEditing("avatar")}
-          onEditBanner={() => setEditing("banner")}
-        />
+    <div className={`${match.page} ${styles.profile}`} data-profile-page style={css({
+      "--home": cyan, "--home-kit": accentVar("blue"),
+      "--away": accentVar("violet"), "--away-kit": accentVar("violet"),
+    })}>
+      <ProfileHero
+        progress={progress}
+        displayName={identity.displayName || playerDisplayName}
+        playerTag={identity.playerTag}
+        onEditAvatar={() => setEditing("avatar")}
+        onEditBanner={() => setEditing("banner")}
+      />
 
-        <div className="px-4 pt-3.5 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-5 lg:px-0 lg:pt-5">
-          <div className="flex flex-col gap-3.5">
-            <Section delay={0}>
-              <FollowingBand identity={identity} />
-            </Section>
-
-            <Section delay={60}>
-              <OzCoinTracker />
-            </Section>
-
-            <Section delay={100}>
-              <AchievementShowcase stats={achievements} />
-            </Section>
-
-            <Section delay={130}>
-              <AdSlot placement="profile-dossier" />
-            </Section>
-
-            <Section delay={160}>
-              <StatBand
-                title="PREDICTS"
-                accent={cyan}
-                icon={<MatchIcon size={20} />}
-                stats={predictStats}
-                historyHref="/profile/history/predict"
-              />
-            </Section>
-
-            <Section delay={200}>
-              <StatBand
-                title="PICKS"
-                accent={lime}
-                icon={<PickIcon size={20} />}
-                stats={pickStats}
-                historyHref="/profile/history/pick"
-              />
-            </Section>
-
-            <Section delay={240}>
-              <StatBand
-                title="GAMES"
-                accent={orange}
-                icon={<GameIcon size={20} />}
-                stats={gameStats}
-                streak={career.currentStreak}
-                historyHref="/profile/history/games"
-              />
-            </Section>
-          </div>
-
-          <div className="mt-3.5 flex flex-col gap-3.5 lg:mt-0">
-
-            <Section delay={320}>
+      <ProfileTabs selected={tab} onSelect={setTab} />
+      <div id="profile-panel" className={match.body} role="tabpanel" aria-labelledby={`profile-${tab}`}>
+        {tab === "Career" && (
+          <>
+            <div className={styles.career}>
+              <div className={match.beside}>
+                <AchievementShowcase stats={achievements} featured />
+                <Today sport={sport} />
+              </div>
+              <section aria-label="History" className={styles.records}>
+                <StatBand title="Predictions" accent={cyan} icon={<MatchIcon size={21} />}
+                  stats={predictStats} historyHref="/profile/history/predict" />
+                <StatBand title="Picks" accent={lime} icon={<PickIcon size={21} />}
+                  stats={pickStats} historyHref="/profile/history/pick" />
+                <StatBand title="Quizzes" accent={orange} icon={<GameIcon size={21} />}
+                  stats={quizStats} historyHref="/profile/history/quizzes" />
+              </section>
+            </div>
+            <Mastery progress={progress} />
+          </>
+        )}
+        {tab === "Wallet" && <OzCoinTracker />}
+        {tab === "Account" && (
+          <div className={match.grid}>
+            <Section title="Preferences">
+              <FollowingBand identity={{ ...identity, primarySport: sport }} />
               <TimeZoneCard selectedId={identity.timeZoneId} />
             </Section>
-
-            <Section delay={360}>
-              <ProfileActions />
-            </Section>
+            <Section title="Help & account"><ProfileActions /></Section>
           </div>
-        </div>
+        )}
       </div>
+      <AdSlot placement="profile-dossier" className={match.body} />
 
       {editing === "avatar" ? (
         <AvatarEditor
@@ -235,24 +196,6 @@ function ProfileDossier() {
           }}
         />
       ) : null}
-    </div>
-  );
-}
-
-/** One dealt-in section of the dossier. */
-function Section({
-  delay,
-  children,
-}: {
-  delay: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={styles.enter}
-      style={{ "--enter-delay": `${delay}ms` } as CSSProperties}
-    >
-      {children}
     </div>
   );
 }

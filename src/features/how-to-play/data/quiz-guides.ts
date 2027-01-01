@@ -7,6 +7,29 @@ import type { ModeGuide } from "../types";
  */
 export const quizGuides: ModeGuide[] = [
   {
+    id: "quiz-duel",
+    title: "QUIZ DUEL",
+    tagline: "You and a friend, the same five questions",
+    subtitle: "// ONE AGAINST ONE",
+    purpose: "Challenge a friend to the same five questions. Most right answers wins.",
+    icon: "groups",
+    accent: "violet",
+    stats: [
+      { icon: "quiz", label: "5 QUESTIONS", sub: "the same for both", accent: "cyan" },
+      { icon: "timer", label: "15 SECONDS", sub: "per question", accent: "warning" },
+      { icon: "groups", label: "ANY FRIEND", sub: "on your list or by link", accent: "violet" },
+    ],
+    steps: [
+      { title: "Pick who and which sport", body: "Choose somebody from your friends, or play first and send a link." },
+      { title: "Answer all five", body: "The first tap counts. The next question comes by itself." },
+      { title: "See who wins", body: "More right answers wins. When that is level, the faster player does." },
+    ],
+    facts: [
+      { icon: "history", label: "Leaving early", body: "Your answers are saved, and the duel goes on at the next question." },
+      { icon: "paid", label: "Just for fun", body: "A duel pays no XP or Oz, so you can play as many as you like." },
+    ],
+  },
+  {
     id: "daily-quiz",
     title: "DAILY QUIZ",
     tagline: "Five questions, fifteen seconds each",

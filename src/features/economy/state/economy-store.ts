@@ -26,7 +26,7 @@ const freeAvatarIds = [
   "ndiaye",
   "rodri",
 ];
-const freeBannerIds = ["south_africa", "green_red", "korea", "czech"];
+const freeBannerIds = ["stadium_night", "south_africa", "green_red", "korea", "czech"];
 
 const emptyOwned = (): EconomyOwned => ({
   playerCardIds: [],
@@ -46,7 +46,7 @@ function freshEconomy(): EconomySnapshot {
     owned: emptyOwned(),
     equipped: {
       avatarId: "adams",
-      bannerId: "south_africa",
+      bannerId: "stadium_night",
       frameId: null,
       kitId: "voltage",
       jerseyId: "statoz",
@@ -164,7 +164,7 @@ function coerceEconomy(value: unknown): EconomySnapshot {
       bannerId:
         typeof equipped.bannerId === "string"
           ? equipped.bannerId
-          : "south_africa",
+          : "stadium_night",
       frameId: typeof equipped.frameId === "string" ? equipped.frameId : null,
       kitId: typeof equipped.kitId === "string" ? equipped.kitId : "voltage",
       jerseyId:
@@ -512,6 +512,14 @@ export function claimStarterPack(
   });
 }
 
+// Emit only for new local credits. Loading a saved wallet or syncing a tab must stay silent.
+const rewardListeners = new Set<(amount: number) => void>();
+
+export function subscribeCoinRewards(listener: (amount: number) => void) {
+  rewardListeners.add(listener);
+  return () => { rewardListeners.delete(listener); };
+}
+
 export function settleCoinReward(input: {
   id: string;
   coins: number;
@@ -521,7 +529,7 @@ export function settleCoinReward(input: {
   const current = readEconomy();
   if (current.settledRewardIds.includes(input.id)) return current;
   const amount = Math.max(0, Math.floor(input.coins));
-  return write({
+  const next = write({
     ...current,
     coins: current.coins + amount,
     settledRewardIds: [...current.settledRewardIds, input.id].slice(
@@ -535,6 +543,10 @@ export function settleCoinReward(input: {
       subtitle: input.subtitle,
     }),
   });
+  if (amount > 0 && Number.isFinite(amount)) {
+    for (const listener of rewardListeners) listener(amount);
+  }
+  return next;
 }
 
 export function equipCosmetic(

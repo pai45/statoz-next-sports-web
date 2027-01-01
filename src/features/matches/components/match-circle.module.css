@@ -11,7 +11,8 @@
  */
 .page {
   position: fixed;
-  inset: 0;
+  /* Above the phone's own bar, so the box to write in is never under it. */
+  inset: 0 0 calc(var(--platform-nav-height, 0px) + env(safe-area-inset-bottom, 0px));
   z-index: 50;
   display: flex;
   justify-content: center;

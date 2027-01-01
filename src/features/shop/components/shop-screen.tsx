@@ -1,177 +1,351 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useId, useMemo, useRef, useState } from "react";
-import {
-  ExpandableSearchField, FilterChips, InventoryIcon, PageSearchHeader, SearchIcon, ShieldIcon,
-} from "@statoz/design-system/games";
-import { Button } from "@/design-system/components/actions/button/button";
-import { sportModuleFor, sportOrder, type Sport } from "@/domain/sports";
-import { useEconomy } from "@/features/economy";
-import { allPlayerCards, portraitForCard } from "@/features/packs";
-import { useShopActions } from "../hooks/use-shop-actions";
-import {
-  buildShopCatalog, buildStorefrontCatalog, categoryFromTab, filterShopCatalog, nextLoadoutProduct,
-  shopAvatarSource, type ShopProduct, type ShopSort, type StorefrontCategory,
-} from "../lib/shop-catalog";
-import { ShopSpotlight } from "./shop-hero";
-import { ShopProductArt, ShopProductCard, ShopProductPreview } from "./shop-products";
-import { CoinsShelf } from "./shelves/coins-shelf";
-import styles from "./shop-screen.module.css";
-import sports from "./sports-storefront.module.css";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-const categories: StorefrontCategory[] = ["avatars", "frames", "banners", "coins"];
-const labels: Record<StorefrontCategory, string> = { coins: "Coins", avatars: "Avatars", frames: "Frames", banners: "Banners" };
-const descriptions: Record<StorefrontCategory, string> = {
-  avatars: "Pick the face of your next winning streak.",
-  frames: "Rep your team. Give your profile an edge.",
-  banners: "Make your profile feel like home turf.",
-  coins: "Power up your wallet for your next unlock.",
-};
+import { CheckIcon } from "@statoz/design-system/web";
+import { sportOrder, type Sport } from "@/domain/sports";
+import { useAuthSession, useRequireAuth } from "@/features/auth";
+import { equipCosmetic, purchaseItem, useEconomy, useIsEconomyHydrated } from "@/features/economy";
+import { labelFor } from "@/features/matches/components/sport-hub-tabs";
+import { SportIcon } from "@/features/matches/components/sport-icon";
+import { allPlayerCards } from "@/features/packs/data/catalog";
+import { portraitForCard } from "@/features/packs/data/portraits";
+import { coinBundles } from "@/mocks/shop";
+import { formatInt } from "@/shared/utils";
 
-export function ShopScreen({ searchMode = false }: { searchMode?: boolean }) {
-  const params = useSearchParams(), economy = useEconomy(), panelId = useId(), sportId = useId(), sortId = useId();
-  const sport = sportOrder.find(value => value === params.get("sport")) ?? null;
-  const scope = params.toString();
-  const [input, setInput] = useState({ scope, value: params.get("q") ?? "" });
-  if (input.scope !== scope) setInput({ scope, value: params.get("q") ?? "" });
-  const query = input.scope === scope ? input.value : params.get("q") ?? "";
-  const [preview, setPreview] = useState<ShopProduct | null>(null);
-  const [ownedOnly, setOwnedOnly] = useState(false);
-  const [sort, setSort] = useState<ShopSort>("recommended");
-  const search = useRef<HTMLInputElement>(null);
-  const avatars = useMemo(() => allPlayerCards.flatMap(card => {
-    const src = portraitForCard(card);
-    return src ? [{ card, src }] : [];
-  }), []);
-  const allProducts = useMemo(() => buildStorefrontCatalog(avatars), [avatars]);
-  const products = useMemo(() => sport ? buildShopCatalog(sport, avatars).filter(product => product.category !== "kits") : allProducts, [sport, avatars, allProducts]);
-  const focus = params.get("focus");
-  const focusedProduct = focus ? products.find(product => product.id === focus) ?? null : null;
-  const category = (focusedProduct?.category as StorefrontCategory | undefined) ?? categoryFromTab(params.get("tab"));
-  const selected = preview ?? focusedProduct;
-  const avatarSrc = shopAvatarSource(economy.equipped.avatarId, avatars);
-  const shown = useMemo(() => filterShopCatalog(products, economy, { category, query, ownedOnly, sort }), [products, economy, category, query, ownedOnly, sort]);
-  const spotlight = nextLoadoutProduct(products, economy);
-  const sportLabel = sport ? sportModuleFor(sport).label : "Sports";
+import { useWorn } from "../hooks/use-worn";
+import { bannerById } from "../lib/banners";
+import { equipShopItem } from "../lib/equip-shop-item";
+import { dealPrice, lookAround, lookFinder, piecesOf, priceOf, shelve, teamWorn, type TeamLook } from "../lib/looks";
+import { buildShopCatalog, inOrder, ownsProduct, searchShop, slotFromTab, type ShopKind, type ShopProduct, type ShopSlot, type Worn } from "../lib/shop-catalog";
+import { openDay, useShopDay } from "../state/day-store";
+import { CoinPiles, CoinSpotlight } from "./coin-piles";
+import { ShopFront } from "./front";
+import { Scene } from "./scene";
+import { Shelf } from "./shelf";
+import { ShopBar, slotNames } from "./shop-bar";
+import { Coin, ShopTile, type TileState } from "./shop-tile";
+import { Bust, Hall } from "./spotlight";
+import { Stand } from "./stand";
+import { Spark, Today } from "./today";
+import styles from "./shop.module.css";
 
-  function updateRoute(values: Record<string, string | null>) {
-    const url = new URL(window.location.href);
-    for (const [key, value] of Object.entries(values)) {
-      if (value) url.searchParams.set(key, value);
-      else url.searchParams.delete(key);
-    }
-    window.history.replaceState(null, "", `${url.pathname}${url.search}`);
-  }
-  function changeQuery(value: string) {
-    setInput({ scope, value });
-    updateRoute({ q: value.trim() ? value : null, focus: null });
-  }
-  function selectCategory(next: StorefrontCategory) {
-    setPreview(null);
-    setInput({ scope, value: "" });
-    updateRoute({ tab: next === "avatars" ? null : next, focus: null, q: null });
-  }
-  function closePreview() {
-    setPreview(null);
-    if (focus) updateRoute({ focus: null, tab: category === "avatars" ? null : category });
-  }
-  function clearFilters() {
-    setOwnedOnly(false);
-    changeQuery("");
-    search.current?.focus();
-  }
-  const { buy, buyCoins, equip, lastEquipped, overlays } = useShopActions(sport ?? "football", { onGetCoins: () => selectCategory("coins") });
-  function buyProduct(product: ShopProduct) {
-    closePreview();
-    buy({ kind: product.kind, id: product.id, price: product.price, label: product.name, accent: product.accent, tier: product.tier,
-      preview: <ShopProductArt product={product} avatarSrc={avatarSrc} large /> });
-  }
-  function equipProduct(product: ShopProduct) {
-    closePreview();
-    equip({ kind: product.kind, id: product.id, label: product.name, accent: product.accent, tier: product.tier,
-      preview: <ShopProductArt product={product} avatarSrc={avatarSrc} large /> });
-  }
+const nouns: Record<ShopKind, string> = { avatar: "", frame: "frame", banner: "banner" };
+const tabs: Record<ShopSlot, string | null> = { today: null, avatar: "players", frame: "frames", banner: "banners", coins: "coins" };
+/** "Lakers frame", "Ferrari banner"; a player is just their name. */
+const fullName = (product: ShopProduct) => `${product.name} ${nouns[product.kind]}`.trim();
+const capital = (word: string) => word[0].toUpperCase() + word.slice(1);
 
+const catalog = buildShopCatalog(allPlayerCards.flatMap((card) => {
+  const src = portraitForCard(card);
+  return src ? [{ card, src }] : [];
+}));
+const find = lookFinder(catalog);
+const worthOf = (products: readonly ShopProduct[]) => products.reduce((sum, product) => sum + product.price, 0);
+
+/** Where the bar under the menu ends while the page scrolls. */
+function barBottom(inside: HTMLElement): number {
+  const bar = inside.closest("[data-shop-page]")!.querySelector<HTMLElement>("[data-sport-bar]")!;
+  return parseFloat(getComputedStyle(bar).top) + bar.offsetHeight;
+}
+/** How far down the page the goods come up to the bar. Beside the player they are there from the start. */
+function goodsTop(side: HTMLElement, goods: HTMLElement): number {
+  return getComputedStyle(side).position === "sticky" ? 0 : Math.max(0, Math.round(goods.getBoundingClientRect().top + window.scrollY - barBottom(side)));
+}
+function toStage() {
+  window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+}
+
+/** Search results drawn at once. More come as the end of them nears. */
+const batch = 72;
+
+/** The page before the browser has said who is looking. */
+export function ShopDoor() {
   return (
-    <section className={styles.shell} data-shop-screen>
-      <div className={styles.storefront}>
-        <p className={sports.storeKicker}>STATOZ SPORTS / PLAYER STORE</p>
-        <PageSearchHeader title="The Locker Room">
-          <ExpandableSearchField ref={search} label="Search shop items" placeholder={`Search ${labels[category].toLowerCase()}…`}
-            value={query} onChange={event => changeQuery(event.target.value)}
-            onClear={() => { changeQuery(""); search.current?.focus(); }} autoFocus={searchMode} enterKeyHint="search" />
-        </PageSearchHeader>
-        <p className={sports.storeLede}>Your team. Your colours. Your signature look.</p>
-        {!searchMode && !query && category !== "coins" && (
-          <ShopSpotlight product={spotlight} products={products} economy={economy} avatarSrc={avatarSrc} sportLabel={sportLabel}
-            onBuy={buyProduct} onEquip={equipProduct}
-            onCategory={next => { if (categories.includes(next as StorefrontCategory)) selectCategory(next as StorefrontCategory); }}
-            onShowOwned={() => { selectCategory("avatars"); setOwnedOnly(true); }} />
-        )}
-        <div className={sports.sportsToolbar}>
-          <FilterChips options={categories.map(kind => labels[kind])} selected={labels[category]}
-            onSelect={label => selectCategory(categories.find(kind => labels[kind] === label)!)}
-            label="Shop category" className={styles.categoryTabs} panelId={panelId} />
-          {category !== "coins" && (
-            <label htmlFor={sportId} className={sports.sportSelect}>
-              <span>Sport</span>
-              <select id={sportId} value={sport ?? ""} onChange={event => {
-                setPreview(null);
-                updateRoute({ sport: event.target.value || null, focus: null });
-              }}>
-                <option value="">All sports</option>
-                {sportOrder.map(item => <option key={item} value={item}>{item === "basketball" ? "Basketball" : sportModuleFor(item).label}</option>)}
-              </select>
-            </label>
-          )}
-        </div>
-        <div id={panelId} role="tabpanel" aria-label={labels[category]} tabIndex={0} className={styles.tabPanel}>
-          <div className={sports.collectionHeading}>
-            <div><h2>{category === "coins" ? "The Oz Coin Vault" : labels[category]}</h2><p>{descriptions[category]}</p></div>
-            {category !== "coins" && <span className={styles.resultCount} role="status">{shown.length} {shown.length === 1 ? "item" : "items"}</span>}
-          </div>
-          {category === "coins" ? <CoinsShelf onBuy={buyCoins} query={query} onClear={clearFilters} /> : (
-            <section className={styles.catalog} aria-label={`${labels[category]} catalog`} data-shop-catalog>
-              <div className={styles.catalogTools}>
-                <button type="button" aria-pressed={ownedOnly} onClick={() => setOwnedOnly(value => !value)} className={sports.lockerToggle}>
-                  <InventoryIcon size={17} />My locker{ownedOnly && <span aria-hidden="true"> ✓</span>}
-                </button>
-                <label htmlFor={sortId} className={sports.catalogSort}><span>Sort by</span>
-                  <select id={sortId} value={sort} onChange={event => setSort(event.target.value as ShopSort)}>
-                    <option value="recommended">Recommended</option><option value="price">Price: low to high</option><option value="name">Name: A–Z</option>
-                  </select>
-                </label>
-              </div>
-              {shown.length ? <ProductGrid key={`${category}-${sport}-${query}-${ownedOnly}-${sort}`} products={shown} economy={economy} avatarSrc={avatarSrc}
-                lastEquipped={lastEquipped} onBuy={buyProduct} onEquip={equipProduct} onPreview={setPreview} /> : (
-                <div className={styles.emptyState}>
-                  <SearchIcon size={30} /><h3>{ownedOnly ? "Your locker starts here" : "No items found"}</h3>
-                  <p>{ownedOnly ? "Explore the collection to find your first unlock." : "Try a different name, team or country, or browse another sport."}</p>
-                  <Button onClick={clearFilters}>{ownedOnly ? "Explore items" : "Clear search"}</Button>
-                </div>
-              )}
-            </section>
-          )}
-        </div>
-        <p className={styles.storeNote}><ShieldIcon size={14} />Cosmetics are yours to equip. Demo purchases stay in this browser.</p>
-      </div>
-      {selected && <ShopProductPreview key={`${selected.kind}-${selected.id}`} product={selected} economy={economy} avatarSrc={avatarSrc}
-        onBuy={() => buyProduct(selected)} onEquip={() => equipProduct(selected)} onClose={closePreview} />}
-      {overlays}
-    </section>
+    <div className={styles.shop} data-shop-page>
+      <Hall className={styles.hall} />
+      <Scene />
+      <h1 className="sr-only">Shop</h1>
+      <ShopBar selected="today" />
+      <div className={styles.width}><div className={styles.side} /><div className={styles.case} /></div>
+    </div>
   );
 }
 
-function ProductGrid({ products, economy, avatarSrc, lastEquipped, onBuy, onEquip, onPreview }: {
-  products: ShopProduct[]; economy: ReturnType<typeof useEconomy>; avatarSrc?: string; lastEquipped: { kind: string; id: string } | null;
-  onBuy: (product: ShopProduct) => void; onEquip: (product: ShopProduct) => void; onPreview: (product: ShopProduct) => void;
-}) {
-  const [count, setCount] = useState(24);
-  return <><div className={styles.productGrid}>
-    {products.slice(0, count).map(product => <ShopProductCard key={`${product.kind}-${product.id}`} product={product} economy={economy}
-      justEquipped={lastEquipped?.kind === product.kind && lastEquipped.id === product.id}
-      avatarSrc={avatarSrc} onBuy={() => onBuy(product)} onEquip={() => onEquip(product)} onPreview={() => onPreview(product)} />)}
-  </div>{count < products.length && <Button variant="surface" className={styles.showMore} onClick={() => setCount(value => value + 24)}
-    trailingIcon={<span>{Math.min(count, products.length)}/{products.length}</span>}>Show more items</Button>}</>;
+/** What was just done, in place of what could be bought. */
+type Note = { title: string; line: string; done?: boolean; glow?: string };
+
+/**
+ * The Shop: the player on a stage that is the page itself, and everything they
+ * could have in one case beside them, in the same width as Matches and Quiz. It
+ * opens on what is on offer today. A tap on what is yours puts it on for good; a
+ * tap on anything else tries it on, and the button under the player buys all of
+ * it. On a phone the player scrolls away with the page, and that button comes to
+ * the foot of the screen for what was tapped further down.
+ */
+export function ShopScreen({ searching = false }: { searching?: boolean }) {
+  const params = useSearchParams();
+  const economy = useEconomy();
+  const requireAuth = useRequireAuth();
+  const guest = useAuthSession().status === "guest";
+  const hydrated = useIsEconomyHydrated();
+  const worn = useWorn();
+  const day = useShopDay(find);
+
+  const [slot, setSlot] = useState<ShopSlot>("today");
+  const [sport, setSport] = useState<Sport>("football");
+  /** The shelf that shows all it has. */
+  const [whole, setWhole] = useState<string | null>(null);
+  const [bundle, setBundle] = useState(() => coinBundles.find(pack => pack.tag === "POPULAR") ?? coinBundles[0]);
+  /** Tried on, the last one tapped at the end. */
+  const [picked, setPicked] = useState<readonly ShopProduct[]>([]);
+  /** Today's page puts a whole look on: the look of this team, or the deal, which is on before anything is tapped. */
+  const [choice, setChoice] = useState<string | null>(null);
+  const [note, setNote] = useState<Note | null>(null);
+  const [bought, setBought] = useState(0);
+  /** The front of the day, from the press that opens it until the last piece is in its place. */
+  const [front, setFront] = useState<"opening" | "leaving" | null>(null);
+  /** They were in the Shop before the day began, so its shutter comes down in front of them. */
+  const [inside, setInside] = useState(false);
+  const [query, setQuery] = useState<string | null>(searching ? "" : null);
+  const [count, setCount] = useState(batch);
+  const panel = useRef<HTMLElement>(null);
+  const side = useRef<HTMLElement>(null);
+  const grid = useRef<HTMLUListElement>(null);
+  /** The player and their button have gone up out of sight. */
+  const [away, setAway] = useState(false);
+
+  // Links say what to open: `?tab=coins`, `?focus=frame_lakers`, `?q=messi`. The page writes the first of them itself.
+  const asked = params.toString();
+  const [answered, setAnswered] = useState<string | null>(null);
+  if (asked !== answered) {
+    setAnswered(asked);
+    const wanted = params.get("focus") ? catalog.find((product) => product.id === params.get("focus")) : undefined;
+    const field = wanted?.sport ?? sportOrder.find((value) => value === params.get("sport"));
+    if (field) setSport(field);
+    setSlot(wanted?.kind ?? slotFromTab(params.get("tab")) ?? (params.get("sport") ? "avatar" : "today"));
+    if (wanted) { setPicked([wanted]); setNote(null); }
+    if (params.get("q")) setQuery(params.get("q"));
+  }
+  /** Keeps the address in step, so a reload or a shared link opens the same Shop. */
+  function open(to: ShopSlot, field: Sport = sport) {
+    const url = new URL(window.location.href);
+    for (const key of ["focus", "q", "tab", "sport"]) url.searchParams.delete(key);
+    if (tabs[to]) url.searchParams.set("tab", tabs[to]);
+    if (to === "avatar") url.searchParams.set("sport", field);
+    setSlot(to); setSport(field); setQuery(null); setWhole(null); setNote(null);
+    window.history.replaceState(null, "", url);
+  }
+
+  /* ---- The case ---- */
+
+  const words = query?.trim() ?? "";
+  // It is put in order when it is opened, not when something is bought: what was just tapped must not jump away.
+  const opening = `${hydrated}|${sport}|${slot}|${words}`;
+  const [laid, setLaid] = useState({ opening, economy, worn });
+  if (laid.opening !== opening) { setLaid({ opening, economy, worn }); setCount(batch); }
+  const showing = words ? "found" : slot;
+  const found = useMemo(() => (words ? inOrder(searchShop(catalog, words), laid.economy, laid.worn, false) : []), [words, laid]);
+  const shelves = useMemo(() => {
+    if (slot === "today" || slot === "coins") return [];
+    return shelve(inOrder(catalog.filter((product) => product.kind === slot), laid.economy, laid.worn, false), slot, sport, labelFor);
+  }, [slot, sport, laid]);
+  const stateOf = (product: ShopProduct): TileState => (worn[product.kind] === product.id ? "on" : ownsProduct(product, economy) ? "yours" : "sale");
+
+  // Another tab starts at the top of the page. Another sport starts at the top of its goods, for whoever was past that
+  // already, and what is found comes right under the field: a phone's keyboard covers the rest.
+  const last = useRef(slot);
+  useEffect(() => {
+    const turned = last.current !== slot, goods = goodsTop(side.current!, panel.current!);
+    last.current = slot;
+    const top = words ? goods : turned ? 0 : Math.min(window.scrollY, goods);
+    if (window.scrollY !== top) window.scrollTo({ top, behavior: "instant" });
+  }, [opening, slot, words]);
+  useEffect(() => {
+    const node = side.current!;
+    // Gone once less than half of the button is left under the bar.
+    const watch = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting && entry.boundingClientRect.top < 0), { rootMargin: `-${barBottom(node) + 30}px 0px 0px` });
+    watch.observe(node);
+    return () => watch.disconnect();
+  }, []);
+  const more = count < found.length;
+  useEffect(() => {
+    if (!more) return;
+    const nearEnd = () => { if (grid.current && grid.current.getBoundingClientRect().bottom < window.innerHeight + 600) setCount((now) => now + batch); };
+    window.addEventListener("scroll", nearEnd, { passive: true });
+    return () => window.removeEventListener("scroll", nearEnd);
+  }, [more]);
+
+  /* ---- On the stage ---- */
+
+  const has = (product: ShopProduct) => ownsProduct(product, economy);
+  const deal = useMemo(() => (day?.deal ? find(day.deal) : null), [day]);
+  const shut = showing === "today" && query === null && deal !== null && !day!.opened;
+  if (day && !shut && !front && !inside) setInside(true);
+  const enter = useCallback(() => setFront("leaving"), []);
+  const settle = useCallback(() => setFront(null), []);
+  // The button they pressed goes with the front, so the focus moves on with it.
+  const covered = shut || front !== null, before = useRef(covered);
+  useLayoutEffect(() => {
+    if (before.current && !covered && document.activeElement === document.body) side.current?.focus({ preventScroll: true });
+    before.current = covered;
+  }, [covered]);
+  const looks = useMemo(() => (day?.looks ?? []).flatMap((look) => find(look) ?? []), [day]);
+  // What is theirs in full is worn, not tried.
+  const wanted = showing !== "today" ? null : choice && choice !== "deal" ? looks.find((look) => look.team.frameId === choice) : day?.opened ? deal : null;
+  const chosen = wanted && !piecesOf(wanted).every(has) ? wanted : null;
+  const tries = chosen ? piecesOf(chosen) : showing === "today" || picked.every(has) ? [] : picked;
+  const wear = (kind: ShopKind) => tries.find((product) => product.kind === kind)?.id ?? worn[kind];
+  const on: Worn = { avatar: wear("avatar"), frame: wear("frame"), banner: wear("banner") };
+  const team = teamWorn(on);
+  const offer = chosen && chosen === deal ? dealPrice(chosen, economy) : null;
+  const total = offer ? offer.price : priceOf(tries, economy);
+
+  /** The rest of a team's look around the last thing tapped, or around who they are. */
+  const known = (kind: ShopKind) => catalog.find((product) => product.kind === kind && product.id === on[kind]);
+  const face = known("avatar");
+  const around = showing === "today" || showing === "coins" ? null : [tries.at(-1), face, known("frame")].reduce<TeamLook | null>((look, product) => look ?? (product ? lookAround(product, on, economy, find) : null), null);
+  const missing = around ? piecesOf(around).filter((product) => on[product.kind] !== product.id) : [];
+
+  // Held in a ref so a piece keeps the same handler, and a tap redraws two of them and not seventy.
+  const act = useRef<(product: ShopProduct) => void>(() => {});
+  useEffect(() => {
+    act.current = (product) => {
+      const others = tries.filter((other) => other.kind !== product.kind);
+      const state = stateOf(product);
+      setNote(null);
+      if (state === "sale") {
+        setPicked(tries.includes(product) ? tries.filter((other) => other !== product) : [...others, product]);
+        return;
+      }
+      setPicked(others);
+      // What is on already comes back from under a try. A frame can also go: a player and a banner cannot.
+      const goes = state === "on" && product.kind === "frame" && others.length === tries.length;
+      if (goes) equipCosmetic("frame", null);
+      else equipShopItem(product.kind, product.id);
+      if (!others.length) setNote({ title: product.name, line: goes ? "Frame is off" : "On you" });
+    };
+  });
+  const tap = useCallback((product: ShopProduct) => act.current(product), []);
+
+  function putOn(products: readonly ShopProduct[]) {
+    for (const product of products) equipShopItem(product.kind, product.id);
+  }
+  function choose(look: TeamLook) {
+    setChoice(look === deal ? "deal" : look.team.frameId);
+    setNote(null);
+    if (piecesOf(look).every(has)) { putOn(piecesOf(look)); setNote({ title: `${look.team.name} set`, line: "On you" }); }
+  }
+  function addRest() {
+    setNote(null);
+    if (missing.every(has) && !tries.length) { putOn(missing); return; }
+    setPicked([...tries.filter((product) => !missing.some((other) => other.kind === product.kind)), ...missing]);
+  }
+  function clear() {
+    const last = tries.at(-1);
+    setPicked([]);
+    setNote(null);
+    // The button that was pressed goes away with the items, so the last of them takes the focus.
+    (document.getElementById(last?.key ?? "") ?? side.current)?.focus({ preventScroll: true });
+  }
+  function buy() {
+    if (!requireAuth({ intent: "buy this" }) || total > economy.coins) return;
+    const free = offer && chosen ? [chosen.frame, chosen.banner] : [];
+    const paid = tries.filter((product) => !has(product))
+      .every((product) => purchaseItem({ kind: product.kind, id: product.id, price: free.includes(product) ? 0 : product.price, title: free.includes(product) ? `${fullName(product)}, free in the deal` : fullName(product) }).ok);
+    if (!paid) return;
+    putOn(tries);
+    setPicked([]);
+    // Bought further down, they go up to see it on, and the coins fly when they are there.
+    if (docked) toStage();
+    window.setTimeout(() => setBought((times) => times + 1), docked ? 420 : 0);
+    setNote(team ? { title: "Set complete", line: `${capital(team.colour)} glow unlocked`, done: true, glow: team.glow }
+      : { title: tries.length > 1 ? tries.map((product) => product.plate).join(" + ") : tries[0].name, line: tries.length > 1 ? `All ${tries.length} are yours` : "Yours, and on you" });
+    side.current?.focus({ preventScroll: true });
+  }
+
+  // The deal is on without a tap, and is no reason for a plate over the page.
+  const docked = away && !covered && tries.length > 0 && (showing !== "today" || choice !== null);
+  const title = note?.title ?? (team && (tries.length !== 1) ? `${team.name} set` : tries.length > 1 ? tries.map((product) => product.plate).join(" + ") : (tries[0] ?? face)?.name ?? "You");
+  const line = note ? <>{note.done ? <Spark /> : <CheckIcon size={17} aria-hidden />}{note.line}</>
+    : team ? <><Spark />{capital(team.colour)} glow bonus</>
+      : tries.length === 1 ? (tries[0].tier ? <><i data-tier={tries[0].tier} />{capital(tries[0].tier)}</> : capital(nouns[tries[0].kind]) || "Player")
+        : tries.length ? null : "Tap anything to try it on";
+
+  // The plate is slim: a name as on the tile, and the rest of the look waits on the stage.
+  const stand = (plate = false) => (
+    <Stand plate={plate} title={!plate || team ? title : tries.length > 1 ? "Your look" : tries[0]?.plate ?? title} many={!note && !team && tries.length > 1} line={line} glow={note?.done ? note.glow : note ? undefined : team?.glow}
+      onClear={tries.length && !chosen ? clear : undefined}
+      rest={!plate && missing.length && !note?.done ? { products: missing, price: priceOf(missing, economy), onAdd: addRest } : null}
+      buy={tries.length ? { price: total, was: offer?.saved ? total + offer.saved : undefined, onBuy: buy } : null}
+      next={note?.done ? { href: "/profile", label: "See your profile" } : null}
+      purse={guest ? Infinity : economy.coins} onCoins={() => open("coins")} />
+  );
+
+  return (
+    <div className={styles.shop} data-shop-page data-finding={words ? true : undefined} data-docked={docked || undefined} data-front={front === "leaving" ? "in" : front || shut ? "shut" : undefined}>
+      <Hall className={styles.hall} />
+      {showing === "coins" ? <Scene /> : <Scene look={{ avatarId: on.avatar, frameId: on.frame, banner: bannerById(on.banner) }} glow={team?.glow} tier={face?.tier} cheer={bought ? String(bought) : null} />}
+      <h1 className="sr-only">Shop</h1>
+      {deal && (shut || front) ? (
+        <ShopFront key={day!.day} look={deal} offer={dealPrice(deal, economy)} has={{ frame: has(deal.frame), banner: has(deal.banner) }} falls={inside}
+          onOpen={() => { openDay(); setChoice(null); setNote(null); setFront("opening"); }} onLeave={enter} onGone={settle} />
+      ) : null}
+      <div className={styles.inside} inert={shut || front === "opening"}>
+        <ShopBar selected={words ? null : slot} onSelect={(next) => open(next)} query={query} onQuery={setQuery} searching={searching} />
+
+        <div className={styles.width}>
+          <section ref={side} className={styles.side} tabIndex={-1} aria-label={showing === "coins" ? "Coin pack preview" : "You"}>
+            {showing === "coins" ? (
+              <>
+                <CoinSpotlight bundle={bundle} />
+                <p className={styles.packName}>
+                  <strong>{formatInt(bundle.coins)} Oz Coins</strong>
+                  <span>{bundle.label} pack{bundle.bonus ? ` · +${bundle.bonus}% bonus` : ""}</span>
+                </p>
+              </>
+            ) : stand()}
+            <p className="sr-only" role="status">{note ? `${note.title}. ${note.line}` : tries.length ? `${tries.map(fullName).join(" and ")}, on the stage` : ""}</p>
+          </section>
+
+          <section ref={panel} id="shop-goods" className={styles.case} role="tabpanel" aria-label={words ? "Search results" : slotNames[slot]}>
+            {showing === "today" ? <Today deal={day?.opened ? deal : null} looks={looks} ready={day !== null} economy={economy} chosen={chosen} onChoose={choose} />
+              : showing === "coins" ? <CoinPiles onPreview={setBundle} />
+                : showing === "found" ? (found.length ? (
+                  <ul key={opening} ref={grid} className={styles.grid}>
+                    {found.slice(0, count).map((product) => <ShopTile key={product.key} product={product} state={stateOf(product)} tried={tries.includes(product)} onTap={tap} />)}
+                  </ul>
+                ) : <p className={styles.none}>Nothing by that name.</p>) : (
+                  <>
+                    {slot === "avatar" ? (
+                      <div className={styles.sports} role="group" aria-label="Sport">
+                        {sportOrder.map((value) => (
+                          <button key={value} type="button" aria-pressed={sport === value} aria-label={labelFor(value)} title={labelFor(value)} onClick={() => open("avatar", value)}>
+                            <SportIcon sport={value} size={24} aria-hidden /><span aria-hidden>{labelFor(value)}</span>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className={styles.head}>
+                        <h2>{slotNames[slot]}</h2>
+                        <p>Each <span><Coin size={18} />{formatInt(worthOf(shelves[0].products.slice(0, 1)))}<span className="sr-only"> coins</span></span></p>
+                      </div>
+                    )}
+                    <div key={opening} className={styles.shelves}>
+                      {shelves.map((shelf) => <Shelf key={shelf.id} shelf={shelf} priced={slot === "avatar"} whole={whole === shelf.id} onWhole={setWhole} stateOf={stateOf} isTried={(product) => tries.includes(product)} onTap={tap} />)}
+                    </div>
+                  </>
+                )}
+          </section>
+        </div>
+        {docked && showing !== "coins" ? (
+          <section className={styles.dock} aria-label="Trying on">
+            <button type="button" className={styles.seen} onClick={toStage} aria-label="See it on the stage"><Bust avatarId={on.avatar} frameId={on.frame} /></button>
+            {stand(true)}
+          </section>
+        ) : null}
+      </div>
+    </div>
+  );
 }

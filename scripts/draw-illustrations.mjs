@@ -3,6 +3,10 @@
  *
  *   the sport grounds     public/assets/backgrounds/hub/<sport>-<wide|portrait>.svg
  *   the quiz rooms        public/assets/backgrounds/quiz/<room>-<sport>.svg
+ *   the streak's gate     public/assets/backgrounds/streaks/gate-<wide|tall>[-lit].svg
+ *   the Shop's frames     public/assets/shop/frames/<id>.svg
+ *   the player's set      public/assets/shop/stage/<rig|floor>-<wide|phone>.svg
+ *   the podium            public/assets/leaderboard/<step-1|step-2|step-3|base>-<wide|phone>.svg
  *   the quiz covers       public/assets/games/quiz/<game>-<layer>.svg
  *                         src/features/games/components/quiz-art.generated.ts
  *
@@ -16,7 +20,11 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { covers } from "./illustrations/covers.mjs";
+import { shopFrameArt } from "./illustrations/frames.mjs";
+import { podium } from "./illustrations/podium.mjs";
 import { scenes } from "./illustrations/scenes.mjs";
+import { spotlight } from "./illustrations/spotlight.mjs";
+import { gates } from "./illustrations/streak.mjs";
 import { formats, worlds } from "./illustrations/worlds.mjs";
 
 const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -31,6 +39,12 @@ export function drawAll(root = here) {
   }
 
   for (const [room, draw] of Object.entries(scenes)) put(`public/assets/backgrounds/quiz/${room}.svg`, draw());
+
+  for (const [name, body] of Object.entries(gates())) put(`public/assets/backgrounds/streaks/${name}.svg`, body);
+
+  for (const [id, body] of Object.entries(shopFrameArt)) put(`public/assets/shop/frames/${id}.svg`, body);
+  for (const [name, body] of Object.entries(spotlight)) put(`public/assets/shop/stage/${name}.svg`, body);
+  for (const [name, body] of Object.entries(podium)) put(`public/assets/leaderboard/${name}.svg`, body);
 
   const art = {};
   for (const [game, draw] of Object.entries(covers)) {

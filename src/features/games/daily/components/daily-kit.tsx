@@ -235,7 +235,7 @@ export function LoginNudge({ sport }: { sport: Sport }) {
     <div className={round.login}>
       <FlameIcon size={20} aria-hidden />
       <p>Log in to keep your daily streak.</p>
-      <button type="button" onClick={() => requireAuth({ intent: "keep your streak", message: "Log in to keep your daily streak.", returnTo: `/quiz/${sport}` })}>
+      <button type="button" onClick={() => requireAuth({ intent: "keep your streak", streak: true })}>
         Log in
       </button>
     </div>

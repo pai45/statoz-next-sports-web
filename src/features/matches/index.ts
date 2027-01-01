@@ -10,7 +10,7 @@ export { SportIcon } from "./components/sport-icon";
 export { TeamBadge, type TeamBadgeProps } from "./components/team-badge";
 export { TrendingFeed } from "./components/trending-feed";
 export { F1TrackMapScreen } from "./components/f1-track-map-screen";
-export { MatchPlayerDossierScreen } from "./components/match-player-dossier-screen";
+export { MatchPlayerScreen } from "./components/match-player-screen";
 export { matchDetailFor } from "@/mocks/matches";
 export {
   allMockMatchIds,

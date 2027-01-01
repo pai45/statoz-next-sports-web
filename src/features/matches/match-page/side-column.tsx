@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { MatchDetailScoreboard, SportMatch } from "@/domain/matches";
-import { avatarOptionById } from "@/mocks/onboarding";
+import { avatarFace } from "@/features/shop/lib/shop-art";
 
 import { TeamBadge } from "../components/team-badge";
 import { threadFor, useMatchCircle } from "../state/match-circle-store";
@@ -55,7 +55,7 @@ export function Circle({ match }: { match: SportMatch }) {
     <Link className={s.circle} href={`/matches/${match.id}/circle`}>
       <span className={s.faces} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- static avatars. */}
-        {authors.map((author) => <img key={author.displayName} src={avatarOptionById(author.avatarId).src} alt="" width={34} height={34} />)}
+        {authors.map((author) => <img key={author.displayName} src={avatarFace(author.avatarId)} alt="" width={34} height={34} />)}
       </span>
       <strong>Match Circle</strong>
     </Link>

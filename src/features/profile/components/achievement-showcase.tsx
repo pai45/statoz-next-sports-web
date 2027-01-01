@@ -7,14 +7,15 @@ import {
   accentVar,
   ChevronRightIcon,
   Glyph,
+  FilterChips,
   LockIcon,
   Progress,
   rarityVar,
-  TrophyIcon,
   withAlpha,
 } from "@statoz/design-system/web";
 
 import {
+  achievementCatalog,
   achievementCurrent,
   achievementGroupLabels,
   achievementGroups,
@@ -27,7 +28,9 @@ import {
 } from "../data/achievements";
 import type { Achievement, AchievementGroup, AchievementStats } from "../types";
 
-import { ProfileOverlay } from "./profile-overlay";
+import { Section } from "@/features/matches/match-page/parts";
+import { Modal } from "@/shared/ui";
+import club from "./clubhouse.module.css";
 import { ProfilePanel } from "./profile-panel";
 import styles from "./profile.module.css";
 
@@ -46,62 +49,48 @@ const previewCount = 4;
 
 export type AchievementShowcaseProps = {
   stats: AchievementStats;
+  featured?: boolean;
 };
 
-export function AchievementShowcase({ stats }: AchievementShowcaseProps) {
+export function AchievementShowcase({ stats, featured }: AchievementShowcaseProps) {
   const [open, setOpen] = useState(false);
   const [detail, setDetail] = useState<Achievement | null>(null);
 
-  const total = achievementCatalogSize();
+  const total = achievementCatalog.length;
   const unlocked = unlockedAchievementCount(stats);
   const preview = previewAchievements(stats, previewCount);
 
+  const more = (
+    <button type="button" className={club.more} onClick={() => setOpen(true)}
+      aria-label={`View all achievements, ${unlocked} of ${total} unlocked`}>
+      {unlocked} / {total} <ChevronRightIcon size={18} />
+    </button>
+  );
+  const medals = (
+    <ul className={club.shelf}>
+      {preview.map((achievement, index) => (
+        <li key={achievement.id} className={styles.badgeIn} style={{ "--enter-delay": `${index * 65}ms` } as CSSProperties}>
+          <AchievementBadge achievement={achievement} stats={stats} onOpen={() => setDetail(achievement)} />
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <>
-      <ProfilePanel>
-        <div className="px-4 pb-4.5 pt-4">
-          <div className="flex items-center gap-2.25">
-            <TrophyIcon size={18} style={{ color: gold }} />
-            <h2
-              className="font-display font-black leading-none"
-              style={{ fontSize: typography.sizeRem.p16, letterSpacing: "var(--ds-tracking-label)" }}
-            >
-              ACHIEVEMENTS
-            </h2>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="ml-auto flex cursor-pointer items-center gap-1 transition-opacity hover:opacity-80"
-              style={{ color: gold }}
-              aria-label={`View all achievements, ${unlocked} of ${total} unlocked`}
-            >
-              <span
-                className="ds-tabular font-display font-black leading-none"
-                style={{ fontSize: typography.sizeRem.p13, letterSpacing: "var(--ds-tracking-label)" }}
-              >
-                {unlocked} / {total}
-              </span>
-              <ChevronRightIcon size={20} />
-            </button>
+      {featured ? (
+        <Section title="Achievements" end={more}>{medals}</Section>
+      ) : (
+        <ProfilePanel className="text-foreground">
+          <div className="p-4">
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <h2 className="font-display text-sm font-bold">Achievements</h2>
+              {more}
+            </div>
+            {medals}
           </div>
-
-          <ul className="mt-3.5 flex justify-between gap-2">
-            {preview.map((achievement, index) => (
-              <li
-                key={achievement.id}
-                className={styles.badgeIn}
-                style={{ "--enter-delay": `${index * 90}ms` } as CSSProperties}
-              >
-                <AchievementBadge
-                  achievement={achievement}
-                  stats={stats}
-                  onOpen={() => setDetail(achievement)}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </ProfilePanel>
+        </ProfilePanel>
+      )}
 
       {open ? (
         <AchievementCatalogue
@@ -122,22 +111,17 @@ export function AchievementShowcase({ stats }: AchievementShowcaseProps) {
   );
 }
 
-function achievementCatalogSize(): number {
-  return achievementGroups.reduce(
-    (sum, group) => sum + achievementsForGroup(group).length,
-    0,
+/** The same medal is used on the shelf, in the catalogue and when inspected. */
+function Medal({ achievement, unlocked }: { achievement: Achievement; unlocked: boolean }) {
+  return (
+    <span className={club.medal} data-earned={unlocked || undefined} aria-hidden
+      style={{ "--metal": rarityVar(achievement.tier) } as CSSProperties}>
+      <i><Glyph name={achievement.icon} size={32} /></i>
+      {!unlocked && <span><LockIcon size={14} /></span>}
+    </span>
   );
 }
 
-/* ---- One badge ------------------------------------------------------------ */
-
-const badgeWidth = 74;
-
-/**
- * A cut-corner tier-coloured plate, the title, and a thin bar while the badge
- * is still being worked towards. Matte at rest: the profile's focal glow lives
- * on the hero, so an earned badge reads through fill and edge alone.
- */
 export function AchievementBadge({
   achievement,
   stats,
@@ -156,64 +140,13 @@ export function AchievementBadge({
     <button
       type="button"
       onClick={onOpen}
-      className={`${styles.pressable} block cursor-pointer`}
-      style={{ width: badgeWidth }}
+      className={club.badge}
       aria-label={`${achievement.title}. ${unlocked ? "Unlocked" : `${Math.round(progress * 100)}% complete`}`}
     >
-      <span className="relative grid size-15 place-items-center">
-        <span
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            clipPath: "var(--ds-clip-panel)",
-            background: unlocked ? withAlpha(tier, 0.85) : withAlpha("var(--ds-color-border-strong)", 0.3),
-          }}
-        />
-        <span
-          aria-hidden
-          className="absolute"
-          style={{
-            inset: unlocked ? "1.5px" : "1px",
-            clipPath: "var(--ds-clip-panel)",
-            background: unlocked
-              ? `color-mix(in srgb, ${tier} 16%, var(--ds-color-background-secondary))`
-              : withAlpha("var(--ds-color-background-secondary)", 0.55),
-          }}
-        />
-        <Glyph
-          name={achievement.icon}
-          size={26}
-          style={{
-            position: "relative",
-            color: unlocked ? tier : withAlpha("var(--ds-color-text-muted)", 0.45),
-          }}
-        />
-        {!unlocked && !started ? (
-          <LockIcon
-            size={11}
-            className="absolute bottom-0.75 right-0.75"
-            style={{ color: withAlpha("var(--ds-color-text-muted)", 0.55) }}
-          />
-        ) : null}
-      </span>
-
-      <span
-        className="mt-1.75 flex h-6 items-start justify-center font-display font-black leading-tight"
-        style={{
-          fontSize: typography.sizeRem.p10,
-          letterSpacing: "var(--ds-tracking-tight)",
-          color: unlocked
-            ? "var(--ds-color-text-default)"
-            : withAlpha("var(--ds-color-text-muted)", 0.7),
-        }}
-      >
-        <span className="line-clamp-2 text-center">
-          {achievement.title.toUpperCase()}
-        </span>
-      </span>
-
+      <Medal achievement={achievement} unlocked={unlocked} />
+      <span>{achievement.title}</span>
       {started ? (
-        <span className="mt-1.25 block">
+        <span className="block w-4/5">
           <Progress
             value={progress}
             accent={tier}
@@ -239,58 +172,20 @@ function AchievementCatalogue({
 }) {
   const [group, setGroup] = useState<AchievementGroup>("games");
   const badges = achievementsForGroup(group);
+  const labels = achievementGroups.map((key) =>
+    `${achievementGroupLabels[key]} ${unlockedCountForGroup(stats, key)}/${achievementsForGroup(key).length}`,
+  );
 
   return (
-    <ProfileOverlay
-      title="ACHIEVEMENTS"
-      accent={gold}
-      icon={<TrophyIcon size={17} />}
+    <Modal
+      title="Achievements"
       size="full"
       onClose={onClose}
     >
-      <div
-        role="tablist"
-        aria-label="Achievement groups"
-        className="flex border-b border-line-muted"
-      >
-        {achievementGroups.map((entry) => {
-          const active = entry === group;
-          return (
-            <button
-              key={entry}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setGroup(entry)}
-              className="relative min-h-10 flex-1 cursor-pointer py-3.5 font-display font-black leading-none transition-colors"
-              style={{
-                fontSize: typography.sizeRem.p10,
-                letterSpacing: "var(--ds-tracking-wide)",
-                color: active ? gold : "var(--ds-color-text-muted)",
-                background: active ? withAlpha(gold, 0.07) : "transparent",
-              }}
-            >
-              {achievementGroupLabels[entry]}
-              <span
-                className="ds-tabular ml-1.5 opacity-70"
-                style={{ fontSize: typography.sizeRem.p10 }}
-              >
-                {unlockedCountForGroup(stats, entry)}/
-                {achievementsForGroup(entry).length}
-              </span>
-              {active ? (
-                <span
-                  aria-hidden
-                  className="absolute inset-x-[18%] bottom-0 h-0.75"
-                  style={{ background: gold, boxShadow: `0 0 10px ${gold}` }}
-                />
-              ) : null}
-            </button>
-          );
-        })}
-      </div>
-
-      <ul className="grid grid-cols-4 justify-items-center gap-x-2 gap-y-5 px-4 py-5 sm:grid-cols-5">
+      <FilterChips label="Achievement groups" accent={gold}
+        options={labels} selected={labels[achievementGroups.indexOf(group)]}
+        onSelect={(label) => setGroup(achievementGroups[labels.indexOf(label)])} />
+      <ul className={club.catalogue}>
         {badges.map((achievement) => (
           <li key={achievement.id}>
             <AchievementBadge
@@ -301,7 +196,7 @@ function AchievementCatalogue({
           </li>
         ))}
       </ul>
-    </ProfileOverlay>
+    </Modal>
   );
 }
 
@@ -321,39 +216,13 @@ function AchievementDetail({
   const current = achievementCurrent(achievement, stats);
 
   return (
-    <ProfileOverlay
-      title={unlocked ? "UNLOCKED" : "IN PROGRESS"}
-      accent={tier}
+    <Modal
+      title={unlocked ? "Unlocked" : "In progress"}
       size="dialog"
       onClose={onClose}
     >
       <div className="flex flex-col items-center px-6 pb-7 pt-5 text-center">
-        <span className="relative grid size-20 place-items-center">
-          <span
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              clipPath: "var(--ds-clip-panel)",
-              background: unlocked ? withAlpha(tier, 0.85) : withAlpha("var(--ds-color-border-strong)", 0.3),
-            }}
-          />
-          <span
-            aria-hidden
-            className="absolute inset-[1.5px]"
-            style={{
-              clipPath: "var(--ds-clip-panel)",
-              background: `color-mix(in srgb, ${tier} ${unlocked ? 16 : 5}%, var(--ds-color-background-secondary))`,
-            }}
-          />
-          <Glyph
-            name={achievement.icon}
-            size={34}
-            style={{
-              position: "relative",
-              color: unlocked ? tier : withAlpha("var(--ds-color-text-muted)", 0.5),
-            }}
-          />
-        </span>
+        <Medal achievement={achievement} unlocked={unlocked} />
 
         <h3
           className="mt-4 font-display font-black leading-tight"
@@ -404,6 +273,6 @@ function AchievementDetail({
           </div>
         ) : null}
       </div>
-    </ProfileOverlay>
+    </Modal>
   );
 }

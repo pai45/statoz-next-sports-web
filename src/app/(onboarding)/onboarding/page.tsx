@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 
-import { OnboardingScreen } from "@/features/onboarding";
+import { OnboardingScreen } from "@/features/onboarding/components/onboarding-screen";
 
 export const metadata: Metadata = {
-  title: "Set up your profile | StatOz",
-  description:
-    "Pick your avatar, your banner, and the clubs you follow before entering StatOz.",
+  title: "Your player | StatOz",
+  description: "Pick a name, a face and your clubs, then flip for your first coins.",
 };
 
 export default function OnboardingPage() {

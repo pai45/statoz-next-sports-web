@@ -35,7 +35,7 @@ function inkOn(hex: string) {
   return .299*r + .587*g + .114*b > 150 ? "#0b1020" : "#ffffff";
 }
 /** A plain shirt in club colours for anyone without a portrait. */
-function Shirt({kit, number, name, sleeves}: {kit:(string|undefined)[]; number?:string; name?:string; sleeves:boolean}) {
+export function Shirt({kit, number, name, sleeves}: {kit:(string|undefined)[]; number?:string; name?:string; sleeves:boolean}) {
   const clip = useId();
   const [main="334155", trim="ffffff"] = kit;
   const body = sleeves ? "M22 10 8 17 3 34l10 4 3-6v30h32V32l3 6 10-4-5-17-14-7c-2 5-18 5-20 0Z" : "M20 8v10c0 6-4 9-6 10v34h36V28c-2-1-6-4-6-10V8h-6c0 9-12 9-12 0Z";

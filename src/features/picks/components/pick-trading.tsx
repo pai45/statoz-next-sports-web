@@ -54,14 +54,14 @@ export function usePickTrading(): {
   }
 
   function claim(position: PickPosition): void {
-    if (!requireAuth({ intent: "claim a pick", message: "Log in to claim your pick result." })) return;
+    if (!requireAuth({ intent: "claim your pick" })) return;
     const settled = settlePosition(position.id);
     // The coins land before the cinematic, so skipping it costs nothing.
     if (settled) setReveal(revealForPosition(settled, pickMarketById(settled.marketId), selectWinStreak(readPicks())));
   }
 
   function claimAll(): void {
-    if (!requireAuth({ intent: "claim your picks", message: "Log in to claim your results." })) return;
+    if (!requireAuth({ intent: "claim your picks" })) return;
     const result = settleAllClaimable();
     if (result.settledCount > 0) setReveal(revealForBatch(result, selectWinStreak(readPicks())));
   }

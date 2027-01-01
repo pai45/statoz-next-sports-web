@@ -1,0 +1,139 @@
+/*
+ * The Shop's front of the day, over the whole Shop (front.tsx). The door is a
+ * canvas (../lib/door-painter.ts) and hides the room behind it. `--x`, `--y` and
+ * `--star` say where the player of the deal stands and how wide they are; the
+ * delays below are counted from the press that opens the door, like `at` there.
+ */
+.front { position: absolute; z-index: 60; top: 0; right: 0; left: 0; isolation: isolate; height: var(--screen); overflow: hidden; background: #0a1020; color: #fff; text-align: center; user-select: none; -webkit-user-select: none; }
+.front:focus-visible { outline: none; }
+.room, .air, .door { position: absolute; inset: 0; }
+.door { z-index: 2; width: 100%; height: 100%; opacity: 0; cursor: grab; touch-action: none; transition: opacity 200ms; }
+.door:active { cursor: grabbing; }
+.front[data-painted] .door { opacity: 1; }
+.front:not([data-phase="shut"]) .door { pointer-events: none; }
+
+/* ---- The room ---- */
+
+.room { z-index: 1; overflow: hidden; }
+.cloth { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* It hangs in folds, and the floor and the corners are dark. */
+.room::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(0 0 0 / 38%) 0 0), linear-gradient(rgb(6 9 20 / 45%), transparent 22% 48%, rgb(6 9 20 / 88%) 74%), radial-gradient(70% 62% at var(--x) var(--y), transparent, rgb(6 9 20 / 62%)), repeating-linear-gradient(93deg, rgb(0 0 0 / 26%) 0 2.2%, rgb(255 255 255 / 7%) 4.4% 5.6%, transparent 7.6% 9%, rgb(0 0 0 / 20%) 11.6%); }
+/* Our slashes, as high as the room, in the team's colours. */
+.bands { position: absolute; z-index: 2; top: -4%; bottom: -4%; left: var(--x); width: calc(3.1 * var(--star)); translate: -50% 0; transform: skewX(-22.8deg); mask: linear-gradient(#000 42%, transparent 82%); }
+.bands i { position: absolute; top: 0; bottom: 0; left: 24%; width: 46%; transform-origin: 50% 100%; background: linear-gradient(100deg, var(--stripes)); opacity: .9; }
+.bands i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(255 255 255 / 20%), transparent 12% 84%, rgb(0 0 0 / 34%)); }
+.bands i:nth-child(1) { left: 11%; width: 5%; transform-origin: 50% 0; opacity: .75; }
+.bands i:nth-child(3) { left: 77%; width: 11%; transform-origin: 50% 0; opacity: .55; }
+.rays { position: absolute; z-index: 3; top: var(--y); left: var(--x); width: calc(3.3 * var(--star)); aspect-ratio: 1; translate: -50% -50%; background: repeating-conic-gradient(from 4deg, color-mix(in srgb, var(--glow) 60%, #fff) 0 3deg, transparent 6deg 15deg); mask: radial-gradient(closest-side, #000 26%, rgb(0 0 0 / 34%) 56%, transparent); opacity: .6; }
+/* The drawing is 800 wide and its plinth 247 down; a player is 172 of it. */
+.plinth { --step: calc(var(--star) / 172); position: absolute; z-index: 4; top: calc(var(--y) + .55 * var(--star) - 247 * var(--step)); left: var(--x); width: calc(800 * var(--step)); max-width: none; translate: -50% 0; }
+/* The light that was held in by the door: hottest at the floor, where it gets out first. */
+.flood { position: absolute; z-index: 5; inset: 0; opacity: .9; background: radial-gradient(62% 46% at 50% 100%, #fff, color-mix(in srgb, var(--glow) 55%, #fff) 30%, color-mix(in srgb, var(--glow) 55%, transparent) 64%, transparent), linear-gradient(0deg, color-mix(in srgb, var(--glow) 70%, transparent), transparent 70%); }
+
+/* ---- The button, on the door ---- */
+
+.open { position: absolute; z-index: 4; top: var(--button-y, 80%); left: var(--button-x, 50%); width: min(270px, 64%); translate: -50% calc(-50% + var(--lift, 0px)); opacity: 0; transition: opacity 200ms; }
+.front[data-painted] .open { opacity: 1; }
+.open > button { min-height: 62px; margin: 0; }
+.open > button strong { font-size: 21px !important; }
+.front[data-low] .open { width: 210px; }
+
+/* ---- The lock that is a ball that is a player ---- */
+
+.air { z-index: 3; perspective: 1500px; perspective-origin: var(--x) var(--y); pointer-events: none; }
+.star { position: absolute; z-index: 3; aspect-ratio: 10 / 11; transform-style: preserve-3d; translate: 0 var(--lift, 0px); }
+.star > * { position: absolute; inset: 0; display: block; }
+/* As thick as a real lock: a few dark copies of its outline, one behind the other. */
+.star > i { --cut: polygon(31% 0, 68% 0, 100% 28%, 100% 72%, 68% 100%, 31% 100%, 0 72%, 0 28%); inset: 1% 1.5%; clip-path: var(--cut); background: linear-gradient(#1a5f8f, #06203c); }
+.ball, .face { backface-visibility: hidden; }
+.ball { transform: translateZ(calc(.04 * var(--star))); }
+.ball img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.face { transform: rotateY(180deg) translateZ(calc(.04 * var(--star))); }
+/* Light, not a blurred copy of the picture: that was drawn again as it landed, and the whole show waited for it. */
+.face::before { content: ""; position: absolute; inset: -24%; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 45%, #fff) 58%, color-mix(in srgb, var(--glow) 62%, transparent) 70%, color-mix(in srgb, var(--glow) 22%, transparent) 84%, transparent); }
+/* Its shadow on the door, which stays when it jumps off. */
+.shade { inset: 6% 0 -10%; transform: translateZ(calc(-.05 * var(--star))); background: radial-gradient(closest-side, rgb(2 5 14 / 85%) 60%, transparent); }
+
+/* ---- What comes free, and the words ---- */
+
+.gift { position: absolute; z-index: 1; top: calc(var(--y) + var(--down) - .55 * var(--gift)); left: calc(var(--x) - var(--gift) / 2); width: var(--gift); aspect-ratio: 10 / 11; }
+.gift.left { margin-left: calc(-1 * var(--aside)); }
+.gift.right { margin-left: var(--aside); }
+.gift > i { position: absolute; inset: 15% 15% auto; aspect-ratio: 1; clip-path: var(--octagon); background: radial-gradient(circle, rgb(81 255 148 / 30%), rgb(8 12 24 / 78%) 72%); }
+.gift > img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 14px rgb(0 0 0 / 70%)); }
+.gift > span { --swallow: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); display: block; width: 84%; height: 92%; margin: 0 auto; padding: 3px; clip-path: var(--swallow); background: linear-gradient(#fff, #8fa3cc 40%, #4c5f8d); }
+.gift > span img { display: block; width: 100%; height: 100%; object-fit: cover; clip-path: var(--swallow); filter: brightness(1.45) saturate(1.15); }
+.free { position: absolute; z-index: 5; top: calc(var(--y) + var(--down) + .55 * var(--gift) + 6px); left: var(--x); padding: 6px 13px; translate: -50% 0; clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); background: var(--lime); color: #04200f; font: 900 clamp(13px, calc(.14 * var(--gift)), 20px)/1 var(--display); text-transform: uppercase; }
+.free.left { margin-left: calc(-1 * var(--aside)); }
+.free.right { margin-left: var(--aside); }
+.free[data-yours] { background: #1c5f43; color: #b8ffd3; }
+
+.words { position: absolute; z-index: 5; top: calc(var(--y) + var(--under)); right: 0; left: 0; display: grid; justify-items: center; gap: clamp(10px, calc(.05 * var(--star)), 20px); pointer-events: none; }
+/* As wide as it can be, on one line. */
+.name { --size: min(calc((100vw - 32px) / var(--long) / .86), calc(.4 * var(--star)), 120px); font: italic 900 var(--size)/.95 var(--display); letter-spacing: -.04em; text-shadow: 0 .04em 0 color-mix(in srgb, var(--glow) 55%, #000), 0 .05em .3em #000, 0 0 .5em color-mix(in srgb, var(--glow) 60%, transparent); text-transform: uppercase; white-space: nowrap; }
+.price { position: relative; display: flex; align-items: center; gap: 12px; color: var(--gold); font: 900 clamp(30px, calc(.15 * var(--star)), 52px)/1 var(--display); font-variant-numeric: tabular-nums; text-shadow: 0 3px 12px #000; }
+.price img { width: 1.05em; height: 1.05em; }
+.price s { position: relative; color: #dbe3f0; font-size: .7em; text-decoration: none; }
+.price s::after { content: ""; position: absolute; top: 46%; right: -10%; left: -10%; height: .09em; rotate: -9deg; transform-origin: 0 50%; background: #ff3b46; box-shadow: 0 0 10px rgb(255 59 70 / 70%); }
+.price em { align-self: center; padding: 7px 12px; clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); background: var(--lime); color: #04200f; font: 900 .42em/1 var(--display); text-shadow: none; white-space: nowrap; }
+/* On its side, the words stand beside the player. */
+.front[data-low] .words { top: 50%; right: 3%; left: 54%; translate: 0 -50%; }
+.front[data-low] .name { --size: min(calc(40vw / var(--long) / .8), 64px); }
+
+/* All of it is one thing to press, for who has seen enough. */
+.hurry { position: absolute; z-index: 9; inset: 0; outline-offset: -6px !important; }
+
+/* ---- The clock ---- */
+
+/*
+ * All of it is drawn while the door is still shut, the room behind it and the
+ * rest as good as unseen: a picture drawn for the first time in the middle of
+ * the show makes it stutter.
+ */
+.front[data-phase="shut"] :is(.words, .free, .gift, .face) { opacity: .001; }
+/* A side that faces away is not drawn at all, so the player would be new in the middle of the turn. */
+.front[data-phase="shut"] .face { backface-visibility: visible; }
+:is(.cloth, .bands i, .rays, .plinth, .door, .gift, .name, .price > *, .free) { will-change: transform, opacity; }
+/* Small on the door, and drawn at the size it grows to. */
+:is(.star, .star > *, .ball img) { will-change: transform; }
+
+/* Light first, then whoever is in it. */
+.front:not([data-phase="shut"]) .flood { animation: flood 1100ms ease-out 420ms both; }
+.front:not([data-phase="shut"]) .cloth { animation: settle 1900ms cubic-bezier(.2, .7, .2, 1) 300ms backwards; }
+/* The door is up; we walk in. */
+.front:not([data-phase="shut"]) .door { transform-origin: var(--x) var(--y); animation: enter 620ms cubic-bezier(.5, 0, .8, .5) 1080ms both; }
+.front:not([data-phase="shut"]) .ball img { animation: wind 440ms cubic-bezier(.5, -.6, .4, 1) both; }
+.front:not([data-phase="shut"]) .shade { animation: gone 260ms linear 240ms both; }
+.front:not([data-phase="shut"]) .bands i { animation: shoot 420ms cubic-bezier(.2, .8, .2, 1) 980ms backwards; }
+.front:not([data-phase="shut"]) .bands i:nth-child(1) { animation-delay: 1060ms; }
+.front:not([data-phase="shut"]) .bands i:nth-child(3) { animation-delay: 1130ms; }
+.front:not([data-phase="shut"]) .plinth { animation: rise 460ms cubic-bezier(.2, .9, .3, 1) 1040ms backwards; }
+.front:not([data-phase="shut"]) .rays { animation: burst 560ms cubic-bezier(.2, 1.2, .4, 1) 1370ms backwards; }
+.front:not([data-phase="shut"]) .name { animation: slam 420ms cubic-bezier(.2, 1.1, .3, 1) 1500ms backwards; }
+.front:not([data-phase="shut"]) .gift { animation: throw 560ms cubic-bezier(.2, 1.1, .4, 1) 1760ms backwards; }
+.front:not([data-phase="shut"]) .gift.right { animation-delay: 1880ms; }
+.front:not([data-phase="shut"]) .free { animation: pop 300ms cubic-bezier(.2, 1.7, .4, 1) 2240ms backwards; }
+.front:not([data-phase="shut"]) .free.right { animation-delay: 2340ms; }
+.front:not([data-phase="shut"]) .price > * { animation: pop 300ms cubic-bezier(.2, 1.4, .4, 1) 2100ms backwards; }
+.front:not([data-phase="shut"]) .price s::after { animation: strike 200ms cubic-bezier(.6, 0, .2, 1) 2560ms backwards; }
+.front:not([data-phase="shut"]) .price b { animation: stamp 300ms cubic-bezier(.3, 0, .2, 1) 2700ms backwards; }
+.front:not([data-phase="shut"]) .price em { animation-delay: 2960ms; }
+.front[data-phase="leave"] { background: none; pointer-events: none; }
+.front[data-phase="leave"] .room { opacity: 0; transition: opacity 460ms ease 60ms; }
+.front[data-phase="leave"] .door { display: none; }
+.front[data-phase="leave"] :is(.words, .free) { opacity: 0; animation: gone 180ms both; }
+
+@keyframes flood { from { opacity: .9; } 40% { opacity: .95; } to { opacity: 0; } }
+@keyframes settle { from { scale: 1.18; } }
+@keyframes enter { to { opacity: 0; scale: 1.7; } }
+@keyframes wind { 40% { rotate: -38deg; } to { rotate: 360deg; } }
+@keyframes gone { to { opacity: 0; } }
+@keyframes shoot { from { transform: scaleY(0); } }
+@keyframes rise { from { opacity: 0; translate: -50% 60px; } }
+@keyframes burst { from { opacity: 0; scale: .3; } }
+@keyframes slam { from { opacity: 0; scale: 1.9; } 60% { opacity: 1; scale: .96; } }
+@keyframes throw { from { opacity: 0; transform: translate(calc(var(--way, 1) * var(--aside)), calc(-.5 * var(--star))) scale(.3) rotateY(200deg); } }
+.gift.right { --way: -1; }
+@keyframes pop { from { opacity: 0; scale: .4; } }
+@keyframes strike { from { scale: 0 1; } }
+@keyframes stamp { from { opacity: 0; scale: 2.6; } 55% { opacity: 1; scale: .9; } }

@@ -84,6 +84,24 @@ export function rankByScore<T extends { name: string; score: number }>(field: re
     .map((entry, index) => ({ ...entry, rank: index + 1 }));
 }
 
+/**
+ * What it takes to move up: whoever is just above, and how much passes them.
+ * The leader gets whoever is behind, and how far. Level scores rank by name, so
+ * to pass somebody takes one more than they have.
+ */
+export function climbFrom<T extends { rank: number; score: number }>(ranked: readonly T[], rank: number): { other: T; gap: number; leading: boolean } | null {
+  const own = ranked.find((entry) => entry.rank === rank);
+  const other = ranked.find((entry) => entry.rank === (rank === 1 ? 2 : rank - 1));
+  if (!own || !other) return null;
+  return rank === 1 ? { other, gap: own.score - other.score, leading: true } : { other, gap: other.score - own.score + 1, leading: false };
+}
+
+/** An amount in a board's unit, in words: "1 win", "36 wins", "1,981 XP". */
+export function amountIn(unit: string, amount: number): string {
+  const word = unit === "W" ? "win" : unit === "PTS" ? "point" : null;
+  return `${amount.toLocaleString("en-US")} ${word ? (amount === 1 ? word : `${word}s`) : unit}`;
+}
+
 /** Entries whose name holds every word of the query; two characters minimum. */
 export function searchEntries<T extends { name: string }>(entries: readonly T[], query: string): T[] {
   const normalized = query.trim().toLocaleLowerCase().replace(/\s+/g, " ");

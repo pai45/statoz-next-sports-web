@@ -5,8 +5,7 @@
  * will rank the same rivals when it is built, and there must only ever be one
  * roster for them to agree on.
  */
-export { LeaderboardScreen } from "./components/leaderboard-screen";
-export { LeaderboardSearchScreen } from "./components/leaderboard-search-screen";
+export { LeaderboardDoor, LeaderboardScreen } from "./components/leaderboard-screen";
 
 export { isPro, rivalRoster, rivalSeedByName } from "@/mocks/leaderboard";
 

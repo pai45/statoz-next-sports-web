@@ -1,0 +1,76 @@
+/* The days of one sport, straight on the page: no bar of their own under the sport bar. */
+.strip { --cyan: var(--ds-color-accent-cyan); --chosen: 140px; display: flex; justify-content: center; color: #c3cfe0; font: 600 13px/1 var(--ds-font-body); }
+.strip button { position: relative; isolation: isolate; flex: none; height: 54px; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.strip .day { display: flex; align-items: center; justify-content: center; gap: 14px; width: 78px; transition: color .18s; }
+.strip .day > span { display: grid; justify-items: center; gap: 6px; }
+.strip .day b { color: #fff; font: 800 18px/1 var(--ds-font-display); letter-spacing: .04em; }
+.strip :is(.day, .arrow):focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
+/* Nothing on that day: it only shows where in the week you are. */
+.strip .day[aria-disabled] { color: #52617b; cursor: default; } .strip .day[aria-disabled] b { color: inherit; }
+/* The day you are on, cut like a ticket. */
+.strip .day[aria-current] { width: var(--chosen); color: #fff; }
+.day[aria-current]::before, .day[aria-current]::after { content: ""; position: absolute; z-index: -2; inset: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); background: linear-gradient(110deg, var(--cyan), #3f5f8f 55%, #2f4467); transition: background .18s; }
+.day[aria-current]::after { z-index: -1; inset: 1.5px; background: linear-gradient(180deg, #1b3a58, #13233b); }
+.day[aria-current] svg { color: var(--cyan); }
+.day[data-live] > span::after { content: ""; position: absolute; top: 9px; width: 7px; height: 7px; margin-left: 52px; border-radius: 50%; background: #ff4d4d; }
+.day[aria-current][data-live] > span::after { right: 10px; margin: 0; }
+.strip .arrow, .calendar .arrow { display: grid; place-items: center; width: 48px; color: var(--cyan); }
+.arrow svg { transition: translate .18s; }
+.strip .arrow[aria-disabled], .calendar .arrow[aria-disabled] { color: #3d4a63; cursor: default; }
+.moved { animation: pass .26s cubic-bezier(.2, .8, .3, 1); }
+@keyframes pass { from { opacity: 0; transform: translateX(calc(var(--from) * 34px)); } }
+@media (hover: hover) {
+  .strip .day:not([aria-disabled], [aria-current]):hover { color: #fff; } .strip .day:not([aria-disabled], [aria-current]):hover b { color: var(--cyan); }
+  .day[aria-current]:hover::before { background: var(--cyan); }
+  .arrow:not([aria-disabled]):first-of-type:hover svg { translate: -3px 0; } .arrow:not([aria-disabled]):last-of-type:hover svg { translate: 3px 0; }
+}
+@media (max-width: 767px) {
+  .strip { --chosen: 98px; font-size: 12px; } .strip button { height: 50px; }
+  .strip .day { flex: 1 1 0; width: auto; min-width: 0; gap: 9px; } .strip .day[aria-current] { flex: none; } .strip .day b { font-size: 17px; }
+  .strip .day[data-far="3"] { display: none; } .strip .arrow { width: 44px; }
+  /* No room beside the word here, so the light goes under the date. */
+  .day[data-live] > span::after { top: auto; bottom: 0; width: 5px; height: 5px; margin: 0; } .day[aria-current][data-live] > span::after { inset: 7px 7px auto auto; width: 6px; height: 6px; }
+}
+@media (max-width: 349px) { .strip .day[data-far] { display: none; } }
+
+/* ---- The calendar ---- */
+.calendar { --cyan: var(--ds-color-accent-cyan); --cut: 14px; position: fixed; inset: var(--y, 25%) auto auto var(--x, 50%); width: 348px; max-width: none; max-height: calc(100dvh - 24px); margin: 0; padding: 0; border: 0; overflow: visible; translate: -50% 0; background: none; color: #fff; font: 600 14px/1 var(--ds-font-body); filter: drop-shadow(0 18px 36px rgb(2 5 12 / 70%)); animation: hang .2s cubic-bezier(.2, .8, .3, 1); }
+.calendar::backdrop { background: rgb(4 7 14 / 45%); animation: dim .2s; }
+.sheet { position: relative; isolation: isolate; max-height: inherit; padding: 8px 14px 18px; overflow-y: auto; scrollbar-width: none; clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); background: linear-gradient(120deg, var(--cyan), #3f5f8f 45%, #2f4467); }
+.sheet::before { content: ""; position: absolute; z-index: -1; inset: 1.5px; clip-path: inherit; background: radial-gradient(90% 46% at 50% 0, rgb(40 120 255 / 26%), transparent), #0e1729; }
+.calendar button { position: relative; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.calendar header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; min-height: 52px; }
+.calendar .arrow { width: 44px; height: 44px; }
+.calendar .arrow[data-only] { visibility: hidden; }
+.calendar h2 { margin: 0; font: 800 17px/1 var(--ds-font-display); text-align: center; }
+.calendar :is(p, ol) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; margin: 0; padding: 0; list-style: none; }
+.calendar p { margin-bottom: 8px; color: #8fa1bd; font-size: 12px; }
+/* Six weeks high whatever the month, so its arrows stay under the finger. */
+.calendar ol { grid-template-rows: repeat(6, 44px); }
+.calendar li { display: grid; place-items: center; width: 100%; }
+.calendar li > span { color: #5d6d89; } .calendar li > span[data-today] { color: var(--cyan); }
+/* A day with a match is a coin that stands up from the page. */
+.calendar .coin { isolation: isolate; display: grid; place-items: center; width: 44px; height: 44px; padding: 0 0 4px; }
+.coin::before, .coin::after { content: ""; position: absolute; z-index: -2; inset: 3px 3px 1px; clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 11px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 11px), 0 9px); background: linear-gradient(#7d93b8 calc(100% - 5px), #33456a calc(100% - 5px)); transition: background .18s; }
+.coin::after { z-index: -1; inset: 4.5px 4.5px 6.5px; clip-path: polygon(8.5px 0, calc(100% - 8.5px) 0, 100% 8.5px, 100% calc(100% - 8.5px), calc(100% - 8.5px) 100%, 8.5px 100%, 0 calc(100% - 8.5px), 0 8.5px); background: #1c2c4b; }
+.coin b { font: 800 14px/1 var(--ds-font-display); }
+.coin[data-today]::before { background: linear-gradient(var(--cyan) calc(100% - 5px), #14698f calc(100% - 5px)); }
+.coin[aria-current]::before, .coin[aria-current]::after { background: linear-gradient(#aef0ff 2px, #6be2ff 2px, #36b6e6 calc(100% - 5px), #14698f calc(100% - 5px)); } .coin[aria-current]::after { opacity: 0; }
+.coin[aria-current] b { color: #06141f; }
+.coin[data-live] b::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border: 2px solid #0e1729; border-radius: 50%; background: #ff4d4d; }
+.calendar :is(.arrow, .coin, .back):focus-visible { outline: 2px solid #fff; outline-offset: -1px; }
+.calendar .back { display: block; min-width: 132px; min-height: 44px; margin: 8px auto 0; color: var(--cyan); font: 800 14px/1 var(--ds-font-display); }
+@media (hover: hover) { .coin:not([aria-current]):hover::after { background: #2b4272; } .calendar .back:hover { color: #fff; } }
+@keyframes hang { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes rise { from { transform: translateY(60%); opacity: 0; } }
+@keyframes dim { from { opacity: 0; } }
+@media (max-width: 767px) {
+  .calendar { inset: auto 0 0; width: 100%; translate: none; animation-name: rise; animation-duration: .28s; }
+  .calendar::backdrop { background: rgb(4 7 14 / 68%); }
+  .sheet { padding: 8px 12px calc(16px + env(safe-area-inset-bottom, 0px)); clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%, 0 var(--cut)); }
+  .sheet::before { bottom: 0; }
+  html:has(.calendar[open]) { overflow: hidden; }
+}
+/* A phone on its side: the weeks scroll in the sheet. */
+@media (max-height: 460px) { .calendar { inset-block: auto 0; } .calendar ol { grid-template-rows: repeat(6, 40px); } }
+@media (prefers-reduced-motion: reduce) { .moved, .calendar, .calendar::backdrop { animation: none; } .arrow svg, .coin::before, .day { transition: none !important; } }

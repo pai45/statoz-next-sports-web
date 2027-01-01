@@ -3,9 +3,9 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import { aboutPlayer, ageOn, arcStats, callName, careerArc, courtShots, gameNotes, heatGrid, inOrder, mainSpots, pitchFilters, pitchShots, seasonTiles, spotPlaces, strongFoot, careerScopes, cricketGroups, cricketScopes, decodePeople, duelGroups, duelHeadline, duelScore, boardsFor, competitionNames, counted, encodePeople, findPlayers, formSeries, leaders, leadingSide, mainBoards, matchColumns, matchFigure, metric, ordinal, playerPath, roleGroup, ratePer90, scoreKeys, scoreOf, searchPlayers, shapeOf, shortDate, sortByStat, sportOfLeague, statGroups, statsOf, tooThin, withScores, type PeopleFile, type RankingsFile, type StatFile } from "../src/domain/players";
 import { coercePlayerLists } from "../src/features/players/state/player-list-store";
-import { careerFor, dataFiles, iccRanksOf, inClubColours, mapFor, matchUps, openingBoards, players, directory, playerByPath, recordFor, similarPlayers, standingsFor, teamRoster, viewsOf } from "../src/mocks/players";
+import { careerFor, dataFiles, iccRanksOf, leagueBoards, mapFor, matchUps, openingBoards, players, directory, playerByPath, recordFor, similarPlayers, standingsFor, teamRoster, viewsOf } from "../src/mocks/players";
 import { leaguesForQuery, matchesForQuery, teamsForQuery, type SearchDirectory } from "../src/features/matches/match-search";
-import { allLeaguePlayerParams, leagueHubById, leagueHubSnapshots, leagueTeamById } from "../src/mocks/leagues";
+import { leagueHubById, leagueHubs, leagueTeamById, withInk } from "../src/mocks/leagues";
 import { espnPackFiles } from "../src/mocks/snapshots/espn";
 import { espnPackPlayerParams, type EspnMatchPack } from "../src/mocks/matches/espn";
 import { matchById } from "../src/mocks/matches";
@@ -56,19 +56,9 @@ test("search handles accents, clubs, abbreviations and unmatched terms", () => {
 });
 
 test("team, league leader, season and box score references have valid profiles", () => {
-  for (const hub of leagueHubSnapshots) {
-    for(const category of hub.leaderCategories) for(const leader of category.leaders) {
-      if(leader.playerId) assert.ok(playerByPath(playerPath(hub.sport,leader.playerId)),leader.name);
-    }
-    if(["epl","laliga","ipl","nba"].includes(hub.id)) {
-      for (const group of hub.groups) for (const {competitor:t} of group.rows) {
-        assert.ok(teamRoster(hub.id,t.id,t.shortName).length,t.name);
-      }
-    }
-  }
-  for(const {leagueId,playerId} of allLeaguePlayerParams) {
-    const hub=leagueHubSnapshots.find(h=>h.id===leagueId)!;
-    assert.ok(playerByPath(playerPath(hub.sport,playerId)),leagueId+"/"+playerId);
+  for (const hub of leagueHubs) {
+    for (const { stat, top } of leagueBoards(hub.sport, hub.id)) for (const p of top) assert.ok(playerByPath(playerPath(p.sport, p.id)), stat + " " + p.name);
+    if (["epl","laliga","ipl","nba"].includes(hub.id)) for (const t of hub.teams) assert.ok(teamRoster(hub.id, t.id, t.shortName).length, t.name);
   }
   for(const rows of Object.values(boxes)) for(const id of Object.values(rows)) {
     assert.ok(playerByPath(playerPath("basketball",id)));
@@ -277,7 +267,7 @@ test("season tiles and the summary suit the position", () => {
 });
 
 test("crest letters stay readable on pale club colours", () => {
-  const crest = (color: string, badgeTextColor?: string) => inClubColours("epl", { id: "x", name: "X", shortName: "X", color, badgeTextColor }).badgeTextColor;
+  const crest = (color: string, badgeTextColor?: string) => withInk({ id: "x", name: "X", shortName: "X", color, badgeTextColor }).badgeTextColor;
   assert.equal(crest("#ffffff", "#ffffff"), "#081019");
   assert.equal(crest("#ffff00"), "#081019");
   assert.equal(crest("#99c5ea", "#132257"), "#132257", "a colour chosen for the club is kept");

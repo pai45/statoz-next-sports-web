@@ -143,7 +143,7 @@ function After({ sport, dayKey, won, rows }: { sport: WhoAreYaSport; dayKey: str
           More games
         </Link>
         {session.status === "guest" ? (
-          <button type="button" className={styles.quiet} onClick={() => requireAuth({ intent: "keep your streak", message: "Log in to keep your daily streak.", returnTo: `/quiz/${sport}` })}>
+          <button type="button" className={styles.quiet} onClick={() => requireAuth({ intent: "keep your streak", streak: true })}>
             Log in to keep your streak
           </button>
         ) : null}

@@ -13,6 +13,3 @@ export const authHeroMedia: AuthHeroMedia = {
   },
   alt: "Messi, Ronaldo, Virat Kohli, Lewis Hamilton and LeBron James. StatOz: One arena. Every game.",
 };
-
-/** Fallback when sign-in was not opened for a protected destination. */
-export const afterSignInHref = "/";

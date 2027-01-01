@@ -183,7 +183,7 @@ function XpProgressDashboard({ initialTrack }: XpProgressScreenProps) {
                 <p className={styles.empty}>
                   {sorted.length > 0
                     ? "No XP changes match this filter."
-                    : "No XP activity yet. Play a match, make a prediction, or open a pack."}
+                    : "No XP yet. Play a quiz or make a prediction to earn some."}
                 </p>
               ) : (
                 <div className={styles.feed}>

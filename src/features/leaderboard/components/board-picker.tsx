@@ -1,99 +1,78 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { CheckIcon, FilterChips, SearchField } from "@statoz/design-system/games";
-import { accentVar, GameMarkIcon } from "@statoz/design-system/web";
-import { sportModuleFor, sportOrder, type Sport } from "@/domain/sports";
-import { artGameFor } from "@/features/games/components/game-scenes";
-import { SportIcon } from "@/features/matches/components/sport-icon";
-import { gameRegistry, sportGameDecks } from "@/mocks/games";
-import { fantasyLeagues } from "../fantasy-board";
-import { leaderboardLeagues } from "../leagues";
+import { Fragment, useRef, useState, type CSSProperties } from "react";
+
+import { ChevronLeftIcon, ChevronRightIcon } from "@statoz/design-system/web";
+
+import { boardTypeNames, isOpen, neighbours, type Board } from "../boards";
 import { leaderboardTypeOrder } from "../scoring";
 import type { LeaderboardSelection } from "../selection";
-import type { LeaderboardType } from "../types";
+import { closeSheet, Sheet } from "./sheet";
+import sheet from "./sheet.module.css";
 import styles from "./board.module.css";
 
-type Option = { id: string; label: string; mark: ReactNode; markAccent?: string };
-
-const typeOptions: Record<LeaderboardType, string> = { matches: "MATCHES", fantasy: "FANTASY", games: "QUIZ" };
-
 /**
- * Every board in one list: MATCHES lists each sport's leagues, FANTASY
- * football's competitions, QUIZ each sport's games, grouped under the sport in its own accent. Sits in the rail
- * on desktop and in a drawer on smaller screens.
+ * Which board this is, in lights. The arrows, and a swipe, go to the one beside
+ * it; the name opens all of the sport's boards. The same hand as the day in Matches.
  */
-export function BoardPicker({ selection, accent, onType, onSelect }: {
-  selection: LeaderboardSelection;
-  accent: string;
-  onType: (type: LeaderboardType) => void;
-  onSelect: (sport: Sport, id: string) => void;
-}) {
-  const [query, setQuery] = useState("");
-  const baseId = useId();
-  const list = useRef<HTMLDivElement>(null);
-  const quiz = selection.type === "games";
-  const fantasy = selection.type === "fantasy";
-  const activeKey = `${selection.type}:${selection.sport}:${quiz ? selection.mode : selection.league}`;
+export function BoardPicker({ selection, onOpen }: { selection: LeaderboardSelection; onOpen: (board: Board) => void }) {
+  const [choosing, setChoosing] = useState(false);
+  const [from, setFrom] = useState(0);
+  const name = useRef<HTMLButtonElement>(null);
+  const touch = useRef<number | null>(null);
+  const { boards, current, previous, next } = neighbours(selection);
 
-  /**
-   * Bring the open board into view: inside the list when it scrolls itself
-   * (the rail), otherwise inside whatever holds it (the drawer). Deferred a
-   * frame so a drawer that is opening has been shown first.
-   */
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const container = list.current;
-      const active = container?.querySelector<HTMLElement>("[aria-current]");
-      if (!container || !active) return;
-      if (container.scrollHeight > container.clientHeight + 1) {
-        const top = active.offsetTop;
-        const hidden = top < container.scrollTop || top + active.offsetHeight > container.scrollTop + container.clientHeight;
-        if (hidden) container.scrollTop = top - (container.clientHeight - active.offsetHeight) / 2;
-      } else {
-        active.scrollIntoView({ block: "nearest" });
-      }
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [activeKey]);
-  // Fantasy has four boards and no search field, so a search left over from another type must not hide them.
-  const needle = fantasy ? "" : query.trim().toLocaleLowerCase();
-  const groups = (fantasy ? (["football"] as const) : sportOrder).map((sport) => {
-    const sportLabel = sportModuleFor(sport).label.toUpperCase();
-    const options: Option[] = quiz
-      ? sportGameDecks[sport].map((id) => ({
-        id,
-        label: gameRegistry[id].title,
-        mark: <GameMarkIcon game={artGameFor(id)} size={20} aria-hidden="true" />,
-        markAccent: accentVar(gameRegistry[id].accent),
-      }))
-      : (fantasy ? fantasyLeagues : leaderboardLeagues[sport]).map((league) => ({ id: league.id, label: league.label, mark: league.short }));
-    const matchesSport = sportLabel.toLocaleLowerCase().includes(needle);
-    return { sport, sportLabel, options: options.filter((option) => !needle || matchesSport || option.label.toLocaleLowerCase().includes(needle)) };
-  }).filter((group) => group.options.length > 0);
+  function go(way: 1 | -1) {
+    setFrom(way);
+    onOpen(way === 1 ? next : previous);
+  }
 
-  return <nav aria-label="Leaderboard boards" className={styles.picker}>
-    <FilterChips label="Board type" options={leaderboardTypeOrder.map((type) => typeOptions[type])} selected={typeOptions[selection.type]} accent={accent}
-      onSelect={(value) => onType(leaderboardTypeOrder.find((type) => typeOptions[type] === value) ?? "matches")} className={styles.typeChips} />
-    {fantasy ? null : <SearchField label={quiz ? "Search quiz games" : "Search leagues"} placeholder={quiz ? "Find a game" : "Find a league"}
-      value={query} onChange={(event) => setQuery(event.target.value)} onClear={() => setQuery("")} />}
-    <div ref={list} className={styles.gameList}>
-      {groups.map(({ sport, sportLabel, options }) => {
-        const headingId = `${baseId}-${sport}`;
-        return <div key={sport} role="group" aria-labelledby={headingId} className={styles.sportGroup}
-          style={{ "--sport-accent": accentVar(sportModuleFor(sport).accent) } as CSSProperties}>
-          <p id={headingId} className={styles.sportHeading}><SportIcon sport={sport} size={14} aria-hidden="true" />{sportLabel}</p>
-          {options.map((option) => {
-            const active = selection.sport === sport && (quiz ? selection.mode === option.id : selection.league === option.id);
-            return <button type="button" key={option.id} className={styles.boardOption} aria-current={active ? "true" : undefined} onClick={() => onSelect(sport, option.id)}>
-              <span className={styles.optionMark} aria-hidden="true" style={option.markAccent ? { "--mark-accent": option.markAccent } as CSSProperties : undefined}>{option.mark}</span>
-              <span className={styles.optionCopy}><strong>{option.label}</strong></span>
-              {active && <CheckIcon size={16} aria-hidden="true" />}
-            </button>;
+  return (
+    <div className={styles.picker} style={{ "--from": from, "--letters": current.name.length } as CSSProperties}
+      onTouchStart={(event) => { touch.current = event.touches[0].clientX; }}
+      onTouchEnd={(event) => {
+        const moved = event.changedTouches[0].clientX - (touch.current ?? event.changedTouches[0].clientX);
+        // The chooser is in here too, and a finger on its list is not a swipe.
+        if (!choosing && Math.abs(moved) > 40) go(moved < 0 ? 1 : -1);
+      }}>
+      <button type="button" className={styles.arrow} onClick={() => go(-1)} aria-label={`Previous board: ${previous.name}, ${boardTypeNames[previous.type]}`}><ChevronLeftIcon size={30} /></button>
+      <h2>
+        <button ref={name} type="button" className={styles.name} onClick={() => setChoosing(true)} aria-haspopup="dialog" aria-expanded={choosing}
+          aria-label={`${current.name}, ${boardTypeNames[current.type]}. Choose a board`}>
+          <span key={`${current.type}:${current.id}`} className={from ? styles.moved : undefined}>
+            <strong>{current.name}</strong>
+            <small>{boardTypeNames[current.type]}<svg width="11" height="7" viewBox="0 0 11 7" aria-hidden><path d="M0 0h11L5.500 7z" fill="currentColor" /></svg></small>
+          </span>
+        </button>
+      </h2>
+      <button type="button" className={styles.arrow} onClick={() => go(1)} aria-label={`Next board: ${next.name}, ${boardTypeNames[next.type]}`}><ChevronRightIcon size={30} /></button>
+
+      {choosing ? (
+        <Sheet label="Choose a board" anchor={name} onClose={() => setChoosing(false)}>
+          {leaderboardTypeOrder.map((type) => {
+            const these = boards.filter((board) => board.type === type);
+            return these.length ? (
+              <Fragment key={type}>
+                <h3 className={sheet.group}>{boardTypeNames[type]}</h3>
+                <ul className={sheet.boards}>
+                  {these.map((board) => (
+                    <li key={board.id}><button type="button" aria-current={isOpen(board, selection) ? "true" : undefined} onClick={(event) => { setFrom(0); onOpen(board); closeSheet(event); }}>{board.name}</button></li>
+                  ))}
+                </ul>
+              </Fragment>
+            ) : null;
           })}
-        </div>;
-      })}
-      {groups.length === 0 && <p className={styles.emptySearch} role="status">{quiz ? "No games match." : "No leagues match."} Try another name.</p>}
+        </Sheet>
+      ) : null}
     </div>
-  </nav>;
+  );
+}
+
+/** Two or three ways to look at the same board. */
+export function Switch<T extends string>({ label, options, value, onChange }: { label: string; options: readonly (readonly [T, string])[]; value: T; onChange: (value: T) => void }) {
+  return (
+    <div className={styles.switch} role="group" aria-label={label}>
+      {options.map(([id, name]) => <button key={id} type="button" aria-pressed={id === value} onClick={() => onChange(id)}>{name}</button>)}
+    </div>
+  );
 }

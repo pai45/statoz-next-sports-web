@@ -31,11 +31,20 @@ import s from "./match-ticket.module.css";
  * the match goes on, and a stub that says what there is to play and how you
  * are doing. It sizes itself by the room it is given.
  */
-export function MatchTicket({ match, placed = false, upright = false }: { match: SportMatch; /** It stands under its league and its day, so it says neither. */ placed?: boolean; /** The shape and size of a pick, to stand in line with them. */ upright?: boolean }) {
+export function MatchTicket({ match, placed = false, upright = false, showActivity = true }: {
+  match: SportMatch;
+  /** The card stands under its league and day headings. */
+  placed?: boolean;
+  /** Use the same shape and size as a pick card. */
+  upright?: boolean;
+  /** Show game and pick activity and link to a quiz reveal when one is ready. */
+  showActivity?: boolean;
+}) {
   const { isAuthenticated } = useAuthSession();
   const predictions = usePredictions();
   const picks = usePicks();
-  const reveal = useRevealQuizHref(match);
+  const quizHref = useRevealQuizHref(match);
+  const reveal = showActivity ? quizHref : null;
   const kickoff = useKickoff(match);
   const { scoreboard, quizzes } = useMemo(() => matchDetailFor(match), [match]);
   const marker = useMemo(() => quizMarkerFor(match), [match]);
@@ -47,13 +56,14 @@ export function MatchTicket({ match, placed = false, upright = false }: { match:
   const league = shortLeagueName(match.leagueId, match.leagueLabel);
   const colors = race ? { home: readableOnDark(match.home.color), away: readableOnDark(match.home.secondaryColor ?? match.home.color) } : sideColors({ match });
 
-  const markets = picksFor(match);
-  const { games, word } = ticketStub({
+  const markets = showActivity ? picksFor(match) : [];
+  const activity = showActivity ? ticketStub({
     match,
     markets,
     yours: yourMatch(quizzes.map((quiz) => yourQuiz(match, quiz, isAuthenticated ? predictionFor(predictions, match.id, quiz.id) : undefined, marker))),
     positions: isAuthenticated ? picks.positions.filter((position) => markets.some((market) => market.id === position.marketId)) : [],
-  });
+  }) : null;
+  const word = activity?.word;
 
   // A result you have not opened yet stays sealed, so the ticket never gives it away.
   const sealed = reveal != null;
@@ -63,10 +73,9 @@ export function MatchTicket({ match, placed = false, upright = false }: { match:
 
   return (
     <div className={s.place}>
-      <Link href={reveal ?? `/matches/${match.id}`} className={s.ticket} data-sport={match.sport} data-status={match.status} data-reveal={sealed || undefined} data-upright={upright || undefined} data-you={word?.kind === "right" || word?.kind === "coins" || word?.kind === "in" || undefined}
+      <Link href={reveal ?? `/matches/${match.id}`} className={s.ticket} data-sport={match.sport} data-status={match.status} data-reveal={sealed || undefined} data-upright={upright || undefined} data-match-only={!showActivity || undefined} data-you={word?.kind === "right" || word?.kind === "coins" || word?.kind === "in" || undefined}
         aria-label={[name, when, league, !sealed && word && wordText(word, live)].filter(Boolean).join(", ")}
         style={css({ "--a": colors.home, "--b": colors.away, "--done": `${over ? 100 : Math.round((clock?.done ?? (live ? 1 : 0)) * 100)}%` })}>
-        <span className={s.world} style={css({ "--world": `url("${publicAsset(`/assets/backgrounds/hub/${match.sport}-wide.svg`)}")` })} />
         <span className={s.top}>
           {placed ? null : <span>{league}</span>}
           {clock ? <em data-kind="live">{clock.text}</em> : over ? <em>{match.sport === "football" || match.sport === "basketball" ? "Full time" : "Finished"}</em> : null}
@@ -85,7 +94,7 @@ export function MatchTicket({ match, placed = false, upright = false }: { match:
             <Side match={match} side="away" />
           </span>
         )}
-        <span className={s.stub}>{sealed ? <span className={s.tear}><Go>Reveal</Go></span> : <><Trail games={games} />{word ? <Word word={word} /> : null}</>}</span>
+        <span className={s.stub}>{sealed ? <span className={s.tear}><Go>Reveal</Go></span> : activity && <><Trail games={activity.games} />{word ? <Word word={word} /> : null}</>}</span>
       </Link>
     </div>
   );

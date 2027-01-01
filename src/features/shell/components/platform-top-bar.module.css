@@ -1,65 +1,145 @@
-.bar { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--ds-space-24); height: var(--ds-dashboard-header-height); flex: none; padding: 0 var(--ds-dashboard-gutter); border-bottom: 1px solid var(--ds-color-border-subtle); background: color-mix(in srgb, var(--ds-color-background-primary) 94%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.brand { display: flex; align-items: center; justify-self: start; gap: var(--ds-space-10); min-height: 44px; color: var(--ds-color-text-default); text-decoration: none; }
-.brand>span { font: var(--ds-weight-black) var(--ds-text-xl)/1 var(--ds-font-display); letter-spacing: var(--ds-tracking-tight); }
-.brand small { display: block; margin-top: var(--ds-space-4); font: var(--ds-weight-bold) var(--ds-text-2xs)/1 var(--ds-font-body); letter-spacing: var(--ds-tracking-ultra); color: var(--ds-color-accent-cyan); }
-.nav { display: flex; align-items: center; justify-content: center; gap: var(--ds-space-4); padding-block: var(--ds-space-4); }
-.command { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: var(--ds-space-8); min-height: 44px; padding: 0 var(--ds-space-16); color: var(--ds-color-text-muted); text-decoration: none; white-space: nowrap; font-weight: var(--ds-weight-semibold); font-size: var(--ds-text-md); clip-path: var(--ds-clip-field); transition: color 160ms, background 160ms; }
-.command::before { content: ""; position: absolute; inset: 1px; z-index: -1; clip-path: var(--ds-clip-field); background: var(--ds-color-background-primary); }
-.command::after { content: ""; position: absolute; inset: auto var(--ds-space-16) var(--ds-space-4); height: 2px; background: transparent; }
-.command:hover { color: var(--ds-color-text-default); background: var(--ds-color-border-default); }
-.command[aria-current] { color: var(--ds-color-text-default); background: linear-gradient(135deg, color-mix(in srgb,var(--ds-color-accent-violet) 45%,transparent), var(--ds-color-border-subtle) 65%); }
-.command[aria-current]::before { background: linear-gradient(color-mix(in srgb,var(--ds-color-accent-violet) 9%,transparent),color-mix(in srgb,var(--ds-color-accent-violet) 9%,transparent)),var(--ds-color-background-primary); }
-.command[aria-current]::after { background: var(--ds-color-accent-violet); }
-.command[aria-current] svg { color: var(--ds-color-accent-violet); }
-.command:focus-visible { outline: none; background: var(--ds-color-accent-cyan); color: var(--ds-color-text-default); }
-.utilities { display: flex; align-items: center; justify-self: end; gap: var(--ds-space-12); }
-.stat, .wallet, .profile { display: flex; align-items: center; justify-content: center; gap: var(--ds-space-6); min-width: 44px; min-height: 44px; color: var(--ds-color-text-default); text-decoration: none; font-size: var(--ds-text-sm); font-variant-numeric: tabular-nums; }
-.stat { color: var(--ds-color-accent-gold); }
-.wallet { border-left: 1px solid var(--ds-color-border-subtle); padding-left: var(--ds-space-16); }
-.plus { color: var(--ds-color-accent-cyan); font-size: var(--ds-text-xl); }
-.profile { margin-left: var(--ds-space-4); }
-.profile[aria-current] { background: color-mix(in srgb, var(--ds-color-accent-violet) 15%, transparent); }
-.login { padding-inline: var(--ds-space-10); color: var(--ds-color-accent-cyan); font-family: var(--ds-font-display); font-weight: var(--ds-weight-bold); white-space: nowrap; }
-@media (max-width: 1199px) { .bar { grid-template-columns: auto 1fr auto; gap: var(--ds-space-12); } .command { padding-inline: var(--ds-space-12); } .utilities { gap: var(--ds-space-6); } .brand>span { font-size: var(--ds-text-lg); } }
-@media (max-width: 1023px), (orientation: landscape) and (max-height: 540px) { .command>span { display: none; } .command { width: 44px; padding: 0; } .command::after { inset-inline: var(--ds-space-12); } }
-@media (max-width: 760px) { .brand>span { display: none; } .bar { padding-inline: var(--ds-space-12); gap: var(--ds-space-8); } .wallet { padding-left: var(--ds-space-8); } .utilities { gap: var(--ds-space-2); } }
-@media (max-width: 540px) and (orientation: portrait) { .bar { height: auto; grid-template-columns: 1fr auto; padding-block: var(--ds-space-6); gap: var(--ds-space-4) var(--ds-space-8); } .brand>span { display: block; } .nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-evenly; padding-block: 0; } }
-@media (orientation: landscape) and (max-height: 540px) { .bar { grid-template-columns: auto 1fr auto; height: var(--ds-dashboard-compact-header-height); padding-inline: var(--ds-space-16); } .nav { padding-block: 0; } .brand small { display: none; } .brand>span { font-size: var(--ds-text-md); } }
-@media (max-width: 640px) and (orientation: landscape) { .bar { padding-inline: var(--ds-space-8); gap: var(--ds-space-4); } .wallet { gap: var(--ds-space-4); font-size: var(--ds-text-compact); } .plus { display: none; } .stat { gap: var(--ds-space-2); } }
-@media (prefers-reduced-motion: reduce) { .command { transition: none; } }
-.profile { border: 0; background: transparent; cursor: pointer; }
-.mobileNav { display: none; }
-.stat:hover, .wallet:hover, .profile:hover { background: color-mix(in srgb, var(--ds-color-accent-violet) 10%, transparent); }
-@media (max-width: 540px) and (orientation: portrait) {
-  .command { width: auto; flex: 1; gap: var(--ds-space-6); padding-inline: var(--ds-space-8); }
-  .command>span { display: block; font-size: var(--ds-text-xs); }
+/*
+ * The two bars that are on every page. They have no colour of their own: they
+ * stand in the page's light, blue from the left and violet from the right, so
+ * the page seems to begin at the top of the window. The StatOz board hangs from
+ * the top edge and the tab you are on stands up from the bottom one, cut from
+ * the same plate. Cyan is where you are and what can be pressed, gold is coins.
+ */
+.bar, .mobileNav { --cyan: var(--ds-color-accent-cyan); --hair: rgb(148 163 184 / 20%); --display: var(--ds-font-display); --body: var(--ds-font-body); color: #fff; }
+.bar a, .mobileNav a { color: inherit; text-decoration: none; }
+.bar :is(a, button):focus-visible, .mobileNav a:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
+.bar {
+  --board: 214px;
+  position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; flex: none; height: var(--ds-dashboard-header-height); padding: 0 var(--ds-dashboard-gutter);
+  /* The lights of the home page (home-hub-surface.module.css), 64px further down because this bar stands above them. */
+  background:
+    radial-gradient(54% 760px at 0 124px, rgb(40 120 255 / 30%), rgb(40 120 255 / 9%) 50%, transparent),
+    radial-gradient(54% 760px at 100% 124px, rgb(146 84 255 / 30%), rgb(146 84 255 / 9%) 50%, transparent),
+    linear-gradient(90deg, rgb(40 120 255 / 6%), transparent 36% 64%, rgb(146 84 255 / 6%)), #0a0e17;
 }
-@media (max-width: 359px) and (orientation: portrait) {
-  .command { flex-direction: column; gap: var(--ds-space-2); padding-inline: var(--ds-space-4); }
-  .utilities { gap: 0; }
-  .brand>span { font-size: var(--ds-text-md); }
+/* A line closes the bar, unless a sport bar follows: then the two are one, and the line is that bar's. */
+.bar::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--hair); pointer-events: none; }
+.bar:has(+ * [data-sport-bar])::after { display: none; }
+
+/* ---- The board in the middle ---- */
+.crest { position: absolute; top: 0; left: 50%; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 11px; width: var(--board); height: calc(100% - 5px); translate: -50% 0; }
+.crest::before, .crest::after, .plate, .plate::after { --slant: 18px; clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, var(--slant) 100%); }
+.crest::before, .crest::after { content: ""; position: absolute; z-index: -2; inset: 0; background: linear-gradient(180deg, rgb(92 223 255 / 10%), rgb(92 223 255 / 55%) 60%, var(--cyan)); transition: opacity .18s; }
+.crest::after { z-index: -1; inset: 0 2px 2px; background: radial-gradient(70% 90% at 50% 110%, rgb(92 223 255 / 30%), transparent), linear-gradient(180deg, #0b1424, #122844); }
+.crest img { flex: none; filter: drop-shadow(0 0 9px rgb(92 223 255 / 40%)); }
+.crest span { font: 900 21px/1 var(--display); letter-spacing: -.02em; }
+.crest small { display: block; margin-top: 4px; color: var(--cyan); font: 700 11px/1 var(--body); letter-spacing: .22em; }
+
+/* ---- The four destinations, lettered like SPORTS on the board. A lamp of the board's shape shines on the one you are on.
+   Never slanted here: the display face has no italic of its own, so the browser bends its letters. ---- */
+.nav { --outer: 164px; --inner: 116px; grid-column: 2; display: grid; grid-template-columns: var(--outer) var(--inner) var(--board) var(--inner) var(--outer); align-self: stretch; }
+/* The board hangs between the second name and the third. */
+.nav .tab:nth-child(3) { grid-column: 4; } .nav .tab:nth-child(4) { grid-column: 5; }
+.tab { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; color: #9dafca !important; white-space: nowrap; transition: color .18s; }
+.nav .tab { --track: .1em; isolation: isolate; font: 700 16px/1 var(--body); letter-spacing: var(--track); text-transform: uppercase; }
+/* The space after the last letter would push the name off its middle. */
+.nav .tab span { margin-right: calc(var(--track) * -1); transition: scale .18s; }
+.nav .tab::before, .nav .tab::after { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; opacity: 0; pointer-events: none; transition: opacity .25s, width .3s cubic-bezier(.2, 1.4, .4, 1); }
+.nav .tab::before { z-index: -1; width: 186px; height: 100%; background: radial-gradient(93px 100% at 50% 0, rgb(92 223 255 / 32%), rgb(92 223 255 / 11%) 50%, transparent); }
+.nav .tab::after { width: 14px; height: 4px; clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 4px 100%); background: var(--cyan); }
+.tab:hover { color: #fff !important; }
+.nav .tab:active span { scale: .95; }
+.nav .tab[aria-current] { color: #fff !important; }
+.nav .tab[aria-current]::before, .nav .tab[aria-current]::after { opacity: 1; }
+.nav .tab[aria-current]::after { width: 36px; }
+
+/* ---- What is yours ---- */
+.purse, .you > * { position: relative; isolation: isolate; display: flex; flex: none; align-items: center; min-width: 44px; min-height: 44px; }
+.bar b { font: 700 16px/1 var(--body); font-variant-numeric: tabular-nums; }
+/* The coin is at the bar's edge; the link starts 6px before it. */
+.purse { grid-column: 1; justify-self: start; gap: 8px; margin-left: -6px; padding: 0 6px; }
+.purse b { color: #ffe48a; }
+.purse i { display: grid; place-items: center; width: 21px; height: 21px; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); background: rgb(92 223 255 / 18%); color: var(--cyan); transition: background .18s, color .18s; }
+.purse i::before, .purse i::after { content: ""; grid-area: 1 / 1; width: 11px; height: 2.5px; background: currentColor; }
+.purse i::after { rotate: 90deg; }
+.you { grid-column: 3; display: flex; align-items: center; justify-self: end; gap: 16px; }
+.streak { justify-content: center; gap: 5px; }
+.streak svg { --side: #4c5c79; --face: #72839f; --mark: #aab9d0; width: 26px; height: 26px; transition: scale .3s cubic-bezier(.2, 1.6, .4, 1); }
+.streak:not([data-lit]) b { color: #a9b8cf; }
+.streak[data-lit] svg { --side: #ff7a1a; --face: #ffc21f; --mark: #fff6c9; filter: drop-shadow(0 0 7px rgb(255 122 26 / 60%)); }
+.face { justify-content: center; }
+.face em { position: absolute; bottom: -4px; left: 50%; display: grid; place-items: center; min-width: 23px; height: 16px; padding: 0 6px; translate: -50% 0; clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%); background: linear-gradient(#b683ff, #6f2fc9); color: #fff; font: 700 11.5px/1 var(--body); font-variant-numeric: tabular-nums; }
+/* Until it is known who is here, their place is kept. */
+.face > i { width: 42px; height: 42px; clip-path: var(--ds-clip-octagon); background: #1a2742; }
+.face::before { content: ""; position: absolute; z-index: -1; inset: -7px; border-radius: 50%; background: radial-gradient(closest-side, rgb(92 223 255 / 55%), transparent); opacity: 0; transition: opacity .18s; }
+.face[aria-current]::before { opacity: 1; }
+/* The one thing a guest should press: the same key as in the games, with the lip it presses into. */
+.login { --chip: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); justify-content: center; margin: 0 0 4px; padding: 0 18px; border: 0; background: none; color: #06141f; font: 900 14px/1 var(--display); white-space: nowrap; cursor: pointer; transition: transform 80ms; }
+.login::before, .login::after { content: ""; position: absolute; z-index: -1; inset: 4px 0 2px; clip-path: var(--chip); background: linear-gradient(#aef0ff 2px, #6be2ff 2px, #36b6e6); }
+.login::before { inset: 4px 0 -2px; background: #14698f; }
+.login:active { transform: translateY(3px); } .login:active::before { bottom: 1px; }
+@media (hover: hover) {
+  .purse:hover i { background: var(--cyan); color: #06141f; }
+  .streak:hover svg { scale: 1.12; } .streak:hover b { color: #fff; }
+  .face:hover::before { opacity: 1; } .login:hover::after { filter: brightness(1.08); }
+  .crest:hover img { filter: drop-shadow(0 0 13px rgb(92 223 255 / 75%)); }
 }
 
-/* Phone navigation lives outside the header's backdrop-filter containing block. */
-@media (max-width: 767px), (max-width: 1023px) and (orientation: landscape) and (max-height: 540px) {
-  .nav { display: none; }
-  .bar { grid-template-columns: minmax(0, 1fr) auto; height: var(--ds-dashboard-header-height); padding-block: 0; }
-  .brand>span { display: block; }
-  .mobileNav {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 40;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--ds-space-4);
-    min-height: calc(var(--platform-bottom-bar-height, 4.5rem) + env(safe-area-inset-bottom, 0px));
-    padding: var(--ds-space-4) max(var(--ds-space-8), env(safe-area-inset-right, 0px)) calc(var(--ds-space-4) + env(safe-area-inset-bottom, 0px)) max(var(--ds-space-8), env(safe-area-inset-left, 0px));
-    border-top: 1px solid var(--ds-color-border-default);
-    background: var(--ds-color-background-primary);
-    box-shadow: 0 -8px 24px color-mix(in srgb, var(--ds-color-background-primary) 70%, transparent);
-  }
-  .mobileNav .command { width: auto; min-width: 0; min-height: calc(var(--platform-bottom-bar-height, 4.5rem) - var(--ds-space-8) - 1px); flex-direction: column; gap: var(--ds-space-4); padding: var(--ds-space-4) var(--ds-space-2); }
-  .mobileNav .command>span { display: block; font-size: var(--ds-text-xs); line-height: var(--ds-leading-body); }
-  .mobileNav .command::after { inset-inline: var(--ds-space-12); bottom: var(--ds-space-2); }
+/* ---- Narrower windows: the board keeps the mark alone, and every name stays ---- */
+@media (max-width: 1239px) {
+  .bar { --board: 104px; } .crest span { display: none; } .crest img { width: 40px; height: 40px; }
+  .nav { --outer: 146px; --inner: 100px; }
 }
-@media (max-width: 359px) { .brand>span { display: none; } }
+@media (max-width: 959px) {
+  .bar { --board: 86px; padding-inline: 16px; } .crest::before, .crest::after { --slant: 14px; }
+  .nav { --outer: clamp(124px, 22vw - 45px, 146px); --inner: 74px; } .nav .tab { --track: .07em; font-size: 14.5px; }
+  .you { gap: 8px; } .purse { gap: 7px; } .login { padding-inline: 12px; }
+}
+
+/* The page's lights are drawn in to a phone's width; so are these. */
+@media (max-width: 767px) {
+  .bar {
+    background:
+      radial-gradient(80% 540px at 0 106px, rgb(40 120 255 / 30%), rgb(40 120 255 / 9%) 50%, transparent),
+      radial-gradient(80% 540px at 100% 106px, rgb(146 84 255 / 30%), rgb(146 84 255 / 9%) 50%, transparent),
+      linear-gradient(90deg, rgb(40 120 255 / 7%), transparent 36% 64%, rgb(146 84 255 / 7%)), #0a0e17;
+  }
+}
+
+.mobileNav { display: none; }
+/* ---- A phone: the tabs move to the thumb. It lives outside the header, whose sticky box would hold it. ---- */
+@media (max-width: 767px), (max-width: 1023px) and (orientation: landscape) and (max-height: 540px) {
+  .bar {
+    --board: 82px; grid-template-columns: minmax(0, 1fr) auto; padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+  }
+  .nav { display: none; }
+  .you { grid-column: 2; gap: 6px; } .streak { gap: 3px; } .bar b { font-size: 15px; } .purse { gap: 6px; }
+  .crest::before, .crest::after { --slant: 13px; } .crest img { width: 36px; height: 36px; }
+  .login { padding-inline: 12px; font-size: 13px; }
+
+  /* The bar is lower than its height: the tab you are on rises the rest of the way, and lies inside the height the page keeps free. */
+  .mobileNav {
+    --rise: var(--platform-nav-rise, 8px); --side: 8px; --foot: env(safe-area-inset-bottom, 0px);
+    position: fixed; inset: auto 0 0; z-index: 40; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: calc(var(--platform-bottom-bar-height, 4.5rem) + var(--foot)); padding: var(--rise) var(--side) var(--foot); pointer-events: none;
+  }
+  .mobileNav > a { pointer-events: auto; }
+  .mobileNav::before {
+    content: ""; position: absolute; z-index: -3; inset: var(--rise) 0 0; box-shadow: inset 0 1px var(--hair), 0 -10px 24px rgb(3 6 12 / 55%); pointer-events: auto;
+    background: linear-gradient(90deg, rgb(40 120 255 / 24%), rgb(40 120 255 / 5%) 40% 60%, rgb(146 84 255 / 24%)), #0a0e17;
+  }
+  /* The board of the top bar, turned over. */
+  .plate { position: absolute; z-index: -2; inset: 0 auto 0 var(--side); width: calc((100% - 2 * var(--side)) / 4); transform: translateX(calc(var(--at) * 100%)); background: linear-gradient(0deg, rgb(92 223 255 / 8%), rgb(92 223 255 / 50%) 60%, var(--cyan)); transition: transform .36s cubic-bezier(.3, 1.2, .4, 1), opacity .2s; }
+  .plate, .plate::after { --slant: 9px; clip-path: polygon(var(--slant) 0, calc(100% - var(--slant)) 0, 100% 100%, 0 100%); }
+  .plate::after { content: ""; position: absolute; inset: 2px 2px 0; background: radial-gradient(76% 70% at 50% 0, rgb(92 223 255 / 34%), transparent), linear-gradient(0deg, #0b1424, #122844); }
+  .plate[data-out] { opacity: 0; }
+  .mobileNav .tab { flex-direction: column; gap: 5px; font: 600 12px/1 var(--body); }
+  .mobileNav .tab svg { --face: #8ea1bd; --side: #4c5c79; --mark: #dfe8f5; flex: none; width: 25px; height: 25px; transition: scale .32s cubic-bezier(.2, 1.6, .4, 1), translate .32s cubic-bezier(.2, 1.6, .4, 1); }
+  .mobileNav .tab svg path { transition: fill .18s; }
+  .mobileNav .tab:active svg { scale: .9; }
+  .mobileNav .tab[aria-current] { color: #fff !important; font-weight: 700; }
+  .mobileNav .tab[aria-current] svg { --face: var(--cyan); --side: #1a7fb4; --mark: #fff; scale: 1.2; translate: 0 -4px; filter: drop-shadow(0 0 7px rgb(92 223 255 / 60%)); }
+}
+/* The narrowest phones. */
+@media (max-width: 349px) { .bar { --board: 64px; } .crest::before, .crest::after { --slant: 10px; } .crest img { width: 31px; height: 31px; } .bar b { font-size: 14px; } .purse { gap: 5px; } .you { gap: 3px; } .login { padding-inline: 9px; } }
+/* On its side a phone has no height to spare: the name stands beside its icon. */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 540px) {
+  .mobileNav .tab { flex-direction: row; gap: 8px; font-size: 13px; }
+  .mobileNav .tab svg { width: 23px; height: 23px; } .mobileNav .tab[aria-current] svg { scale: 1.14; translate: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { .plate, .tab, .tab *, .nav .tab::before, .nav .tab::after, .purse *, .you * { transition: none !important; } }

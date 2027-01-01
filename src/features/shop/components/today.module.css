@@ -1,0 +1,143 @@
+/*
+ * The daily deal and the full looks. `--glow` and `--stripes` are the team's
+ * (src/mocks/shop/teams.ts). Narrow is a phone: the podium is small and the
+ * looks slide; from 560px they stand side by side. `.case` in shop.module.css
+ * is the container.
+ */
+.today { --frame-dark: color-mix(in srgb, var(--glow) 12%, #07080f); min-width: 0; }
+.today h2 { margin: 0; font: italic 900 17px/1 var(--display); letter-spacing: -.02em; text-transform: uppercase; }
+.spark { flex: none; color: var(--glow, var(--cyan)); }
+
+/* A block to stand on. Its front says the name and the price. */
+.block { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; width: 100%; background: var(--front); color: #fff; }
+.block::before { content: ""; position: absolute; right: 0; bottom: 100%; left: 0; height: 10px; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); background: var(--lid); }
+.block::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--line); box-shadow: 0 0 14px var(--lamp); }
+.price { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font: 800 16px/1 var(--display); font-variant-numeric: tabular-nums; }
+.price s { color: #dbe3f0; font-size: .78em; font-weight: 700; }
+.yours { display: inline-flex; align-items: center; gap: 5px; color: var(--lime); font: 700 15px/1 var(--ds-font-body); }
+
+/* ---- The deal ---- */
+
+.podium { position: relative; isolation: isolate; height: 232px; overflow: hidden; clip-path: var(--cut-case); background: color-mix(in srgb, var(--glow, #2b4380) 10%, #0a0c16); }
+.podium[data-blank] { background: #131b33; }
+.back { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(7px) brightness(.6) saturate(1.1); scale: 1.06; }
+.podium:has(.back)::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(8 6 14 / 74%), transparent 34% 66%, rgb(8 6 14 / 74%)), linear-gradient(color-mix(in srgb, var(--glow) 16%, transparent), transparent 40%, rgb(8 6 14 / 88%)); }
+.rays { position: absolute; z-index: -1; top: -150px; left: 50%; width: 560px; aspect-ratio: 1; translate: -50% 0; opacity: .72; background: repeating-conic-gradient(from 5deg, color-mix(in srgb, var(--glow) 60%, #ffe9cf) 0 4deg, transparent 8deg 18deg); mask: radial-gradient(closest-side, #000 18%, rgb(0 0 0 / 30%) 56%, transparent); }
+.title { position: absolute; z-index: 4; top: 12px; right: 12px; left: 14px; display: flex; align-items: center; justify-content: space-between; }
+.title h2 { text-shadow: 0 2px 0 color-mix(in srgb, var(--glow) 55%, #000), 0 2px 12px #000; }
+.clock { display: inline-flex; align-items: center; gap: 3px; font: 800 13px/1 var(--display); font-variant-numeric: tabular-nums; }
+.clock[data-blank] { visibility: hidden; }
+.clock > span { display: inline-flex; align-items: center; gap: 3px; }
+.clock b { display: grid; place-items: center; min-width: 27px; height: 24px; padding: 0 3px; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); background: linear-gradient(#0a0f1c 49%, #1a2440 51%); font-weight: inherit; }
+
+.steps { position: absolute; right: 6px; bottom: 0; left: 6px; display: flex; align-items: flex-end; justify-content: center; }
+.steps > li { --high: 68px; position: relative; display: flex; flex: 0 1 128px; flex-direction: column; align-items: center; perspective: 700px; }
+.steps > li[data-free] { --high: 56px; flex-basis: 112px; }
+.steps > li:not([data-free]) { z-index: 2; }
+/* Their shadow on the step. */
+.steps > li::before { content: ""; position: absolute; z-index: 3; bottom: calc(var(--high) + 3px); left: 50%; width: 62%; height: 8px; translate: -50% 0; background: radial-gradient(closest-side, rgb(0 0 0 / 75%), transparent); }
+.steps .block { --front: linear-gradient(color-mix(in srgb, var(--glow) 24%, #0d0a14), color-mix(in srgb, var(--glow) 8%, #08070d)); --lid: linear-gradient(color-mix(in srgb, var(--glow) 42%, #0d0a14), color-mix(in srgb, var(--glow) 74%, #1a1016)); --line: linear-gradient(90deg, var(--gold), #fff 50%, var(--gold)); --lamp: var(--gold); height: var(--high); }
+.steps .block b { max-width: 100%; font: 900 16px/1 var(--display); white-space: nowrap; }
+.steps .price { gap: 7px; font-size: 18px; }
+.steps [data-free] .block { --front: linear-gradient(color-mix(in srgb, var(--glow) 15%, #0d0a14), color-mix(in srgb, var(--glow) 6%, #08070d)); --lid: linear-gradient(color-mix(in srgb, var(--glow) 26%, #0d0a14), color-mix(in srgb, var(--glow) 44%, #140e16)); --line: var(--lime); --lamp: var(--lime); gap: 6px; }
+.steps [data-free] .block b { font: 800 13px/1 var(--display); }
+.gift { display: flex; align-items: center; gap: 6px; }
+.gift s { color: #c2cbdc; font: 700 12px/1 var(--display); }
+.gift em { padding: 4px 8px; clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); background: var(--lime); color: #04200f; font: 900 12px/1 var(--display); text-transform: uppercase; }
+.beam { position: absolute; z-index: -1; bottom: var(--high); left: 50%; width: 110%; height: 130px; translate: -50% 0; clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%); background: linear-gradient(0deg, rgb(255 214 120 / 60%), transparent); }
+[data-free] > .beam { width: 92%; height: 112px; background: linear-gradient(0deg, rgb(81 255 148 / 50%), transparent 90%); }
+.steps :is(.face, .frame, .banner) { position: relative; z-index: 3; display: block; flex: none; }
+.steps :is(.face, .frame, .banner) img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.face { width: 112px; aspect-ratio: 1; margin-bottom: 5px; padding: 4px; clip-path: var(--octagon); background: var(--rim); }
+.face img { clip-path: var(--octagon); background: #16264d; }
+.frame { width: 90px; aspect-ratio: 10 / 11; margin-bottom: 3px; rotate: y 24deg; }
+.frame::before { content: ""; position: absolute; z-index: -1; inset: 15% 15% auto; aspect-ratio: 1; clip-path: var(--octagon); background: radial-gradient(circle, rgb(81 255 148 / 26%), rgb(8 12 24 / 72%) 72%); }
+.steps .frame img { object-fit: contain; }
+.banner { --swallow: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); width: 74px; aspect-ratio: 1 / 1.19; margin-bottom: 5px; padding: 3px; rotate: y -24deg; clip-path: var(--swallow); background: linear-gradient(#fff, #8fa3cc 40%, #4c5f8d); }
+.banner img { clip-path: var(--swallow); filter: brightness(1.45) saturate(1.15); }
+/* All of it is one thing to press. */
+.tap { position: absolute; z-index: 5; inset: 0; outline-offset: -5px !important; }
+
+/* ---- Full looks ---- */
+
+.head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; margin: 13px 0 4px; }
+.head h2 { font-size: 18px; white-space: nowrap; text-shadow: 0 2px 0 #2c6f83, 0 0 22px rgb(92 223 255 / 50%); }
+.head p { display: inline-flex; align-items: center; gap: 6px; color: #e6edf7; font-size: 14px; }
+.head p span > span { display: none; }
+
+.rooms { display: flex; gap: 10px; margin: 0 -14px; padding: 0 14px; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 14px; }
+.rooms::-webkit-scrollbar { display: none; }
+.rooms > li { flex: 0 0 138px; scroll-snap-align: start; }
+.room { --bust: 138px; --block: 66px; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 100%; height: 236px; transition: translate 160ms ease; }
+@media (hover: hover) { .room:hover { translate: 0 -4px; } }
+.room:focus-visible { outline-offset: -2px; }
+.wall, .ring { position: absolute; z-index: -2; inset: 38px 0 0; overflow: hidden; clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); background: #0b1122; }
+.wall img { display: block; width: 100%; height: 78%; object-fit: cover; filter: saturate(1.1) brightness(.9); }
+.wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--glow) 34%, transparent), color-mix(in srgb, var(--glow) 52%, rgb(8 12 26 / 40%)) 60%, color-mix(in srgb, var(--glow) 30%, #080c1a)); }
+.wall i { position: absolute; z-index: 1; top: -62px; left: 50%; width: 330px; aspect-ratio: 1; translate: -50% 0; opacity: .42; background: repeating-conic-gradient(from 4deg, color-mix(in srgb, var(--glow) 40%, #fff) 0 5deg, transparent 9deg 20deg); mask: radial-gradient(closest-side, #000 30%, transparent); }
+.ring { --w: 2px; z-index: 1; background: linear-gradient(90deg, var(--stripes)); clip-path: polygon(evenodd, 16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px, 16px 0, calc(16px + .4 * var(--w)) var(--w), var(--w) calc(16px + .4 * var(--w)), var(--w) calc(100% - var(--w)), calc(100% - 16px - .4 * var(--w)) calc(100% - var(--w)), calc(100% - var(--w)) calc(100% - 16px - .4 * var(--w)), calc(100% - var(--w)) var(--w), calc(16px + .4 * var(--w)) var(--w)); pointer-events: none; }
+/* The one on you now has the colour of everything that is being tried. */
+.room[aria-pressed="true"] { filter: drop-shadow(0 0 9px rgb(92 223 255 / 75%)); }
+.room[aria-pressed="true"] .ring { --w: 3px; background: var(--cyan); }
+.bust { z-index: 3; flex: none; width: var(--bust); margin-bottom: 7px; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--glow) 80%, transparent)) drop-shadow(0 10px 10px rgb(0 0 0 / 55%)); }
+.room .block { --front: linear-gradient(color-mix(in srgb, var(--glow) 42%, #0c1226), color-mix(in srgb, var(--glow) 14%, #090d1c)); --lid: linear-gradient(color-mix(in srgb, var(--glow) 40%, #0c1226), color-mix(in srgb, var(--glow) 78%, #0c1226)); --line: linear-gradient(90deg, var(--stripes)); --lamp: var(--glow); flex: none; height: var(--block); clip-path: polygon(0 -20px, 100% -20px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); }
+.room .block b { font: italic 900 15px/1 var(--display); letter-spacing: -.02em; text-shadow: 0 2px 6px rgb(0 0 0 / 60%); text-transform: uppercase; white-space: nowrap; }
+.room .block b[data-long] { font-size: 13px; letter-spacing: -.04em; }
+.has { position: absolute; z-index: 4; bottom: calc(var(--block) + 6px); left: 50%; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 11px 0 9px; translate: -50% 0; clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); background: var(--lime); color: #04200f; font: 700 12px/1 var(--ds-font-body); white-space: nowrap; }
+
+@container (min-width: 480px) {
+  .rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+}
+@container (min-width: 600px) {
+  .block { gap: 9px; }
+  .block::before { height: 16px; }
+  .podium { height: var(--podium); }
+  .rays { top: -190px; width: 700px; }
+  .title { top: 14px; right: 20px; left: 22px; min-height: 34px; }
+  .title h2 { font-size: 24px; }
+  .clock { gap: 4px; font-size: 16px; }
+  .clock > span { gap: 4px; }
+  .clock b { min-width: 34px; height: 30px; padding: 0 4px; }
+  /* The drawing is 346 high, and everything on it grows with it. */
+  .steps { --step: calc(var(--podium) / 346); right: 22px; left: 22px; }
+  .steps > li { --high: calc(92 * var(--step)); flex-basis: 232px; }
+  .steps > li[data-free] { --high: calc(72 * var(--step)); flex-basis: 212px; }
+  .steps .block b { font-size: 20px; }
+  .steps .price { font-size: 23px; }
+  .steps [data-free] .block { gap: 9px; }
+  .steps [data-free] .block b { font-size: 16px; }
+  .gift { gap: 10px; }
+  .gift s { font-size: 15px; }
+  .gift em { padding: 6px 13px; font-size: 17px; }
+  .face { width: calc(216 * var(--step)); margin-bottom: 8px; padding: 6px; }
+  .frame { width: calc(168 * var(--step)); margin-bottom: 7px; }
+  .banner { width: calc(146 * var(--step)); margin-bottom: 9px; padding: 4px; }
+  .beam { height: calc(230 * var(--step)); }
+  [data-free] > .beam { height: calc(190 * var(--step)); }
+  .head { min-height: 34px; margin: 18px 0 4px; }
+  .head h2 { font-size: 22px; }
+  .head p { gap: 8px; font-size: 15px; }
+  .head p span > span { display: inline; }
+  .rooms { gap: 12px; }
+  .room { --bust: min(calc(var(--room) * .565), 100cqw / 4 - 9px); --block: 86px; height: var(--room); }
+  .wall, .ring { top: 36px; }
+  .room .block b { font-size: 18px; }
+  .room .block b[data-long] { font-size: 15px; }
+  .room .price { font-size: 18px; }
+  .has { bottom: calc(var(--block) + 9px); height: 27px; padding: 0 14px 0 11px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .podium:has(.steps) .steps > li { animation: rise 460ms cubic-bezier(.2, 1.3, .4, 1) backwards; }
+  .podium:has(.steps) .steps > li:not([data-free]) { animation-delay: 120ms; }
+  .podium .rays { animation: burst 620ms ease-out backwards; }
+  .rooms > li { animation: deal 300ms cubic-bezier(.2, 1.1, .4, 1) backwards; }
+  .rooms > li:nth-child(2) { animation-delay: 50ms; }
+  .rooms > li:nth-child(3) { animation-delay: 100ms; }
+  .rooms > li:nth-child(4) { animation-delay: 150ms; }
+}
+/* Behind the front of the day nothing moves, and the deal is put down by what flies in from there. */
+[data-front] .podium:has(.steps) .steps > li, [data-front="shut"] .podium .rays, [data-front="shut"] .rooms > li { animation: none; }
+@keyframes rise { from { opacity: 0; translate: 0 40px; } }
+@keyframes burst { from { opacity: 0; scale: .5; } }
+@keyframes deal { from { opacity: 0; translate: 0 14px; } }

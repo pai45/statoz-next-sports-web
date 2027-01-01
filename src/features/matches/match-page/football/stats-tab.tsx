@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import { lineupRows, type MatchDetailLineup, type MatchDetailPlayer, type MatchDetailScoreboard, type MatchShot, type SportMatch } from "@/domain/matches";
 
-import { MatchPlayerSheet } from "../../components/match-player-sheet";
+import { MatchPlayerSheet, peopleOf } from "../../components/match-player-sheet";
 import { shirtName } from "../labels";
 import { Figures, Table, seasonGroup } from "../figures";
 import { Ball, Section, css } from "../parts";
@@ -72,11 +72,11 @@ function LineUps({ match, scoreboard }: { match: SportMatch; scoreboard: MatchDe
     return () => window.clearTimeout(timer);
   }, [homeLineup, awayLineup]);
 
-  const remember = (side: Side, player: MatchDetailPlayer | null) => {
+  const remember = (side: Side, player?: string) => {
     const url = new URL(window.location.href);
-    if (player?.playerId) {
+    if (player) {
       url.searchParams.set("side", side);
-      url.searchParams.set("lineupPlayer", player.playerId);
+      url.searchParams.set("lineupPlayer", player);
     } else {
       url.searchParams.delete("side");
       url.searchParams.delete("lineupPlayer");
@@ -131,12 +131,12 @@ function LineUps({ match, scoreboard }: { match: SportMatch; scoreboard: MatchDe
       {picked ? (
         <MatchPlayerSheet
           key={`${picked.side}${picked.player.number}`}
+          sport="football"
           team={match[picked.side]}
-          lineup={lineups[picked.side]}
-          dossiers={(scoreboard.players ?? []).filter((player) => player.teamId === match[picked.side].id)}
-          selectedPlayer={picked.player}
-          onProfile={(player) => remember(picked.side, player)}
-          onClose={() => { remember(picked.side, null); setPicked(null); }}
+          people={peopleOf(lineups[picked.side], (scoreboard.players ?? []).filter((player) => player.teamId === match[picked.side].id))}
+          opened={[...lineups[picked.side].players, ...lineups[picked.side].substitutes].indexOf(picked.player)}
+          onProfile={(person) => remember(picked.side, person.id)}
+          onClose={() => { remember(picked.side); setPicked(null); }}
         />
       ) : null}
     </Section>

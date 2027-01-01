@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import { outcomeFor, payoutForShares, sharesForStake, type PickMarket, type PickMarketStatus, type PickMarketType, type PickPosition } from "@/domain/predictions";
+import { outcomeFor, positionMaxPayout, isValidStake, type PickMarket, type PickMarketStatus, type PickMarketType, type PickPosition } from "@/domain/predictions";
 import type { Sport } from "@/domain/sports";
 import { readEconomy, settleCoinReward, spendCoins } from "@/features/economy";
 import { recordStreakActivity } from "@/features/streaks/activity";
@@ -179,13 +179,20 @@ export function placePick(input: { marketId: string; outcomeId: string; stakeOz:
   const market = pickMarketById(input.marketId); if (!market) return { ok: false, reason: "market" };
   const outcome = outcomeFor(market, input.outcomeId); if (!outcome) return { ok: false, reason: "outcome" };
   if (market.status !== "upcoming" && market.status !== "live") return { ok: false, reason: "closed" };
-  const shares = sharesForStake(input.stakeOz, outcome.probabilityPercent); if (!shares) return { ok: false, reason: "stake" };
-  if (readEconomy().coins < input.stakeOz) return { ok: false, reason: "insufficient" };
-  const paid = spendCoins({ id: `pick-${market.id}-${outcome.id}`, coins: input.stakeOz, title: "PICK STAKE", subtitle: `${outcome.label} · ${market.leagueLabel}` });
+  const balanceOz = readEconomy().coins;
+  if (input.stakeOz > balanceOz) return { ok: false, reason: "insufficient" };
+  if (!isValidStake({ stakeOz: input.stakeOz, probabilityPercent: outcome.probabilityPercent, balanceOz })) return { ok: false, reason: "stake" };
+  const id = `pick-${crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join("-")}`;
+  const paid = spendCoins({ id, coins: input.stakeOz, title: "PICK STAKE", subtitle: `${outcome.label} · ${market.leagueLabel}` });
   if (!paid.ok) return { ok: false, reason: "insufficient" };
-  const snapshot = getSnapshot(); const existing = snapshot.positions.find((position) => position.marketId === market.id && position.outcomeId === outcome.id && !["won", "lost", "voided"].includes(position.status));
-  const position: PickPosition = existing ? { ...existing, stakeOz: existing.stakeOz + input.stakeOz, shareCount: existing.shareCount + shares, averageProbabilityPercent: (existing.stakeOz + input.stakeOz) / (existing.shareCount + shares), submittedAt: new Date().toISOString() } : { id: `pick-${market.id}-${outcome.id}-${Date.now()}`, marketId: market.id, marketQuestion: market.question, marketType: market.type ?? "event", leagueLabel: market.leagueLabel, outcomeId: outcome.id, outcomeLabel: outcome.label, stakeOz: input.stakeOz, shareCount: shares, averageProbabilityPercent: outcome.probabilityPercent, submittedAt: new Date().toISOString(), status: market.status === "live" ? "live" : "pending", payoutOz: 0 };
-  write({ ...snapshot, positions: existing ? snapshot.positions.map((item) => item.id === existing.id ? position : item) : [position, ...snapshot.positions] });
+  const snapshot = getSnapshot();
+  const position: PickPosition = {
+    id, marketId: market.id, marketQuestion: market.question, marketType: market.type ?? "event",
+    leagueLabel: market.leagueLabel, outcomeId: outcome.id, outcomeLabel: outcome.label,
+    stakeOz: input.stakeOz, averageProbabilityPercent: outcome.probabilityPercent,
+    submittedAt: new Date().toISOString(), status: market.status === "live" ? "live" : "pending", payoutOz: 0,
+  };
+  write({ ...snapshot, positions: [position, ...snapshot.positions] });
   recordStreakActivity("pick", new Date(position.submittedAt));
   return { ok: true, position };
 }
@@ -230,7 +237,7 @@ export function settleAllClaimable(): BatchSettlement {
 /** The settled shape of one position against its resolved market. */
 function resolvePosition(position: PickPosition, market: PickMarket): PickPosition {
   const won = market.status === "settled" && market.resolvedOutcomeId === position.outcomeId;
-  const payoutOz = market.status === "voided" ? position.stakeOz : won ? payoutForShares(position.shareCount) : 0;
+  const payoutOz = market.status === "voided" ? position.stakeOz : won ? positionMaxPayout(position) : 0;
   return {
     ...position,
     status: market.status === "voided" ? "voided" : won ? "won" : "lost",

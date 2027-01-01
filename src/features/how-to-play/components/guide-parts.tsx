@@ -9,7 +9,7 @@ import styles from "./how-to-play.module.css";
  * the stylesheet, and the small cyan section label a panel's contents hang from.
  *
  * The accent itself crosses the palette's two scales — most modes take an
- * accent, the bingo lives counter and the hoop-duel shot clock take danger — so
+ * accent, the bingo lives counter takes danger — so
  * it resolves through `paletteVar`, which knows both.
  */
 

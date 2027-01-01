@@ -15,8 +15,8 @@
 /* Tickets and covers glow along their own shape instead. */
 :where(.feed) :is(button, a):focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: 3px; }
 
-/* A heading in lights, with a line running out to either side. */
-.heading { display: flex; align-items: center; gap: 18px; margin-bottom: 16px !important; font: 900 22px/1.2 var(--display); }
+/* A heading in lights, with a line running out to either side. All are as tall as one you can tap, so the cards start equally far below each. */
+.heading { display: flex; align-items: center; gap: 18px; min-height: 44px; margin-bottom: 24px !important; font: 900 22px/1.2 var(--display); }
 .heading::before, .heading::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgb(148 163 184 / 40%)); }
 .heading::after { scale: -1 1; }
 .heading a { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; color: inherit; text-decoration: none; }
@@ -39,16 +39,9 @@
 .feed[data-page="sport"] .heading { margin-bottom: 12px !important; font-size: 19px; }
 /* The leagues belong together; the picks and games stand a little apart. */
 .feed[data-page="sport"] > section:last-of-type { margin-top: 10px; }
-/* The days hang straight from the sport bar: first the sport, then the day. */
-.days { position: relative; display: flex; justify-content: safe center; gap: 2px; width: 100cqw; margin-inline: calc(50% - 50cqw); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-bottom: 1px solid var(--line); background: rgb(10 14 23 / 42%); }
-.days::-webkit-scrollbar { display: none; }
-.days + section { margin-top: -14px; }
-.days button { position: relative; display: grid; flex: none; align-content: center; justify-items: center; gap: 5px; width: 92px; height: 60px; padding: 0; border: 0; background: rgb(24 34 56 / 72%); color: #cdd6e3; font: 600 13px/1 var(--ds-font-body); transition: background .18s, color .18s; }
-.days button:hover { background: rgb(37 51 82 / 90%); color: #fff; }
-.days b { color: #fff; font: 800 19px/1 var(--display); letter-spacing: .04em; }
-.days [aria-pressed="true"] { width: 108px; background: linear-gradient(0deg, var(--ds-color-accent-cyan) 3px, rgb(92 223 255 / 34%) 3px, rgb(92 223 255 / 9%)) !important; color: #fff; }
-.days button:focus-visible { outline-offset: -4px; }
-.days [data-live]::after { content: ""; position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: #ff4d4d; }
+/* The days (match-days.module.css) stand close under the sport bar they belong to. */
+.days { width: 100cqw; margin: 8px calc(50% - 50cqw) 0; }
+.feed[data-page="sport"] > .days + section { margin-top: -26px; }
 
 /* ---- The rail, with room on all sides for the glow of a result ---- */
 .rail { display: flex; gap: var(--gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -16px calc(var(--room) * -1); padding: 16px var(--room); scroll-padding-inline: var(--room); }
@@ -77,12 +70,14 @@
   .row[data-kind="picks"] > li, .slide { flex: 0 0 216px; scroll-snap-align: start; }
   .row:not([data-kind="matches"], [data-kind="sports"]) > :first-child { margin-left: auto; } .row:not([data-kind="matches"], [data-kind="sports"]) > :last-child { margin-right: auto; }
   .row[data-kind="games"] > li > * { min-height: 0; }
+  /* The swipe row's own 6px on top is no extra distance to its title. */
+  .feed:not([data-page="sport"]) .heading + .row:not([data-kind="matches"], [data-kind="sports"]) { margin-top: -6px; }
 }
 @media (max-width: 767px) {
   .feed { --edge: 12px; --room: 12px; --gap: 12px; gap: 38px; padding-top: 8px; }
   .feed[data-page="sport"] { gap: 24px; } .feed[data-page="sport"] .heading { margin-bottom: 6px !important; font-size: 17px; }
-  .days button { flex: 1 0 64px; width: auto; height: 54px; font-size: 12px; } .days b { font-size: 17px; } .days [aria-pressed="true"] { flex-grow: 1.25; width: auto; }
-  .heading { gap: 14px; margin-bottom: 8px !important; font-size: 19px; }
+  .days { margin-top: 6px; } .feed[data-page="sport"] > .days + section { margin-top: -16px; }
+  .heading { gap: 14px; margin-bottom: 16px !important; font-size: 19px; }
   .row[data-kind="matches"] { gap: 10px; } .row[data-kind="matches"] > li { --gap: 10px; }
 }
 @media (max-width: 679px) { .row[data-kind="sports"] > li { --across: 2; } }

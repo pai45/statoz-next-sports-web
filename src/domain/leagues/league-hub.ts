@@ -1,122 +1,48 @@
 import type { SportTeam } from "../matches";
 import type { Sport } from "../sports";
+import type { GameResult, LeagueGame } from "./season";
 
-export type LeagueHubTab =
-  | "table"
-  | "rounds"
-  | "leaders"
-  | "stats"
-  | "games"
-  | "picks";
+/** What a place in the table is worth. The tone is a colour of light: three steps up, one down. */
+export type LeagueZone = { label: string; tone: "first" | "second" | "third" | "down" };
 
-export type LeagueStandingColumn = {
-  id: string;
-  label: string;
-  /** The last/result column is brighter than supporting metrics. */
-  emphasis?: boolean;
+/** One figure of a table. A phone has room for the ones that are not `wide`. */
+export type LeagueColumn = { id: string; label: string; name: string; wide?: boolean };
+
+export type LeagueTableRow = {
+  team: string;
+  place: number;
+  /** Places won since the round before, or lost. */
+  move?: number;
+  /** In the order of the columns; the last one is what the table goes by. */
+  cells: string[];
+  /** The latest results, oldest first. */
+  form?: GameResult[];
+  /** Which of the league's zones. */
+  zone?: number;
 };
 
-export type LeagueStandingRow = {
-  rank: number;
-  competitor: SportTeam;
-  tableName?: string;
-  rankChange?: number;
-  form?: string;
-  metrics: Record<string, string | number>;
-  zone?: { label: string; color: string };
-};
+export type LeagueTable = { id: string; label: string; rows: LeagueTableRow[] };
 
-export type LeagueStandingGroup = {
-  id: string;
-  label: string;
-  shortLabel: string;
-  rows: LeagueStandingRow[];
-};
-
-export type LeagueLeader = {
-  playerId?: string;
-  id: string;
-  name: string;
-  competitor: SportTeam;
-  value: number;
-  displayValue: string;
-  detail?: string;
-};
-
-export type LeagueLeaderCategory = {
-  id: string;
-  label: string;
-  unitLabel: string;
-  accent: "league" | "success" | "orange" | "danger";
-  leaders: LeagueLeader[];
-};
-
-export type LeagueStatEntry = {
-  competitor: SportTeam;
-  value: string;
-};
-
-export type LeagueStatBoard = {
-  id: string;
-  label: string;
-  description: string;
-  entries: LeagueStatEntry[];
-};
-
-export type LeagueStatGroup = {
-  id: string;
-  label: string;
-  boards: LeagueStatBoard[];
-};
-
-export type LeagueSeason = {
-  year: number;
-  label: string;
-  current: boolean;
-};
-
-export type LeagueRound = {
-  id: string;
-  label: string;
-  code: string;
-  driverPoints: Array<{ name: string; points: number }>;
-};
-
-export type LeaguePlayerProfile = {
-  id: string;
-  leagueId: string;
-  name: string;
-  shortName: string;
-  role: string;
-  number?: string;
-  nationality?: string;
-  age?: number;
-  image?: string;
-  team: SportTeam;
-  stats: Array<{ group: string; label: string; value: string }>;
-};
-
-type LeagueHubBase = {
+/** A competition and everybody in it. */
+export type LeagueHub = {
   id: string;
   sport: Sport;
   name: string;
+  fullName: string;
   shortCode: string;
-  accent: string;
-  seasonLabel: string;
-  columns: LeagueStandingColumn[];
-  groups: LeagueStandingGroup[];
-  leaderCategories: LeagueLeaderCategory[];
-  statGroups: LeagueStatGroup[];
-  seasons: LeagueSeason[];
+  season: string;
+  teams: SportTeam[];
+  columns: LeagueColumn[];
+  /** None where nobody keeps a table, such as T20 internationals. */
+  tables: LeagueTable[];
+  zones: LeagueZone[];
+  /** Every match of the season this app may show, in the order they start. */
+  games: LeagueGame[];
+  /** Who won it, once it is over. */
+  champion?: string;
+  /** Formula 1: points after each race, for the first few. */
+  rounds?: LeagueRound[];
 };
 
-export type TeamLeagueHubSnapshot = LeagueHubBase & {
-  kind: "team";
-};
-
-export type F1LeagueHubSnapshot = LeagueHubBase & {
-  kind: "f1";
-  rounds: LeagueRound[];
-};
-
-export type LeagueHubSnapshot = TeamLeagueHubSnapshot | F1LeagueHubSnapshot;
+/** One Grand Prix: the first three, and what everybody took from the weekend. */
+export type LeagueRound = { id: string; code: string; name: string; podium: string[]; points: Record<string, number> };

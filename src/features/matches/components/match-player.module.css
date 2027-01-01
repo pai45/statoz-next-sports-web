@@ -1,0 +1,47 @@
+/*
+ * One player in one match, in the pop-up and on the page alike. It stands in
+ * the kit's frames (shared/ui/kit.module.css) and uses their colours; `--club`
+ * is the side's.
+ */
+.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 6px 16px 18px; }
+.who { display: grid; justify-items: center; gap: 10px; }
+.who > span { position: relative; filter: drop-shadow(0 0 26px color-mix(in srgb, var(--club) 45%, transparent)); }
+.who > span > :last-child { position: absolute; right: -14px; bottom: -4px; }
+.who p { color: #d3dced; font-weight: 600; }
+.top { display: flex; justify-content: center; }
+.top li { display: grid; flex: 0 1 132px; gap: 4px; padding: 0 8px; text-align: center; } .top li + li { border-left: 1px solid rgb(148 163 184 / 22%); }
+.top strong { font: italic 900 clamp(27px, 8vw, 34px)/1 var(--display); letter-spacing: -.02em; text-shadow: 0 0 22px color-mix(in srgb, var(--club) 75%, transparent); }
+.top span { color: #cdd6e3; font-size: 14px; }
+.none { padding: 10px 0; color: #cdd6e3; text-align: center; }
+.card section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; } .card section [role="group"] { margin-top: 0; }
+.card h3 { color: #cdd6e3; font-size: 14px; font-weight: 600; }
+
+/* Touches glow in the side's colour, brighter where there were more. */
+.pitch { position: relative; overflow: hidden; aspect-ratio: 105 / 68; background: repeating-linear-gradient(90deg, #0c1c26 0 8.333%, #0e222c 8.333% 16.666%); clip-path: var(--cut); }
+.pitch svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgb(219 229 244 / 26%); stroke-width: .5; }
+.pitch i { position: absolute; width: 13%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--club) 30%, transparent), color-mix(in srgb, var(--club) 11%, transparent) 55%, transparent); translate: -50% -50%; }
+.pitch b { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 10px; background: rgb(219 229 244 / 70%); clip-path: polygon(0 42%, 72% 42%, 72% 0, 100% 50%, 72% 100%, 72% 58%, 0 58%); }
+
+/* An over a line, a bead a ball. */
+.beads { display: flex; flex-wrap: wrap; gap: 9px 16px; }
+.beads li { display: flex; align-items: center; gap: 4px; } .beads small { min-width: 18px; color: var(--soft); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+.beads i { display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 4px; background: #24345a; color: #dbe5f4; font: 700 13px/1 var(--ds-font-body); clip-path: var(--octagon); }
+.beads [data-kind="dot"] { background: radial-gradient(circle, #8fa0c2 0 3px, #18233f 3.5px); } .beads [data-kind="extra"] { background: #18233f; color: #b6c2d4; font-size: 11px; }
+.beads [data-kind="four"] { background: linear-gradient(#6be2ff, #2b9fd0); color: #06141f; font-weight: 900; } .beads [data-kind="six"] { background: linear-gradient(#c9a5ff, #8a5be0); color: #120a24; font-weight: 900; } .beads [data-kind="wicket"] { background: linear-gradient(#ff8d8d, #c9404c); color: #2a070b; font-weight: 900; }
+.road { display: grid; gap: 1px; } .road li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid rgb(148 163 184 / 14%); } .road b { color: var(--hit); } .road [data-lost] b { color: var(--miss); }
+
+.rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; }
+.rest div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgb(148 163 184 / 14%); }
+.rest [data-long] { grid-column: 1 / -1; }
+.rest dt { color: #cdd6e3; font-size: 15px; } .rest dd { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+
+.turn { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 8px; width: 100%; }
+.turn button { display: grid; place-items: center; width: 48px; height: 50px; color: var(--cyan); } .turn button:focus-visible { outline: 2px solid #fff; } .turn > span { display: grid; } .turn > span > * { min-width: 0; }
+
+.head { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: start; padding-top: 6px; }
+.head > div { display: grid; justify-items: center; gap: 4px; padding: 8px 0 14px; text-align: center; }
+.head h1 { font: italic 900 clamp(23px, 6vw, 36px)/1.08 var(--display); letter-spacing: -.015em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 0 #1c4f8e, 0 0 26px rgb(92 160 255 / 55%); }
+.head a:not([aria-label]) { display: grid; align-items: center; min-height: 36px; color: #d3dced; font-weight: 600; } .head a:not([aria-label]):hover { color: var(--cyan); }
+.foot { display: flex; justify-content: center; margin-top: 8px; }
+@media (min-width: 768px) { .head ~ .card { justify-self: center; width: min(34rem, 100%); margin-inline: auto; } }
+@media (max-width: 400px) { .rest { gap: 0 18px; } .rest dt { font-size: 14px; } }

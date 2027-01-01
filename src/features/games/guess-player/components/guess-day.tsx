@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 
 import { Glyph, StarIcon } from "@statoz/design-system/web";
 import type { PlayerCard } from "@/domain/cards";
+import { useAuthSession, useRequireAuth } from "@/features/auth";
 import { useEconomy } from "@/features/economy";
 import { publicAsset } from "@/shared/config";
 import { useFullScreenMoment, usePrefersReducedMotion } from "@/shared/hooks";
@@ -57,6 +58,8 @@ export function GuessDay({ sport, game, record, puzzle, target, players, today, 
   children: ReactNode;
 }) {
   const { coins } = useEconomy();
+  const requireAuth = useRequireAuth();
+  const guest = useAuthSession().status === "guest";
   const reduced = usePrefersReducedMotion();
   const [checking, setChecking] = useState<{ id: string; right: boolean; clues: number; left: number; wait: number } | null>(null);
   const [word, setWord] = useState<{ text: string; note?: string; tone?: Tone } | null>(null);
@@ -156,6 +159,7 @@ export function GuessDay({ sport, game, record, puzzle, target, players, today, 
               key={type}
               label={type === "position" ? (sport === "cricket" ? "Role" : "Position") : sport === "football" ? "Country" : "Team"}
               value={record.revealedHintTypes.includes(type) ? hintValue(sport, type, target) : null}
+              allowed={() => requireAuth({ intent: "use a hint" })}
               onBuy={() => {
                 if (coins < hintCost) return setWord({ text: "Not enough Oz", note: `A hint costs ${hintCost} and you have ${coins}` });
                 if (!onHint(type)) setWord({ text: "That didn’t go through. Try again.", tone: "miss" });
@@ -168,13 +172,13 @@ export function GuessDay({ sport, game, record, puzzle, target, players, today, 
         ) : (
           <Cta
             title="One more guess"
-            disabled={coins < extraAttemptCost}
+            disabled={!guest && coins < extraAttemptCost}
             note={
               <span className={styles.price}>
-                <Oz amount={extraAttemptCost} /> of your <Oz amount={coins} />
+                <Oz amount={extraAttemptCost} />{guest ? null : <> of your <Oz amount={coins} /></>}
               </span>
             }
-            onPress={() => setWord(onExtraGuess() ? { text: "One more guess", tone: "hit" } : { text: "That didn’t go through. Try again.", tone: "miss" })}
+            onPress={() => requireAuth({ intent: "guess once more" }) && setWord(onExtraGuess() ? { text: "One more guess", tone: "hit" } : { text: "That didn’t go through. Try again.", tone: "miss" })}
           />
         )}
         <Ways gone={done}>
@@ -286,11 +290,11 @@ function Pennants({ clues, open }: { clues: readonly HungClue[]; open: number })
   );
 }
 
-/** A hint that is for sale: one press shows the price as a question, the next pays it. */
-function Hint({ label, value, onBuy }: { label: string; value: string | null; onBuy: () => void }) {
+/** A hint that is for sale: one press shows the price as a question, the next pays it. A guest is asked to log in first. */
+function Hint({ label, value, allowed, onBuy }: { label: string; value: string | null; allowed: () => boolean; onBuy: () => void }) {
   const { armed, press } = useArmed(onBuy);
   return value === null ? (
-    <button type="button" className={styles.hint} data-armed={armed || undefined} onClick={press}>
+    <button type="button" className={styles.hint} data-armed={armed || undefined} onClick={() => allowed() && press()}>
       <span>{armed ? "Buy it?" : label}</span>
       <Oz amount={hintCost} />
     </button>

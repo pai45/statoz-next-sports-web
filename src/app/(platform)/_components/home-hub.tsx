@@ -156,8 +156,12 @@ export function HomeHub({ matchFeed, gamesFeed, sportDecks, mode }: HomeHubProps
             selectSport('matches', sport);
           }} className={`@container flex-1 overflow-y-auto pb-3 ${matchSport === null ? "pt-3" : ""}`}>
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-              {matchSport === null ? matchFeed : <SportMatchFeed key={matchSport} sport={matchSport} chosen={day} onChoose={chooseDay} />}
-              <div className="px-5"><AdSlot placement="home-feed" /></div>
+              {matchSport === null ? (
+                <>
+                  {matchFeed}
+                  <div className="px-5"><AdSlot placement="home-feed" /></div>
+                </>
+              ) : <SportMatchFeed key={matchSport} sport={matchSport} chosen={day} onChoose={chooseDay} />}
             </div>
           </div>
         </div>

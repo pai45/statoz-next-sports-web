@@ -1,0 +1,47 @@
+.road { display: grid; flex: none; gap: clamp(4px, 1dvh, 12px); width: min(100%, 38rem); }
+
+.say { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 6px; justify-self: center; min-height: 32px; padding: 5px 16px; background: rgb(8 13 25 / 78%); clip-path: var(--cut-chip); color: var(--ds-color-text-subtle); font-size: var(--ds-size-p15); font-weight: var(--ds-weight-semibold); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.say b { color: #fff; }
+.say:is([data-state="ready"], [data-state="claimed"]) b { color: var(--gold); }
+
+/* The road runs between the coins: dotted ahead, burning as far as the streak has got. */
+.stops { --coin: 27px; --wide: 38px; position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+.stops li { position: relative; min-width: 0; }
+.stops li::before, .stops li::after { position: absolute; z-index: -1; bottom: calc(var(--coin) / 2 + 2px); left: calc(-50% + var(--wide) / 2); width: calc(100% - var(--wide)); height: 5px; content: ""; }
+.stops li:first-child::before, .stops li:first-child::after { left: 0; width: calc(50% - var(--wide) / 2); }
+.stops li::before { background: repeating-linear-gradient(90deg, #7f93b8 0 4px, transparent 4px 9px); opacity: .7; }
+.stops li::after { clip-path: inset(-8px calc(100% * (1 - var(--done))) -8px 0); background: linear-gradient(var(--gold), var(--ds-color-accent-orange)); box-shadow: 0 0 9px color-mix(in srgb, var(--ds-color-accent-orange) 70%, transparent); }
+
+.stop { position: relative; display: grid; justify-items: center; width: 100%; padding: 0; }
+.art { position: relative; display: block; width: min(100% - 4px, clamp(44px, 7.6dvh, 74px)); transition: transform 180ms var(--pop), filter 300ms; }
+.art svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 4px 5px rgb(6 10 19 / 60%)); }
+/* What is still a way off stands in the dark, but can be made out. */
+.stop[data-state="ahead"] .art { filter: brightness(.55) saturate(.7); }
+.stop[data-state="claimed"] .art { filter: brightness(.7) saturate(.55); }
+.stop[data-shown] .art { filter: none; }
+.stop:hover .art { transform: translateY(-4px); }
+
+.coin { --rim: #50648a; --lip: #1b2744; --face: #131c33; position: relative; isolation: isolate; display: grid; place-items: center; width: var(--wide); height: calc(var(--coin) + 4px); margin-top: 2px; padding-bottom: 4px; color: var(--ds-color-text-subtle); }
+.coin::before, .coin::after, .coin b { clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
+.coin::before, .coin::after { position: absolute; inset: 0 0 4px; content: ""; }
+.coin::before { z-index: -2; translate: 0 4px; background: var(--lip); }
+.coin::after { z-index: -1; background: var(--rim); }
+.coin b { display: grid; place-items: center; width: calc(100% - 5px); height: calc(100% - 5px); background: var(--face); font: 800 var(--ds-size-p14)/1 var(--ds-font-body); font-variant-numeric: tabular-nums; }
+.stop[data-state="next"] .coin { --rim: var(--gold); --lip: color-mix(in srgb, var(--gold) 45%, var(--page)); color: #fff; }
+.stop[data-state="ready"] .coin { --rim: color-mix(in srgb, var(--gold) 45%, #fff); --lip: color-mix(in srgb, var(--gold) 50%, var(--page)); --face: var(--gold); color: #2a1503; }
+.stop[data-state="claimed"] .coin { --rim: color-mix(in srgb, var(--hit) 60%, #fff); --lip: color-mix(in srgb, var(--hit) 45%, var(--page)); --face: var(--hit); color: #06210f; }
+
+/* Its own lamp over the one to take. */
+.stop[data-state="ready"]::before, .stop[data-state="next"]::before { position: absolute; z-index: -1; inset: -14px -10% 12px; background: linear-gradient(transparent, color-mix(in srgb, var(--gold) 46%, transparent)); clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); mask: linear-gradient(90deg, transparent, #000 35% 65%, transparent); content: ""; }
+.stop[data-state="next"]::before { opacity: .5; }
+
+@media (width >= 48rem) and (height >= 32rem) { .stops { --coin: 30px; --wide: 48px; } .coin b { font-size: var(--ds-size-p15); } }
+@media (prefers-reduced-motion: no-preference) {
+  .stop[data-state="ready"] .art { animation: offer 1.5s ease-in-out infinite; }
+  .stop[data-fresh] .art { animation: taken 620ms cubic-bezier(.2, 1.4, .4, 1); }
+  .stops li::after { transform-origin: left; animation: advance 900ms 250ms cubic-bezier(.16, 1, .3, 1) backwards; }
+}
+@media (prefers-reduced-motion: reduce) { .stop:hover .art { transform: none; } }
+@keyframes offer { 50% { transform: translateY(-6px); } }
+@keyframes taken { 35% { transform: translateY(-20px) scale(1.25); } }
+@keyframes advance { from { transform: scaleX(0); } }

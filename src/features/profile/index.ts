@@ -22,7 +22,6 @@ export {
 } from "./data/support-channels";
 export {
   ProfileHistoryScreen,
-  type ProfileHistoryScreenProps,
 } from "./components/profile-history";
 export type { HistorySection } from "@/mocks/profile";
 

@@ -16,7 +16,7 @@ export function DiscoveryGameTile({ game, entry, landscape = false, streak = 0 }
   const action = guest ? "LOG IN TO PLAY" : entry.ctaLabel ?? (entry.scene === "quiz" ? "TAKE THE QUIZ" : entry.scene === "bingo" ? "BUILD YOUR GRID" : "OPEN THE CHALLENGE");
   const badge = entry.badgeLabel ?? (entry.scene === "quiz" ? "TRIVIA" : entry.scene === "bingo" ? "GRID CHALLENGE" : "DAILY MYSTERY");
   return <HudPanel accent={accentVar(entry.accent)} className={styles.panel} href={authenticated ? entry.href : undefined}
-    onClick={authenticated ? undefined : () => requireAuth({ intent: "play", message: `Log in to play ${entry.title} and save your progress.`, returnTo: entry.href })}
+    onClick={authenticated ? undefined : () => requireAuth({ intent: `play ${entry.title}`, returnTo: entry.href })}
     label={`${entry.title}, ${action}`}>
     <div className={`${styles.body} ${landscape ? styles.landscape : ""}`}>
       <div className={styles.content}>

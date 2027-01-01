@@ -33,7 +33,7 @@ export function SportQuizCover({ sport, short = false }: { sport: Sport; /** Und
   const questions = /^\d+(?= Q\b)/.exec(entry.meta ?? "")?.[0];
   return (
     <Link href={entry.href} className={s.whole} style={css({ "--game": accentVar(entry.accent) })} aria-label={`Play the ${title}`}
-      onClick={(event) => { if (!requireAuth({ intent: "play", message: `Log in to play ${title}.`, returnTo: entry.href })) event.preventDefault(); }}>
+      onClick={(event) => { if (!requireAuth({ intent: `play ${title}`, returnTo: entry.href })) event.preventDefault(); }}>
       <Cover sport={sport} tone="violet" title={short ? title.replace(/ quiz$/, "") : title} name={title} about={questions ? { text: `${questions} questions` } : undefined} foot={<><Stars /><span className={c.play}><Go>Play</Go></span></>}>
         <div className={s.scene}><GameScene game={game} /></div>
       </Cover>

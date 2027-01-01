@@ -9,6 +9,7 @@ import { modeLabels } from "@/mocks/games/quiz";
 import { publicAsset } from "@/shared/config";
 
 import type { QuizMode, TriviaQuestion } from "../types";
+import type { QuizRoom } from "./arena-shell";
 import styles from "./knowledge-arena.module.css";
 
 /**
@@ -22,13 +23,14 @@ export type Phase = "start" | "play" | "result";
 /** EASY as it reads in a sentence. */
 export const pathName = (mode: QuizMode) => modeLabels[mode][0] + modeLabels[mode].slice(1).toLowerCase();
 
-export function Arena({ sport, phase, tone, children }: { sport: Sport; phase: Phase; tone: string; children: ReactNode }) {
+/** `room` puts the same screen and keys in another quiz's own room; the stadium and its lamps are Knowledge Arena's. */
+export function Arena({ sport, phase, tone, room, children }: { sport: Sport; phase: Phase; tone: string; room?: QuizRoom; children: ReactNode }) {
   const beams = `url("${publicAsset("/assets/backgrounds/knowledge-arena/beams.svg")}")`;
   return (
-    <div className={styles.arena} data-phase={phase} style={{ "--tone": tone, "--beams": beams } as CSSProperties}>
+    <div className={styles.arena} data-phase={phase} data-room={room} style={{ "--tone": tone, "--beams": beams } as CSSProperties}>
       <div className={styles.ground} aria-hidden>
-        <Image src={publicAsset(`/assets/backgrounds/knowledge-arena/${sport}.svg`)} alt="" fill unoptimized sizes="100vw" />
-        <i className={styles.beams} />
+        <Image src={publicAsset(room ? `/assets/backgrounds/quiz/${room}-${sport}.svg` : `/assets/backgrounds/knowledge-arena/${sport}.svg`)} alt="" fill unoptimized sizes="100vw" />
+        {room ? null : <i className={styles.beams} />}
       </div>
       {children}
     </div>
@@ -75,8 +77,8 @@ export function Cta({ title, note, disabled = false, onPress }: { title: string;
 
 /* ---- A question ----------------------------------------------------------------- */
 
-/** The question on the big screen and its answers under it, being played or looked back at. */
-export function QuestionBoard({ question, picked, settled, onPick }: { question: TriviaQuestion; picked: number | null; settled: boolean; onPick?: (option: number) => void }) {
+/** The question on the big screen and its answers under it, being played or looked back at. `clock` hangs on the screen. */
+export function QuestionBoard({ question, picked, settled, clock, onPick }: { question: TriviaQuestion; picked: number | null; settled: boolean; clock?: ReactNode; onPick?: (option: number) => void }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -84,6 +86,7 @@ export function QuestionBoard({ question, picked, settled, onPick }: { question:
   return (
     <>
       <BigScreen verdict={settled ? (picked === question.correctIndex ? "hit" : "miss") : undefined}>
+        {clock}
         <h2 key={question.id} ref={heading} tabIndex={-1} className={styles.question} data-long={question.prompt.length > 48 || undefined}>
           {question.prompt}
         </h2>

@@ -1,7 +1,10 @@
-export { StreakScreen } from "./components/streak-screen";
+/**
+ * What every page needs: the count in the top bar and the host that waits for a
+ * celebration. The streak screen and the rewards bring the quizzes and the card
+ * pool with them, so import those from their own files, not from here.
+ */
 export { StreakCelebrationHost } from "./components/streak-celebration-host";
 export { streakMilestones, streakMilestoneFor } from "./data/milestones";
-export { claimStreakMilestone } from "./rewards";
 export {
   addLocalCalendarDays,
   bestStreak,
@@ -24,4 +27,3 @@ export type {
   StreakRecordResult,
   StreakSnapshot,
 } from "./types";
-

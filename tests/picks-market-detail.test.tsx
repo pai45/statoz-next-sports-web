@@ -12,18 +12,17 @@ const market: PickMarket = { id: "ipl_pjk_rcb_winner", sport: "cricket", leagueL
 const input = { market, outcome: bengaluru, stakeOz: 112, balanceOz: 1000 };
 const placed = { ok: true as const, position: {} as PickPosition };
 
-test("two Bengaluru shares cost 112 Oz, pay 200 and earn 88 profit", () => {
+test("112 Oz on Bengaluru returns 200 and earns 88 profit", () => {
   const quote = quotePickOrder(market, bengaluru, 112, 1000);
   assert.equal(quote.error, null);
-  assert.equal(quote.shares, 2);
   assert.equal(quote.maxPayoutOz, 200);
   assert.equal(quote.profitOz, 88);
   assert.equal(quote.balanceAfter, 888);
 });
 
 test("invalid, fractional, over-balance and insufficient stakes cannot submit", () => {
-  for (const stake of [0, -56, 57, 56.5, NaN, 1008]) assert.ok(quotePickOrder(market, bengaluru, stake, 1000).error);
-  assert.match(quotePickOrder(market, bengaluru, 56, 40).error!, /Not enough/);
+  for (const stake of [0, -56, 56.5, NaN, 1008]) assert.ok(quotePickOrder(market, bengaluru, stake, 1000).error);
+  assert.match(quotePickOrder(market, bengaluru, 56, 40).error!, /exceeds/);
   assert.equal(quotePickOrder(market, punjab, 44, 44).balanceAfter, 0);
 });
 
@@ -49,7 +48,7 @@ test("one confirmation cannot spend twice, including a reentrant submit", () => 
   let writes = 0;
   const services = { authorize: () => true, place: () => { writes++; submission.submit(input, services); return placed; } };
   const result = submission.submit(input, services);
-  assert.deepEqual(result.success, { outcomeLabel: "Bengaluru", stakeOz: 112, shares: 2, maxPayoutOz: 200 });
+  assert.deepEqual(result.success, { outcomeLabel: "Bengaluru", stakeOz: 112, maxPayoutOz: 200 });
   submission.submit(input, services);
   assert.equal(writes, 1);
   submission.reset();
@@ -87,7 +86,7 @@ test("history ranges sort by timestamp without padding sparse ranges with older 
 });
 
 test("shared form labels the stake, says what it wins, exposes validation and gates guests", () => {
-  const order: PickOrder = { stakeOz: 112, setStakeOz() {}, phase: "idle", confirm() {}, quote: quotePickOrder(market, bengaluru, 112, 1000), error: null, balance: 1000, isAuthenticated: false, hydrating: false };
+  const order: PickOrder = { amount: "112", stakeOz: 112, setStakeOz() {}, phase: "idle", confirm() {}, quote: quotePickOrder(market, bengaluru, 112, 1000), error: null, balance: 1000, isAuthenticated: false, hydrating: false };
   const html = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={order} />);
   assert.match(html, /<label for=/);
   assert.match(html, /<button[^>]*type="submit"[^>]*>.*?Log in.*?<\/button>/);
@@ -99,7 +98,7 @@ test("shared form labels the stake, says what it wins, exposes validation and ga
   assert.match(error, /aria-invalid="true"/);
   const pending = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={{ ...order, phase: "submitting" }} />);
   assert.match(pending, /<button[^>]*type="submit"[^>]*disabled=""[^>]*aria-busy="true"[^>]*>.*?Confirming….*?<\/button>/);
-  const poor = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={{ ...order, isAuthenticated: true, balance: 40, quote: quotePickOrder(market, bengaluru, 56, 40) }} />);
+  const poor = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={{ ...order, isAuthenticated: true, balance: 0, quote: quotePickOrder(market, bengaluru, 112, 0) }} />);
   assert.match(poor, /href="\/shop\?tab=coins"/);
   assert.doesNotMatch(poor, /type="submit"/);
   const locked = renderToStaticMarkup(<PickOrderForm outcome={bengaluru} order={{ ...order, phase: "placed" }} />);

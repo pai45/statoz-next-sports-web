@@ -1,8 +1,16 @@
-/* The match page's tabs, a level up: named, lit from below where you are. */
-.bar { position: relative; width: 100%; min-width: 0; border-bottom: 1px solid var(--ds-color-border-subtle); background: linear-gradient(180deg, rgb(10 14 23 / 62%), rgb(10 14 23 / 30%)); }
+/* The second row of the top bar, on the same ground: named tabs, lit from below where you are. Its line closes the two. */
+.bar { position: relative; isolation: isolate; width: 100%; min-width: 0; border-bottom: 1px solid rgb(148 163 184 / 20%); }
+/* The top bar's lights (platform-top-bar.module.css) go on from where it ends. Over the arena of the Quiz tab they run out, so no name stands on a hard edge. */
+.bar::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; mask-image: linear-gradient(#000, rgb(0 0 0 / 76%) 60%, rgb(0 0 0 / 30%));
+  background:
+    radial-gradient(54% 760px at 0 61px, rgb(40 120 255 / 30%), rgb(40 120 255 / 9%) 50%, transparent),
+    radial-gradient(54% 760px at 100% 61px, rgb(146 84 255 / 30%), rgb(146 84 255 / 9%) 50%, transparent),
+    linear-gradient(90deg, rgb(40 120 255 / 6%), transparent 36% 64%, rgb(146 84 255 / 6%)), #0a0e17;
+}
 .inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--ds-dashboard-gutter); }
 .tabs { grid-column: 2; display: flex; min-width: 0; }
-.tabs button { position: relative; display: flex; flex: none; align-items: center; justify-content: center; gap: 10px; min-width: 146px; min-height: 56px; padding: 0 14px; border: 0; background: none; color: #b6c2d4; font: 700 14px/1 var(--ds-font-display); cursor: pointer; }
+.tabs button { position: relative; display: flex; flex: none; align-items: center; justify-content: center; gap: 10px; min-width: 146px; min-height: 52px; padding: 0 14px; border: 0; background: none; color: #b6c2d4; font: 700 14px/1 var(--ds-font-display); cursor: pointer; }
 .tabs button:hover { color: #fff; background: linear-gradient(0deg, rgb(148 163 184 / 12%), transparent 80%); }
 .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { color: #fff; background: linear-gradient(0deg, rgb(92 223 255 / 20%), transparent 80%); }
 .tabs [aria-selected="true"]::after { content: ""; position: absolute; z-index: 1; inset: auto 0 -1px; height: 3px; background: var(--ds-color-accent-cyan); box-shadow: 0 0 14px var(--ds-color-accent-cyan); }
@@ -25,6 +33,12 @@
 }
 /* A phone keeps the chosen sport's name; the others stand as their icons. */
 @media (max-width: 767px) {
+  .bar::before {
+    background:
+      radial-gradient(80% 540px at 0 51px, rgb(40 120 255 / 30%), rgb(40 120 255 / 9%) 50%, transparent),
+      radial-gradient(80% 540px at 100% 51px, rgb(146 84 255 / 30%), rgb(146 84 255 / 9%) 50%, transparent),
+      linear-gradient(90deg, rgb(40 120 255 / 7%), transparent 36% 64%, rgb(146 84 255 / 7%)), #0a0e17;
+  }
   .inner { grid-template-columns: minmax(0, 1fr) auto; }
   .tabs { position: relative; grid-column: 1; margin-left: calc(var(--ds-dashboard-gutter) * -1); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
@@ -35,9 +49,11 @@
   .tools { grid-column: 2; }
 }
 
-/* On the match home the bar stays under the header, so the next sport is never a long scroll away. */
-.bar[data-search] { position: sticky; top: calc(var(--ds-dashboard-header-height) - 1px); z-index: 20; backdrop-filter: blur(18px); }
-.bar[data-search]:is([data-stuck], [data-search="open"]) { background: var(--ds-color-background-primary); backdrop-filter: none; }
+/* On the match home the bar stays under the header, so the next sport is never a long scroll away. Its place never eases (reduced motion gives everything a moment's transition), or useStuck reads the old one. */
+.bar[data-search] { transition: none; position: sticky; top: calc(var(--ds-dashboard-header-height) - 1px); z-index: 20; }
+/* The page has the same light, so the bar's own ground only comes up once cards pass behind it. */
+.bar[data-search]::before { visibility: hidden; mask-image: none; }
+.bar[data-search]:is([data-stuck], [data-search="open"])::before { visibility: visible; }
 
 /* A bar with a search: its tabs step aside, left to right, while the field takes their place. */
 .bar[data-search] :is(.tabs, .tools) button { transition: opacity 240ms ease, transform 320ms cubic-bezier(.22, .9, .24, 1), color 200ms ease; transition-delay: calc(80ms + var(--i, 3) * 28ms); }

@@ -15,8 +15,9 @@ import { revealForBatch, revealForPosition } from "../src/features/picks/compone
 import { Swap } from "../src/features/picks/components/pick-parts";
 import { PicksScreen } from "../src/features/picks/components/picks-screen";
 import { answersInOrder, chartScale, historyRanges, lineColors, matchOf, paidBack, pickHeading, pickSubject, scoreOf, spaceLabels } from "../src/features/picks/market-detail-presentation";
-import { snapStake } from "../src/features/picks/order";
-import { openPicksLike, readPicks, settleAllClaimable } from "../src/features/picks/state/picks-store";
+import { quotePickOrder } from "../src/features/picks/order";
+import { betSummary, MyBets } from "../src/features/picks/components/my-bets";
+import { openPicksLike, placePick, readPicks, settleAllClaimable, selectPositionsForMarket } from "../src/features/picks/state/picks-store";
 import { matchDemoAnchor } from "../src/mocks/matches/anchor";
 import { matchById } from "../src/mocks/matches/catalog";
 import { pickMarketById, pickMarkets } from "../src/mocks/picks";
@@ -94,13 +95,25 @@ test("a score is shown only once there is one, and never for a match that is ove
   }
 });
 
-test("a stake settles on whole steps: at least one, never more than you have", () => {
-  assert.equal(snapStake(100, 56, 1000), 56);
-  assert.equal(snapStake(112, 56, 1000), 112);
-  assert.equal(snapStake(0, 56, 1000), 56);
-  assert.equal(snapStake(NaN, 56, 1000), 56);
-  assert.equal(snapStake(9_999_999, 56, 1000), 952);
-  assert.equal(snapStake(56, 56, 10), 56);
+test("stakes can use a single Oz, an arbitrary amount or the entire balance", () => {
+  const market = pick("ipl_pjk_rcb_winner"), outcome = market.outcomes[1];
+  for (const stake of [1, 9, 57, 100, 1000]) {
+    const quote = quotePickOrder(market, outcome, stake, 1000);
+    assert.equal(quote.error, null);
+    assert.equal(quote.maxStake, 1000);
+    assert.equal(quote.maxPayoutOz, Math.floor(stake * 100 / 56));
+    assert.equal(quote.balanceAfter, 1000 - stake);
+  }
+  assert.equal(quotePickOrder(market, outcome, 1, 1).error, null);
+});
+
+test("a linked match shows its score including zero, and an unlinked live market can provide its own", () => {
+  const live = pick("epl_cfc_new_result");
+  assert.deepEqual(scoreOf(live), ["0", "1"]);
+  assert.match(seen(page(live)), /Chelsea 0 – 1 .*Newcastle/);
+  const unlinked = pick("ipl_pjk_rcb_winner");
+  assert.equal(scoreOf(unlinked), null);
+  assert.deepEqual(scoreOf({ ...unlinked, homeScore: "150/4 (20 ov)", awayScore: "27/1 (3 ov)" }), ["150/4", "27/1"]);
 });
 
 test("the chart uses its height without making a small move look like a leap", () => {
@@ -139,6 +152,31 @@ test("a refund and a loss are one figure, a win is two", () => {
   assert.equal(seen(renderToStaticMarkup(<Swap stake={64} back={0} end="lost" />)), "−64");
   assert.match(renderToStaticMarkup(<Swap stake={64} back={0} end="lost" />), /aria-label="64 Oz lost"/);
   assert.match(renderToStaticMarkup(<Swap stake={112} back={200} />), /aria-label="112 Oz in, 200 Oz to win"/);
+});
+
+test("repeat bets keep separate stakes, share buttons and locked returns", () => {
+  const saved = new Map<string, string>();
+  Object.assign(globalThis, { window: { localStorage: { getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => void saved.set(key, value) }, addEventListener() {}, removeEventListener() {} } });
+  try {
+    const start = readEconomy().coins;
+    const bet = (stakeOz: number) => placePick({ marketId: "epl_cfc_new_result", outcomeId: "new", stakeOz });
+    assert.equal(bet(2.5).ok, false);
+    assert.equal(bet(start + 1).ok, false);
+    assert.equal(bet(37).ok, true);
+    assert.equal(bet(1).ok, true);
+    assert.equal(readEconomy().coins, start - 38);
+    const market = pick("epl_cfc_new_result");
+    const positions = selectPositionsForMarket(readPicks(), market.id);
+    assert.deepEqual(positions.map((p) => p.stakeOz), [1, 37]);
+    assert.notEqual(positions[0].id, positions[1].id);
+    const html = render(<MyBets market={market} positions={positions} onClaim={() => {}} />);
+    assert.match(html, /Share bet on Newcastle, 1 Oz[\s\S]*Share bet on Newcastle, 37 Oz/);
+    assert.doesNotMatch(html, /barcode|#000|>Share<|>Bet slip<|Chelsea vs Newcastle result/);
+    const summary = betSummary(market, positions[1], "UTC");
+    assert.match(summary.text, /Stake 37 Oz · To win 68 Oz/);
+    assert.ok(!summary.text.includes(positions[1].id));
+    assert.equal(paidBack({ ...market, status: "settled", resolvedOutcomeId: "new" }, positions[1]), 68);
+  } finally { Reflect.deleteProperty(globalThis, "window"); }
 });
 
 test("claiming everything at once pays once, and a refund is neither won nor lost", () => {

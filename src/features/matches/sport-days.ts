@@ -1,10 +1,7 @@
 import type { SportMatch } from "@/domain/matches";
-import { marketCanBuy, type PickMarket } from "@/domain/predictions";
 import type { Sport } from "@/domain/sports";
 import { fixturesForSport, leagueById, matchDemoAnchor, motorsportWeekendFor } from "@/mocks/matches";
-import { pickMarkets } from "@/mocks/picks";
 
-import { picksFor } from "./match-page/match-picks";
 import { selectWeekendUpdate } from "./motorsport-weekend";
 import type { MatchLeague } from "./types";
 
@@ -39,12 +36,26 @@ export function sportDays(sport: Sport, timeZone: string): SportDay[] {
 /** Where the page opens: today, or else the next day with a match, or the last one there was. */
 export const openingDay = (days: SportDay[], today: string) => days.find(({ key }) => key >= today) ?? days.at(-1);
 
+/** The date so many days on, or back. */
+export const shiftDay = (key: string, by: number) => new Date(Date.parse(key) + by * 86_400_000).toISOString().slice(0, 10);
+
+/** A month, as 2026-08, for a calendar whose weeks start on Monday: the places left empty before its first day, then its days. */
+export function calendarMonth(month: string): { title: string; blanks: number; keys: string[] } {
+  const first = new Date(`${month}-01`), length = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  return {
+    title: new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(first),
+    blanks: (first.getUTCDay() + 6) % 7,
+    keys: Array.from({ length }, (_, index) => shiftDay(`${month}-01`, index)),
+  };
+}
+
 /** What a day's tile says. This week goes by its weekdays, the rest of the year by month. */
-export function dayTile(key: string, today: string): { over: string; date: number; full: string } {
+export function dayTile(key: string, today: string): { over: string; weekday: string; date: number; full: string } {
   const at = Date.parse(key), ahead = Math.round((at - Date.parse(today)) / 86_400_000);
   const say = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "UTC" }).format(at);
   return {
     over: ahead === 0 ? "Today" : say(Math.abs(ahead) < 7 ? { weekday: "short" } : { month: "short" }),
+    weekday: say({ weekday: "short" }),
     date: new Date(at).getUTCDate(),
     full: `${ahead === 0 ? "Today, " : ""}${say({ weekday: "long", day: "numeric", month: "long", year: "numeric" })}`,
   };
@@ -57,16 +68,4 @@ export function byLeague(matches: SportMatch[], follows: (match: SportMatch) => 
     const league = leagueById(id);
     return league ? [{ league, matches: mineFirst.filter(({ leagueId }) => leagueId === id) }] : [];
   });
-}
-
-const picksInARow = 4, dayPicks = 3;
-
-/** One row of picks for a day: the ones on its matches, a different match each while there are enough, and the season's. */
-export function picksForDay({ sport, matches, isToday, holds }: { sport: Sport; matches: SportMatch[]; isToday: boolean; /** You have coins in it. */ holds: (market: PickMarket) => boolean }): PickMarket[] {
-  const own = matches.map((match) => picksFor(match).filter((market) => holds(market) || (match.status !== "finished" && marketCanBuy(market))));
-  const rounds = Array.from({ length: Math.max(0, ...own.map(({ length }) => length)) }, (_, round) => own.flatMap((markets) => markets[round] ?? [])).flat();
-  const open = pickMarkets.filter((market) => market.sport === sport && marketCanBuy(market));
-  const loose = isToday ? open.filter(({ matchId, type }) => !matchId && type !== "future") : [];
-  const day = [...rounds.filter(holds), ...rounds.filter((market) => !holds(market)), ...loose].slice(0, dayPicks);
-  return [...day, ...open.filter(({ type }) => type === "future")].slice(0, picksInARow);
 }

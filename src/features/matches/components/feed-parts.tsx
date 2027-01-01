@@ -5,7 +5,6 @@ import { Children, isValidElement, type ReactNode } from "react";
 
 import type { SportMatch } from "@/domain/matches";
 import type { PickMarket } from "@/domain/predictions";
-import type { Sport } from "@/domain/sports";
 import { useAuthSession } from "@/features/auth";
 import { usePickTrading } from "@/features/picks/components/pick-trading";
 import { selectClaimable, selectPositionsForMarket, usePicks } from "@/features/picks/state/picks-store";
@@ -40,7 +39,6 @@ export function usePickCovers() {
   const { openTrade, claim, overlays } = usePickTrading();
   const yours = (market: PickMarket) => (isAuthenticated ? selectPositionsForMarket(picks, market.id) : []);
   return {
-    yours,
     /** Picks with a result of yours to collect. */
     waiting: isAuthenticated ? [...new Set(selectClaimable(picks).flatMap(({ marketId }) => pickMarketById(marketId) ?? []))] : [],
     cover: (market: PickMarket) => <PickCover key={market.id} market={market} about={pickAbout(market)} positions={yours(market)} onPick={openTrade} onClaim={claim} />,
@@ -49,11 +47,11 @@ export function usePickCovers() {
 }
 
 /** Finished matches with a result of yours that you have not opened yet, the latest you entered first. */
-export function useSealedResults(sport?: Sport): SportMatch[] {
+export function useSealedResults(): SportMatch[] {
   const { predictions } = usePredictions();
   const { isAuthenticated } = useAuthSession();
   if (!isAuthenticated) return [];
-  return [...new Set(selectPersonalPredictions(Object.values(predictions), matchById, quizForMatch, (match) => (sport ? match.sport === sport : match.sport !== "tennis")).filter(({ reveal }) => reveal).map(({ match }) => match))];
+  return [...new Set(selectPersonalPredictions(Object.values(predictions), matchById, quizForMatch, (match) => match.sport !== "tennis").filter(({ reveal }) => reveal).map(({ match }) => match))];
 }
 
 /** The free quiz of a match: the one there is always something to win on. */

@@ -2,10 +2,9 @@
 
 import { useMemo } from "react";
 
-import { avatarOptionById } from "@/features/onboarding";
 import { useEconomy } from "@/features/economy";
-import { playerCardForId, portraitForCard } from "@/features/packs";
-import { shopFrames } from "@/features/shop";
+import { avatarFace } from "@/features/shop/lib/shop-art";
+import { shopFrames } from "@/mocks/shop";
 
 import { usePlayerProgress } from "./player-progress";
 import { useIsHydrated, useProfileIdentity } from "./profile-identity";
@@ -48,15 +47,12 @@ export function usePlayerStanding(): PlayerStanding {
   return useMemo(
     () => ({
       displayName: identity.displayName || playerDisplayName,
-      avatarSrc: (() => {
-        const card = playerCardForId(identity.avatarId);
-        return card && economy.owned.avatarIds.includes(card.id) ? portraitForCard(card) ?? avatarOptionById(identity.avatarId).src : avatarOptionById(identity.avatarId).src;
-      })(),
+      avatarSrc: avatarFace(economy.owned.avatarIds.includes(identity.avatarId) ? identity.avatarId : economy.equipped.avatarId ?? undefined),
       totalXp: progress.totalXp,
       level: progress.level,
       ready: hydrated,
       frameColor: economy.equipped.frameId ? shopFrames.find((frame) => frame.id === economy.equipped.frameId)?.color : undefined,
     }),
-    [economy.equipped.frameId, economy.owned.avatarIds, hydrated, identity.avatarId, identity.displayName, progress.totalXp, progress.level],
+    [economy.equipped.avatarId, economy.equipped.frameId, economy.owned.avatarIds, hydrated, identity.avatarId, identity.displayName, progress.totalXp, progress.level],
   );
 }

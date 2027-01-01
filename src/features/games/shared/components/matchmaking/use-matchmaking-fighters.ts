@@ -1,7 +1,8 @@
 "use client";
 
-import { avatarForName, avatarOptionById } from "@/features/onboarding";
+import { avatarForName } from "@/features/onboarding";
 import { playerDisplayName, useProfileIdentity } from "@/features/profile";
+import { avatarFace } from "@/features/shop/lib/shop-art";
 
 import type { MatchmakingFighter } from "./types";
 
@@ -18,7 +19,7 @@ export function useMatchmakingPlayer(badge?: string): MatchmakingFighter {
   const identity = useProfileIdentity();
   return {
     name: identity.displayName || playerDisplayName,
-    avatar: avatarOptionById(identity.avatarId).src,
+    avatar: avatarFace(identity.avatarId),
     badge,
   };
 }

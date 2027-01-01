@@ -1,1 +1,1 @@
-export type { FollowableLeague, FollowableTeam } from "./followable-league";
+export type { Club, FollowableLeague, FollowableTeam } from "./followable-league";

@@ -1,6 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -10,11 +11,11 @@ import {
   type ReactNode,
 } from "react";
 
-import { loginHref, sanitizeReturnTo } from "../return-path";
 import { useAuthSession } from "../state/auth-session";
 import type { AuthGateRequest } from "../types";
 
-import { AuthGateDialog } from "./auth-gate-dialog";
+// Only a guest who presses something needs it, so it does not weigh on every page.
+const LoginSheet = dynamic(() => import("./login-sheet").then((file) => file.LoginSheet), { ssr: false });
 
 type AuthGateContextValue = {
   requireAuth: (request: AuthGateRequest) => boolean;
@@ -24,7 +25,6 @@ const AuthGateContext = createContext<AuthGateContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
   const session = useAuthSession();
   const [request, setRequest] = useState<AuthGateRequest | null>(null);
 
@@ -41,24 +41,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => ({ requireAuth }), [requireAuth]);
 
   const close = useCallback(() => setRequest(null), []);
-  const continueToLogin = useCallback(() => {
-    if (!request) return;
-    const current = `${pathname}${window.location.search}${window.location.hash}`;
-    const returnTo = sanitizeReturnTo(request.returnTo ?? current);
-    setRequest(null);
-    router.push(loginHref(returnTo));
-  }, [pathname, request, router]);
 
   return (
     <AuthGateContext.Provider value={value}>
       {children}
-      {request ? (
-        <AuthGateDialog
-          request={request}
-          onCancel={close}
-          onContinue={continueToLogin}
-        />
-      ) : null}
+      {request ? <LoginSheet request={request} here={`${pathname}${window.location.search}`} onClose={close} /> : null}
     </AuthGateContext.Provider>
   );
 }

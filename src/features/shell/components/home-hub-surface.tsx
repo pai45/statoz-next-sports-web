@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { Lights } from "@/shared/ui";
+
 import styles from "./home-hub-surface.module.css";
 
 /**
@@ -14,7 +16,7 @@ const lit = /^\/(?:picks\/?)?$/;
 export function HomeHubSurface({ children }: { children: ReactNode }) {
   return (
     <div className={styles.surface}>
-      {lit.test(usePathname()) ? <div className={`${styles.background} ${styles.lights}`} /> : null}
+      {lit.test(usePathname()) ? <Lights /> : null}
       {children}
     </div>
   );

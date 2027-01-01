@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 import type { Sport } from "@/domain/sports";
+import { clubByKey } from "@/mocks/onboarding/followable-leagues";
 import { randomPlayerTag } from "@/shared/utils";
 
 import type { ProfileIdentity } from "../types";
@@ -30,7 +31,7 @@ const noIdentity: ProfileIdentity = Object.freeze({
   bannerId: "",
   primarySport: "football",
   followedLeagueIds: Object.freeze([]) as unknown as string[],
-  favoriteTeams: Object.freeze({}) as Record<string, string>,
+  clubs: Object.freeze([]) as unknown as string[],
   playerTag: null,
   timeZoneId: null,
 });
@@ -59,14 +60,10 @@ function parse(raw: string): ProfileIdentity {
   if (!parsed || typeof parsed !== "object") return noIdentity;
   const record = parsed as Record<string, unknown>;
 
-  const teams: Record<string, string> = {};
-  if (record.favoriteTeams && typeof record.favoriteTeams === "object") {
-    for (const [league, team] of Object.entries(
-      record.favoriteTeams as Record<string, unknown>,
-    )) {
-      if (typeof team === "string") teams[league] = team;
-    }
-  }
+  const strings = (value: unknown) => (Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string") : []);
+  // Before 2027 a profile held one club per league, and two leagues went by other ids.
+  const league = (id: string) => ({ "23810": "t20i", formula1: "f1" })[id] ?? id;
+  const clubs = Array.isArray(record.clubs) ? strings(record.clubs) : Object.entries(record.favoriteTeams ?? {}).map(([id, team]) => `${league(id)}/${team}`);
 
   return {
     displayName: typeof record.displayName === "string" ? record.displayName.trim() : "",
@@ -76,12 +73,8 @@ function parse(raw: string): ProfileIdentity {
       typeof record.primarySport === "string"
         ? (record.primarySport as Sport)
         : "football",
-    followedLeagueIds: Array.isArray(record.followedLeagueIds)
-      ? record.followedLeagueIds.filter(
-          (id): id is string => typeof id === "string",
-        )
-      : [],
-    favoriteTeams: teams,
+    followedLeagueIds: strings(record.followedLeagueIds).map(league),
+    clubs: clubs.filter((key) => clubByKey(key)),
     playerTag: typeof record.playerTag === "string" ? record.playerTag : null,
     timeZoneId: typeof record.timeZoneId === "string" ? record.timeZoneId : null,
   };
@@ -195,25 +188,19 @@ export function saveTimeZone(timeZoneId: string): void {
   patch({ timeZoneId });
 }
 
-/** The clubs editor commits all three of its fields together or not at all. */
-export function saveFollowing(following: {
-  primarySport: Sport;
-  followedLeagueIds: string[];
-  favoriteTeams: Record<string, string>;
-}): void {
-  patch(following);
+/** The leagues you follow are your clubs', and your sport is your first club's. */
+function following(keys: readonly string[]): Partial<ProfileIdentity> {
+  const clubs = keys.flatMap((key) => clubByKey(key) ?? []);
+  return { clubs: clubs.map(({ key }) => key), followedLeagueIds: [...new Set(clubs.map(({ key }) => key.split("/")[0]))], ...(clubs[0] ? { primarySport: clubs[0].sport } : {}) };
 }
 
-/** What finishing onboarding hands over, in one write. */
-export function saveProfileSetup(setup: {
-  displayName: string;
-  avatarId: string;
-  bannerId: string;
-  primarySport: Sport;
-  followedLeagueIds: string[];
-  favoriteTeams: Record<string, string>;
-}): void {
-  patch(setup);
+export function saveClubs(clubs: readonly string[]): void {
+  patch(following(clubs));
+}
+
+/** What signing up hands over, in one write. */
+export function saveProfileSetup({ clubs, ...player }: { displayName: string; avatarId: string; bannerId: string; clubs: readonly string[] }): void {
+  patch({ ...player, ...following(clubs) });
 }
 
 /**

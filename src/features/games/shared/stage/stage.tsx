@@ -8,6 +8,7 @@ import { BoltIcon, CheckIcon, ChevronLeftIcon, CloseIcon, StarIcon, TrophyIcon }
 import type { Sport } from "@/domain/sports";
 import { publicAsset } from "@/shared/config";
 import { useCountUp, useKeyboardOpen } from "@/shared/hooks";
+import { formatInt } from "@/shared/utils";
 
 import type { QuizRoom } from "../../quiz/components/arena-shell";
 import type { GameId } from "../../types";
@@ -122,7 +123,15 @@ export function Chase() {
   );
 }
 
-type CtaProps = { title: ReactNode; note?: ReactNode; disabled?: boolean } & ({ onPress: () => void; href?: undefined } | { href: string; onPress?: undefined });
+type CtaProps = {
+  title: ReactNode;
+  note?: ReactNode;
+  /** What a press costs. A button that spends coins is gold, and no other button is. */
+  price?: number;
+  /** What it cost before an offer, struck through beside the price. */
+  was?: number;
+  disabled?: boolean;
+} & ({ onPress: () => void; href?: undefined } | { href: string; onPress?: undefined });
 
 /** Two chevrons, pointing up. */
 export function Climb({ size = 22 }: { size?: number }) {
@@ -134,22 +143,33 @@ export function Climb({ size = 22 }: { size?: number }) {
 }
 
 /** The one main button. With an address it takes this screen's place, so Back still leads out of the games. */
-export function Cta({ title, note, disabled = false, onPress, href }: CtaProps) {
+export function Cta({ title, note, price, was, disabled = false, onPress, href }: CtaProps) {
+  const pays = price === undefined ? undefined : true;
   const body = (
     <>
+      {pays ? <i className={styles.gild} aria-hidden /> : null}
       <span>
         <strong>{title}</strong>
         {note ? <small>{note}</small> : null}
       </span>
+      {pays ? (
+        <b className={styles.cost}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, a small local icon */}
+          <img src={publicAsset("/assets/icons/oz_coins.svg")} alt="" width={22} height={22} />
+          {was ? <s aria-label={`${formatInt(was)} before`}>{formatInt(was)}</s> : null}
+          {formatInt(price!)}
+          <span className="sr-only"> coins</span>
+        </b>
+      ) : null}
       <Chase />
     </>
   );
   return href === undefined ? (
-    <button type="button" className={styles.cta} disabled={disabled} onClick={onPress}>
+    <button type="button" className={styles.cta} data-pay={pays} disabled={disabled} onClick={onPress}>
       {body}
     </button>
   ) : (
-    <Link href={href} replace className={styles.cta}>
+    <Link href={href} replace className={styles.cta} data-pay={pays}>
       {body}
     </Link>
   );

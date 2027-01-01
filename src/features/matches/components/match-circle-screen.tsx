@@ -31,7 +31,7 @@ import {
 } from "@/domain/matches";
 import { useProfileIdentity } from "@/features/profile";
 import { matchDemoAnchor } from "@/mocks/matches";
-import { avatarOptionById } from "@/mocks/onboarding";
+import { avatarFace } from "@/features/shop/lib/shop-art";
 import { useDemoNow, useKeyboardOpen } from "@/shared/hooks";
 
 import {
@@ -364,7 +364,7 @@ function PostTile({
   const owned = post.author.id === author.id;
   const liked = post.likedBy.includes(author.id);
   // Your own face follows your profile, so changing it carries to older posts.
-  const face = avatarOptionById(owned ? author.avatarId : post.author.avatarId);
+  const face = avatarFace(owned ? author.avatarId : post.author.avatarId);
 
   return (
     <div
@@ -384,7 +384,7 @@ function PostTile({
         // eslint-disable-next-line @next/next/no-img-element -- a static avatar.
         <img
           className={[styles.avatar, owned ? styles.avatarOwn : ""].filter(Boolean).join(" ")}
-          src={face.src}
+          src={face}
           alt=""
           width={38}
           height={38}

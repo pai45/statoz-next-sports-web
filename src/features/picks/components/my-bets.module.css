@@ -1,0 +1,110 @@
+.bets {
+  --gold: var(--ds-color-accent-gold);
+  --cyan: var(--ds-color-accent-cyan);
+  min-width: 0;
+  container-type: inline-size;
+}
+.heading, .heading h3, .total, .figures b { display: flex; align-items: center; }
+.heading { justify-content: space-between; gap: 12px; margin-bottom: 14px; min-height: 32px; }
+.heading h3 { gap: 12px; font: 800 16px/1.2 var(--display); }
+.heading h3::before {
+  content: ""; width: 15px; height: 17px; transform: skewX(-18deg);
+  background: linear-gradient(90deg, var(--home) 0 6px, transparent 6px 9px, var(--away) 9px);
+}
+.total { gap: 6px; color: var(--gold); font: 800 16px/1 var(--display); }
+.total span, .empty { color: #cdd6e3; font: 500 14px/1.4 var(--ds-font-body); }
+.slips { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+
+/* Punch through both the gilt rim and the paper where the stub tears off. */
+.slip {
+  --stub: 76px;
+  --tear: calc(100% - var(--stub));
+  --stamp: #c3cee2;
+  --paper: linear-gradient(118deg, #fff1b8, #ffd65f 46%, #ffbf26);
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub);
+  filter: drop-shadow(0 6px 9px rgb(0 0 0 / 22%));
+}
+.slip::before, .slip::after {
+  content: ""; position: absolute; clip-path: var(--cut);
+  mask: radial-gradient(circle at var(--tear) 0, transparent 9px, black 10px),
+    radial-gradient(circle at var(--tear) 100%, transparent 9px, black 10px);
+  mask-composite: intersect;
+}
+.slip::before {
+  inset: 0; z-index: -2;
+  background: linear-gradient(110deg, #fff5c6, #f6bb2f 9%, #81673b 27%, #495475 54%, #ffdb73 84%, #fff2ba);
+}
+.slip::after {
+  inset: 1.5px; z-index: -1; --tear: calc(100% - var(--stub) + 1.5px);
+  background:
+    radial-gradient(ellipse 45% 140% at 0 100%, color-mix(in srgb, var(--fill) 44%, transparent), transparent),
+    linear-gradient(105deg, #202b41, #101827 64%, #222c3d);
+}
+.face {
+  position: relative; min-width: 0; padding: 16px 24px 16px 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 28px;
+}
+.face::after {
+  content: ""; position: absolute; top: 12px; bottom: 12px; right: -1px; width: 2px;
+  background: repeating-linear-gradient(#ffde8080 0 5px, transparent 5px 10px);
+}
+.state, .figures span { font: 800 12px/1.2 var(--display); letter-spacing: .07em; text-transform: uppercase; }
+.state { display: flex; align-items: center; gap: 7px; margin-left: auto; color: var(--stamp); }
+.state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 9px currentColor; }
+.slip[data-state="live"], .slip[data-state="lost"] { --stamp: #ff8989; }
+.slip[data-state="won"] { --stamp: var(--ds-color-accent-lime); }
+.slip[data-state="void"] { --stamp: var(--gold); }
+.slip[data-state="won"] .state::before { width: 12px; height: 7px; border-radius: 0; border: solid; border-width: 0 0 3px 3px; background: none; box-shadow: none; transform: translateY(-2px) rotate(-45deg); }
+
+.identity, .figures { display: flex; align-items: center; }
+.identity { min-width: 0; gap: 14px; overflow-wrap: anywhere; }
+.mark { flex: none; filter: drop-shadow(0 4px 6px #0007); }
+.identity strong { display: block; font: 800 20px/1.2 var(--display); }
+.identity time { display: block; font-variant-numeric: tabular-nums; margin-top: 4px; color: #d0daec; font-size: 14px; line-height: 1.25; }
+.figures { flex: none; gap: 18px; }
+.figures span { display: grid; gap: 4px; color: #b7c8e0; font-size: 11px; min-width: 78px; }
+.figures b { gap: 7px; color: #fff; font: 800 22px/1.25 var(--display); letter-spacing: .02em; }
+.figures span:last-child b { color: var(--gold); }
+.slip[data-state="won"] .figures span:last-child b, .slip[data-state="lost"] .figures span:last-child b { color: var(--stamp); }
+.figures i { height: 12px; width: 25px; flex: none; margin-top: 15px; background: #899db9; clip-path: polygon(0 38%, 62% 38%, 62% 0, 100% 50%, 62% 100%, 62% 62%, 0 62%); }
+
+.claim, .share, .more {
+  display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; border: 0;
+  font: 800 14px/1 var(--display); background: none; color: var(--cyan);
+}
+.share { place-self: center; width: 44px; padding: 0; }
+.share svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.share:hover { color: white; }
+.share:active svg { transform: scale(.92); }
+.claim { grid-column: 1 / -1; width: 100%; clip-path: var(--small-cut); color: #0a1527; background: var(--paper); box-shadow: inset 0 -3px #bf8920; text-transform: uppercase; }
+.claim:hover { filter: brightness(1.2); }
+.claim:active { transform: translateY(2px); box-shadow: none; }
+.slip .claim:focus-visible { box-shadow: inset 0 0 0 3px white; outline: none; }
+.more { margin: 12px auto 0; padding: 0 18px; }
+.more:hover { color: white; }
+.manual { display: block; margin-top: 12px; }
+.manual textarea { display: block; width: 100%; padding: 10px; background: #080f1f; color: white; font-size: 16px; }
+
+@container (max-width: 680px) {
+  .slip { --stub: 60px; }
+  .face { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 14px; }
+  .identity { gap: 10px; }
+  .identity strong { font-size: 16px; }
+  .identity time { font-size: 12px; }
+  .state { font-size: 10px; }
+  .mark { zoom: .8; }
+  .figures { grid-column: 1 / -1; gap: 14px; flex-wrap: wrap; border-top: 1px solid #c3d5f52b; padding-top: 10px; }
+  .figures span { font-size: 10px; min-width: 60px; }
+  .figures b { font-size: 18px; gap: 5px; }
+  .figures i { width: 18px; }
+  .total { font-size: 14px; }
+}
+@container (max-width: 349px) {
+  .slip { --stub: 56px; }
+  .face { padding: 12px 10px; }
+  .total span { display: none; }
+  .identity strong { font-size: 14px; }
+  .identity time { font-size: 11px; }
+  .figures { gap: 9px; }
+  .figures b { font-size: 16px; }
+}

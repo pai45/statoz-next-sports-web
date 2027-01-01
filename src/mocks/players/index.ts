@@ -1,11 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cardGamePortraitFor } from "@/features/packs/data/portrait-assets.card-game.generated";
-import { careerScopes, competitionNames, createStandings, cricketScopes, encodePeople, headlineStat, inOrder, mainBoards, leaders, normalizeName, playerPath, roleGroup, sameTeam, scoreKeys, statGroups, thumbPath, withScores, type Board, type ClubSpell, type Player, type PlayerCareer, type PlayerMap, type PlayerRecord, type TrophyShelf, type PlayerRank, type PlayerStandings, type PlayerSummary, type PlayerView, type StatFile, type StatRow } from "@/domain/players";
+import { boardsFor, careerScopes, createStandings, cricketScopes, encodePeople, headlineStat, inOrder, mainBoards, leaders, normalizeName, playerPath, roleGroup, sameTeam, scoreKeys, statGroups, thumbPath, withScores, type Board, type ClubSpell, type Player, type PlayerCareer, type PlayerMap, type PlayerRecord, type TrophyShelf, type PlayerRank, type PlayerStandings, type PlayerSummary, type PlayerView, type StatFile, type StatRow } from "@/domain/players";
 import { crestForSport, type SportTeam } from "@/domain/matches";
 import { sportOrder, type Sport } from "@/domain/sports";
 import type { SearchDirectory } from "@/features/matches/match-search";
-import { leagueHubSnapshots } from "@/mocks/leagues";
+import { leagueHubs, withInk } from "@/mocks/leagues";
 import { footballPlayerCards } from "@/mocks/packs/football-cards";
 import { selectPublishedPlayers } from "./publication";
 import { careerStats, careerThin, cricketCareer, cricketViews, formatsOf, iccRanksOf, poolOf, rankings, withCricketers } from "./cricket";
@@ -147,10 +147,10 @@ function cricketFile(scope: string): StatFile {
 }
 /** The league and team pages the search can open. */
 const searchDirectory = (): SearchDirectory => ({
-  leagues: ["epl", "laliga", "ipl", "nba", "f1", "fifa", "t20i", "mls", "wnba", "indy"].flatMap(id => leagueHubSnapshots.find(league => league.id === id) ?? [])
-    .map(({ id, sport, name, shortCode }) => ({ id, sport, name: competitionNames[id] ?? name, fullName: name, shortCode })),
-  teams: leagueHubSnapshots.filter(league => ["football", "cricket", "basketball"].includes(league.sport)).flatMap(league =>
-    [...new Map(league.groups.flatMap(group => group.rows.map(row => [row.competitor.id, inClubColours(league.id, row.competitor)] as const))).values()]
+  leagues: ["epl", "laliga", "ipl", "nba", "f1", "fifa", "t20i", "mls", "wnba", "indy"].flatMap(id => leagueHubs.find(league => league.id === id) ?? [])
+    .map(({ id, sport, name, fullName, shortCode }) => ({ id, sport, name, fullName, shortCode })),
+  teams: leagueHubs.filter(league => ["football", "cricket", "basketball"].includes(league.sport)).flatMap(league =>
+    league.teams
       .map(({ id, name, shortName, color, secondaryColor, badgeTextColor, crest }) => ({ league: league.id, sport: league.sport, team: { id, name, shortName, color, secondaryColor, badgeTextColor, crest } }))),
 });
 /** Everything under /players-data, by file name. */
@@ -192,10 +192,10 @@ const clubLooks = read<Record<string, [code: string, color: string, alt?: string
 /** A club anywhere in the world as a badge: its own code and colours, or initials on slate. */
 function clubBadge(name: string, sport: Sport): SportTeam {
   const [code, color, alt] = clubLooks[name] ?? [name.replace(/[^\p{L} ]/gu, "").split(" ").filter(Boolean).map((w, _, all) => all.length > 1 ? w[0] : w.slice(0, 3)).join("").slice(0, 3).toUpperCase(), "3b4a66", "8494ad"];
-  return inClubColours("", { id: name, name, shortName: code.slice(0, 4), color: "#" + color, secondaryColor: alt ? "#" + alt : undefined, crest: crestForSport(sport) });
+  return withInk({ id: name, name, shortName: code.slice(0, 4), color: "#" + color, secondaryColor: alt ? "#" + alt : undefined, crest: crestForSport(sport) });
 }
-const nbaBadges = new Map((leagueHubSnapshots.find(league => league.id === "nba")?.groups ?? []).flatMap(g => g.rows).map(r => [r.competitor.name, r.competitor]));
-const nbaBadge = (name: string) => { const found = [...nbaBadges].find(([own]) => sameTeam(name, own) || normalizeName(name).endsWith(normalizeName(own)))?.[1]; return found ? inClubColours("nba", found) : clubBadge(name, "basketball"); };
+const nbaBadges = new Map(leagueHubs.find(league => league.id === "nba")!.teams.map(team => [team.name, team]));
+const nbaBadge = (name: string) => { const found = [...nbaBadges].find(([own]) => sameTeam(name, own) || normalizeName(name).endsWith(normalizeName(own)))?.[1]; return found ?? clubBadge(name, "basketball"); };
 const youth = /\bU-?\d\d\b/, reserves = /\s(B|C|II|III|2|3)$/;
 /** Clubs, caps, trophies and seasons, ready to draw. */
 export function recordFor(p: Player): PlayerRecord | undefined {
@@ -213,15 +213,19 @@ export function recordFor(p: Player): PlayerRecord | undefined {
   return { clubs: clubs.map(c => ({ ...c, badge: badge(c.name) })), national: national.map(c => ({ ...c, badge: badge(c.name) })), trophies, seasons };
 }
 
-const kits = new Map(records.filter(p => p.kit?.[0]).map(p => [p.teams[0].league + "/" + p.teams[0].code, p.kit!]));
-/** A team in its real colours. The league snapshots give every NBA and IPL side the same one. */
-export function inClubColours(league: string, team: SportTeam): SportTeam {
-  const kit = ["nba", "ipl"].includes(league) ? kits.get(league + "/" + team.shortName) : undefined;
-  const own = kit ? { ...team, color: "#" + kit[0], secondaryColor: kit[1] ? "#" + kit[1] : team.secondaryColor } : team;
-  // White letters vanish on a white or pale crest, such as Leeds United's.
-  const [r, g, b] = own.color.slice(1).match(/../g)?.map(c => parseInt(c, 16)) ?? [0, 0, 0];
-  return (own.badgeTextColor ?? "#ffffff") === "#ffffff" && r * .299 + g * .587 + b * .114 > 165 ? { ...own, badgeTextColor: "#081019" } : own;
+const fielded = new Map<string, PlayerSummary[]>();
+/** Everybody with figures in a league, and those figures. A cricketer has others in every competition. */
+function peopleOf(sport: Sport, league: string): PlayerSummary[] {
+  if (!fielded.has(league)) fielded.set(league, sport === "cricket" && cricketScopes.includes(league) ? withScores(directory, "cricket", cricketFile(league), league) : directory.filter(p => p.teams[0].league === league));
+  return fielded.get(league)!;
 }
+/** The leaders of one league in each figure worth a board. */
+export function leagueBoards(sport: Sport, league: string, count = 10): { stat: string; top: PlayerSummary[] }[] {
+  return boardsFor(sport, league).map(board => ({ stat: board.stat, top: leaders(peopleOf(sport, league), board, count) })).filter(({ top }) => top.length > 2);
+}
+/** One side's people in a league, with their figures there. */
+export const sidePlayers = (sport: Sport, league: string, team: Pick<SportTeam, "id" | "name" | "shortName">): PlayerSummary[] =>
+  peopleOf(sport, league).filter(p => p.teams[0].id === team.id || p.teams[0].code === team.shortName || sameTeam(p.teams[0].team, team.name));
 
 export function teamRoster(league: string, id: string, code: string) {
   return directory.filter(p => p.teams.some(t => t.league === league && (t.id === id || t.code === code)));

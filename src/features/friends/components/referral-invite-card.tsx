@@ -30,7 +30,7 @@ export function ReferralInviteCard() {
         </span>
         <span className="min-w-0 flex-1">
           <span className={`${styles.inviteEyebrow} block truncate`}>INVITE FRIENDS</span>
-          <span className={`${styles.inviteHeadline} block truncate`}>
+          <span className={`${styles.inviteHeadline} block`}>
             EARN {referralRewardOz} OZ COINS
           </span>
         </span>

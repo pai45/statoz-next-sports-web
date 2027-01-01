@@ -9,9 +9,9 @@ import {
   GlobeIcon,
   RadioBlankIcon,
   RadioCheckedIcon,
-  ScheduleIcon,
   withAlpha,
 } from "@statoz/design-system/web";
+import { Modal } from "@/shared/ui";
 
 import {
   deviceTimeZoneDescription,
@@ -21,8 +21,7 @@ import {
 } from "../data/time-zones";
 import { saveTimeZone } from "../state/profile-identity";
 
-import { ProfileOverlay } from "./profile-overlay";
-import { ProfilePanel } from "./profile-panel";
+import styles from "./clubhouse.module.css";
 
 /**
  * SET UP YOUR LOCAL TIME ZONE — what every kick-off on the app is printed in.
@@ -51,47 +50,11 @@ export function TimeZoneCard({ selectedId }: TimeZoneCardProps) {
 
   return (
     <>
-      <ProfilePanel
-        interactive
-        borderColor={chosen ? withAlpha(cyan, 0.58) : undefined}
-      >
-        <button
-          type="button"
-          onClick={() => setPicking(true)}
-          className="flex w-full cursor-pointer items-center gap-3.25 py-3.5 pl-3.5 pr-3 text-left"
-        >
-          <span
-            aria-hidden
-            className="grid size-10.5 shrink-0 place-items-center border"
-            style={{
-              color: cyan,
-              background: withAlpha(cyan, 0.1),
-              borderColor: withAlpha(cyan, 0.46),
-            }}
-          >
-            <GlobeIcon size={21} />
-          </span>
-
-          <span className="min-w-0 flex-1">
-            <span
-              className="block font-display font-black leading-none"
-              style={{ fontSize: typography.sizeRem.p11, letterSpacing: "var(--ds-tracking-label)" }}
-            >
-              SET UP YOUR LOCAL TIME ZONE
-            </span>
-            <span
-              className="mt-1.25 block truncate text-xs leading-none"
-              style={{
-                color: chosen ? cyan : "var(--ds-color-text-muted)",
-              }}
-            >
-              {subtitle}
-            </span>
-          </span>
-
-          <ChevronRightIcon size={21} style={{ color: cyan }} />
-        </button>
-      </ProfilePanel>
+      <button type="button" onClick={() => setPicking(true)} className={styles.row}>
+        <GlobeIcon size={21} />
+        <span>Time zone<small>{subtitle}</small></span>
+        <ChevronRightIcon size={20} />
+      </button>
 
       {picking ? (
         <TimeZonePicker
@@ -142,9 +105,8 @@ function TimeZonePicker({
   onSelect: (id: string) => void;
 }) {
   return (
-    <ProfileOverlay
-      title="SELECT TIME ZONE"
-      icon={<ScheduleIcon size={18} />}
+    <Modal
+      title="Time zone"
       onClose={onClose}
     >
       <div role="radiogroup" aria-label="Time zone" className="py-2">
@@ -172,7 +134,7 @@ function TimeZonePicker({
           />
         ))}
       </div>
-    </ProfileOverlay>
+    </Modal>
   );
 }
 

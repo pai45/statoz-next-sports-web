@@ -1,0 +1,176 @@
+/* The ground, scoreboard panels, personal strip and section bar are shared with match detail. */
+.profile {
+  --cyan: var(--ds-color-accent-cyan);
+  --gold: var(--ds-color-accent-gold);
+  position: relative; isolation: isolate;
+}
+.hero { position: relative; text-align: center; }
+.hero > :is(.tools, .xp) { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.tools { position: absolute; z-index: 2; inset: 12px 0 auto; pointer-events: none; display: flex; align-items: center; justify-content: flex-end; }
+.tools button { pointer-events: auto; }
+.tools button:last-child { display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; text-shadow: 0 1px 4px #000; }
+.tools button:last-child svg, .tools button:hover { color: var(--cyan); }
+
+/* The player stands in the Shop's light, in what they are wearing. */
+.avatar { position: relative; display: block; width: 100%; transition: translate .18s ease; }
+.pencil {
+  position: absolute; right: 4%; bottom: 9%; z-index: 2; display: grid; place-items: center;
+  width: 36px; aspect-ratio: 1; border: 2px solid var(--cyan); border-radius: 50%; background: #0d192b; color: var(--cyan);
+}
+.avatar:hover { translate: 0 -3px; }
+.avatar:hover .pencil { background: var(--cyan); color: #0b111f; }
+.hero h1 { margin: 8px 20px 0; font: 900 clamp(26px, 3vw, 38px)/1.15 var(--display); overflow-wrap: anywhere; text-shadow: 0 3px 10px #030a15; }
+.social, .social :is(button, a) { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
+.social { gap: 0 24px; margin: 2px 0 15px; }
+.social :is(button, a) { position: relative; gap: 6px; min-height: 44px; font-weight: 600; color: #d5e0ef; }
+.social svg, .social :is(button, a):hover { color: var(--cyan); }
+.social [role=status]:not(:empty) { position: absolute; bottom: 88%; padding: 5px 12px; background: #090f1c; color: var(--cyan); white-space: nowrap; }
+.online { color: var(--ds-color-accent-lime); font-size: 13px; }
+
+.hero .xp { --tone: var(--gold); grid-template-columns: 1fr minmax(260px, 2.4fr) 1fr; text-align: left; }
+.xp strong, .xpLink { display: flex; align-items: center; gap: 9px; font: 800 18px/1.1 var(--display); }
+.xp strong b { color: var(--gold); font-size: 28px; }
+.xpLink { justify-self: end; color: var(--gold); }
+.xpLink svg, .xp:hover .xpLink { color: var(--cyan); }
+.gauge { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px; font-weight: 600; font-size: 14px; color: #dde5ee; }
+.track { position: relative; display: block; width: 100%; height: 11px; background: #070f21; border: 1px solid #46536b; transform: skewX(-16deg); }
+.track i { display: block; height: 100%; background: linear-gradient(#fff4ad, var(--gold) 65%, #e9a900); box-shadow: 0 0 12px #ffce004f; transition: width .6s ease; }
+.track::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 2px), #354056a6 calc(5% - 2px) 5%); }
+.profile .bar { position: static; }
+.career { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.more { --cyan: var(--ds-color-accent-cyan); --display: var(--ds-font-display); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-block: -6px; color: var(--cyan); font: 800 15px/1 var(--display); }
+.more:hover { color: white; }
+.skill { display: grid; grid-template-columns: min(28%, 160px) 1fr auto auto; align-items: center; min-height: 48px; gap: 12px; }
+.skill strong { font: 700 13px/1.3 var(--display); }
+.skill svg, .skill:hover { color: var(--cyan); }
+
+/* A medal sits on two folded tails. A locked one keeps its symbol and loses the gold light. */
+.shelf, .catalogue { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.catalogue { padding: 14px; grid-template-columns: repeat(auto-fit, minmax(86px,1fr)); gap: 20px 8px; }
+.badge { display: flex; flex-direction: column; align-items: center; width: 100%; gap: 7px; font: 700 14px/1.2 var(--ds-font-body); text-wrap: balance; cursor: pointer; }
+
+.medal {
+  --rim: var(--ds-color-rarity-silver-deep);
+  --shape: polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);
+  position: relative; isolation: isolate; display: grid; justify-items: center; width: min(100%, 86px); aspect-ratio: 1;
+  filter: drop-shadow(0 5px 4px #040b19); transition: translate .2s ease;
+}
+.medal[data-earned] { --rim: var(--metal); filter: drop-shadow(0 0 11px color-mix(in srgb, var(--metal) 34%, transparent)); }
+.medal::before, .medal::after {
+  content: ""; position: absolute; top: 50%; left: 15%; width: 32%; height: 48%; rotate: 16deg;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  background: linear-gradient(180deg, #030817, transparent), linear-gradient(90deg, var(--rim) 9%, #142039 10% 23%, var(--rim) 24% 76%, #142039 77% 90%, var(--rim) 91%);
+}
+.medal::after { left: auto; right: 15%; rotate: -16deg; }
+.medal i {
+  position: relative; z-index: 1; width: 82%; aspect-ratio: 1; align-self: start; display: grid; place-items: center;
+  clip-path: var(--shape); color: color-mix(in srgb, var(--rim) 55%, white);
+  background: conic-gradient(from -22.5deg, white, var(--rim) 12%, #10182a 25%, var(--rim) 40%, #fff 48%, var(--rim) 66%, #192638 73%, var(--rim) 84%, white);
+}
+.medal i::before, .medal i::after { content: ""; position: absolute; clip-path: var(--shape); }
+.medal i::before { inset: 7%; background: var(--rim); }
+.medal i::after { inset: 10%; background: linear-gradient(150deg, color-mix(in srgb, var(--rim) 44%, #17243e), #0a1222 85%); }
+.medal svg { z-index: 1; width: 48%; height: auto; }
+.medal[data-earned] i { color: var(--metal); }
+.medal > span { position: absolute; z-index: 2; bottom: 14%; right: 9%; border-radius: 50%; background: #0a1222; border: 1px solid #8494ab; width: 28%; aspect-ratio: 1; display: grid; place-items: center; }
+.medal > span svg { width: 72%; }
+.badge:is(:hover,:focus-visible) .medal { translate: 0 -4px; }
+.badge:focus-visible { outline: 2px solid var(--ds-color-accent-cyan); outline-offset: 3px; }
+
+/* Today's games use the quiz trail as a preview control. */
+.daily { --tone: var(--cyan); display: grid; grid-template-columns: 24% 1fr auto; gap: 14px; align-items: center; }
+.daily strong { display: block; font: italic 900 20px/1.15 var(--display); text-transform: uppercase; text-shadow: 0 2px #205871, 0 0 16px #5cdfff77; }
+.daily small { color: var(--soft); text-transform: capitalize; font-weight: 600; font-size: 14px; }
+.daily a { min-width: 118px; }
+.daily a:focus-visible { outline-offset: -5px !important; outline-color: #0a1427 !important; }
+.trail { display: flex; justify-content: center; margin-top: 12px; }
+.trail button { position: relative; isolation: isolate; display: grid; place-items: center; width: min(64px, 100%); min-height: 46px; }
+.trail button::before { content: ""; position: absolute; z-index: -1; inset: 48% 0 auto; border-top: 3px dotted var(--ds-color-border-strong); }
+.trail button:first-child::before { left: 50%; }
+.trail button:last-child::before { right: 50%; }
+.trail span, .trail span::before { clip-path: polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%); }
+.trail span { position: relative; isolation: isolate; display: grid; place-items: center; width: min(36px, 88%); aspect-ratio: 1; background: #394966; color: #b8c5d9; font: 800 14px/1 var(--display); }
+.trail span::before { content: ""; position: absolute; z-index: -1; inset: 3px; background: #101c31; }
+.trail [data-state="done"] span { color: var(--ds-color-accent-lime); background: currentColor; }
+.trail [data-state="in-progress"] span { color: var(--gold); background: currentColor; }
+.trail :is([aria-pressed="true"], button:hover) span { background: var(--cyan); color: white; }
+.trail [aria-pressed="true"] span::before { background: #1a4c6b; }
+
+/* A player's records are slips. Cut both ends of the perforation out of the border and the face. */
+.records { display: grid; gap: 12px; align-self: stretch; grid-auto-rows: 1fr; }
+.mastery { margin-top: 20px; }
+.ticket {
+  --stub: 86px; --tear: calc(100% - var(--stub));
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub);
+  padding-block: 15px; grid-template-rows: auto auto; transition: filter .18s ease;
+}
+.ticket::before, .ticket::after {
+  content: ""; position: absolute; clip-path: var(--cut);
+  mask: radial-gradient(circle at var(--tear) 0, transparent 8px, black 9px), radial-gradient(circle at var(--tear) 100%, transparent 8px, black 9px);
+  mask-composite: intersect;
+}
+.ticket::before { z-index: -2; inset: 0; background: linear-gradient(110deg, var(--tone), #36415d 45%, #5c6c87 71%, var(--tone)); }
+.ticket::after {
+  z-index: -1; inset: 1.5px; --tear: calc(100% - var(--stub) + 1.5px);
+  background: radial-gradient(65% 130% at 0 0, color-mix(in srgb, var(--tone) 23%, transparent), transparent), linear-gradient(105deg, #202b41, #101827 64%, #222c3d);
+}
+.mode, .numbers { display: flex; align-items: center; margin-inline: 20px; }
+.mode { align-self: end; gap: 10px; font: 800 17px/1.2 var(--display); }
+.mode > svg { color: var(--tone); }
+.numbers { align-self: start; grid-column: 1; margin-top: 12px; padding-top: 12px; border-top: 1px solid #ffffff22; }
+.numbers > span { flex: 1; display: grid; gap: 4px; color: #b7c8e0; font: 800 11px/1.25 var(--display); letter-spacing: .04em; }
+.numbers b { color: white; font-size: 22px; }
+.numbers > span:nth-child(2) b { color: var(--tone); }
+.stub { grid-area: 1 / 2 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--cyan); border-left: 2px dashed #95aec755; font-weight: 700; }
+.ticket:hover { filter: brightness(1.18); }
+@media (max-width: 1023px) {
+  .career { gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ticket { --stub: 68px; }
+  .mastery { margin-top: 12px; }
+  .mode, .numbers { margin-inline: 13px; }
+  .numbers > span { font-size: 10px; letter-spacing: 0; }
+  .numbers b { font-size: 19px; }
+  .daily { gap: 9px; }
+  .daily a { padding: 0 12px; min-width: 88px; font-size: 13px; gap: 7px; }
+  .daily strong { font-size: 16px; }
+}
+@media (max-width: 767px) {
+  .hero > :is(.tools, .xp) { width: calc(100% - 24px); }
+  .tools { top: 0; }
+  .hero h1 { margin-top: 4px; }
+  .social { margin: 0 0 7px; }
+  .hero .xp { grid-template-columns: 1fr auto; gap: 9px; }
+  .xp strong, .xpLink { font-size: 15px; }
+  .xp strong b { font-size: 21px; }
+  .gauge { grid-area: 2 / 1 / 3 / -1; font-size: 13px; }
+  .track { height: 9px; }
+  .career { grid-template-columns: minmax(0, 1fr); }
+  .badge { font-size: 13px; }
+  .medal { max-width: 70px; }
+  .daily { grid-template-columns: min(24%, 106px) minmax(0, 1fr) auto; }
+  .daily strong { overflow-wrap: anywhere; }
+}
+@media (max-width: 374px) {
+  .hero .xp { padding-inline: 10px; }
+  .gauge { font-size: 12px; }
+  .daily a i { display: none; }
+  .daily a { min-width: 70px; }
+  .daily strong { font-size: 13px; }
+  .daily small { font-size: 12px; }
+  .skill strong { font-size: 11px; }
+  .skill { gap: 8px; }
+  .ticket { --stub: 60px; }
+  .stub { font-size: 13px; }
+  .numbers > span { font: 700 10px/1.35 var(--ds-font-body); }
+  .numbers b { font-family: var(--display); }
+}
+@media (prefers-reduced-motion: reduce) { .medal { transition: none; } .badge:hover .medal { translate: none; } }
+
+
+.row { display: flex; width: 100%; min-height: 56px; gap: 14px; align-items: center; text-align: left; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 700; font-size: 16px; }
+.row > svg { flex: none; color: var(--cyan); }
+.row > svg:last-child { margin-left: auto; }
+.row small, .teams small { display: block; color: var(--soft); font-weight: 500; font-size: 14px; margin-top: 4px; }
+.row:hover { color: var(--cyan); }
+ul.teams { display: flex; flex-wrap: wrap; gap: 16px; padding-block: 4px 16px; }
+.teams li { display: flex; gap: 10px; align-items: center; }

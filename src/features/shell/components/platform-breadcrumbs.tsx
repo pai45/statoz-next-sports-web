@@ -114,15 +114,19 @@ export function breadcrumbsForPath(pathname: string, name?: string | null): Brea
   }
 }
 
+/** The top bar says it already on the pages it leads to. */
+const topLevel = /^\/(quiz|shop|leaderboard)\/?$/;
+
 /** Desktop-only route context. Fullscreen and onboarding routes use other shells. */
 export function PlatformBreadcrumbs() {
-  const items = breadcrumbsForPath(usePathname(), useBreadcrumbLabel());
-  if (items.length === 0) return null;
+  const pathname = usePathname();
+  const items = breadcrumbsForPath(pathname, useBreadcrumbLabel());
+  if (items.length === 0 || topLevel.test(pathname)) return null;
 
   return (
     <Breadcrumbs
       items={items}
-      className="hidden border-b border-line-subtle bg-surface/80 lg:block"
+      className="hidden lg:block"
     />
   );
 }

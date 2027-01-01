@@ -1,0 +1,66 @@
+/*
+ * A shelf says its level and its price once, quietly: the faces come first.
+ * Wide, its name stands at its left and five stand on it; narrow, the name goes
+ * on top and the row slides under the thumb. `.case` in shop.module.css is the
+ * container it measures itself by.
+ */
+.shelf { --tint: #4f6bb0; position: relative; isolation: isolate; min-width: 0; padding-bottom: 10px; clip-path: var(--shelf-cut); background: linear-gradient(90deg, var(--tint), color-mix(in srgb, var(--tint) 30%, #1a2442) 24%, #1a2442 60%); --shelf-cut: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px); }
+.shelf::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 3px; clip-path: var(--shelf-cut); background: linear-gradient(90deg, color-mix(in srgb, var(--tint) 13%, #131b33), #131b33 46%); }
+.shelf[data-tier="platinum"] { --tint: #5cdfff; }
+.shelf[data-tier="gold"] { --tint: #fdc700; }
+.shelf[data-tier="silver"] { --tint: #cbd5e1; }
+.shelf[data-tier="bronze"] { --tint: #e8a45c; }
+
+.label { display: flex; align-items: center; gap: 12px; height: 44px; padding-left: 18px; }
+.label h3 { margin: 0; padding-right: 4px; background: linear-gradient(110deg, #fff, var(--tint) 55%); background-clip: text; color: transparent; font: italic 900 15px/1.1 var(--display); letter-spacing: -.03em; text-transform: uppercase; text-align: left; }
+.shelf:not([data-tier]) h3 { background: none; color: #e6edf7; }
+.label svg { flex: none; color: var(--cyan); }
+.price { display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 11px 0 8px; clip-path: var(--cut-chip); background: rgb(5 9 20 / 62%); color: var(--gold); font: 900 15px/1 var(--display); font-variant-numeric: tabular-nums; }
+
+/* It holds the labels only a screen reader hears: outside it they would make the whole panel as wide as the row. */
+.row { position: relative; display: flex; gap: 10px; margin: 0; padding: 6px 14px 2px; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; list-style: none; }
+.row::-webkit-scrollbar { display: none; }
+.row > li { flex: none; width: 92px; }
+.piece { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; transition: translate 160ms ease; }
+@media (hover: hover) { .piece:hover { translate: 0 -3px; } .piece:hover .art { filter: brightness(1.14); } }
+.art { position: relative; z-index: 1; display: block; flex: none; }
+.art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.art[data-kind="avatar"] { width: 86px; aspect-ratio: 1; padding: 4px; clip-path: var(--octagon); background: var(--metal); }
+.art[data-kind="avatar"] img { clip-path: var(--octagon); background: #16264d; }
+.art[data-kind="frame"] { width: 86px; aspect-ratio: 10 / 11; margin-bottom: 3px; }
+.art[data-kind="frame"]::before { content: ""; position: absolute; z-index: -1; inset: 15% 15% auto; aspect-ratio: 1; clip-path: var(--octagon); background: radial-gradient(circle at 50% 36%, #2c4580, #0f1a36 70%); }
+.art[data-kind="frame"] img { object-fit: contain; }
+.art[data-kind="banner"] { --swallow: polygon(0 0, 100% 0, 100% 100%, 50% 87%, 0 100%); width: 84px; height: 92px; margin-bottom: 4px; padding: 3px; clip-path: var(--swallow); background: linear-gradient(#fff, #8fa3cc 40%, #4c5f8d); }
+.art[data-kind="banner"] img { clip-path: var(--swallow); }
+.name { --plate: #22305a; display: grid; place-items: center; align-self: stretch; min-height: 36px; margin-top: -12px; padding: 14px 3px 6px; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); background: var(--plate); color: #f8fafc; font: 700 13px/1.1 var(--ds-font-body); overflow-wrap: anywhere; text-wrap: balance; }
+.art:is([data-kind="frame"], [data-kind="banner"]) + .name { padding-top: 12px; }
+/* Lime is yours, and a fuller lime is on you. Cyan is what you are trying. */
+.piece[data-state="yours"] .name { --plate: #1c5f43; color: #b8ffd3; }
+.piece[data-state="on"] .name { --plate: var(--lime); color: #06210f; }
+.piece[data-tried] { filter: drop-shadow(0 0 10px rgb(92 223 255 / 85%)); }
+.piece[data-tried] .name { --plate: var(--cyan); color: #06182a; }
+
+.more { position: absolute; top: 0; right: 8px; display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 8px; color: #cad5e2; font: 700 13px/1 var(--display); }
+.more:hover { color: var(--cyan); }
+.more svg { color: var(--cyan); }
+.more[aria-expanded="true"] svg { rotate: -90deg; }
+.more [data-wide] { display: none; }
+.shelf[data-whole] .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px 8px; justify-items: center; overflow: visible; }
+
+@container (min-width: 600px) {
+  .shelf { --shelf-cut: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); display: grid; grid-template-columns: 138px minmax(0, 1fr) 46px; align-items: center; min-height: var(--shelf); padding: 0; }
+  .label { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; height: auto; padding-left: 20px; }
+  .shelf:not([data-tier]) h3 { font-size: 13px; }
+  .row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 7px; padding: 12px 4px 12px 2px; overflow: visible; }
+  .row > li { width: 100%; }
+  .shelf:not([data-whole]) .row > li:nth-child(n + 6) { display: none; }
+  .shelf[data-whole] .row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 7px; padding-block: 18px; }
+  .art[data-kind="avatar"] { width: calc(var(--shelf) * .58); }
+  .art[data-kind="frame"] { width: calc(var(--shelf) * .565); }
+  .art[data-kind="banner"] { width: calc(var(--shelf) * .56); height: calc(var(--shelf) * .61); }
+  .more { position: static; flex-direction: column; justify-content: center; gap: 9px; align-self: stretch; height: auto; padding: 0; }
+  .more [data-wide] { display: inline; }
+  .more [data-narrow] { display: none; }
+  .shelf[data-whole] { align-items: start; }
+  .shelf[data-whole] :is(.label, .more) { position: sticky; top: calc(var(--ds-dashboard-header-height) + var(--bar)); align-self: start; height: var(--shelf); }
+}

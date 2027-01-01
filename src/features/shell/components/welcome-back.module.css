@@ -1,0 +1,14 @@
+.plate { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top) + 76px); right: 16px; left: 16px; isolation: isolate; display: flex; align-items: center; gap: 12px; width: fit-content; min-width: min(20rem, 100% - 32px); max-width: min(28rem, 100% - 32px); min-height: 70px; margin-inline: auto; padding: 8px 18px 8px 12px; color: #fff; font: 600 17px/1.25 var(--ds-font-body); filter: drop-shadow(0 12px 22px rgb(0 0 0 / 60%)); pointer-events: none; animation: visit 3200ms both; }
+.plate::before, .plate::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); background: linear-gradient(100deg, #ffe27a, #fdc700 30%, #7a5f12); }
+.plate::after { inset: 1.5px; background: linear-gradient(90deg, #1e2e55, #131d37 62%); }
+.plate > span:nth-of-type(1) { flex: none; }
+.plate > span:last-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.plate b { display: flex; flex: none; align-items: center; gap: 4px; color: #fdc700; font-size: 18px; }
+
+@keyframes visit {
+  0% { translate: 0 -28px; opacity: 0; animation-timing-function: cubic-bezier(.2, 1.2, .4, 1); }
+  12% { translate: 0; opacity: 1; }
+  91% { translate: 0; opacity: 1; animation-timing-function: ease-in; }
+  100% { translate: 0 -16px; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .plate { animation: none; } }

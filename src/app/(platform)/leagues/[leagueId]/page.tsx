@@ -1,24 +1,22 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
-import { directory } from "@/mocks/players";
-import { LeagueHubScreen } from "@/features/leagues";
-import { allLeagueHubIds, leagueHubById } from "@/mocks/leagues";
-import { fixturesForLeague } from "@/mocks/matches";
-import { pickMarketsForLeague } from "@/mocks/picks";
+import { LeagueScreen } from "@/features/leagues";
+import { allLeagueIds, leagueHubById } from "@/mocks/leagues";
+import { leaguePageFor } from "@/mocks/leagues/pages";
+
+type Props = { params: Promise<{ leagueId: string }> };
 
 export function generateStaticParams() {
-  return allLeagueHubIds.map((leagueId) => ({ leagueId }));
+  return allLeagueIds.map((leagueId) => ({ leagueId }));
+}
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const hub = leagueHubById((await params).leagueId);
+  return { title: hub ? `${hub.name} ${hub.season} · StatOz Sports` : "League · StatOz Sports" };
 }
 
-export default async function LeagueHubPage({ params }: { params: Promise<{ leagueId: string }> }) {
-  const { leagueId } = await params;
-  const snapshot = leagueHubById(leagueId);
-  if (!snapshot) notFound();
-
-  return (
-    <Suspense fallback={null}>
-      <LeagueHubScreen hasPlayers={directory.some(p=>p.teams.some(t=>t.league===leagueId))} snapshot={snapshot} fixtures={fixturesForLeague(leagueId)} markets={pickMarketsForLeague(leagueId)} />
-    </Suspense>
-  );
+export default async function LeaguePage({ params }: Props) {
+  const data = leaguePageFor((await params).leagueId);
+  if (!data) notFound();
+  return <LeagueScreen data={data} />;
 }

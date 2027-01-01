@@ -1,0 +1,114 @@
+/*
+ * Signing up: your player, then your clubs. The player stands in the light all
+ * the way through. On a phone the stage is above the step, and folds into a
+ * plate while clubs are picked; on a computer it stands beside both.
+ */
+.setup {
+  --cyan: var(--ds-color-accent-cyan); --gold: var(--ds-color-accent-gold); --display: var(--ds-font-display);
+  --cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+  --lights: 0 2px 0 #1c6b7e, 0 0 20px rgb(92 223 255 / 45%);
+  position: relative; isolation: isolate; display: flex; flex: 1; flex-direction: column; min-height: 100dvh; color: #fff; font: 500 15px/1.4 var(--ds-font-body);
+}
+.setup button { cursor: pointer; touch-action: manipulation; }
+.setup :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.you { position: relative; flex: none; padding-top: 46px; }
+.step { display: flex; flex: 1; flex-direction: column; gap: 18px; width: min(26rem, 100% - 32px); margin-inline: auto; }
+.step h1 { font: italic 900 20px/1.1 var(--display); text-align: center; text-transform: uppercase; text-shadow: var(--lights); }
+.step footer { display: grid; flex: none; justify-items: center; gap: 12px; margin-top: auto; padding: 4px 0 max(20px, env(safe-area-inset-bottom)); }
+.step footer > button { width: 100%; }
+.setup[data-step="player"] .step header { position: absolute; top: 20px; right: 0; left: 0; }
+
+/* ---- Your name, on the gold plate under your feet ---- */
+.name { position: relative; isolation: isolate; display: flex; flex: none; align-items: center; height: 56px; margin-top: 6px; }
+.name::before, .name::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); background: linear-gradient(100deg, #ffe27a, var(--gold) 30%, #7a5f12); }
+.name::after { inset: 1.5px; background: linear-gradient(90deg, #241f1a, #131d37 30% 70%, #241f1a); }
+.name:focus-within::before { background: var(--cyan); }
+.name[data-wrong]::before { background: #ff7b7b; }
+.name input { width: 100%; height: 100%; padding: 0 46px; background: none; color: #fff; font: 800 20px/1 var(--display); text-align: center; outline: 0; }
+.name input::placeholder { color: #9fb0cc; opacity: 1; }
+.name input:autofill { -webkit-text-fill-color: #fff; caret-color: #fff; transition: background-color 99999s; }
+.name svg { position: absolute; right: 16px; color: var(--cyan); pointer-events: none; }
+.wrong { margin-top: -8px; color: #ffb4b4; font-weight: 600; text-align: center; }
+
+.faces { display: grid; grid-template-columns: repeat(3, 92px); justify-content: center; gap: 12px; }
+.faces button { display: block; aspect-ratio: 1; padding: 3px; background: #42527a; clip-path: var(--octagon); transition: background .15s, scale .2s cubic-bezier(.2, 1.6, .4, 1); }
+.faces button:hover { background: var(--cyan); }
+.faces button:active { scale: .94; }
+.faces [aria-pressed="true"] { background: var(--gold) !important; }
+.faces img { width: 100%; height: 100%; clip-path: var(--octagon); object-fit: cover; object-position: center top; background: #16264d; }
+/* The octagon would cut the ring off, so it is drawn inside. */
+.faces button:focus-visible { outline: 0; background: #fff; }
+
+/* ---- Your clubs ---- */
+.setup[data-step="clubs"] .step { gap: 12px; }
+.step:has(.back) header { position: absolute; top: 4px; right: 4px; left: 4px; display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; min-height: 48px; }
+.back { display: grid; place-items: center; width: 48px; height: 48px; transition: translate .15s; }
+.back:hover { translate: -3px 0; }
+.plate { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; }
+.plate strong { overflow: hidden; font-size: 17px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.face { flex: none; width: 50px; height: 50px; padding: 2.5px; background: linear-gradient(150deg, #fff, #5cdfff 34%, #24407c 72%, #c27aff); clip-path: var(--octagon); }
+.face img { width: 100%; height: 100%; clip-path: var(--octagon); object-fit: cover; object-position: center top; background: #16264d; }
+.crests { display: flex; flex: none; align-items: center; }
+.crests > * + * { margin-left: -6px; }
+.crests b { margin-left: 4px; color: var(--gold); font-weight: 700; }
+/* The way on stays in reach of a long list of clubs. */
+.setup[data-step="clubs"] footer { position: sticky; z-index: 2; bottom: 0; margin-inline: -16px; padding-inline: 16px; background: linear-gradient(transparent, #0a0e17 26px); padding-top: 26px; }
+@media (max-width: 899px) {
+  .setup[data-step="clubs"] .you { width: min(26rem, 100% - 32px); margin: 60px auto 12px; padding: 0; }
+  .setup[data-step="clubs"] .you > :not(.plate) { display: none; }
+  .plate { height: 66px; padding: 0 12px; }
+  .plate::before, .plate::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); background: linear-gradient(100deg, #ffe27a, var(--gold) 30%, #7a5f12); }
+  .plate::after { inset: 1.5px; background: linear-gradient(90deg, #1e2e55, #131d37 62%); }
+  .plate strong { flex: 1; min-width: 0; }
+}
+
+/* ---- The trail ---- */
+.trail { position: relative; width: 270px; height: 48px; }
+.trail > * { position: absolute; }
+.trail svg { inset: 0; }
+.trail i { isolation: isolate; display: grid; place-items: center; width: 30px; height: 30px; translate: -50% -50%; color: #9fb0cc; font: 900 13px/1 var(--display); }
+.trail i::before, .trail i::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--octagon); background: #42527a; }
+.trail i::after { inset: 2.5px; background: #141f38; }
+.trail i:nth-of-type(1) { top: 17px; left: 24px; } .trail i:nth-of-type(2) { top: 31px; left: 108px; }
+.trail [data-state] { color: #fff; }
+.trail [data-state="now"]::before { background: #aef0ff; } .trail [data-state="now"]::after { background: #1f6f93; }
+.trail [data-state="done"]::before { background: #8dffc0; } .trail [data-state="done"]::after { background: #0fb865; }
+.trail img { top: 0; left: 174px; width: 34px; height: 34px; }
+.trail b { top: 6px; left: 214px; color: var(--gold); font-size: 16px; font-weight: 700; line-height: 22px; }
+
+/* ---- A low phone: the faces stand in one row, and the trail goes before the button has to ---- */
+@media (max-width: 899px) and (max-height: 800px) {
+  .faces { grid-template-columns: repeat(6, minmax(0, 64px)); gap: 6px; }
+  .faces button { padding: 2px; }
+  .step { gap: 14px; }
+}
+@media (max-height: 620px) { .trail { display: none; } }
+
+/* ---- On a computer the player stands beside the step ---- */
+@media (min-width: 900px) {
+  .setup { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+  .you { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; justify-content: center; height: 100dvh; padding: 0; }
+  .step { flex: none; gap: 22px; width: min(25rem, 100% - 40px); margin: 0 auto; padding: 40px 0; }
+  .step h1 { font-size: 30px; }
+  .setup .step header { position: static !important; }
+  .step footer { margin-top: 8px; padding-bottom: 0; }
+  .faces { grid-template-columns: repeat(3, 112px); gap: 14px; }
+  /* The list of clubs scrolls by itself, so the button under it never has to cover it. */
+  .setup[data-step="clubs"] .step { gap: 16px; width: min(34rem, 100% - 40px); max-height: 100dvh; padding: 24px 0; }
+  .setup[data-step="clubs"] .step > :nth-child(2) { flex: 0 1 auto; align-content: start; min-height: 0; height: 430px; padding: 2px 4px; overflow-y: auto; scrollbar-width: thin; }
+  .setup[data-step="clubs"] footer { position: static; margin: 0; padding: 0; background: none; }
+  /* The truss fades out before the column ends; the stage is a step smaller, to leave it the room. */
+  .you > :first-child { --s: .88; flex: none; width: calc(100% / var(--s)); margin: -25px calc((100% - 100% / var(--s)) / 2); scale: var(--s); mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent); }
+  /* Who it is stands under the plinth, where the plate has no room to be. */
+  .plate { flex-direction: column; gap: 10px; min-height: 84px; margin-top: 4px; }
+  .plate strong { max-width: 90%; font: 800 24px/1.2 var(--display); text-shadow: var(--lights); }
+  .plate .face { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1180px) { .you > :first-child { --s: .66; margin-block: -71px; } }
+@media (min-width: 900px) and (max-height: 700px) { .faces { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .step { gap: 16px; } }
+
+@media (prefers-reduced-motion: no-preference) { .step > :not(footer, header) { animation: in .28s ease-out; } }
+@media (prefers-reduced-motion: reduce) { .faces button, .back { transition: none; } }
+@keyframes in { from { transform: translateX(14px); opacity: 0; } }

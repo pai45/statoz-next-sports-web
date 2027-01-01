@@ -1,0 +1,45 @@
+/*
+ * The player in the light, at the top of the profile. The sizes belong to the
+ * drawings in scripts/illustrations/spotlight.mjs: a 340 banner under the close
+ * rig, a 640 one under the wide.
+ */
+
+.hall { position: absolute; inset: 0 0 auto; z-index: -1; height: 500px; overflow: hidden; pointer-events: none; }
+.hall::before { content: ""; position: absolute; top: 0; left: 50%; width: max(100%, 1000px); height: 620px; translate: -50% 0; background: var(--stands) 50% 0 / cover no-repeat; opacity: .7; mask-image: var(--hall-mask, linear-gradient(#000 26%, transparent 62%)); }
+.hall::after { content: ""; position: absolute; inset: 0; background: radial-gradient(46% 90% at 12% 0, rgb(40 120 255 / 34%), transparent), radial-gradient(46% 90% at 88% 0, rgb(146 84 255 / 34%), transparent); }
+
+.show { --bust: 150px; --stand: 92px; --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); --swallow: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); position: relative; flex: none; width: 100%; height: 286px; overflow-x: clip; }
+:is(.rig, .floor, .light) img { position: absolute; top: 0; left: 50%; width: 800px; max-width: none; translate: -50% 0; pointer-events: none; }
+/* From the lamps, 50 down the drawing, to the plinth, 236 down it. */
+.light img { height: 300px; }
+
+.flag { position: absolute; top: 38px; left: 50%; width: min(340px, 100% - 44px); height: 182px; translate: -50% 0; padding: 5px; overflow: hidden; background: linear-gradient(#fff, #8fa3cc 40%, #4c5f8d); clip-path: var(--swallow); }
+.flag > span { position: relative; display: block; height: 100%; overflow: hidden; clip-path: var(--swallow); background: #0d1526; }
+.flag img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* It hangs in folds, in the shade of the truss. */
+.flag > span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 42%), transparent 20%), repeating-linear-gradient(94deg, rgb(0 0 0 / 26%) 0 3%, rgb(255 255 255 / 9%) 6% 8%, transparent 11% 13%, rgb(0 0 0 / 22%) 16.5%); }
+
+.player { position: absolute; top: var(--stand); left: 50%; width: var(--bust); translate: -50% 0; filter: drop-shadow(0 10px 16px rgb(0 0 0 / 60%)); }
+/* The colours of a whole team look, as in the Shop. */
+.show[data-lit] .player { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px var(--glow)) drop-shadow(0 0 28px var(--glow)); }
+.rays { position: absolute; top: var(--stand); left: 50%; width: calc(2 * var(--bust)); aspect-ratio: 1; translate: -50% -25%; opacity: .75; background: repeating-conic-gradient(from 4deg, color-mix(in srgb, var(--glow) 80%, #fff) 0 3deg, transparent 6deg 15deg); mask: radial-gradient(closest-side, #000 30%, rgb(0 0 0 / 35%) 62%, transparent); pointer-events: none; }
+
+/* A frame is drawn 240 by 264 with a 166 hole; the face fills the hole. */
+.bust { --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); position: relative; display: block; width: 100%; aspect-ratio: 10 / 11; }
+.mug { position: absolute; inset: 13.6% 15.2% auto; aspect-ratio: 1; clip-path: var(--octagon); background: #16264d; }
+.mug img { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: var(--octagon); object-fit: cover; object-position: center top; background: #16264d; }
+/* `--rim` is the metal of a card, where the page knows it. */
+.mug[data-bare] { inset: 10% 7% auto; background: var(--rim, linear-gradient(150deg, #fff, #5cdfff 34%, #24407c 72%, #c27aff)); }
+.mug[data-bare] img { inset: 4%; width: 92%; height: 92%; }
+.frame { position: absolute; inset: 0 0 auto; width: 100%; height: auto; }
+
+@media (min-width: 768px) {
+  .show { --bust: 214px; --stand: 146px; height: 418px; }
+  .show :is(.rig, .floor, .light) img { width: auto; }
+  .show .flag { top: 62px; width: 640px; height: 296px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flag img, .player .mug img, .player .frame { animation: on 420ms cubic-bezier(.2, 1.5, .4, 1); }
+}
+@keyframes on { from { opacity: 0; scale: 1.22; } }

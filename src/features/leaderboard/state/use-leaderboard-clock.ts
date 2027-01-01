@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
+import { matchDemoAnchor } from "@/mocks/matches/anchor";
+
 /**
  * The current minute, or null on the server and before hydration, so period
  * dates and countdowns render only once the browser has a clock to read.
@@ -23,4 +25,12 @@ function subscribe(listener: () => void) {
 
 export function useLeaderboardClock(): number | null {
   return useSyncExternalStore(subscribe, minuteSnapshot, serverSnapshot);
+}
+
+const startedAt = Date.now();
+
+/** The same on the demo's calendar, which its fixtures are dated by: it starts at the demo's anchor. */
+export function useDemoMinute(): number | null {
+  const minute = useLeaderboardClock();
+  return minute === null ? null : Date.parse(matchDemoAnchor) + Math.max(0, minute - startedAt);
 }

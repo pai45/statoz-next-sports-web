@@ -15,7 +15,7 @@ export function useOpenQuiz(match: SportMatch, onNotice: (message: string | null
   const requireAuth = useRequireAuth();
   return (quizId) => {
     if (session.status === "guest") {
-      requireAuth({ intent: "predict", message: "Log in to answer match missions and save your prediction history." });
+      requireAuth({ intent: "play this quiz" });
       return;
     }
     if (match.status === "live" && !predictionFor(predictions, match.id, quizId)) {

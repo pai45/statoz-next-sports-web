@@ -97,7 +97,7 @@ Web only. Flutter keeps the cards described above, so the two look different on 
 - The sports take turns within a section, and no match or pick is in two sections of its own kind. A short line stands in the middle; no card stretches across the page.
 - The choice is made once per visit (`use-trending.ts`), so a card is where it was when you come back. The cards themselves stay up to date.
 - `rail.tsx` is the one rail: drag, swipe, dots and keys, and it keeps its place.
-- Matches: one ticket for all four sports, `match-ticket.tsx`, sized by its own width. `ticket.ts` decides the one line on its stub. A result still to be revealed shows "? – ?", never the score. In line with picks it takes their shape (`upright`). Nothing is drawn behind the score but the venue; only a race keeps its circuit outline.
+- Matches: one ticket for all four sports, `match-ticket.tsx`, sized by its own width. `ticket.ts` decides the one line on its stub. A result still to be revealed shows "? – ?", never the score. In line with picks it takes their shape (`upright`). Nothing is drawn behind the score, no graph and no venue; only a race keeps its circuit outline.
 - Picks: the match page's `PickCover`, a small ticket with its answers side by side, five across in the rail and in the rows. `pick-titles.ts` shortens the question, here, on the ticket sheet and on the pick's own page.
 - Games: `play-covers.tsx`. A match to predict is a poster of its two sides, or of the circuit. A cover never shows a quiz question.
 - Background: StatOz blue and violet for Trending and the sport tabs.
@@ -106,7 +106,7 @@ Web only. Flutter keeps the cards described above, so the two look different on 
 - Sport bar: `components/sport-hub-tabs.tsx`, shared with the Quiz tab. Every sport by name, a red light when it has a match on; a phone shows the chosen name and the others as icons. On Matches it stays under the header while you scroll, the day tiles hang from it without a gap, and there is no "all sports" button. Tapping the tab you are on goes to the top.
 - The chosen day is in the address (`&day=2026-08-26`). It is kept from sport to sport and on the way back from a match; Trending clears it.
 
-No card on the home page is an `editorial-*` card any more. Those still serve match search, league and team pages and the reveal cards. `EditorialMission` and `EditorialSportQuiz` are on no page now; they stay with the library.
+No card on the home page is an `editorial-*` card any more. Those still serve match search and the reveal cards. `EditorialMission` and `EditorialSportQuiz` are on no page now; they stay with the library.
 
 Check: `node --import ./tests/helpers/register-stats.mjs --test tests/trending-home.test.tsx`.
 
@@ -119,6 +119,6 @@ Web only. `/picks`, `/picks/[marketId]`, the ticket sheet, the filters and the t
 - One step costs the side's chance and pays 100 Oz. `snapStake` keeps a typed amount on whole steps within the balance.
 - `market-detail-presentation.ts` holds the names, headings, colours and chart maths. The draw's line is steel or white, whichever is further from both sides.
 - `usePickTrading().overlays` attaches itself to the page body, so a result covers the top bar on every page that uses it.
-- League and team pages and tennis matches still show `PickMarketCard`; they open the new ticket and result screens.
+- Tennis matches still show `PickMarketCard`; it opens the new ticket and result screens. League and team pages have the small tickets (2027-01-01).
 
 Check: `npm run test:picks`.

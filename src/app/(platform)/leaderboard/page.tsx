@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { LeaderboardScreen } from "@/features/leaderboard";
+import { LeaderboardDoor, LeaderboardScreen } from "@/features/leaderboard";
 import { fantasyRounds } from "@/mocks/fantasy";
 
 export const metadata: Metadata = {
-  title: "Leaderboard | StatOz",
-  description:
-    "Where you stand: the match-day board, the tournament rankings for players and teams, and the game-mode boards.",
+  title: "Leaderboard | StatOz Sports",
+  description: "Where you stand, for every league and every quiz: this week, this season and of all time.",
 };
 
 export default function LeaderboardPage() {
-  return <Suspense><LeaderboardScreen fantasyRounds={fantasyRounds} /></Suspense>;
+  return <Suspense fallback={<LeaderboardDoor />}><LeaderboardScreen fantasyRounds={fantasyRounds} /></Suspense>;
 }

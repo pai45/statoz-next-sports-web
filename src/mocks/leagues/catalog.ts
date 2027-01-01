@@ -1,217 +1,219 @@
-import type {
-  LeagueHubSnapshot,
-  LeagueLeaderCategory,
-  LeagueStandingColumn,
-  LeagueStandingRow,
-} from "@/domain/leagues";
-import type { SportTeam } from "@/domain/matches";
+import { inTableOrder, formOf, movesOf, streakOf, tally, type LeagueColumn, type LeagueGame, type LeagueHub, type LeagueTable, type LeagueZone, type Tally } from "@/domain/leagues";
+import { crestForSport, type SportTeam } from "@/domain/matches";
+import { competitionNames, normalizeName } from "@/domain/players";
 import type { Sport } from "@/domain/sports";
-import { snapshotLeagueHubs } from "./snapshots";
+import { teamPaletteRegistry } from "@/mocks/identity/team-palettes.generated";
+import { sportFixtures } from "@/mocks/matches";
+import { clubOf } from "@/mocks/onboarding/followable-leagues";
 
-type TeamSeed = readonly [id: string, name: string, short: string, color: string, secondary?: string, ink?: string];
-type LeagueSeed = {
-  id: string;
-  sport: Sport;
-  name: string;
-  shortCode: string;
-  accent: string;
-  seasonLabel: string;
-  teams: readonly TeamSeed[];
+import cricketPackage from "../snapshots/card-game/cricket-league-stats.json";
+import f1Package from "../snapshots/card-game/f1-italian-gp.json";
+import seasons from "./seasons.json";
+import { seeds, type TeamSeed } from "./seeds";
+
+/** Dark letters on a pale crest, such as Leeds United's. */
+export function withInk(team: SportTeam): SportTeam {
+  const [r, g, b] = team.color.slice(1).match(/../g)?.map((part) => parseInt(part, 16)) ?? [0, 0, 0];
+  return (team.badgeTextColor ?? "#ffffff") === "#ffffff" && r * 0.299 + g * 0.587 + b * 0.114 > 165 ? { ...team, badgeTextColor: "#081019" } : team;
+}
+const seeded = (sport: Sport, [id, name, shortName, color, secondaryColor, badgeTextColor]: TeamSeed): SportTeam => withInk({ id, name, shortName, color, secondaryColor, badgeTextColor: badgeTextColor ?? "#ffffff", crest: crestForSport(sport) });
+
+/** A side wears here what it wears on its tickets in Matches, or else the colours of the crest you can follow it by. */
+function dressed(sport: Sport, team: SportTeam): SportTeam {
+  const kit = teamPaletteRegistry.find((one) => one.sport === sport && one.name === team.name), club = kit ? undefined : clubOf(sport, team);
+  if (kit) return { ...team, ...(sport === "football" ? { shortName: kit.abbreviation } : {}), color: kit.primaryColor.toLowerCase(), secondaryColor: kit.secondaryColor.toLowerCase(), badgeTextColor: kit.textColor };
+  return club ? withInk({ ...team, color: club.color, secondaryColor: club.color2, badgeTextColor: "#ffffff" }) : team;
+}
+/** What the feeds call a side we write another way: MNC is our MCI. */
+const fedCodes = new Map<string, string>();
+
+/** A match the app shows as live or still to come: its real result would give the game away. */
+const open = new Set(sportFixtures.filter((match) => match.status !== "finished").map((match) => match.id));
+
+const columnsBySport: Record<"football" | "basketball" | "cricket", LeagueColumn[]> = {
+  football: [{ id: "played", label: "P", name: "Played" }, { id: "won", label: "W", name: "Won", wide: true }, { id: "drawn", label: "D", name: "Drawn", wide: true }, { id: "lost", label: "L", name: "Lost", wide: true }, { id: "gap", label: "GD", name: "Goal difference" }, { id: "points", label: "Pts", name: "Points" }],
+  basketball: [{ id: "won", label: "W", name: "Won" }, { id: "lost", label: "L", name: "Lost" }, { id: "behind", label: "GB", name: "Games behind the leader", wide: true }, { id: "streak", label: "Run", name: "Results in a row", wide: true }, { id: "share", label: "Win %", name: "Share of games won" }],
+  cricket: [{ id: "played", label: "P", name: "Played" }, { id: "won", label: "W", name: "Won", wide: true }, { id: "lost", label: "L", name: "Lost", wide: true }, { id: "rate", label: "NRR", name: "Net run rate" }, { id: "points", label: "Pts", name: "Points" }],
 };
-
-const cyan = "var(--ds-color-accent-cyan)";
-const lime = "var(--ds-color-accent-lime)";
-const orange = "var(--ds-color-accent-orange)";
-const violet = "var(--ds-color-accent-violet)";
-const blue = "var(--ds-color-accent-blue)";
-const racing = "var(--ds-color-accent-racing)";
-
-const mlsEast: readonly TeamSeed[] = [
-  ["nsh", "Nashville SC", "NSH", "#f6e500", "#1f1646", "#081019"],
-  ["mia", "Inter Miami CF", "MIA", "#231f20", "#f7b5cd"],
-  ["chi", "Chicago Fire FC", "CHI", "#8fd3f4", "#ef3340", "#081019"],
-  ["ne", "New England Revolution", "NE", "#0a2240", "#ce0e2d"],
-  ["clt", "Charlotte FC", "CLT", "#1f8acb", "#101820", "#081019"],
-  ["cin", "FC Cincinnati", "CIN", "#0b3d91", "#f05323"],
-  ["nyc", "New York City FC", "NYC", "#9bc9eb", "#6cace4", "#081019"],
-  ["rbny", "Red Bull New York", "RBNY", "#d50032", "#ffd400"],
-  ["orl", "Orlando City SC", "ORL", "#61259e", "#f5a800"],
-  ["tor", "Toronto FC", "TOR", "#c8102e", "#455560"],
-  ["dc", "D.C. United", "DC", "#101010", "#ef2b2d"],
-  ["phi", "Philadelphia Union", "PHI", "#071b2c", "#b9975b"],
-  ["atl", "Atlanta United", "ATL", "#a71930", "#80000b"],
-  ["clb", "Columbus Crew", "CLB", "#101010", "#fef200"],
-  ["mtl", "CF Montreal", "MTL", "#00529b", "#000000"],
-];
-
-const mlsWest: readonly TeamSeed[] = [
-  ["sd", "San Diego FC", "SD", "#0b233f", "#00c2cb"],
-  ["van", "Vancouver Whitecaps", "VAN", "#ffffff", "#9dc2e3", "#081019"],
-  ["min", "Minnesota United", "MIN", "#7a8691", "#8cd2f4", "#081019"],
-  ["sea", "Seattle Sounders", "SEA", "#236192", "#5d9732"],
-  ["lafc", "Los Angeles FC", "LAFC", "#101010", "#c39e6d"],
-  ["por", "Portland Timbers", "POR", "#004812", "#d69a00"],
-  ["aus", "Austin FC", "ATX", "#00b140", "#101820", "#081019"],
-  ["col", "Colorado Rapids", "COL", "#862633", "#8bb8e8"],
-  ["dal", "FC Dallas", "DAL", "#bf0d3e", "#003087"],
-  ["rsl", "Real Salt Lake", "RSL", "#013a81", "#b30838"],
-  ["stl", "St. Louis CITY SC", "STL", "#e40046", "#001f5b"],
-  ["skc", "Sporting Kansas City", "SKC", "#002f65", "#91b0cf"],
-  ["hou", "Houston Dynamo", "HOU", "#f68712", "#101820", "#081019"],
-  ["lag", "LA Galaxy", "LA", "#00245d", "#f2c75c"],
-  ["sj", "San Jose Earthquakes", "SJ", "#0067b1", "#101820"],
-];
-
-const seeds: readonly LeagueSeed[] = [
-  { id: "mls", sport: "football", name: "Major League Soccer", shortCode: "MLS", accent: cyan, seasonLabel: "2026 MLS", teams: [...mlsEast, ...mlsWest] },
-  { id: "epl", sport: "football", name: "Premier League", shortCode: "EPL", accent: cyan, seasonLabel: "2026/27 PREMIER LEAGUE", teams: [
-    ["arsenal", "Arsenal", "ARS", "#ef0107", "#ffffff"], ["villa", "Aston Villa", "AVL", "#670e36", "#95bfe5"], ["bournemouth", "Bournemouth", "BOU", "#da291c", "#101820"], ["brentford", "Brentford", "BRE", "#e30613", "#ffffff"], ["brighton", "Brighton", "BHA", "#0057b8", "#ffcd00"], ["burnley", "Burnley", "BUR", "#6c1d45", "#99d6ea"], ["chelsea", "Chelsea", "CHE", "#034694", "#ffffff"], ["palace", "Crystal Palace", "CRY", "#1b458f", "#c4122e"], ["everton", "Everton", "EVE", "#003399", "#ffffff"], ["fulham", "Fulham", "FUL", "#ffffff", "#cc0000", "#081019"], ["leeds", "Leeds United", "LEE", "#ffcd00", "#1d428a", "#081019"], ["liverpool", "Liverpool", "LIV", "#c8102e", "#00b2a9"], ["man-city", "Manchester City", "MCI", "#6cabdd", "#1c2c5b", "#081019"], ["man-utd", "Manchester United", "MUN", "#da291c", "#fbe122"], ["newcastle", "Newcastle United", "NEW", "#241f20", "#ffffff"], ["forest", "Nottingham Forest", "NFO", "#dd0000", "#ffffff"], ["sunderland", "Sunderland", "SUN", "#eb172b", "#ffffff"], ["spurs", "Tottenham Hotspur", "TOT", "#132257", "#ffffff"], ["west-ham", "West Ham United", "WHU", "#7a263a", "#1bb1e7"], ["wolves", "Wolverhampton", "WOL", "#fdb913", "#231f20", "#081019"]
-  ] },
-  { id: "fifa", sport: "football", name: "World Cup", shortCode: "FIFA", accent: lime, seasonLabel: "2026 WORLD CUP", teams: [
-    ["arg", "Argentina", "ARG", "#75aadb", "#ffffff", "#081019"], ["bra", "Brazil", "BRA", "#ffdf00", "#009c3b", "#081019"], ["england", "England", "ENG", "#ffffff", "#cf081f", "#081019"], ["france", "France", "FRA", "#1e5aa8", "#ef4135"], ["esp", "Spain", "ESP", "#aa151b", "#f1bf00"], ["ger", "Germany", "GER", "#ffffff", "#000000", "#081019"], ["por", "Portugal", "POR", "#046a38", "#da291c"], ["ned", "Netherlands", "NED", "#f36c21", "#ffffff", "#081019"], ["ita", "Italy", "ITA", "#0066b3", "#ffffff"], ["bel", "Belgium", "BEL", "#ef3340", "#ffcd00"], ["cro", "Croatia", "CRO", "#ff0000", "#ffffff"], ["uru", "Uruguay", "URU", "#5cbfeb", "#ffffff", "#081019"], ["usa", "United States", "USA", "#3c3b6e", "#b22234"], ["mex", "Mexico", "MEX", "#006847", "#ce1126"], ["jpn", "Japan", "JPN", "#001e62", "#ffffff"], ["kor", "South Korea", "KOR", "#cd2e3a", "#0047a0"]
-  ] },
-  { id: "ipl", sport: "cricket", name: "Indian Premier League", shortCode: "IPL", accent: violet, seasonLabel: "2026 IPL", teams: [
-    ["chennai", "Chennai Super Kings", "CSK", "#ffff3c", "#0081c8", "#081019"], ["mumbai", "Mumbai Indians", "MI", "#004ba0", "#d1ab3e"], ["bengaluru", "Royal Challengers Bengaluru", "RCB", "#d71920", "#f6c344"], ["rajasthan", "Rajasthan Royals", "RR", "#254aa5", "#ea1a85"], ["kolkata", "Kolkata Knight Riders", "KKR", "#3a225d", "#f2c94c"], ["hyderabad", "Sunrisers Hyderabad", "SRH", "#f26522", "#101820", "#081019"], ["delhi", "Delhi Capitals", "DC", "#17449b", "#ef1b2d"], ["punjab", "Punjab Kings", "PBKS", "#ed1b24", "#dcb65a"], ["lucknow", "Lucknow Super Giants", "LSG", "#0057e2", "#00a9e0"], ["gujarat", "Gujarat Titans", "GT", "#1b2133", "#c7a15a"]
-  ] },
-  { id: "t20i", sport: "cricket", name: "International T20", shortCode: "T20I", accent: orange, seasonLabel: "2026 T20 INTERNATIONAL", teams: [
-    ["india", "India", "IND", "#1c4ea0", "#ff9933"], ["australia", "Australia", "AUS", "#ffcd00", "#00843d", "#081019"], ["england", "England", "ENG", "#ffffff", "#cf081f", "#081019"], ["pakistan", "Pakistan", "PAK", "#01411c", "#ffffff"], ["new-zealand", "New Zealand", "NZ", "#101010", "#ffffff"], ["south-africa", "South Africa", "SA", "#007749", "#ffb81c"], ["west-indies", "West Indies", "WI", "#7a0016", "#f9d616"], ["sri-lanka", "Sri Lanka", "SL", "#002b54", "#ffbe29"], ["bangladesh", "Bangladesh", "BAN", "#006a4e", "#f42a41"], ["afghanistan", "Afghanistan", "AFG", "#0066b3", "#d32011"]
-  ] },
-  { id: "wnba", sport: "basketball", name: "Women’s National Basketball Association", shortCode: "WNBA", accent: orange, seasonLabel: "2026 WNBA", teams: [
-    ["liberty", "New York Liberty", "NYL", "#6eceb2", "#000000", "#081019"], ["lynx", "Minnesota Lynx", "MIN", "#236192", "#78be20"], ["aces", "Las Vegas Aces", "LVA", "#c8102e", "#c5c7c9"], ["mercury", "Phoenix Mercury", "PHX", "#3c286e", "#f05023"], ["storm", "Seattle Storm", "SEA", "#2c5234", "#fee11a"], ["fever", "Indiana Fever", "IND", "#002d62", "#e03a3e"], ["dream", "Atlanta Dream", "ATL", "#c8102e", "#418fde"], ["wings", "Dallas Wings", "DAL", "#002b5c", "#c4d600"], ["sky", "Chicago Sky", "CHI", "#5091cd", "#ffd520", "#081019"], ["sparks", "Los Angeles Sparks", "LAS", "#552583", "#ffc72c"], ["mystics", "Washington Mystics", "WAS", "#e31837", "#002b5c"], ["sun", "Connecticut Sun", "CON", "#f05023", "#0a2240", "#081019"]
-  ] },
-  { id: "nba", sport: "basketball", name: "National Basketball Association", shortCode: "NBA", accent: racing, seasonLabel: "2026/27 NBA", teams: [
-    ["celtics", "Boston Celtics", "BOS", "#007a33", "#ba9653"], ["knicks", "New York Knicks", "NYK", "#006bb6", "#f58426"], ["bucks", "Milwaukee Bucks", "MIL", "#00471b", "#eee1c6"], ["cavaliers", "Cleveland Cavaliers", "CLE", "#860038", "#fdbb30"], ["heat", "Miami Heat", "MIA", "#98002e", "#f9a01b"], ["sixers", "Philadelphia 76ers", "PHI", "#006bb6", "#ed174c"], ["pacers", "Indiana Pacers", "IND", "#002d62", "#fdbb30"], ["bulls", "Chicago Bulls", "CHI", "#ce1141", "#000000"], ["thunder", "Oklahoma City Thunder", "OKC", "#007ac1", "#ef3b24"], ["nuggets", "Denver Nuggets", "DEN", "#0e2240", "#fec524"], ["lakers", "Los Angeles Lakers", "LAL", "#552583", "#f9a01b"], ["warriors", "Golden State Warriors", "GSW", "#1d428a", "#ffc72c"], ["rockets", "Houston Rockets", "HOU", "#ce1141", "#000000"], ["clippers", "LA Clippers", "LAC", "#c8102e", "#1d428a"], ["mavericks", "Dallas Mavericks", "DAL", "#00538c", "#002b5e"], ["grizzlies", "Memphis Grizzlies", "MEM", "#5d76a9", "#12173f"]
-  ] },
-  { id: "wimbledon", sport: "tennis", name: "Wimbledon", shortCode: "WIM", accent: lime, seasonLabel: "2026 WIMBLEDON", teams: tennisSeeds() },
-  { id: "atp", sport: "tennis", name: "ATP Tour", shortCode: "ATP", accent: blue, seasonLabel: "2026 ATP TOUR", teams: tennisSeeds() },
-  { id: "wta", sport: "tennis", name: "WTA Tour", shortCode: "WTA", accent: violet, seasonLabel: "2026 WTA TOUR", teams: wtaSeeds() },
-  { id: "f1", sport: "motorsport", name: "Formula 1", shortCode: "F1", accent: racing, seasonLabel: "2026 FORMULA 1", teams: racingSeeds() },
-  { id: "indy", sport: "motorsport", name: "IndyCar", shortCode: "INDY", accent: blue, seasonLabel: "2026 INDYCAR", teams: indySeeds() },
-];
-
-function tennisSeeds(): readonly TeamSeed[] { return [
-  ["alcaraz", "Carlos Alcaraz", "ESP", "#f1bf00", "#aa151b", "#081019"], ["sinner", "Jannik Sinner", "ITA", "#009246", "#ce2b37"], ["djokovic", "Novak Djokovic", "SRB", "#0c4076", "#c6363c"], ["zverev", "Alexander Zverev", "GER", "#101010", "#dd0000"], ["fritz", "Taylor Fritz", "USA", "#3c3b6e", "#b22234"], ["draper", "Jack Draper", "GBR", "#012169", "#c8102e"], ["de-minaur", "Alex de Minaur", "AUS", "#00843d", "#ffcd00"], ["musetti", "Lorenzo Musetti", "ITA", "#009246", "#ce2b37"], ["rune", "Holger Rune", "DEN", "#c60c30", "#ffffff"], ["medvedev", "Daniil Medvedev", "MED", "#1e5aa8", "#ffffff"], ["rublev", "Andrey Rublev", "RUB", "#d52b1e", "#ffffff"], ["paul", "Tommy Paul", "USA", "#3c3b6e", "#b22234"]
-]; }
-
-function wtaSeeds(): readonly TeamSeed[] { return [
-  ["sabalenka", "Aryna Sabalenka", "SAB", "#d22730", "#ffffff"], ["swiatek", "Iga Swiatek", "POL", "#ffffff", "#dc143c", "#081019"], ["gauff", "Coco Gauff", "USA", "#3c3b6e", "#b22234"], ["pegula", "Jessica Pegula", "USA", "#3c3b6e", "#b22234"], ["rybakina", "Elena Rybakina", "KAZ", "#00afca", "#f4ec1c", "#081019"], ["paolini", "Jasmine Paolini", "ITA", "#009246", "#ce2b37"], ["keys", "Madison Keys", "USA", "#3c3b6e", "#b22234"], ["andreeva", "Mirra Andreeva", "AND", "#436f4d", "#ffffff"], ["zheng", "Qinwen Zheng", "CHN", "#de2910", "#ffde00"], ["navarro", "Emma Navarro", "USA", "#3c3b6e", "#b22234"], ["badosa", "Paula Badosa", "ESP", "#aa151b", "#f1bf00"], ["osaka", "Naomi Osaka", "JPN", "#001e62", "#ffffff"]
-]; }
-
-function racingSeeds(): readonly TeamSeed[] { return [
-  ["verstappen", "Max Verstappen", "VER", "#1e41ff", "#f42d29"], ["norris", "Lando Norris", "NOR", "#ff8700", "#101820", "#081019"], ["leclerc", "Charles Leclerc", "LEC", "#dc0000", "#ffd100"], ["piastri", "Oscar Piastri", "PIA", "#ff8700", "#101820", "#081019"], ["russell", "George Russell", "RUS", "#00d2be", "#101820", "#081019"], ["hamilton", "Lewis Hamilton", "HAM", "#dc0000", "#ffd100"], ["antonelli", "Kimi Antonelli", "ANT", "#00d2be", "#101820", "#081019"], ["alonso", "Fernando Alonso", "ALO", "#006f62", "#cedc00"], ["sainz", "Carlos Sainz", "SAI", "#005aff", "#ffffff"], ["gasly", "Pierre Gasly", "GAS", "#ff87bc", "#005ba9", "#081019"]
-]; }
-
-function indySeeds(): readonly TeamSeed[] { return [
-  ["palou", "Alex Palou", "PAL", "#0033a0", "#e4002b"], ["oward", "Pato O’Ward", "OWA", "#ff8700", "#101820", "#081019"], ["newgarden", "Josef Newgarden", "NEW", "#d71920", "#f5c400"], ["dixon", "Scott Dixon", "DIX", "#0033a0", "#e4002b"], ["lundgaard", "Christian Lundgaard", "LUN", "#ff8700", "#101820", "#081019"], ["herta", "Colton Herta", "HER", "#ed1c24", "#00529b"], ["kirkwood", "Kyle Kirkwood", "KIR", "#ed1c24", "#00529b"], ["ericsson", "Marcus Ericsson", "ERI", "#ed1c24", "#00529b"], ["power", "Will Power", "POW", "#d71920", "#f5c400"], ["mclaughlin", "Scott McLaughlin", "MCL", "#d71920", "#f5c400"], ["rosenqvist", "Felix Rosenqvist", "ROS", "#6d2077", "#ffffff"], ["malukas", "David Malukas", "MAL", "#0057b8", "#ffffff"]
-]; }
-
-function team(seed: TeamSeed): SportTeam {
-  return { id: seed[0], name: seed[1], shortName: seed[2], color: seed[3], secondaryColor: seed[4], badgeTextColor: seed[5] };
-}
-
-const columnsBySport: Record<Sport, LeagueStandingColumn[]> = {
-  football: [column("p", "P"), column("w", "W"), column("d", "D"), column("l", "L"), column("f", "F"), column("a", "A"), column("gd", "GD"), column("pts", "PTS", true)],
-  cricket: [column("p", "P"), column("w", "W"), column("l", "L"), column("nrr", "NRR"), column("pts", "PTS", true)],
-  basketball: [column("p", "P"), column("w", "W"), column("l", "L"), column("pct", "PCT"), column("diff", "DIFF", true)],
-  tennis: [column("p", "P"), column("w", "W"), column("l", "L"), column("pts", "PTS", true)],
-  motorsport: [column("races", "R"), column("wins", "W"), column("podiums", "POD"), column("pts", "PTS", true)],
-};
-
-function column(id: string, label: string, emphasis = false): LeagueStandingColumn { return { id, label, emphasis }; }
-
-function generatedMetrics(sport: Sport, rank: number, count: number): Record<string, string | number> {
-  if (sport === "football") {
-    const p = 22; const w = Math.max(4, 17 - rank); const d = 2 + (rank % 5); const l = p - w - d; const f = Math.max(20, 49 - rank * 2); const a = 17 + rank * 2;
-    return { p, w, d, l, f, a, gd: `${f - a >= 0 ? "+" : ""}${f - a}`, pts: w * 3 + d };
-  }
-  if (sport === "cricket") { const p = 14; const w = Math.max(3, 12 - rank); return { p, w, l: p - w, nrr: `${rank < count / 2 ? "+" : ""}${(1.42 - rank * .17).toFixed(2)}`, pts: w * 2 }; }
-  if (sport === "basketball") { const p = 40; const w = Math.max(12, 34 - rank); const l = p - w; return { p, w, l, pct: (w / p).toFixed(3).slice(1), diff: `${(13.2 - rank * 1.4) >= 0 ? "+" : ""}${(13.2 - rank * 1.4).toFixed(1)}` }; }
-  if (sport === "tennis") { const p = 42; const w = Math.max(18, 39 - rank); return { p, w, l: p - w, pts: Math.max(850, 10800 - rank * 675) }; }
-  return { races: 16, wins: Math.max(0, 7 - Math.floor(rank / 2)), podiums: Math.max(1, 13 - rank), pts: Math.max(20, 346 - rank * 27) };
-}
-
-function generatedRows(seed: LeagueSeed, competitors: SportTeam[]): LeagueStandingRow[] {
-  return competitors.map((competitor, index) => {
-    const rank = index + 1;
-    const qualifying = seed.sport === "motorsport" ? rank <= 3 : rank <= Math.max(4, Math.floor(competitors.length * .55));
-    const zone = qualifying ? { label: seed.sport === "football" ? "PLAYOFFS" : "QUALIFIED", color: seed.accent } : undefined;
-    return { rank, competitor, rankChange: rank % 4 === 0 ? -1 : rank % 5 === 0 ? 1 : 0, form: "WWDLW", metrics: generatedMetrics(seed.sport, rank, competitors.length), zone };
-  });
-}
-
-const mlsEastMetrics: readonly (readonly [number, number, number, number, number, number, string, number])[] = [
-  [22,16,4,2,47,17,"+30",52], [22,12,6,4,56,41,"+15",42], [21,11,4,6,39,28,"+11",37], [22,11,4,7,36,27,"+9",37], [22,10,5,7,40,32,"+8",35], [22,8,7,7,49,51,"-2",31], [22,7,7,8,36,31,"+5",28], [22,7,5,10,32,46,"-14",26], [22,7,4,11,37,54,"-17",25], [22,5,10,7,32,38,"-6",25], [22,5,10,7,28,36,"-8",25], [22,6,6,10,34,39,"-5",24], [22,6,3,13,25,38,"-13",21], [22,5,5,12,29,40,"-11",20], [22,4,6,12,24,39,"-15",18]
-];
-
-function mlsRows(competitors: SportTeam[], west = false): LeagueStandingRow[] {
-  return competitors.map((competitor, index) => {
-    const rank = index + 1;
-    const metrics = west ? generatedMetrics("football", rank + 1, competitors.length) : (() => { const m = mlsEastMetrics[index]; return { p:m[0],w:m[1],d:m[2],l:m[3],f:m[4],a:m[5],gd:m[6],pts:m[7] }; })();
-    const zone = rank <= 7 ? { label: "ROUND ONE", color: "var(--ds-color-success)" } : rank <= 9 ? { label: "WILD CARD", color: "var(--ds-color-text-muted)" } : undefined;
-    return { rank, competitor, rankChange: 0, form: "WWDLW", metrics, zone };
-  });
-}
-
-const namesBySport: Record<Sport, readonly string[]> = {
-  football: ["Lionel Messi", "Petar Musa", "Nicolás Fernández", "Evander", "Prince Owusu", "Brian White", "Sam Surridge", "Hugo Cuypers", "Tai Baribo", "Denis Bouanga"],
-  cricket: ["Virat Kohli", "Shubman Gill", "Travis Head", "Suryakumar Yadav", "Jos Buttler", "Jasprit Bumrah", "Rashid Khan", "Kuldeep Yadav", "Pat Cummins", "Hardik Pandya"],
-  basketball: ["A’ja Wilson", "Nikola Jokić", "Breanna Stewart", "Luka Dončić", "Caitlin Clark", "Shai Gilgeous-Alexander", "Sabrina Ionescu", "Jayson Tatum", "Napheesa Collier", "Stephen Curry"],
-  tennis: ["Carlos Alcaraz", "Jannik Sinner", "Aryna Sabalenka", "Iga Swiatek", "Coco Gauff", "Novak Djokovic", "Elena Rybakina", "Alexander Zverev", "Jessica Pegula", "Taylor Fritz"],
-  motorsport: ["Max Verstappen", "Lando Norris", "Alex Palou", "Charles Leclerc", "Pato O’Ward", "Oscar Piastri", "Scott Dixon", "George Russell", "Josef Newgarden", "Lewis Hamilton"],
-};
-
-const categoriesBySport: Record<Sport, readonly (readonly [string, string, string, LeagueLeaderCategory["accent"]])[]> = {
-  football: [["goals","GOALS","GOALS SCORED","league"],["assists","ASSISTS","ASSISTS","league"],["target","ON TARGET","SHOTS ON TARGET","league"],["shots","SHOTS","TOTAL SHOTS","league"]],
-  cricket: [["runs","RUNS","RUNS SCORED","league"],["wickets","WICKETS","WICKETS TAKEN","success"],["strike","STRIKE RATE","STRIKE RATE","orange"],["sixes","SIXES","SIXES HIT","league"]],
-  basketball: [["points","POINTS","POINTS PER GAME","league"],["assists","ASSISTS","ASSISTS PER GAME","league"],["rebounds","REBOUNDS","REBOUNDS PER GAME","success"],["steals","STEALS","STEALS PER GAME","orange"]],
-  tennis: [["wins","WINS","MATCH WINS","league"],["aces","ACES","ACES SERVED","league"],["serve","1ST SERVE","FIRST SERVE %","success"],["breaks","BREAKS","BREAK POINTS WON","orange"]],
-  motorsport: [["wins","WINS","RACE WINS","league"],["podiums","PODIUMS","PODIUM FINISHES","league"],["poles","POLES","POLE POSITIONS","orange"],["fastest","FASTEST","FASTEST LAPS","success"]],
-};
-
-function leaders(seed: LeagueSeed, competitors: SportTeam[]): LeagueLeaderCategory[] {
-  const names = namesBySport[seed.sport];
-  return categoriesBySport[seed.sport].map(([id, label, unitLabel, accent], categoryIndex) => ({
-    id, label, unitLabel, accent,
-    leaders: Array.from({ length: Math.min(10, competitors.length) }, (_, index) => {
-      const value = Math.max(1, 18 - index - categoryIndex * 2);
-      return { id: `${seed.id}-${id}-${index + 1}`, name: names[(index + categoryIndex) % names.length], competitor: competitors[(index * 2 + categoryIndex) % competitors.length], value, displayValue: String(value), detail: index === 0 ? `MATCHES: ${Math.max(16, 19 - categoryIndex)} // ${unitLabel.split(" ")[0]}: ${value}` : undefined };
-    }),
-  }));
-}
-
-const generatedLeagueHubSnapshots: LeagueHubSnapshot[] = seeds.map((seed) => {
-  const competitors = seed.teams.map(team);
-  const groups = seed.id === "mls"
-    ? [
-        { id: "east", label: "Eastern Conference", shortLabel: "EAST", rows: mlsRows(competitors.slice(0, 15)) },
-        { id: "west", label: "Western Conference", shortLabel: "WEST", rows: mlsRows(competitors.slice(15), true) },
-      ]
-    : [{ id: "all", label: "All competitors", shortLabel: "TABLE", rows: generatedRows(seed, competitors) }];
-  return {
-    kind: "team",
-    id: seed.id,
-    sport: seed.sport,
-    name: seed.name,
-    shortCode: seed.shortCode,
-    accent: seed.accent,
-    seasonLabel: seed.seasonLabel,
-    columns: columnsBySport[seed.sport],
-    groups,
-    leaderCategories: leaders(seed, competitors),
-    statGroups: [],
-    seasons: [{ year: 2026, label: seed.seasonLabel, current: true }],
+const signed = (value: number, digits = 0) => (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(digits);
+function cellsOf(sport: keyof typeof columnsBySport, row: Tally, leader: Tally, games: LeagueGame[]): string[] {
+  const figures: Record<string, string> = {
+    played: String(row.played), won: String(row.won), drawn: String(row.drawn), lost: String(row.lost), points: String(row.points),
+    gap: signed(row.scored - row.conceded), rate: signed(row.rate, 2),
+    behind: row === leader ? "–" : String((leader.won - row.won + row.lost - leader.lost) / 2),
+    streak: sport === "basketball" ? streakOf(formOf(games, row.team, 99)) : "",
+    share: row.played ? ((100 * row.won) / row.played).toFixed(1) : "–",
   };
-});
+  return columnsBySport[sport].map(({ id }) => figures[id]);
+}
 
-const snapshotIds = new Set(snapshotLeagueHubs.map((snapshot) => snapshot.id));
-export const leagueHubSnapshots: LeagueHubSnapshot[] = [
-  ...generatedLeagueHubSnapshots.filter((snapshot) => !snapshotIds.has(snapshot.id)),
-  ...snapshotLeagueHubs,
+type Row = { id: string; name: string; code: string; points?: string; note?: string };
+type Feed = { season: string; groups: { label: string; rows: Row[] }[]; colours: Record<string, string[]>; games: [string, string, string, string, number | null, number | null, string | 0, string | 0][] };
+const feeds = seasons.leagues as unknown as Record<string, Feed>;
+
+/** What ESPN's note on a place comes down to. */
+const zoneOf = (note = ""): LeagueZone | undefined =>
+  /champions league/i.test(note) ? { label: "Champions League", tone: "first" }
+  : /europa league/i.test(note) ? { label: "Europa League", tone: "second" }
+  : /conference league/i.test(note) ? { label: "Conference League", tone: "third" }
+  : /relegation/i.test(note) ? { label: "Relegation", tone: "down" }
+  : /round one/i.test(note) ? { label: "Playoffs", tone: "first" }
+  : /wild card/i.test(note) ? { label: "Wild card", tone: "second" } : undefined;
+const places: Record<string, { zones: LeagueZone[]; zone: (place: number) => number | undefined }> = {
+  nba: { zones: [{ label: "Playoffs", tone: "first" }, { label: "Play-in", tone: "second" }], zone: (place) => (place <= 6 ? 0 : place <= 10 ? 1 : undefined) },
+  ipl: { zones: [{ label: "Playoffs", tone: "first" }], zone: (place) => (place <= 4 ? 0 : undefined) },
+};
+/** Leagues whose place is worth something only through what came after it: who played on. */
+const playedOn: Record<string, string> = { fifa: "Through", wnba: "Playoffs" };
+
+type Build = { id: string; sport: "football" | "basketball" | "cricket"; fullName: string; shortCode: string; season: string; teams: SportTeam[]; groups: { label: string; rows: { id: string; note?: string }[] }[]; games: LeagueGame[]; over?: boolean; /** A result is held back here, so the official order of two level sides may already tell it. */ held?: boolean };
+
+/** A league with its results: the tables are worked out from them, in the official order where sides are level. */
+function seasonHub({ id, sport, fullName, shortCode, season, teams, groups, games, over, held }: Build): LeagueHub {
+  const everyone = groups.flatMap(({ rows }) => rows.map((row) => row.id));
+  // While a season runs a note belongs to the place; afterwards to the side that earned it.
+  const notes = new Map(groups.flatMap(({ rows }) => rows.map((row, index) => [over ? row.id : String(index + 1), zoneOf(row.note)])));
+  const onward = new Set(playedOn[id] ? games.filter((game) => game.stage && !/cup champ/i.test(game.stage)).flatMap((game) => [game.home, game.away]) : []);
+  const zones: LeagueZone[] = places[id]?.zones ?? (playedOn[id] ? [{ label: playedOn[id], tone: "first" }] : [...new Map([...notes.values()].flatMap((zone) => (zone ? [[zone.label, zone]] : []))).values()]);
+  const zoneFor = (team: string, place: number) => places[id]?.zone(place) ?? (onward.has(team) ? 0 : zones.findIndex((zone) => zone.label === notes.get(over ? team : String(place))?.label));
+  const table = (label: string, official: string[], where?: "home" | "away"): LeagueTable => {
+    const all = tally(sport, everyone, games, where).filter((row) => official.includes(row.team)), rows = inTableOrder(sport, all, where || (held && sport === "football") ? [] : official);
+    const moves = where || over ? undefined : movesOf(sport, official, games, rows.map((row) => row.team));
+    return {
+      id: where ?? label.toLowerCase(), label: where ? where.replace(/^./, (letter) => letter.toUpperCase()) : label,
+      rows: rows.map((row, index) => {
+        const zone = where ? -1 : zoneFor(row.team, index + 1);
+        return { team: row.team, place: index + 1, cells: cellsOf(sport, row, rows[0], games), form: formOf(where ? games.filter((game) => game[where] === row.team) : games.filter((game) => !game.stage), row.team), ...(moves?.get(row.team) ? { move: moves.get(row.team) } : {}), ...(zone >= 0 ? { zone } : {}) };
+      }),
+    };
+  };
+  const short = (label: string) => label.replace(/ Conference$/, "");
+  const tables = groups.length > 1 ? groups.map(({ label, rows }) => table(short(label), rows.map((row) => row.id))) : [table("All", everyone), ...(sport === "football" ? [table("", everyone, "home"), table("", everyone, "away")] : [])];
+  const last = games.findLast((game) => game.stage && game.score);
+  const champion = over && last ? (last.winner === "away" || (!last.winner && last.score![1] > last.score![0]) ? last.away : last.home) : undefined;
+  return { id, sport, name: competitionNames[id] ?? fullName, fullName, shortCode, season, teams, columns: columnsBySport[sport], tables, zones, games, champion };
+}
+
+/** A league from ESPN's season feed. `own` are the names and colours we already had for its sides. */
+function fedHub(id: string, sport: "football" | "basketball", fullName: string, shortCode: string, own: readonly TeamSeed[] = []): LeagueHub {
+  const feed = feeds[id], rows = feed.groups.flatMap((group) => group.rows);
+  const seedFor = (row: Row) => own.find(([, name]) => normalizeName(name) === normalizeName(row.name)) ?? own.find(([, name, code]) => code === row.code || normalizeName(row.name).startsWith(normalizeName(name)));
+  const taken = new Map(rows.map((row) => [row.id, own.length ? seedFor(row)?.[0] ?? row.code.toLowerCase() : row.id]));
+  const teams = rows.map((row): SportTeam => {
+    const seed = own.length ? seedFor(row) : undefined, [, color = "", trim = ""] = feed.colours[row.id] ?? [];
+    return seed ? { ...seeded(sport, seed), name: row.name } : dressed(sport, withInk({ id: taken.get(row.id)!, name: row.name, shortName: row.code, color: `#${color || "3b4a66"}`.toLowerCase(), secondaryColor: `#${trim || "0f172b"}`.toLowerCase(), badgeTextColor: "#ffffff", crest: crestForSport(sport) }));
+  });
+  rows.forEach((row, index) => fedCodes.set(`${id}/${row.code}`, teams[index].id));
+  const games = feed.games.map(([game, at, home, away, one, two, stage, winner]): LeagueGame => ({
+    id: game, at, home: taken.get(home)!, away: taken.get(away)!,
+    ...(one !== null && two !== null && !open.has(game) ? { score: [one, two] as [number, number] } : {}),
+    ...(stage ? { stage: stageName(stage) } : {}),
+    ...(winner ? { winner: winner as "home" | "away" } : {}),
+  }));
+  return seasonHub({ id, sport, fullName, shortCode, season: feed.season, teams, groups: feed.groups.map(({ label, rows: own }) => ({ label, rows: own.map((row) => ({ id: taken.get(row.id)!, note: row.note })) })), games, over: games.every((game) => game.score), held: feed.games.some(([game, , , , one]) => one !== null && open.has(game)) });
+}
+/** "eastern conference playoffs   wild card" is the East wild card, and "WNBA Finals - Game 7" is Finals game 7. */
+function stageName(stage: string): string {
+  const plain = stage.replace(/^WNBA (?=Finals|Semi)/, "").replace(/(east|west)ern conference playoffs\s+/i, "$1 ").replace(" - Game ", " game ").replace(/\s+/g, " ").replace("3rd place match", "third place").replace("mls cup", "MLS Cup").replace(" Championship", "");
+  return plain.replace(/^./, (letter) => letter.toUpperCase());
+}
+
+/** 15.4 overs are 94 balls. A side that is all out is charged with all twenty. */
+function innings(written: string): { runs: number; balls: number } {
+  const [, runs, , wickets, overs, rest] = /^(\d+)(\/(\d+))?(?: \((\d+)(?:\.(\d))?\/\d+ ov)?/.exec(written) ?? [];
+  return { runs: Number(runs), balls: wickets === undefined || wickets === "10" || overs === undefined ? 120 : Number(overs) * 6 + Number(rest ?? 0) };
+}
+const knockouts = ["Qualifier 1", "Eliminator", "Qualifier 2", "Final"];
+function iplHub(): LeagueHub {
+  const league = cricketPackage.leagues[0] as unknown as {
+    name: string; abbreviation: string; seasonYear: number; teams: { id: string; displayName: string; abbreviation: string }[]; standings: { teamId: string; rank: number; matchPoints: number; matchesPlayed: number; matchesWon: number; matchesLost: number; netrr: number }[];
+    fixtures: { id: string; kickoff: string; homeTeamId: string; awayTeamId: string; homeScore: string; awayScore: string }[];
+  };
+  const teams = league.teams.map((team): SportTeam => {
+    const own = seeds.ipl.find(([, name, code]) => code === team.abbreviation || normalizeName(name) === normalizeName(team.displayName));
+    return own ? dressed("cricket", { ...seeded("cricket", own), id: String(team.id), name: team.displayName, shortName: team.abbreviation }) : withInk({ id: String(team.id), name: team.displayName, shortName: team.abbreviation, color: "#3b4a66", badgeTextColor: "#ffffff", crest: "bats" });
+  });
+  const fixtures = [...league.fixtures].sort((a, b) => a.kickoff.localeCompare(b.kickoff)), counted = fixtures.length - knockouts.length;
+  const games = fixtures.map((match, index): LeagueGame => {
+    const [home, away] = [innings(match.homeScore), innings(match.awayScore)], none = [match.homeScore, match.awayScore].some((score) => !/^\d/.test(score ?? ""));
+    return {
+      id: String(match.id), at: match.kickoff, home: String(match.homeTeamId), away: String(match.awayTeamId),
+      score: none ? [0, 0] : [home.runs, away.runs], written: none ? ["–", "–"] : [match.homeScore.replace(/ \(.*/, ""), match.awayScore.replace(/ \(.*/, "")], balls: [home.balls, away.balls],
+      ...(none ? { winner: "none" as const } : {}), ...(index >= counted ? { stage: knockouts[index - counted] } : {}),
+    };
+  });
+  const hub = seasonHub({ id: "ipl", sport: "cricket", fullName: league.name, shortCode: league.abbreviation, season: String(league.seasonYear), teams, groups: [{ label: "All", rows: league.standings.map((row) => ({ id: String(row.teamId) })) }], games, over: true });
+  // The official figures. Rain can change a target, which the scores alone do not show.
+  const official = new Map(league.standings.map((row) => [String(row.teamId), row]));
+  return {
+    ...hub,
+    tables: hub.tables.map((table) => ({
+      ...table,
+      rows: [...official].map(([team, row], index) => ({ ...table.rows.find((own) => own.team === team)!, place: index + 1, zone: index < 4 ? 0 : undefined, cells: [row.matchesPlayed, row.matchesWon, row.matchesLost, signed(row.netrr, 2), row.matchPoints].map(String) })),
+    })),
+  };
+}
+
+const gapTable: LeagueColumn[] = [{ id: "gap", label: "Gap", name: "Points behind the leader" }, { id: "points", label: "Pts", name: "Points" }];
+const gapRows = (rows: { team: string; points: number }[]) => rows.map(({ team, points }, index) => ({ team, place: index + 1, cells: [index ? signed(points - rows[0].points) : "–", String(points)] }));
+
+function f1Hub(): LeagueHub {
+  const makers = f1Package.constructors as Record<string, { id: string; displayName: string; name: string; color?: string }>;
+  const drivers = f1Package.drivers as unknown as Record<string, { displayName: string; abbreviation: string; constructorId: string }>;
+  const side = (id: string, name: string, shortName: string, color = "3b4a66"): SportTeam => withInk({ id, name, shortName, color: `#${color.replace("#", "")}`, secondaryColor: "#0f172b", badgeTextColor: "#ffffff", crest: "octagon" });
+  const own = Object.values(makers), standings = f1Package.standings;
+  const makerOf = (id: string) => own.find((maker) => String(maker.id) === String(drivers[id]?.constructorId));
+  return {
+    id: "f1", sport: "motorsport", name: "Formula 1", fullName: "Formula 1 World Championship", shortCode: "F1", season: String(standings.season),
+    teams: [
+      ...standings.drivers.map((row) => side(String(row.driverId), row.name, drivers[row.driverId]?.abbreviation ?? row.name.slice(0, 3).toUpperCase(), makerOf(String(row.driverId))?.color)),
+      ...standings.constructors.flatMap((row) => { const maker = own.find((one) => String(one.id) === String(row.constructorId)); return maker ? [side(String(maker.id), maker.displayName, maker.name, maker.color)] : []; }),
+    ],
+    columns: gapTable, zones: [], games: [],
+    tables: [
+      { id: "drivers", label: "Drivers", rows: gapRows(standings.drivers.map((row) => ({ team: String(row.driverId), points: row.points }))) },
+      { id: "teams", label: "Teams", rows: gapRows(standings.constructors.map((row) => ({ team: String(row.constructorId), points: row.points }))) },
+    ],
+  };
+}
+function indyHub(): LeagueHub {
+  const { season, groups: [{ rows }] } = feeds.indy;
+  const teams = rows.map((row) => {
+    const own = seeds.indy.find(([, name]) => normalizeName(name) === normalizeName(row.name));
+    return own ? { ...seeded("motorsport", own), name: row.name } : seeded("motorsport", [normalizeName(row.name).replace(/\W+/g, "-"), row.name, /^[A-Z]{3}$/.test(row.code) ? row.code : row.name.split(" ").at(-1)!.slice(0, 3).toUpperCase(), "#3b4a66", "#8494ad"]);
+  });
+  return { id: "indy", sport: "motorsport", name: "IndyCar", fullName: "IndyCar Series", shortCode: "INDY", season, teams, columns: gapTable, zones: [], games: [], tables: [{ id: "all", label: "Drivers", rows: gapRows(rows.map((row, index) => ({ team: teams[index].id, points: Number(row.points) }))) }] };
+}
+
+/** Tennis is as it was: made-up seasons in the order of the seeds. */
+function tennisHub(id: string, name: string, shortCode: string, own: readonly TeamSeed[]): LeagueHub {
+  const rows = own.map(([team], index) => { const won = Math.max(18, 38 - index); return { team, place: index + 1, cells: ["42", String(won), String(42 - won), String(Math.max(850, 10125 - index * 675))] }; });
+  return {
+    id, sport: "tennis", name, fullName: name, shortCode, season: "2026", teams: own.map((seed) => seeded("tennis", seed)), zones: [], games: [],
+    columns: [{ id: "played", label: "P", name: "Played", wide: true }, { id: "won", label: "W", name: "Won" }, { id: "lost", label: "L", name: "Lost" }, { id: "points", label: "Pts", name: "Points" }],
+    tables: [{ id: "all", label: "All", rows }],
+  };
+}
+
+export const leagueHubs: LeagueHub[] = [
+  fedHub("epl", "football", "English Premier League", "EPL"),
+  fedHub("laliga", "football", "Spanish La Liga", "LAL"),
+  fedHub("mls", "football", "Major League Soccer", "MLS", seeds.mls),
+  fedHub("fifa", "football", "FIFA World Cup", "FIFA", seeds.fifa),
+  iplHub(),
+  { id: "t20i", sport: "cricket", name: "T20 Internationals", fullName: "International T20", shortCode: "T20I", season: "2026", teams: seeds.t20i.map((seed) => seeded("cricket", seed)), columns: [], tables: [], zones: [], games: [] },
+  fedHub("nba", "basketball", "National Basketball Association", "NBA"),
+  fedHub("wnba", "basketball", "Women’s National Basketball Association", "WNBA", seeds.wnba),
+  tennisHub("wimbledon", "Wimbledon", "WIM", seeds.tennis),
+  tennisHub("atp", "ATP Tour", "ATP", seeds.tennis),
+  tennisHub("wta", "WTA Tour", "WTA", seeds.wta),
+  f1Hub(),
+  indyHub(),
 ];
 
-const snapshotIndex = new Map(leagueHubSnapshots.map((snapshot) => [snapshot.id, snapshot]));
-export const allLeagueHubIds = leagueHubSnapshots.map((snapshot) => snapshot.id);
-export function leagueHubById(id: string): LeagueHubSnapshot | undefined { return snapshotIndex.get(id); }
-export function leagueTeamById(leagueId: string, teamId: string): SportTeam | undefined {
-  return leagueHubById(leagueId)?.groups.flatMap((group) => group.rows).find((row) => row.competitor.id === teamId)?.competitor;
-}
+const hubIndex = new Map(leagueHubs.map((hub) => [hub.id, hub]));
+export const allLeagueIds = leagueHubs.map((hub) => hub.id);
+export const leagueHubById = (id: string): LeagueHub | undefined => hubIndex.get(id);
+/** A side by the code a feed knows it under. */
+export const leagueTeamByCode = (leagueId: string, code: string): SportTeam | undefined => leagueHubById(leagueId)?.teams.find((team) => team.id === fedCodes.get(`${leagueId}/${code}`) || team.shortName === code);
+export const leagueTeamById = (leagueId: string, teamId: string): SportTeam | undefined => leagueHubById(leagueId)?.teams.find((team) => team.id === teamId);

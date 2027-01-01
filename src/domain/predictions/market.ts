@@ -7,7 +7,7 @@ export type PickPositionStatus = "pending" | "live" | "unresolved" | "settleable
 export type PickOutcome = {
   id: string;
   label: string;
-  /** Implied probability and one-share price, 1..99 Oz. */
+  /** Implied probability, 1..99 percent. */
   probabilityPercent: number;
   /** Outcome/team identity is data, not a design-system token. */
   color?: string;
@@ -53,7 +53,8 @@ export type PickPosition = {
   outcomeId: string;
   outcomeLabel: string;
   stakeOz: number;
-  shareCount: number;
+  /** Older saved positions can combine multiple purchases at different odds. */
+  shareCount?: number;
   averageProbabilityPercent: number;
   submittedAt: string;
   status: PickPositionStatus;
@@ -67,20 +68,22 @@ export function isValidProbability(probabilityPercent: number): boolean {
 }
 
 export function isValidStake(input: { stakeOz: number; probabilityPercent: number; balanceOz: number }): boolean {
-  return Number.isInteger(input.stakeOz) && input.stakeOz > 0 && input.stakeOz <= input.balanceOz &&
-    isValidProbability(input.probabilityPercent) && input.stakeOz % input.probabilityPercent === 0;
+  return Number.isSafeInteger(input.stakeOz) && input.stakeOz > 0 && input.stakeOz <= input.balanceOz &&
+    isValidProbability(input.probabilityPercent);
 }
 
-export function sharesForStake(stakeOz: number, probabilityPercent: number): number {
-  return isValidProbability(probabilityPercent) && stakeOz > 0 && stakeOz % probabilityPercent === 0
-    ? Math.floor(stakeOz / probabilityPercent) : 0;
+/** The return includes the stake. Round down once per bet to whole Oz. */
+export function payoutForStake(stakeOz: number, probabilityPercent: number): number {
+  return isValidProbability(probabilityPercent) && Number.isSafeInteger(stakeOz) && stakeOz > 0
+    ? Math.floor(stakeOz * 100 / probabilityPercent) : 0;
 }
 
-export function payoutForShares(shares: number): number {
-  return Math.max(0, Math.floor(shares)) * 100;
+export function positionMaxPayout(position: PickPosition): number {
+  return position.shareCount == null
+    ? payoutForStake(position.stakeOz, position.averageProbabilityPercent)
+    : Math.max(0, Math.floor(position.shareCount)) * 100;
 }
 
-export function positionMaxPayout(position: PickPosition): number { return payoutForShares(position.shareCount); }
 export function positionIsFinal(position: PickPosition): boolean {
   return position.status === "won" || position.status === "lost" || position.status === "voided";
 }

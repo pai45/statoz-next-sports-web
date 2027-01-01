@@ -12,6 +12,7 @@ export type HowToPlayMode =
   | "predict"
   | "pick"
   | "fantasy"
+  | "quiz-duel"
   | "daily-quiz"
   | "quiz-paths"
   | "guess-player"
@@ -19,17 +20,13 @@ export type HowToPlayMode =
   | "higher-lower"
   | "football-grid"
   | "connections"
-  | "pitch-duel"
-  | "penalty-shootout"
-  | "football-bingo"
-  | "football-chess"
-  | "hoop-duel";
+  | "football-bingo";
 
 /**
  * Which palette token drives a guide's edges, tiles and step numbers.
  *
  * The whole palette, not a hand-picked subset: the modes take accents, but the
- * bingo lives counter and the hoop-duel shot clock take danger.
+ * bingo lives counter takes danger.
  */
 export type GuideAccent = PaletteName;
 

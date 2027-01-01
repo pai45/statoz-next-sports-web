@@ -22,7 +22,7 @@ import type {
   SportTeam,
 } from "@/domain/matches";
 
-import { MatchPlayerSheet } from "./match-player-sheet";
+import { MatchPlayerSheet, peopleOf } from "./match-player-sheet";
 import { TeamBadge } from "./team-badge";
 import styles from "./match-pitch.module.css";
 
@@ -63,12 +63,12 @@ export function MatchPitchView({
     return () => window.clearTimeout(timer);
   }, [home, away]);
 
-  function rememberPlayer(player?: MatchDetailPlayer) {
+  function rememberPlayer(player?: string) {
     const url = new URL(window.location.href);
-    if (player?.playerId) {
+    if (player) {
       url.searchParams.set("report", "LINEUPS");
       url.searchParams.set("side", showHome ? "home" : "away");
-      url.searchParams.set("lineupPlayer", player.playerId);
+      url.searchParams.set("lineupPlayer", player);
       url.hash = "stats";
     } else {
       url.searchParams.delete("side");
@@ -122,12 +122,12 @@ export function MatchPitchView({
       </div>
       {selectedPlayer ? (
         <MatchPlayerSheet
-          key={`${team.id}-${selectedPlayer}`}
+          key={team.id}
+          sport={match.sport}
           team={team}
-          lineup={lineup}
-          dossiers={dossiers}
-          selectedPlayer={selectedPlayer}
-          onProfile={rememberPlayer}
+          people={peopleOf(lineup, dossiers)}
+          opened={[...lineup.players, ...lineup.substitutes].indexOf(selectedPlayer)}
+          onProfile={(person) => rememberPlayer(person.id)}
           onClose={() => {
             rememberPlayer();
             setSelectedPlayer(null);

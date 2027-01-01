@@ -1,0 +1,45 @@
+/* What a duel adds to the Daily Quiz's big screen: two faces, and the score between them.
+   Colours and sizes come from the arena around it (knowledge-arena.module.css). */
+
+.name.name, .verdict.verdict { font-size: min(8.4cqi, 4.4dvh, 2.125rem); }
+.verdict { overflow-wrap: anywhere; }
+
+.face { display: grid; flex: none; place-items: center; width: var(--face, 54px); aspect-ratio: 1; padding: 2px; clip-path: var(--octagon); background: linear-gradient(#c9d6f6, #5a6fa5 40%, #26345c); color: #fff; font: italic 900 calc(var(--face, 54px) * .42)/1 var(--ds-font-display); }
+.face img { display: block; width: 100%; height: 100%; clip-path: var(--octagon); object-fit: cover; object-position: center top; background: #16264d; }
+.face:not(:has(img)) { background: linear-gradient(#35598a, #213a60); }
+
+.versus { --face: clamp(54px, min(10.5dvh, 20cqi), 92px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(10px, 4cqi, 26px); width: 100%; }
+.versus > span { display: grid; justify-items: center; gap: 7px; min-width: 0; }
+.versus b { max-width: 100%; overflow: hidden; font-size: 15px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.versus em { color: #fff; font: italic 900 clamp(1.25rem, 3.4dvh, 1.75rem)/1 var(--ds-font-display); opacity: .8; }
+.versus strong { display: flex; align-items: center; gap: clamp(8px, 2.6cqi, 14px); color: #fff; font: 900 clamp(2rem, min(7.4dvh, 12cqi), 4rem)/1 var(--ds-font-display); font-variant-numeric: tabular-nums; }
+.versus u { width: 14px; height: 4px; background: rgb(255 255 255 / 55%); }
+.versus [data-ahead] .face { background: linear-gradient(#fff6cf, #fdc700 45%, #9a5b00); }
+
+/* ---- Who, and in which sport ---- */
+.setup.setup { gap: clamp(10px, 1.9dvh, 18px); }
+/* The room is drawn right behind it, so the names stand on a plate. */
+.opponents { display: flex; gap: 4px; width: min(100%, 28rem); padding: 8px 6px 7px; overflow-x: auto; background: rgb(8 13 24 / 88%); clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); scrollbar-width: none; }
+.opponents > :first-child { margin-left: auto; } .opponents > :last-child { margin-right: auto; }
+.opponents button { --face: clamp(46px, 6.6dvh, 56px); display: grid; flex: none; justify-items: center; gap: 5px; width: 82px; padding: 4px 2px; color: #cad5e2; }
+.opponents span { max-width: 100%; overflow: hidden; font-size: 13px; font-weight: 600; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.opponents button:not([aria-pressed="true"]) .face img { opacity: .72; }
+.opponents button:hover, .opponents [aria-pressed="true"] { color: #fff; }
+.opponents [aria-pressed="true"] .face { background: var(--cyan); color: #06141f; }
+.sports { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(5px, 1.6vw, 10px); width: min(100%, 28rem); }
+.sports button { font-size: clamp(11px, 3vw, 14px); }
+
+/* ---- The score along the top ---- */
+.running { display: flex; align-items: center; gap: 9px; max-width: 100%; font-style: normal; letter-spacing: 0; text-transform: none; }
+.running > span { overflow: hidden; max-width: 32vw; font: 600 15px/1.2 var(--ds-font-body); text-overflow: ellipsis; text-shadow: none; white-space: nowrap; }
+.running b { min-width: 30px; padding: 6px 7px; background: linear-gradient(#35598a, #213a60); clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); font: 900 17px/1 var(--ds-font-display); text-shadow: none; }
+.running u { width: 8px; height: 3px; background: rgb(255 255 255 / 55%); }
+.other { display: flex; align-items: center; gap: 7px; font: 600 15px/1.2 var(--ds-font-body); letter-spacing: 0; text-transform: none; text-shadow: none; }
+.other svg { color: var(--hit); }
+
+/* The quiet words are the quiz stage's own; here they stand on the arena. */
+.after > div { display: flex; flex-wrap: wrap; justify-content: center; }
+
+@media (orientation: landscape) and (height < 32rem) { .versus { --face: 46px; } .sports button { min-height: 44px; } }
+@media (prefers-reduced-motion: no-preference) { .running b { animation: tick 320ms var(--ease); } }
+@keyframes tick { from { transform: scale(1.35); } }

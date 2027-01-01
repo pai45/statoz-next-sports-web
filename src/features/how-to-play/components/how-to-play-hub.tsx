@@ -18,21 +18,6 @@ import styles from "./how-to-play.module.css";
  * rather than stretching into very wide rows.
  */
 
-/** The count, spelled, so the standfirst cannot go stale as modes are added. */
-const counts = [
-  "NO",
-  "ONE",
-  "TWO",
-  "THREE",
-  "FOUR",
-  "FIVE",
-  "SIX",
-  "SEVEN",
-  "EIGHT",
-  "NINE",
-  "TEN",
-];
-
 export function HowToPlayHub() {
   return (
     <div className="min-h-full bg-background text-default">
@@ -53,20 +38,14 @@ export function HowToPlayHub() {
             className="mt-1 font-display font-black leading-none text-muted"
             style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-ultra)" }}
           >
-            {"// PICK A MODE TO LEARN"}
+            Pick one to learn
           </p>
         </div>
       </header>
 
       <div className={styles.page}>
         <div className={styles.intro}>
-          <p className={styles.introLabel}>
-            {counts[guides.length] ?? guides.length} WAYS TO PLAY STATOZ
-          </p>
-          <p className={styles.introBody}>
-            Predict fixtures, take market picks, play the daily quizzes, or take on
-            the arcade modes. Tap a mode for its quick guide.
-          </p>
+          <p className={styles.introBody}>Predict matches, make picks, build a fantasy team or play the quizzes.</p>
         </div>
 
         <ul className={styles.modeGrid}>

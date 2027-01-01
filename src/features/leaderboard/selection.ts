@@ -1,5 +1,5 @@
-import { sportModuleFor, sportOrder, type Sport } from "@/domain/sports";
-import { gameRegistry, sportGameDecks } from "@/mocks/games";
+import { sportOrder, type Sport } from "@/domain/sports";
+import { sportGameDecks } from "@/mocks/games";
 import { fantasyLeagues } from "./fantasy-board";
 import { leaderboardLeagues, type LeaderboardLeague } from "./leagues";
 import { leaderboardTypeOrder, tournamentScopeOrder } from "./scoring";
@@ -73,18 +73,4 @@ export function searchBoardSelection(params: URLSearchParams): LeaderboardSelect
     } catch { /* A malformed legacy return URL is just the default board. */ }
   }
   return parseLeaderboardSelection(params);
-}
-
-/** The board's own name: the league, or the quiz game. */
-export function boardTitle(selection: LeaderboardSelection): string {
-  if (selection.type === "games") return gameRegistry[selection.mode].title;
-  return leaguesFor(selection).find((league) => league.id === selection.league)?.label ?? "LEADERBOARD";
-}
-
-const typeNames: Record<LeaderboardType, string> = { matches: "MATCHES", fantasy: "FANTASY", games: "QUIZ" };
-
-/** `FOOTBALL · MATCHES`, `CRICKET · QUIZ` and so on. */
-export function boardContext(selection: LeaderboardSelection): string {
-  const sport = sportModuleFor(selection.sport).label.toUpperCase();
-  return `${sport} · ${typeNames[selection.type]}`;
 }

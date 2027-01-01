@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { SportTeam } from "@/domain/matches";
 import { ageOn, competitionNames, sameTeam, type Player } from "@/domain/players";
 import { PlayerProfile, type NextMatch, type ProfileTeam } from "@/features/players";
-import { allPlayers, careerFor, iccRanksOf, inClubColours, mapFor, playerByPath, recordFor, similarPlayers, standingsFor, viewsOf } from "@/mocks/players";
-import { leagueHubById, leagueTeamById } from "@/mocks/leagues";
+import { allPlayers, careerFor, iccRanksOf, mapFor, playerByPath, recordFor, similarPlayers, standingsFor, viewsOf } from "@/mocks/players";
+import { leagueHubById, leagueTeamByCode, leagueTeamById } from "@/mocks/leagues";
 import { sportFixtures } from "@/mocks/matches";
 
 type Props = { params: Promise<{ sport: string; playerId: string }> };
@@ -21,10 +21,10 @@ export async function generateMetadata(props: Props) {
 
 function profileTeam(p: Player, { league, id, code, team }: Player["teams"][number]): ProfileTeam {
   const hub = leagueHubById(league);
-  const found = (id && leagueTeamById(league, id)) || hub?.groups.flatMap(g => g.rows).find(r => r.competitor.shortName === code)?.competitor;
+  const found = (id && leagueTeamById(league, id)) || leagueTeamByCode(league, code);
   return {
-    crest: found && inClubColours(league, found),
-    name: team, league, teamUrl: found && `/leagues/${league}/teams/${found.id}?tab=players`,
+    crest: found,
+    name: team, league, teamUrl: found && `/leagues/${league}/teams/${found.id}?tab=squad`,
     leagueUrl: hub ? `/leagues/${league}` : `/players?sport=${p.sport}&league=${league}`,
   };
 }
@@ -39,8 +39,8 @@ function nextMatch(p: Player): NextMatch | undefined {
 /** Badges for the opponents in the match list, by the short code in each title. */
 function opponentCrests(matches: Player["matches"]): Record<string, SportTeam> {
   const met = new Set(matches.flatMap(m => m.title.split(" vs ")));
-  const sides = [...new Set(matches.map(m => m.league))].flatMap(league => leagueHubById(league)?.groups.flatMap(g => g.rows.map(r => inClubColours(league, r.competitor))) ?? []);
-  return Object.fromEntries(sides.filter(team => met.has(team.shortName)).map(team => [team.shortName, team]));
+  const leagues = [...new Set(matches.map(m => m.league))];
+  return Object.fromEntries([...met].flatMap(code => { const team = leagues.map(league => leagueTeamByCode(league, code)).find(Boolean); return team ? [[code, team]] : []; }));
 }
 
 export default async function PlayerPage(props: Props) {

@@ -1,140 +1,116 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 
-import {
-  AdaptiveDrawer,
-  ChevronRightIcon,
-  ExpandableSearchField,
-  FilterChips,
-  NoDataState,
-  PageSearchHeader,
-  PersonSearchIcon,
-  ScheduleIcon,
-} from "@statoz/design-system/games";
-import { accentVar } from "@statoz/design-system/web";
+import { accentVar, CloseIcon, SearchIcon, TimerIcon } from "@statoz/design-system/web";
 import type { FantasyRound } from "@/domain/fantasy";
-import { sportModuleFor, type Sport } from "@/domain/sports";
+import { sportModuleFor, sportOrder, type Sport } from "@/domain/sports";
 import { AdSlot } from "@/features/ads";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
-import { SportIcon } from "@/features/matches/components/sport-icon";
+import { SportHubTabs } from "@/features/matches/components/sport-hub-tabs";
 import { RivalDossierOverlay } from "@/features/profile/components/rival-dossier";
 import { usePlayerStanding, type PlayerStanding } from "@/features/profile/state/player-standing";
+import { gameRegistry } from "@/mocks/games";
 import { isPro, rivalSeedByName } from "@/mocks/leaderboard";
-import { matchDemoAnchor } from "@/mocks/matches/anchor";
-import { useDemoNow } from "@/shared/hooks";
+import { publicAsset } from "@/shared/config";
 
-import { leaderboardCountdown, leaderboardWindow, windowRange } from "../periods";
+import { boardIn, neighbours, openBoard } from "../boards";
+import { leaderboardCountdown, leaderboardWindow, shortCountdown, type LeaderboardWindow } from "../periods";
 import { searchEntries } from "../scoring";
-import {
-  boardContext,
-  boardTitle,
-  leaderboardHref,
-  normalizeSelection,
-  parseLeaderboardSelection,
-  type LeaderboardSelection,
-} from "../selection";
+import { leaderboardHref, normalizeSelection, parseLeaderboardSelection, searchBoardSelection, type LeaderboardSelection } from "../selection";
 import { useBoardEntries } from "../state/use-board-entries";
-import { useLeaderboardClock } from "../state/use-leaderboard-clock";
-import type { GameMode, LeaderboardEntry, TournamentScope } from "../types";
+import { useDemoMinute, useLeaderboardClock } from "../state/use-leaderboard-clock";
+import type { LeaderboardEntry, MatchesBoard, TournamentScope } from "../types";
 
-import { BoardPicker } from "./board-picker";
+import { BoardPicker, Switch } from "./board-picker";
 import { LeaderboardDetails } from "./leaderboard-details";
 import { PodiumStage } from "./podium-stage";
-import { Standings, StandingsEmpty } from "./standings";
+import { Standings } from "./standings";
 import { YourStanding } from "./your-standing";
 import styles from "./board.module.css";
 
-/**
- * LEADERBOARD — where you stand, laid out like the Games web's board.
- *
- * A page title with player search, every board (each sport's leagues under
- * MATCHES, football's FANTASY, its games under QUIZ) in the left rail, and one bracketed board:
- * its name and period chips, the period's dates and reset clock, the podium,
- * then the standings table. Below desktop width the rail folds into a drawer
- * behind the board's title, and your own rank docks above the bottom bar.
- */
-
-const scopeChips: { id: TournamentScope; label: string }[] = [
-  { id: "weekly", label: "WEEKLY" },
-  { id: "season", label: "SEASON" },
-  { id: "allTime", label: "ALL-TIME" },
-];
+const ranked: readonly (readonly [MatchesBoard, string])[] = [["players", "Players"], ["teams", "Teams"]];
+const scopes: readonly (readonly [TournamentScope, string])[] = [["weekly", "Week"], ["season", "Season"], ["allTime", "All time"]];
 
 type OpenRival = { name: string; rank: number; xp: number; pro: boolean };
+type Props = { fantasyRounds: readonly FantasyRound[]; searching?: boolean };
 
-export function LeaderboardScreen({ fantasyRounds }: { fantasyRounds: readonly FantasyRound[] }) {
+/** The ground every state of the page stands on: the sport's arena, lit blue and violet. */
+function Hall({ sport }: { sport: Sport }) {
+  return <div className={styles.hall} style={{ "--world": `url("${publicAsset(`/assets/backgrounds/hub/${sport}-wide.svg`)}")` } as CSSProperties} aria-hidden />;
+}
+
+/** The page before the browser has said which board to open: the podium, still empty. */
+export function LeaderboardDoor() {
+  return (
+    <div className={styles.page}>
+      <Hall sport="football" />
+      <h1 className="sr-only">Leaderboard</h1>
+      <div className={styles.doorBar} />
+      <div className={styles.width}><div className={styles.head} /><PodiumStage entries={[]} meta={{ unit: "XP" }} own={{ sport: "football" }} /></div>
+    </div>
+  );
+}
+
+/**
+ * LEADERBOARD: where you stand. The sport bar on top, the board's name in
+ * lights, the first three on a podium and everyone else on a ladder under it.
+ * Your own place stays at the foot of the screen with what it takes to move up.
+ */
+export function LeaderboardScreen(props: Props) {
   const session = useAuthSession();
-  if (session.status === "authenticated") return <PersonalizedLeaderboard fantasyRounds={fantasyRounds} />;
-  return <LeaderboardWorkspace fantasyRounds={fantasyRounds} />;
+  return session.status === "authenticated" ? <PersonalizedLeaderboard {...props} /> : <Leaderboard {...props} />;
 }
 
-function PersonalizedLeaderboard({ fantasyRounds }: { fantasyRounds: readonly FantasyRound[] }) {
-  const player = usePlayerStanding();
-  return <LeaderboardWorkspace player={player} authenticated fantasyRounds={fantasyRounds} />;
+function PersonalizedLeaderboard(props: Props) {
+  return <Leaderboard {...props} player={usePlayerStanding()} authenticated />;
 }
 
-function LeaderboardWorkspace({ player = null, authenticated = false, fantasyRounds }: { player?: PlayerStanding | null; authenticated?: boolean; fantasyRounds: readonly FantasyRound[] }) {
+function Leaderboard({ player = null, authenticated = false, fantasyRounds, searching = false }: Props & { player?: PlayerStanding | null; authenticated?: boolean }) {
   const router = useRouter();
-  const query = useSearchParams();
+  const params = useSearchParams();
   const requireAuth = useRequireAuth();
   const realNow = useLeaderboardClock();
-  const demoNow = useDemoNow(matchDemoAnchor);
-  const [selection, setSelection] = useState<LeaderboardSelection>(() => parseLeaderboardSelection(query));
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const [rulesOpen, setRulesOpen] = useState(false);
-  const [search, setSearch] = useState("");
-  const [openRival, setOpenRival] = useState<OpenRival | null>(null);
-  const searchInput = useRef<HTMLInputElement>(null);
-  const dossierTrigger = useRef<HTMLElement | null>(null);
-  const boardTitleId = useId();
+  const demoNow = useDemoMinute();
+  const [selection, setSelection] = useState<LeaderboardSelection>(() => (searching ? searchBoardSelection(new URLSearchParams(params.toString())) : parseLeaderboardSelection(params)));
+  /** What is being looked for, or null while nobody is looking. */
+  const [query, setQuery] = useState<string | null>(searching ? "" : null);
+  const [rules, setRules] = useState(false);
+  const [rival, setRival] = useState<OpenRival | null>(null);
+  const field = useRef<HTMLInputElement>(null);
+  const glass = useRef<HTMLButtonElement>(null);
+  const rulesButton = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
 
+  // The address says which board is open, so it can be shared and survives a reload.
   const href = leaderboardHref(selection);
-  const currentParams = query.toString();
   useEffect(() => {
-    if (currentParams !== href.split("?")[1]) router.replace(href, { scroll: false });
-  }, [currentParams, href, router]);
+    if (window.location.search !== `?${href.split("?")[1]}`) window.history.replaceState(null, "", `${window.location.pathname}?${href.split("?")[1]}`);
+  }, [href, params]);
 
-  const fantasy = selection.type === "fantasy";
   // Fantasy adds up the demo's fixtures, so its weeks run on the demo's calendar.
-  const now = fantasy ? demoNow : realNow;
-  const { entries, meta, user, isTeamBoard, matches } = useBoardEntries({
-    type: selection.type,
-    board: selection.board,
-    scope: selection.scope,
-    mode: selection.mode,
-    leagueId: selection.league,
-    player,
-    fantasyRounds,
-    now,
+  const now = selection.type === "fantasy" ? demoNow : realNow;
+  const { entries, meta, user, isTeamBoard } = useBoardEntries({
+    type: selection.type, board: selection.board, scope: selection.scope, mode: selection.mode, leagueId: selection.league, player, fantasyRounds, now,
   });
+  const own = useMemo(() => ({ avatarSrc: player?.avatarSrc, frameColor: player?.frameColor, sport: selection.sport }), [player?.avatarSrc, player?.frameColor, selection.sport]);
+  const { current } = neighbours(selection);
+  const period = now === null ? null : leaderboardWindow(selection.scope, now);
+  const looking = query !== null;
+  const found = looking && query.trim().length > 1 ? searchEntries(entries, query) : entries;
+  const first = useMemo(() => entries.slice(0, 3), [entries]);
+  const rest = useMemo(() => entries.slice(3), [entries]);
+  const boardKey = `${selection.type}-${current.id}-${selection.board}-${selection.scope}`;
 
-  const accent = accentVar(sportModuleFor(selection.sport).accent);
-  const title = boardTitle(selection);
-  const context = boardContext(selection);
-  const periodWindow = now === null ? null : leaderboardWindow(selection.scope, now);
-  const range = periodWindow ? windowRange(periodWindow) : null;
-  const searching = search.trim().length > 0;
-  const results = searching ? searchEntries(entries, search) : entries;
-  const hasPodium = !searching && entries.length >= 3;
-  const tableEntries = searching ? results : hasPodium ? entries.slice(3) : entries;
-  const boardKey = `${selection.type}-${selection.sport}-${selection.league}-${selection.mode}-${selection.board}-${selection.scope}`;
+  const update = (next: Partial<LeaderboardSelection>) => setSelection((before) => normalizeSelection({ ...before, ...next }));
 
-  function update(next: Partial<LeaderboardSelection>) {
-    setSelection((current) => normalizeSelection({ ...current, ...next }));
-  }
-
-  function selectBoard(sport: Sport, id: string) {
-    update(selection.type === "games" ? { sport, mode: id as GameMode } : { sport, league: id });
-    setPickerOpen(false);
-  }
-
-  /** Your own row is your profile; a rival's opens their dossier. Team rows open nothing. */
-  function open(entry: LeaderboardEntry) {
+  /** Your own place is your profile; a rival's opens theirs. */
+  const open = useCallback((entry: LeaderboardEntry) => {
     if (!authenticated) {
-      requireAuth({ intent: "compare profiles", message: "Log in to compare your standing with other players.", returnTo: href });
+      requireAuth({ intent: "compare players", returnTo: href });
       return;
     }
     if (entry.isUser) {
@@ -143,103 +119,104 @@ function LeaderboardWorkspace({ player = null, authenticated = false, fantasyRou
     }
     const seed = rivalSeedByName(entry.name);
     if (!seed) return;
-    dossierTrigger.current = document.activeElement as HTMLElement | null;
-    setOpenRival({ name: seed.name, rank: entry.rank, xp: seed.base, pro: isPro(seed) });
-  }
+    opener.current = document.activeElement as HTMLElement | null;
+    setRival({ name: seed.name, rank: entry.rank, xp: seed.base, pro: isPro(seed) });
+  }, [authenticated, href, requireAuth, router]);
   const onOpen = isTeamBoard ? undefined : open;
 
-  /** Brings your row (or podium place) into view and flashes it. */
-  function showMyRow() {
-    if (searching) flushSync(() => setSearch(""));
-    const row = document.querySelector<HTMLElement>("[data-leaderboard-workspace] [data-self]");
-    if (!row) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    row.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
-    row.removeAttribute("data-flash");
-    void row.offsetWidth;
-    row.setAttribute("data-flash", "");
-    window.setTimeout(() => row.removeAttribute("data-flash"), 1300);
+  function look() {
+    // Focus has to follow within the tap, or phones keep the keyboard closed.
+    flushSync(() => setQuery(""));
+    field.current?.focus();
+  }
+  function stopLooking() {
+    flushSync(() => setQuery(null));
+    glass.current?.focus({ preventScroll: true });
   }
 
-  const standing = user ? <YourStanding entry={user} meta={meta} avatarSrc={player?.avatarSrc} frameColor={player?.frameColor} onShow={showMyRow} /> : null;
-  const picker = <BoardPicker selection={selection} accent={accent} onType={(type) => update({ type })} onSelect={selectBoard} />;
+  /** Brings your own place into view and lights it up. */
+  function showMyPlace() {
+    if (looking) flushSync(() => setQuery(null));
+    const place = document.querySelector<HTMLElement>("[data-leaderboard-workspace] [data-self]");
+    if (!place) return;
+    place.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    place.removeAttribute("data-flash");
+    void place.offsetWidth;
+    place.setAttribute("data-flash", "");
+    window.setTimeout(() => place.removeAttribute("data-flash"), 1500);
+  }
 
-  return <div className="flex flex-1 flex-col" style={{ "--leaderboard-accent": accent } as CSSProperties} data-leaderboard-workspace>
-    <div className={styles.workspace}>
-      <PageSearchHeader title="Leaderboard">
-        <ExpandableSearchField ref={searchInput} label={isTeamBoard ? "Search leaderboard teams" : "Search leaderboard players"}
-          placeholder={isTeamBoard ? "Search teams…" : "Search players…"} value={search} enterKeyHint="search"
-          onChange={(event) => setSearch(event.target.value)} onClear={() => { setSearch(""); searchInput.current?.focus(); }} />
-      </PageSearchHeader>
+  const play = selection.type === "games" ? { label: "Play", href: gameRegistry[selection.mode].href } : { label: selection.type === "fantasy" ? "Play" : "Predict", href: `/?sport=${selection.sport}` };
 
-      <div className={styles.workspaceGrid}>
-        <aside className={styles.rail}>
-          {picker}
-          {standing}
-          {entries.length > 0 ? <AdSlot placement="leaderboard-rail" /> : null}
-        </aside>
+  return (
+    <div className={styles.page} style={{ "--tone": accentVar(sportModuleFor(selection.sport).accent) } as CSSProperties} data-leaderboard-workspace>
+      <Hall sport={selection.sport} />
+      <h1 className="sr-only">Leaderboard</h1>
+      <SportHubTabs trending={false} sports={sportOrder} selected={selection.sport} onSelect={(sport) => sport && update({ sport, ...openBoard(boardIn(sport, current)) })}
+        aside={<>
+          <Clock period={period} now={now} />
+          <button ref={glass} type="button" onClick={looking ? stopLooking : look} aria-expanded={looking} aria-label={isTeamBoard ? "Find a team" : "Find a player"}><SearchIcon size={21} /></button>
+        </>} />
 
-        <div className={styles.boardColumn}>
-          <section className={styles.board} aria-labelledby={boardTitleId} data-type={selection.type} data-scope={selection.scope}>
-            <header className={styles.boardHeader}>
-              <div className={styles.boardIdentity}>
-                <span className={styles.identityMark}><SportIcon sport={selection.sport} size={24} aria-hidden="true" /></span>
-                <div><span className={styles.eyebrow}>{context}{isTeamBoard ? " · TEAMS" : ""}</span><h2 id={boardTitleId}>{title}</h2></div>
-              </div>
-              <button type="button" className={styles.mobilePicker} onClick={() => setPickerOpen(true)}
-                aria-label={`Choose leaderboard. Showing ${context}, ${title}`} aria-haspopup="dialog" aria-expanded={pickerOpen}>
-                <span className={styles.identityMark}><SportIcon sport={selection.sport} size={20} aria-hidden="true" /></span>
-                <span><span className={styles.eyebrow}>{context}</span><strong>{title}</strong></span>
-                <ChevronRightIcon size={18} aria-hidden="true" />
-              </button>
-              <div className={styles.boardControls}>
-                {selection.type === "matches" && <FilterChips label="Rank players or teams" options={["PLAYERS", "TEAMS"]}
-                  selected={selection.board === "teams" ? "TEAMS" : "PLAYERS"} accent={accent} className={styles.chips}
-                  onSelect={(value) => update({ board: value === "TEAMS" ? "teams" : "players" })} />}
-                <FilterChips label="Ranking period" options={scopeChips.filter((chip) => !fantasy || chip.id !== "allTime").map((chip) => chip.label)}
-                  selected={scopeChips.find((chip) => chip.id === selection.scope)!.label} accent={accent} className={styles.chips}
-                  onSelect={(value) => update({ scope: scopeChips.find((chip) => chip.label === value)?.id ?? "weekly" })} />
-              </div>
-              <div className={styles.periodMeta}>
-                <span>
-                  {selection.scope === "season" && periodWindow && <><span className={styles.seasonLabel}>{periodWindow.label}</span><span className={styles.seasonLabel} aria-hidden="true"> · </span></>}
-                  {selection.scope === "allTime" ? "All-time standings" : range ?? "Loading period…"}
-                </span>
-                <span>{entries.length} {isTeamBoard ? "teams" : "players"}{matches ? ` · ${matches} ${matches === 1 ? "match" : "matches"}` : ""}</span>
-                <span className={styles.reset}>
-                  <ScheduleIcon size={13} aria-hidden="true" />
-                  {selection.scope === "allTime" ? "Never resets" : `${selection.scope === "weekly" ? "Resets" : "Ends"} ${now !== null && periodWindow?.end != null ? `in ${leaderboardCountdown(periodWindow.end, now)}` : "…"}`}
-                </span>
-              </div>
-            </header>
-
-            <div className={styles.boardBody} key={boardKey}>
-              {hasPodium && <PodiumStage entries={entries.slice(0, 3)} meta={meta} avatarSrc={player?.avatarSrc} frameColor={player?.frameColor} onOpen={onOpen} />}
-              {entries.length === 0 ? now === null ? null : <StandingsEmpty type={selection.type} />
-                : searching && results.length === 0 ? <NoDataState icon={PersonSearchIcon}
-                  title={search.trim().length < 2 ? "Find your rival" : isTeamBoard ? "No team found" : "No player found"}
-                  message={search.trim().length < 2 ? "Enter at least two characters to search this board." : "Try another name or clear your search."}
-                  accent={accent} className="min-h-56" />
-                : tableEntries.length > 0 ? <Standings entries={tableEntries} meta={meta} teamBoard={isTeamBoard}
-                  avatarSrc={player?.avatarSrc} frameColor={player?.frameColor} onOpen={onOpen} />
-                : null}
+      <div className={styles.width}>
+        <div className={styles.head}>
+          {looking ? (
+            <div className={styles.find} role="search">
+              <SearchIcon size={20} aria-hidden />
+              <input ref={field} type="text" value={query} autoFocus={searching} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Escape") stopLooking(); }}
+                aria-label={`Find a ${isTeamBoard ? "team" : "player"} on ${current.name}`} placeholder={isTeamBoard ? "Team" : "Player"} enterKeyHint="search" autoComplete="off" autoCapitalize="none" spellCheck={false} />
+              <button type="button" onClick={stopLooking} aria-label="Close the search"><CloseIcon size={20} /></button>
             </div>
-
-            <footer className={styles.boardFooter}>
-              <span>Change vs {meta.comparison}</span>
-              <button type="button" className={styles.textAction} onClick={() => setRulesOpen(true)}>HOW RANKING WORKS <span aria-hidden="true">↗</span></button>
-            </footer>
-          </section>
+          ) : (
+            <>
+              <BoardPicker selection={selection} onOpen={(board) => update(openBoard(board))} />
+              <div className={styles.switches}>
+                {selection.type === "matches" ? <Switch label="Ranked" options={ranked} value={selection.board} onChange={(board) => update({ board })} /> : null}
+                <Switch label="Time" options={selection.type === "fantasy" ? scopes.slice(0, 2) : scopes} value={selection.scope} onChange={(scope) => update({ scope })} />
+              </div>
+            </>
+          )}
         </div>
+
+        <section key={boardKey} aria-label={`${current.name} board`}>
+          {looking ? (
+            <>
+              <p className="sr-only" role="status">{found.length} found</p>
+              {found.length ? <Standings entries={found} meta={meta} own={own} onOpen={onOpen} /> : <p className={styles.none}>Nobody called “{query.trim()}” on this board</p>}
+            </>
+          ) : (
+            <>
+              <PodiumStage entries={first} meta={meta} own={own} onOpen={onOpen} />
+              {rest.length ? <Standings entries={rest} meta={meta} own={own} onOpen={onOpen} /> : null}
+              {entries.length === 0 && now !== null ? (
+                <div className={styles.empty}>
+                  <p>Nobody is on this board yet</p>
+                  <Link className={styles.key} href={play.href}>{selection.type === "games" ? play.label : "Find a match"}</Link>
+                </div>
+              ) : null}
+            </>
+          )}
+        </section>
+
+        {user && !looking ? <YourStanding entry={user} entries={entries} meta={meta} own={own} board={boardKey} play={isTeamBoard ? undefined : play} onShow={showMyPlace} /> : null}
+        <button ref={rulesButton} type="button" className={styles.quiet} onClick={() => setRules(true)} aria-haspopup="dialog">How ranking works</button>
+        {entries.length ? <AdSlot placement="leaderboard-feed" /> : null}
       </div>
+
+      {rules ? <LeaderboardDetails selection={selection} name={current.name} period={period} comparison={meta.comparison} anchor={rulesButton} onClose={() => setRules(false)} /> : null}
+      {rival && authenticated ? <RivalDossierOverlay name={rival.name} rank={rival.rank} xp={rival.xp} pro={rival.pro} userRank={user?.rank ?? rival.rank}
+        onClose={() => { setRival(null); requestAnimationFrame(() => opener.current?.focus()); }} /> : null}
     </div>
+  );
+}
 
-    {standing ? <div className={styles.dock}>{standing}</div> : null}
-
-    <AdaptiveDrawer open={pickerOpen} onClose={() => setPickerOpen(false)} title="CHOOSE A LEADERBOARD" className={styles.drawer}>{pickerOpen ? picker : null}</AdaptiveDrawer>
-    <LeaderboardDetails open={rulesOpen} context={`${context} · ${title}`} scope={selection.scope} periodWindow={periodWindow} onClose={() => setRulesOpen(false)} />
-    {openRival && authenticated ? <RivalDossierOverlay name={openRival.name} rank={openRival.rank} xp={openRival.xp} pro={openRival.pro}
-      userRank={user?.rank ?? openRival.rank}
-      onClose={() => { setOpenRival(null); requestAnimationFrame(() => dossierTrigger.current?.focus()); }} /> : null}
-  </div>;
+/** How long this board has left, at the end of the sport bar like the one in Quiz. An all-time board has no clock. */
+function Clock({ period, now }: { period: LeaderboardWindow | null; now: number | null }) {
+  if (now === null || !period?.end) return null;
+  const left = leaderboardCountdown(period.end, now);
+  return (
+    <span className={styles.clock} title={`A new board in ${left}`}>
+      <TimerIcon size={18} aria-hidden /><span className="sr-only">A new board in {left}</span><span aria-hidden>{shortCountdown(period.end, now)}</span>
+    </span>
+  );
 }

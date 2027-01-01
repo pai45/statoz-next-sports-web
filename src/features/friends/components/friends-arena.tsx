@@ -2,7 +2,6 @@
 import { typography } from "@statoz/design-system/web/tokens/typography";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import {
@@ -16,7 +15,6 @@ import {
   accentVar,
 } from "@statoz/design-system/web";
 import { AuthBoundary } from "@/features/auth";
-import { activeLoadout, isLoadoutComplete, useDecks } from "@/features/cards-decks";
 import {
   isPro,
   resolveRival,
@@ -77,8 +75,6 @@ type OpenRival = { name: string; rank: number; xp: number; pro: boolean };
 type BoardEntry = { seed: RivalSeed | null; xp: number };
 
 function FriendsArenaBoard() {
-  const router = useRouter();
-  const decks = useDecks();
   const friends = useFriends();
   const identity = useProfileIdentity();
   const standing = usePlayerStanding();
@@ -124,16 +120,6 @@ function FriendsArenaBoard() {
     const nowFriend = toggleFriend(name);
     if (nowFriend) setSentName(name);
     else setToast(`${name} removed from friends`);
-  }
-
-  function challenge(seed: RivalSeed) {
-    if (!isLoadoutComplete(activeLoadout(decks, "football"))) {
-      setToast("Build a match deck to challenge a friend.");
-      return;
-    }
-    router.push(
-      `/play/pitch-duel?vs=${encodeURIComponent(seed.name)}&level=${rivalLevelFor(seed)}`,
-    );
   }
 
   const searching = query.trim() !== "";
@@ -229,7 +215,6 @@ function FriendsArenaBoard() {
                   xp={entry.xp}
                   pro={isPro(entry.seed)}
                   onOpen={() => openDossier(entry.seed!.name)}
-                  onChallenge={() => challenge(entry.seed!)}
                 />
               ),
             )}
@@ -386,7 +371,6 @@ function FriendRow({
   avatarSrc,
   frameColor,
   onOpen,
-  onChallenge,
 }: {
   rank: number;
   name: string;
@@ -396,7 +380,6 @@ function FriendRow({
   avatarSrc?: string;
   frameColor?: string;
   onOpen?: () => void;
-  onChallenge?: () => void;
 }) {
   const body = (
     <>
@@ -435,15 +418,10 @@ function FriendRow({
       >
         {body}
       </button>
-      <button
-        type="button"
-        className={styles.vsChip}
-        onClick={onChallenge}
-        aria-label={`Challenge ${name}`}
-      >
+      <Link className={styles.vsChip} href={`/challenge?friend=${encodeURIComponent(name)}`} aria-label={`Challenge ${name}`}>
         <KabaddiIcon size={15} aria-hidden="true" />
         VS
-      </button>
+      </Link>
     </div>
   );
 }

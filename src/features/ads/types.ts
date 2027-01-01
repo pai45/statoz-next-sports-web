@@ -4,7 +4,7 @@ export type AdPlacementId =
   | "games-catalog"
   | "profile-dossier"
   | "history-feed"
-  | "leaderboard-rail"
+  | "leaderboard-feed"
   | "platform-left-rail"
   | "platform-right-rail"
   | "game-landing-anchor";

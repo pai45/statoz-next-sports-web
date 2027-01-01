@@ -15,5 +15,5 @@ export function SportQuiz({ sport }: {
     if (!entry)
         return null;
     const content = <><EditorialChrome /><EditorialStatus label={sport} sport={sport}/><div className={styles.quizArt}><GameScene game={game}/></div><h3 className={styles.title}>{entry.title}</h3><div className={styles.action}>Play quiz <span aria-hidden>↗</span></div></>;
-    return session.status === 'authenticated' ? <Link ref={entrance} className={editorialPlateClass} style={editorialSportStyle(sport)} href={entry.href} data-kind="quiz">{content}</Link> : <button ref={entrance} type="button" className={editorialPlateClass} style={editorialSportStyle(sport)} data-kind="quiz" onClick={() => requireAuth({ intent: 'play', message: 'Log in to play ' + entry.title + '.', returnTo: entry.href })}>{content}</button>;
+    return session.status === 'authenticated' ? <Link ref={entrance} className={editorialPlateClass} style={editorialSportStyle(sport)} href={entry.href} data-kind="quiz">{content}</Link> : <button ref={entrance} type="button" className={editorialPlateClass} style={editorialSportStyle(sport)} data-kind="quiz" onClick={() => requireAuth({ intent: 'play ' + entry.title, returnTo: entry.href })}>{content}</button>;
 }

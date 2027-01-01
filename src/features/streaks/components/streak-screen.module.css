@@ -1,174 +1,54 @@
-.screen {
-  min-height: 100dvh;
-  background: var(--ds-gradient-app-background);
+/* One centred column that fits the screen, on the quiz stage's own colours, cuts and buttons (stage.module.css). */
+
+.screen { --tone: var(--ds-color-accent-orange); --flame: clamp(5.5rem, 21.5dvh, 13rem); --go: clamp(48px, 6.4dvh, 56px); }
+
+.ground { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.ground img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* Two sheets: the gate in the cold, and the fire's light on it. The fire itself sets how strong the second one is (streak-flame.tsx). */
+.firelight { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+.ground::after { position: absolute; inset: 0; background: linear-gradient(to top, var(--page), transparent 18%); content: ""; }
+
+.column { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: clamp(6px, 1.6dvh, 20px); height: 100%; padding: calc(env(safe-area-inset-top) + 10px) max(var(--gap), env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + clamp(10px, 2.4dvh, 28px)) max(var(--gap), env(safe-area-inset-left)); }
+
+.unlit { font: italic 900 clamp(1.625rem, 4.4dvh, 2.25rem)/1.05 var(--ds-font-display); letter-spacing: -.01em; text-transform: uppercase; text-shadow: 0 .06em 0 #33456a, 0 0 .6em rgb(127 147 184 / 45%); }
+.note { color: var(--ds-color-text-subtle); font-size: var(--ds-size-p15); font-weight: var(--ds-weight-semibold); line-height: 1.3; text-wrap: balance; }
+.note b { color: #fff; }
+
+.fold { display: grid; place-items: center; width: 72px; height: 32px; margin-block: -4px 0; color: var(--ds-color-text-subtle); }
+/* The touch area reaches past the arrow. */
+.fold { position: relative; }
+.fold::before { position: absolute; inset: -4px -20px -10px; content: ""; }
+.fold:hover { color: var(--cyan); }
+.fold svg { transition: transform 260ms var(--ease); }
+.fold[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.act { display: grid; justify-items: center; width: 100%; }
+.act > * { width: min(100%, 25rem); }
+.under { margin-top: 8px; color: var(--ds-color-text-subtle); font-size: var(--ds-size-p13); font-weight: var(--ds-weight-medium); line-height: 1.3; text-align: center; text-shadow: 0 1px 2px var(--page), 0 0 10px var(--page); }
+/* A reward is taken with a gold button: gold is what is yours. */
+.act[data-gold] button::after { background: linear-gradient(#fff3c4 0 3px, #ffd257 3px, #ffb01f); }
+.act[data-gold] button::before { background: #8a5a0c; }
+
+/* The month takes the height the fire and the road were using. */
+.screen[data-wide] { --flame: clamp(4rem, 12dvh, 7rem); --day: clamp(27px, 4dvh, 34px); }
+.screen[data-wide] .column > section:last-child { display: none; }
+.screen[data-wide] h1 { grid-auto-flow: column; align-items: center; gap: 12px; }
+.screen[data-wide] h1 strong { font-size: clamp(1.75rem, 4.4dvh, 2.5rem); }
+
+@media (width >= 48rem) and (height >= 32rem) { .screen { --gap: 24px; } }
+
+/* A phone on its side: the torch on the left, everything to press on the right. */
+@media (orientation: landscape) and (height < 32rem) {
+  .screen { --flame: clamp(4.5rem, 25dvh, 7rem); }
+  .column { display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 1fr) minmax(0, 1.15fr); align-content: center; gap: 18px 28px; padding-block: 4px; padding-left: calc(env(safe-area-inset-left) + 54px); }
+  .column > section:first-child { grid-area: 1 / 1 / -1 / 2; align-self: center; }
+  .act { grid-area: 2 / 2; }
+  /* The gate stands behind the torch, so it goes to the left with it, and it is dark behind the rewards. */
+  .ground { left: calc(62px - 53.5vw); }
+  .ground img { object-position: 50% 31%; }
+  .ground::after { background: linear-gradient(to left, color-mix(in srgb, var(--page) 88%, transparent) 36vw, transparent 56vw), linear-gradient(to top, var(--page), transparent 18%); }
+  .column > section:last-child { grid-area: 3 / 2; }
+  /* A month is as tall as the screen here, so it goes without its fire. */
+  .screen[data-wide] { --day: clamp(20px, 5.8dvh, 26px); }
+  .screen[data-wide] .column > section:first-child > :first-child { display: none; }
 }
-
-.header {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-8);
-  max-width: 72rem;
-  margin-inline: auto;
-  padding: var(--ds-space-12) clamp(12px, 4vw, 32px);
-}
-
-.header h1 {
-  font: 800 1.125rem/1.25 var(--ds-font-display);
-}
-
-.back {
-  display: grid;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  color: var(--ds-color-accent-cyan);
-}
-
-.back:hover { background: var(--ds-color-background-elevated); }
-
-.main {
-  display: grid;
-  gap: var(--ds-space-16);
-  width: min(100% - 28px, 32rem);
-  margin-inline: auto;
-  padding-block: clamp(12px, 4vh, 42px) 48px;
-}
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  min-width: 0;
-  padding: var(--ds-space-16) clamp(14px, 5vw, 36px) clamp(18px, 5vw, 30px);
-  text-align: center;
-}
-
-.hero::before,
-.hero::after {
-  position: absolute;
-  z-index: -1;
-  clip-path: var(--ds-clip-panel);
-  pointer-events: none;
-  content: "";
-}
-
-.hero::before {
-  inset: 0;
-  background: linear-gradient(165deg, color-mix(in srgb, var(--ds-color-accent-gold) 68%, var(--ds-color-border-strong)), var(--ds-color-border-default) 42%, var(--ds-color-border-muted));
-}
-
-.hero::after {
-  inset: 1px;
-  background: radial-gradient(ellipse 64% 42% at 50% 12%, color-mix(in srgb, var(--ds-color-accent-orange) 10%, transparent), transparent),
-    var(--ds-color-background-secondary);
-}
-
-.flame { display: grid; justify-items: center; }
-
-.count {
-  position: relative;
-  display: grid;
-  gap: 4px;
-  justify-items: center;
-  margin: -8px 0 0;
-  font: 800 0.875rem/1.2 var(--ds-font-display);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.count strong {
-  color: var(--ds-color-accent-gold);
-  font-size: clamp(3rem, 13vw, 4.75rem);
-  line-height: 1;
-  letter-spacing: -.055em;
-}
-
-.best {
-  margin: var(--ds-space-12) 0 var(--ds-space-20);
-  color: var(--ds-color-text-muted);
-  font-size: .875rem;
-}
-
-.best b { margin-inline-start: 3px; color: var(--ds-color-text-default); }
-
-.today {
-  margin-top: var(--ds-space-20);
-  padding-top: var(--ds-space-16);
-  border-top: 1px solid var(--ds-color-border-muted);
-}
-
-.complete {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ds-space-8);
-  color: var(--ds-color-accent-gold);
-  font-size: .875rem;
-  font-weight: 700;
-}
-
-.rule {
-  max-width: 38ch;
-  margin: var(--ds-space-12) auto 0;
-  color: var(--ds-color-text-muted);
-  font-size: .8125rem;
-  line-height: 1.5;
-}
-
-.rewards {
-  min-width: 0;
-  border: 1px solid var(--ds-color-border-default);
-  background: var(--ds-color-background-secondary);
-}
-
-.rewardsHeading {
-  display: flex;
-  min-height: 56px;
-  align-items: center;
-  gap: var(--ds-space-8);
-  padding: var(--ds-space-8) clamp(12px, 4vw, 20px);
-  cursor: pointer;
-  font: 800 .875rem/1.3 var(--ds-font-display);
-  list-style: none;
-}
-
-.rewardsHeading::-webkit-details-marker { display: none; }
-.rewardsHeading:hover { background: var(--ds-color-background-elevated); }
-
-.chevron {
-  flex: none;
-  margin-inline-start: auto;
-  color: var(--ds-color-text-muted);
-}
-
-.rewards[open] .chevron { transform: rotate(90deg); }
-
-.ready {
-  margin-inline-start: auto;
-  color: var(--ds-color-accent-gold);
-  font: 700 .75rem/1.3 var(--ds-font-body);
-}
-
-.ready + .chevron { margin-inline-start: 0; }
-
-.rewardList {
-  margin: 0;
-  padding-inline: clamp(12px, 4vw, 20px);
-  list-style: none;
-}
-
-.reward {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--ds-space-12);
-  min-height: 64px;
-  padding-block: var(--ds-space-8);
-  border-top: 1px solid var(--ds-color-border-muted);
-}
-
-.rewardLabel { display: grid; gap: 2px; }
-.rewardLabel strong { font-size: .875rem; }
-.rewardLabel span, .rewardState { color: var(--ds-color-text-muted); font-size: .75rem; }
-.reward[data-ready] .rewardLabel span { color: var(--ds-color-accent-gold); }
-.loading { padding-block: 28px; color: var(--ds-color-text-muted); text-align: center; }

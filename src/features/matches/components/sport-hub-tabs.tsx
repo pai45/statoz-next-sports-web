@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { flushSync } from "react-dom";
 
 import { MoreIcon, SearchIcon, TrendingUpIcon } from "@statoz/design-system/web";
@@ -15,6 +15,8 @@ export type SportHubTabsProps = {
   selected: SportHubSelection;
   onSelect: (selection: SportHubSelection) => void;
   onMore?: () => void;
+  /** Off where there is nothing for every sport at once. */
+  trending?: boolean;
   /** Stands at the end of the bar, where the tools are. */
   aside?: ReactNode;
   /** Adds the search. The bar opens as one when the page came with a query. */
@@ -25,9 +27,31 @@ export type SportHubTabsProps = {
 };
 export const labelFor = (sport: Sport) => sport === "basketball" ? "Basketball" : sportModuleFor(sport).label;
 
+/** At rest the page's light comes through the bar. Once cards pass behind it, it needs a ground of its own. */
+export function useStuck(bar: RefObject<HTMLElement | null>) {
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const node = bar.current;
+    if (!node || getComputedStyle(node).position !== "sticky") return;
+    let watch: IntersectionObserver | undefined, line = 0;
+    // The header is not as high on every width, so the line is taken again when a window or a turned tablet changes it.
+    const sizes = new ResizeObserver(() => {
+      const now = Math.ceil(parseFloat(getComputedStyle(node).top)) + 1;
+      if (now === line) return;
+      line = now;
+      watch?.disconnect();
+      watch = new IntersectionObserver(([entry]) => setStuck(entry.intersectionRatio < 1), { rootMargin: `-${line}px 0px 0px`, threshold: 1 });
+      watch.observe(node);
+    });
+    sizes.observe(node);
+    return () => { sizes.disconnect(); watch?.disconnect(); };
+  }, [bar]);
+  return stuck;
+}
+
 /** Every sport by name, as tabs. A phone has room for one name, so there the chosen sport shows it. */
-export function SportHubTabs({ selected, onSelect, onMore, aside, searchQuery, sports = matchSportOrder, live = [] }: SportHubTabsProps) {
-  const options = [null, ...sports];
+export function SportHubTabs({ selected, onSelect, onMore, trending = true, aside, searchQuery, sports = matchSportOrder, live = [] }: SportHubTabsProps) {
+  const options = trending ? [null, ...sports] : sports;
   const selectedIndex = options.indexOf(selected);
 
   const [searching, setSearching] = useState(Boolean(searchQuery));
@@ -35,23 +59,15 @@ export function SportHubTabs({ selected, onSelect, onMore, aside, searchQuery, s
   const searchButton = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const tabs = useRef<HTMLDivElement>(null);
-  const [stuck, setStuck] = useState(false);
+  const stuck = useStuck(bar);
 
-  // At rest the page's light comes through the bar. Once cards pass behind it, it needs a ground of its own.
-  useEffect(() => {
-    const node = bar.current;
-    if (!node || getComputedStyle(node).position !== "sticky") return;
-    const line = Math.ceil(parseFloat(getComputedStyle(node).top)) + 1;
-    const watch = new IntersectionObserver(([entry]) => setStuck(entry.intersectionRatio < 1), { rootMargin: `-${line}px 0px 0px`, threshold: 1 });
-    watch.observe(node);
-    return () => watch.disconnect();
-  }, []);
   useEffect(() => {
     // The narrowest phones scroll the tabs. The chosen one stays whole, also once its font has loaded.
     const list = tabs.current, tab = list?.querySelector<HTMLElement>("[aria-selected=true]");
     if (!list || !tab) return;
     const watch = new ResizeObserver(() => { list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.clientWidth) / 2; });
     watch.observe(tab);
+    watch.observe(list);
     return () => watch.disconnect();
   }, [selectedIndex]);
 
@@ -86,7 +102,7 @@ export function SportHubTabs({ selected, onSelect, onMore, aside, searchQuery, s
   return (
     <>
     {searchQuery !== undefined && <SearchScrim open={searching} onClose={() => closeSearch(false)} />}
-    <div ref={bar} className={styles.bar} data-stuck={stuck || undefined} data-aside={aside ? true : undefined} data-search={searchQuery === undefined ? undefined : searching ? "open" : "closed"}>
+    <div ref={bar} className={styles.bar} data-sport-bar data-stuck={stuck || undefined} data-aside={aside ? true : undefined} data-search={searchQuery === undefined ? undefined : searching ? "open" : "closed"}>
       <div className={styles.inner} inert={searching}>
         <div ref={tabs} role="tablist" aria-label="Browse by sport" className={styles.tabs}>
           {options.map((sport, index) => {

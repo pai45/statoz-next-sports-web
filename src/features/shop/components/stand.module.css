@@ -1,0 +1,117 @@
+/*
+ * The name and the button under the player. On a phone they share one row; on a
+ * desktop the name stands over the button. Every state is as high as the next,
+ * so the player never moves.
+ */
+.stand { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; width: 100%; min-height: 62px; padding: 2px 14px 6px; text-align: left; text-shadow: 0 2px 8px rgb(4 8 18 / 90%); }
+.what { min-width: 0; }
+.title { display: flex; align-items: center; gap: 2px; font: 900 17px/1.12 var(--display); overflow-wrap: anywhere; }
+.title[data-many] { font-size: 14px; }
+.clear { display: grid; flex: none; place-items: center; width: 36px; height: 44px; margin: -12px 0; color: #cad5e2; }
+.clear:hover { color: var(--cyan); }
+.line { display: flex; align-items: center; gap: 7px; margin-top: 5px !important; color: #e6edf7; font-size: 14px; }
+.line svg { flex: none; color: var(--glow, var(--lime)); }
+.line i { flex: none; width: 13px; height: 13px; clip-path: var(--octagon); background: var(--rim, var(--metal)); }
+
+/* The whole look is a small chip under the name here, and a second button beside Buy where there is room. */
+.rest { display: inline-flex; grid-row: 2; align-items: center; justify-self: start; gap: 6px; height: 34px; margin-top: 2px; padding: 0 11px 0 9px; clip-path: var(--cut-chip); background: rgb(92 223 255 / 20%); color: var(--cyan); font: 800 13px/1 var(--display); text-shadow: none; }
+.rest b { font-weight: inherit; white-space: nowrap; }
+.thumbs, .price > i { display: none; }
+.price { display: inline-flex; align-items: center; gap: 4px; color: var(--gold); font: 800 13px/1 var(--display); font-variant-numeric: tabular-nums; }
+.stand[data-rest]:has(.pay) .line { display: none; }
+/* With nothing to buy it stands where Buy would. */
+.stand[data-rest]:not(:has(.pay)) .rest { grid-row: 1; grid-column: 2; height: 44px; margin: 0; }
+.stand[data-rest] .pay { grid-row: 1 / 3; grid-column: 2; }
+
+.pay { position: relative; text-shadow: none; }
+.save { position: absolute; z-index: 2; top: -12px; right: 8px; padding: 4px 8px; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); background: var(--lime); color: #04200f; font: 900 12px/1 var(--display); white-space: nowrap; }
+/* The shared button, small enough to stand beside the name. */
+.pay > button { width: auto; margin: 0 0 5px; padding: 0 13px 0 15px; gap: 9px !important; }
+.pay > button strong { font-size: 16px !important; }
+.pay > button > b { min-height: 30px; padding: 0 10px 0 7px; font-size: 16px; }
+.pay > button > svg { display: none; }
+
+.blue, .dark { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; clip-path: var(--cut-chip); font: 900 13px/1 var(--display); text-shadow: none; white-space: nowrap; }
+.blue { background: linear-gradient(#b5f2ff 0 2px, #5cdfff 2px 52%, #36bfe6 52%); color: #06182a !important; }
+.dark { background: #22305a; color: #fff; }
+:is(.blue, .dark):hover { filter: brightness(1.1); }
+.ways { display: flex; gap: 8px; }
+.meter { position: relative; height: 24px; margin-top: 6px; clip-path: var(--cut-chip); background: #070b15; }
+.meter i { position: absolute; inset: 3px auto 3px 3px; width: calc(var(--full) - 6px); min-width: 10px; clip-path: var(--cut-chip); background: linear-gradient(#ffe98a, #fdc700 48%, #e39a00 52%, #ffcf3a); }
+.meter span { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 900 13px/1 var(--display); text-shadow: 0 1px 3px #000, 0 0 6px #000, 0 0 6px #000; }
+@media (max-width: 389px) { .line { gap: 5px; font-size: 13px; } }
+/* The green tag still says what is saved. */
+@media (max-width: 359px) {
+  .pay > button s { display: none; }
+  .title { font-size: 15px; }
+  .line { font-size: 12px; }
+  .rest { gap: 4px; padding: 0 7px; font-size: 12px; }
+  .rest .price { font-size: 12px; }
+}
+@media (min-width: 600px) and (min-height: 541px) { .stand { padding-inline: var(--ds-dashboard-gutter); } }
+/* On the plate at the foot of a phone there is room for two short lines and the button. */
+.stand[data-plate] { min-height: 62px; padding: 2px 10px 4px; }
+.stand[data-plate][data-short] { padding-block: 9px; }
+.stand[data-plate] .title { font-size: 15px; line-height: 1.2; }
+.stand[data-plate] .title > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: break-word; }
+.stand[data-plate] .clear { width: 32px; }
+.stand[data-plate] .line { display: none; }
+@media (max-width: 389px) { .stand[data-plate] { padding-inline: 8px; } .stand[data-plate] .title { font-size: 13px; } .stand[data-plate] .clear { width: 28px; } }
+/* Short of coins on a phone: the name and the meter on one line, the two ways to get more under it. */
+@media (max-width: 599px), (orientation: landscape) and (max-height: 540px) {
+  .stand[data-short] { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .stand[data-short] .what { display: flex; align-items: center; gap: 8px; }
+  .stand[data-short] .title { flex: 1; min-width: 0; }
+  .meter { flex: none; width: 112px; margin: 0; }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 900px) and (min-height: 541px) {
+  .stand { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; min-height: 153px; padding: 0 0 4px; text-align: center; text-shadow: 0 2px 10px rgb(4 8 18 / 90%); }
+  .stand[data-rest]:has(.pay) { grid-template-columns: minmax(0, 182fr) minmax(0, 200fr); gap: 0 10px; }
+  .what { grid-column: 1 / -1; }
+  .title { position: relative; justify-content: center; min-height: 33px; font-size: 30px; line-height: 1.1; text-wrap: balance; }
+  .title[data-many] { font-size: 22px; }
+  .title:has(.clear) { padding: 0 40px; }
+  .clear { position: absolute; top: calc(50% - 22px); right: 0; width: 44px; margin: 0; }
+  .line { justify-content: center; gap: 8px; min-height: 19px; margin-top: 9px !important; font-size: 15px; }
+  .stand[data-rest]:has(.pay) .line { display: flex; }
+  .stand[data-rest]:not(:has(.pay)) .rest { grid-row: auto; grid-column: auto; height: 62px; margin: 20px 0 6px; }
+  .stand > :not(.what) { margin-top: 20px; }
+  .stand[data-rest] .pay { grid-row: auto; }
+  .pay > button { width: 100%; min-height: 62px; margin-bottom: 6px; padding: 0 16px; gap: 12px !important; }
+  .pay > button strong { font-size: 19px !important; }
+  .pay > button > b { min-height: 34px; padding: 0 13px 0 9px; font-size: 19px; }
+  .stand:not([data-rest]) .pay > button > svg { display: block; position: static; margin-left: 2px; }
+  .save { top: -13px; right: 14px; padding: 5px 10px; font-size: 13px; }
+  .rest { position: relative; display: grid; grid-row: auto; grid-template-columns: auto auto; align-content: center; align-items: center; justify-content: center; justify-self: stretch; gap: 6px 10px; height: 62px; margin-bottom: 6px; padding: 0 8px; background: linear-gradient(#1d4a66, #12304a); color: #fff; text-align: left; }
+  .rest::before { content: ""; position: absolute; inset: 0; background: var(--cyan); clip-path: polygon(evenodd, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px, 8px 0, 9px 2px, 2px 9px, 2px calc(100% - 2px), calc(100% - 9px) calc(100% - 2px), calc(100% - 2px) calc(100% - 9px), calc(100% - 2px) 2px, 9px 2px); }
+  .rest:hover { filter: brightness(1.15); }
+  .plus { display: none; }
+  .thumbs { display: flex; grid-row: 1 / 3; align-items: center; }
+  .thumbs img { display: block; width: 40px; height: 44px; object-fit: contain; }
+  .thumbs img[data-kind="avatar"] { height: 42px; object-fit: cover; object-position: center top; clip-path: var(--octagon); }
+  .thumbs img[data-kind="banner"] { width: 36px; height: 42px; object-fit: cover; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); }
+  /* The banner hangs behind the other piece. */
+  .thumbs:has(img + img) [data-kind="banner"] { order: -1; margin-right: -12px; }
+  .thumbs:has(img + img) :not([data-kind="banner"]) { filter: drop-shadow(-2px 0 2px #0b1428); }
+  .rest b { align-self: end; }
+  .rest .price { align-self: start; font-size: 16px; }
+  .rest:not(:has(.price)) b { grid-row: 1 / 3; align-self: center; }
+  .price > i { display: inline; font-style: normal; }
+  .blue { min-height: 62px; margin-bottom: 6px; font-size: 18px; }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ways > * { min-height: 62px; margin: 0 0 6px; font-size: 16px; }
+  .meter { height: 30px; margin-top: 9px; }
+  .meter span { font-size: 14px; }
+}
+
+/* Two buttons beside each other on a small laptop or a tablet on its side. */
+@media (min-width: 900px) and (max-width: 1139px) and (min-height: 541px) {
+  .stand[data-rest] .pay > button { padding: 0 8px; gap: 7px !important; }
+  .stand[data-rest] .pay > button strong { font-size: 16px !important; }
+  .stand[data-rest] .pay > button > b { padding: 0 8px 0 6px; font-size: 16px; }
+  .stand[data-rest]:has(.pay) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 8px; }
+  .ways { gap: 8px; }
+  .ways > * { padding: 0 6px; font-size: 14px; }
+}

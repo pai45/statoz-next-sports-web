@@ -42,7 +42,7 @@ const site = "https://site.api.espn.com/apis/site/v2/sports";
 /** The fixtures, in the order the sport pages list them. */
 const manifest = [
   { id: "401879213", sport: "football", leagueId: "epl", path: "soccer/eng.1", event: "401879213", state: "finished", kickoff: "2026-08-24T12:30:00.000Z", rewardXp: 160, volumeOz: 104200 },
-  { id: "401878753", sport: "football", leagueId: "epl", path: "soccer/eng.1", event: "401878753", state: "live", freeze: { minute: 70 }, kickoff: "2026-08-25T12:30:00.000Z", rewardXp: 170, volumeOz: 128600 },
+  { id: "401878753", codes: { MNC: "MCI" }, sport: "football", leagueId: "epl", path: "soccer/eng.1", event: "401878753", state: "live", freeze: { minute: 70 }, kickoff: "2026-08-25T12:30:00.000Z", rewardXp: 170, volumeOz: 128600 },
   { id: "401879209", sport: "football", leagueId: "epl", path: "soccer/eng.1", event: "401879209", state: "scheduled", kickoff: "2026-08-25T16:30:00.000Z", rewardXp: 150, volumeOz: 64300 },
   { id: "401909452", sport: "basketball", leagueId: "nba", path: "basketball/nba", event: "401909452", state: "finished", kickoff: "2026-08-24T00:30:00.000Z", rewardXp: 110, volumeOz: 52800 },
   { id: "401909453", sport: "basketball", leagueId: "nba", path: "basketball/nba", event: "401909453", state: "live", liveSnapshot: true, kickoff: "2026-08-25T02:00:00.000Z", rewardXp: 110, volumeOz: 41900 },

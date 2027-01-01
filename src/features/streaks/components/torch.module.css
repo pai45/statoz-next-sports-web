@@ -1,0 +1,13 @@
+/* Sizes come from the height there is: --flame is how tall the fire stands. */
+
+.torch > :first-child { z-index: 1; }
+.torch { --trim: var(--ds-color-accent-gold); --metal: var(--ds-color-accent-gold); --tarnish: #6b2c08; display: flex; flex: none; flex-direction: column; align-items: center; width: 100%; }
+.torch[data-fire="low"] { --trim: color-mix(in srgb, var(--ds-color-accent-orange) 72%, #1c2740); }
+.torch[data-fire="out"] { --trim: #50648a; --metal: #8496bb; --tarnish: #131c35; }
+
+/* Twice named, to win over the shared plate whichever stylesheet comes first. */
+.torch .plate { --edge: var(--trim); gap: clamp(8px, 1.5dvh, 14px); width: min(100%, 25rem); margin-top: calc(var(--flame) * -.025); padding: clamp(14px, 2.4dvh, 24px) 14px clamp(6px, 1dvh, 10px); }
+
+.count { display: grid; justify-items: center; gap: 4px; font: italic 900 var(--ds-size-p15)/1.1 var(--ds-font-display); letter-spacing: .01em; text-transform: uppercase; text-shadow: 0 2px 0 color-mix(in srgb, var(--trim) 55%, #000); }
+/* The slanted 1 of this face leans on its neighbour. */
+.torch .count strong { letter-spacing: .035em; }

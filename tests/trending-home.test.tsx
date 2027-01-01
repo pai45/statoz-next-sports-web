@@ -15,7 +15,7 @@ import { TrendingFeed } from "../src/features/matches/components/trending-feed";
 import { picksFor } from "../src/features/matches/match-page/match-picks";
 import { yourMatch, yourQuiz } from "../src/features/matches/match-page/your-match";
 import { isDemoPick, pickAbout, pickTitle } from "../src/features/matches/pick-titles";
-import { byLeague, dayTile, openingDay, picksForDay, sportDays, todayIn } from "../src/features/matches/sport-days";
+import { byLeague, calendarMonth, dayTile, openingDay, shiftDay, sportDays, todayIn } from "../src/features/matches/sport-days";
 import { raceName, shortTeamName } from "../src/features/matches/short-names";
 import { ticketClock, ticketStub } from "../src/features/matches/ticket";
 import { selectTrending, trendingSections } from "../src/features/matches/trending";
@@ -154,21 +154,41 @@ test("each sport's page opens on today, with every match on the player's own day
   assert.equal(dayTile("2027-03-14", "2026-08-25").over, "Mar");
 });
 
-test("a sport's page shows its day's matches once each, live ones first, then picks still open and games", () => {
+test("each sport page lists only the selected day's matches by league", () => {
   for (const sport of matchSportOrder) {
     const html = shell(<SportMatchFeed sport={sport} />), today = todayIn("UTC"), day = openingDay(sportDays(sport, "UTC"), today)!;
     assert.doesNotMatch(text(html), /NaN|undefined|Infinity|\[object|null/, sport);
-    const tickets = [...html.matchAll(/<a [^>]*href="\/matches\/([^"/]+)"/g)].map(([, id]) => id);
-    assert.deepEqual(tickets, byLeague(day.matches, () => false).flatMap(({ matches }) => matches.map(({ id }) => id)), sport);
-    assert.equal(matchById(tickets[0])?.status, day.live ? "live" : matchById(tickets[0])?.status);
-    assert.ok(html.includes(`href="/play/quiz/${sport}"`), sport);
-    const picks = picksForDay({ sport, matches: day.matches, isToday: day.key === today, holds: () => false });
-    assert.ok(picks.length > 0 && picks.length <= 4 && picks.every(marketCanBuy), sport);
-    assert.equal(new Set(picks).size, picks.length, sport);
-    for (const { id } of picks) assert.ok(html.includes(`href="/picks/${id}"`), id);
-    // The quiz questions wait inside.
-    for (const { id } of day.matches) for (const { question } of freeQuiz(matchById(id)!)?.questions ?? []) assert.ok(!text(html).includes(question), question);
+    const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href]) => href);
+    assert.deepEqual(links, byLeague(day.matches, () => false).flatMap(({ league, matches }) => [
+      `/leagues/${league.id}`,
+      ...matches.map(({ id }) => `/matches/${id}`),
+    ]), sport);
+    assert.doesNotMatch(html, /data-tone=|data-reveal=|Picks and games|Your results/, sport);
   }
+});
+
+test("the arrows lead to the next day with a match, and the week around the day shows which others have none", () => {
+  const today = todayIn("UTC"), full = (key: string) => dayTile(key, today).full;
+  for (const sport of matchSportOrder) {
+    const days = sportDays(sport, "UTC"), has = new Set(days.map(({ key }) => key));
+    for (const [index, { key }] of days.entries()) {
+      const html = shell(<SportMatchFeed sport={sport} chosen={key} />), strip = html.slice(html.indexOf('aria-label="Day"'));
+      const buttons = [...strip.matchAll(/<button [^>]*aria-label="([^"]+)"[^>]*>/g)].slice(0, 9);
+      const before = days[index - 1], after = days[index + 1];
+      assert.equal(buttons[0][1], before ? `Previous day with matches: ${full(before.key)}` : "Previous day: no more matches");
+      assert.equal(buttons[8][1], after ? `Next day with matches: ${full(after.key)}` : "Next day: no more matches");
+      assert.deepEqual([buttons[0], buttons[8]].map(([tag]) => tag.includes("aria-disabled")), [!before, !after]);
+      const week = [-3, -2, -1, 0, 1, 2, 3].map((by) => shiftDay(key, by));
+      assert.deepEqual(buttons.slice(1, 8).map(([tag, label]) => [label.split(":")[0], !tag.includes("aria-disabled")]), week.map((day) => [full(day), has.has(day)]));
+    }
+  }
+});
+
+test("a calendar month has its days under their weekdays", () => {
+  assert.deepEqual((({ title, blanks, keys }) => [title, blanks, keys.length, keys[0], keys.at(-1)])(calendarMonth("2026-08")), ["August 2026", 5, 31, "2026-08-01", "2026-08-31"]);
+  assert.deepEqual((({ title, blanks, keys }) => [title, blanks, keys.length])(calendarMonth("2027-02")), ["February 2027", 0, 28]);
+  assert.equal(calendarMonth("2028-02").keys.length, 29);
+  assert.equal(shiftDay("2026-12-31", 1), "2027-01-01");
 });
 
 test("the league with a club you follow comes first, and that match first in it", () => {
@@ -189,7 +209,7 @@ test("the sport bar names every sport and says which are on, with nothing in it 
 });
 
 test("a sport's page opens on the day asked for, and on its own day when it has nothing then", () => {
-  const today = todayIn("UTC"), pressed = (sport: "football" | "motorsport", chosen: string) => /aria-pressed="true"[^>]*aria-label="([^":]+)/.exec(shell(<SportMatchFeed sport={sport} chosen={chosen} />))?.[1];
+  const today = todayIn("UTC"), pressed = (sport: "football" | "motorsport", chosen: string) => /aria-label="([^":]+)[^"]*" aria-current="date"/.exec(shell(<SportMatchFeed sport={sport} chosen={chosen} />))?.[1];
   const other = sportDays("football", "UTC").find(({ key }) => key !== today)!;
   assert.equal(pressed("football", other.key), dayTile(other.key, today).full);
   assert.equal(pressed("motorsport", "2001-01-01"), dayTile(openingDay(sportDays("motorsport", "UTC"), today)!.key, today).full);

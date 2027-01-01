@@ -55,6 +55,12 @@
 /* While it is played the arena goes dim: the question is what to look at. */
 .arena[data-phase="play"] .ground img { filter: brightness(.5) saturate(.8); }
 .arena[data-phase="play"] .beams { opacity: .26; }
+/* Another quiz's own room: its lamps fade before the corners, where there are buttons. Once it is
+   played, what stands in the room sinks out of sight behind the keys, and a pool of light is left. */
+.arena[data-room] .ground img { object-position: 50% 50%; mask-image: linear-gradient(transparent 3%, #000 15%); }
+.arena[data-room]:not([data-phase="start"]) .ground img { filter: brightness(.7); mask-image: linear-gradient(transparent 3%, #000 15% 38%, transparent 56%); }
+.arena[data-room] .ground::before { position: absolute; z-index: 1; inset: auto -10% -12%; height: 46%; background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--tone) 26%, transparent), transparent); opacity: 0; content: ""; }
+.arena[data-room]:not([data-phase="start"]) .ground::before { opacity: 1; }
 
 .back, .tool { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top) + 4px); display: grid; place-items: center; width: 48px; height: 48px; filter: drop-shadow(0 1px 2px var(--page)); }
 .back { left: calc(env(safe-area-inset-left) + 6px); transition: transform 150ms; }

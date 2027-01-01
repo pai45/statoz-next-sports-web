@@ -5,18 +5,19 @@ import { useMemo } from "react";
 import type { Sport } from "@/domain/sports";
 import { dailyGamesFor, gameRegistry, sportForGame } from "@/mocks/games";
 
-import { dailyQuizDayFor, useDailyQuizRecord } from "../daily-quiz/state/daily-quiz-store";
+import { dailyQuizDayFor, useDailyQuizRecord, type DailyQuizRecord } from "../daily-quiz/state/daily-quiz-store";
 import { gridSize, startingLifelines } from "../football-bingo/constants";
 import { useBingoArchive } from "../football-bingo/state/bingo-archive-store";
+import type { BingoArchive } from "../football-bingo/types";
 import { maxAttempts } from "../guess-player/constants";
-import { archiveFor, useGuessPlayerStore } from "../guess-player/state/guess-player-store";
+import { archiveFor, useGuessPlayerStore, type GuessPlayerStore } from "../guess-player/state/guess-player-store";
 import type { GameId } from "../types";
 import { isWhoAreYaSport, maxGuesses as whoAreYaGuesses } from "../who-are-ya/constants";
-import { useWhoAreYaRecord, whoAreYaDayFor } from "../who-are-ya/state/who-are-ya-store";
-import { gridDayFor, useGridRecord } from "../grid/state/grid-store";
-import { connectionsDayFor, isConnectionsDone, useConnectionsRecord } from "../connections/state/connections-store";
+import { useWhoAreYaRecord, whoAreYaDayFor, type WhoAreYaRecord } from "../who-are-ya/state/who-are-ya-store";
+import { gridDayFor, useGridRecord, type GridRecord } from "../grid/state/grid-store";
+import { connectionsDayFor, isConnectionsDone, useConnectionsRecord, type ConnectionsRecord } from "../connections/state/connections-store";
 import { dailyRounds as higherLowerRounds } from "../higher-lower/constants";
-import { higherLowerDayFor, useHigherLowerRecord } from "../higher-lower/state/higher-lower-store";
+import { higherLowerDayFor, useHigherLowerRecord, type HigherLowerRecord } from "../higher-lower/state/higher-lower-store";
 
 /**
  * Where today's run of each daily game stands, read from the games' own stores.
@@ -46,98 +47,132 @@ export type DailyBoard = {
   progressFor: (sport: Sport) => { done: number; total: number };
 };
 
+/** What every daily game has saved in this browser. */
+export type DailyRecords = {
+  quiz: DailyQuizRecord;
+  guess: GuessPlayerStore;
+  bingo: BingoArchive | null;
+  whoAreYa: WhoAreYaRecord;
+  grid: GridRecord;
+  higherLower: HigherLowerRecord;
+  connections: ConnectionsRecord;
+};
+
+export function useDailyRecords(): DailyRecords {
+  const quiz = useDailyQuizRecord();
+  const guess = useGuessPlayerStore();
+  const bingo = useBingoArchive();
+  const whoAreYa = useWhoAreYaRecord();
+  const grid = useGridRecord();
+  const higherLower = useHigherLowerRecord();
+  const connections = useConnectionsRecord();
+  return useMemo(() => ({ quiz, guess, bingo, whoAreYa, grid, higherLower, connections }), [quiz, guess, bingo, whoAreYa, grid, higherLower, connections]);
+}
+
+/** Every day a game has something saved for. */
+export function dailyDaysOf(records: DailyRecords, game: GameId): string[] {
+  const { daily, format } = gameRegistry[game];
+  const sport = sportForGame(game);
+  if (!daily || !sport) return [];
+  const days = {
+    "daily-quiz": () => records.quiz.bySport[sport],
+    "guess-player": () => (hasGuessPlayer(sport) ? archiveFor(records.guess, sport).resultsByDay : undefined),
+    "who-are-ya": () => (isWhoAreYaSport(sport) ? records.whoAreYa.bySport[sport] : undefined),
+    "higher-lower": () => records.higherLower.bySport[sport],
+    connections: () => records.connections.days,
+    grid: () => records.grid.days,
+    bingo: () => records.bingo?.progressByDay,
+  }[format as string];
+  return Object.keys(days?.() ?? {});
+}
+
+/** How a game went on a day, in the words of its card. */
+export function dailyStatusOn(records: DailyRecords, game: GameId, dayKey: string): DailyCardStatus {
+  const entry = gameRegistry[game];
+  const sport = sportForGame(game);
+  if (!entry?.daily || !sport) return fresh;
+
+  if (entry.format === "daily-quiz") {
+    const day = dailyQuizDayFor(records.quiz, sport, dayKey);
+    if (!day || day.answers.length === 0) return fresh;
+    const correct = day.answers.filter((answer) => answer.correct).length;
+    if (day.completed) {
+      return { state: "done", label: `${correct}/${day.answers.length}`, won: correct === day.answers.length };
+    }
+    return { state: "in-progress", label: `${day.answers.length}/${day.questionIds.length} ANSWERED` };
+  }
+
+  if (entry.format === "guess-player" && hasGuessPlayer(sport)) {
+    const day = archiveFor(records.guess, sport).resultsByDay[dayKey];
+    if (!day) return fresh;
+    const tries = day.guessedPlayerIds.length;
+    if (day.status === "won") return { state: "done", label: `SOLVED ${tries}/${maxAttempts}`, won: true };
+    if (day.status === "gaveUp" || day.status === "lost" || day.status === "expired") {
+      return { state: "done", label: "MISSED", won: false };
+    }
+    if (tries === 0) return fresh;
+    return { state: "in-progress", label: `${tries}/${maxAttempts} GUESSES` };
+  }
+
+  if (entry.format === "who-are-ya" && isWhoAreYaSport(sport)) {
+    const day = whoAreYaDayFor(records.whoAreYa, sport, dayKey);
+    if (!day || day.guessIds.length === 0) return fresh;
+    if (day.status === "won") return { state: "done", label: `SOLVED ${day.guessIds.length}/${whoAreYaGuesses}`, won: true };
+    if (day.status === "lost") return { state: "done", label: "MISSED", won: false };
+    return { state: "in-progress", label: `${day.guessIds.length}/${whoAreYaGuesses} GUESSES` };
+  }
+
+  if (entry.format === "higher-lower") {
+    const day = higherLowerDayFor(records.higherLower, sport, dayKey);
+    if (!day || day.calls.length === 0) return fresh;
+    const right = day.calls.filter(Boolean).length;
+    if (day.calls.length >= higherLowerRounds) return { state: "done", label: `${right}/${day.calls.length}`, won: right === day.calls.length };
+    return { state: "in-progress", label: `${day.calls.length}/${higherLowerRounds} CALLS` };
+  }
+
+  if (entry.format === "connections") {
+    const day = connectionsDayFor(records.connections, dayKey);
+    if (!day || day.guesses.length === 0) return fresh;
+    if (isConnectionsDone(day)) {
+      return day.solved.length === 4
+        ? { state: "done", label: `SOLVED · ${day.mistakes} MISS`, won: true }
+        : { state: "done", label: `${day.solved.length}/4`, won: false };
+    }
+    return { state: "in-progress", label: `${day.solved.length}/4 FOUND` };
+  }
+
+  if (entry.format === "grid") {
+    const day = gridDayFor(records.grid, dayKey);
+    if (!day || day.guessesUsed === 0) return fresh;
+    const filled = Object.keys(day.cells).length;
+    if (day.done) return { state: "done", label: `${filled}/9`, won: filled === 9 };
+    return { state: "in-progress", label: `${filled}/9 FILLED` };
+  }
+
+  if (entry.format === "bingo") {
+    const day = records.bingo?.progressByDay[dayKey];
+    if (!day) return fresh;
+    const cells = gridSize * gridSize;
+    const solved = day.solvedCellIds.length;
+    if (day.completed) return { state: "done", label: `${solved}/${cells}`, won: solved === cells };
+    // A first try that missed has placed nobody, but it cost a lifeline.
+    if (solved === 0 && day.currentIndex === 0 && day.lifelines >= startingLifelines) return fresh;
+    return { state: "in-progress", label: `${solved}/${cells} PLACED` };
+  }
+
+  return fresh;
+}
+
 /**
  * Today's board. Pass the day key from `useDailyCountdown` so the board rolls
  * over at midnight; null (before hydration) reads every card as new, which is
  * also what the prerendered page shows.
  */
 export function useDailyBoard(dayKey: string | null): DailyBoard {
-  const quizRecord = useDailyQuizRecord();
-  const guessStore = useGuessPlayerStore();
-  const bingo = useBingoArchive();
-  const whoAreYa = useWhoAreYaRecord();
-  const gridRecord = useGridRecord();
-  const higherLower = useHigherLowerRecord();
-  const connections = useConnectionsRecord();
+  const records = useDailyRecords();
 
   return useMemo(() => {
-    const statusOf = (game: GameId): DailyCardStatus => {
-      if (dayKey === null) return fresh;
-      const entry = gameRegistry[game];
-      const sport = sportForGame(game);
-      if (!entry?.daily || !sport) return fresh;
-
-      if (entry.format === "daily-quiz") {
-        const day = dailyQuizDayFor(quizRecord, sport, dayKey);
-        if (!day || day.answers.length === 0) return fresh;
-        const correct = day.answers.filter((answer) => answer.correct).length;
-        if (day.completed) {
-          return { state: "done", label: `${correct}/${day.answers.length}`, won: correct === day.answers.length };
-        }
-        return { state: "in-progress", label: `${day.answers.length}/${day.questionIds.length} ANSWERED` };
-      }
-
-      if (entry.format === "guess-player" && hasGuessPlayer(sport)) {
-        const day = archiveFor(guessStore, sport).resultsByDay[dayKey];
-        if (!day) return fresh;
-        const tries = day.guessedPlayerIds.length;
-        if (day.status === "won") return { state: "done", label: `SOLVED ${tries}/${maxAttempts}`, won: true };
-        if (day.status === "gaveUp" || day.status === "lost" || day.status === "expired") {
-          return { state: "done", label: "MISSED", won: false };
-        }
-        if (tries === 0) return fresh;
-        return { state: "in-progress", label: `${tries}/${maxAttempts} GUESSES` };
-      }
-
-      if (entry.format === "who-are-ya" && isWhoAreYaSport(sport)) {
-        const day = whoAreYaDayFor(whoAreYa, sport, dayKey);
-        if (!day || day.guessIds.length === 0) return fresh;
-        if (day.status === "won") return { state: "done", label: `SOLVED ${day.guessIds.length}/${whoAreYaGuesses}`, won: true };
-        if (day.status === "lost") return { state: "done", label: "MISSED", won: false };
-        return { state: "in-progress", label: `${day.guessIds.length}/${whoAreYaGuesses} GUESSES` };
-      }
-
-      if (entry.format === "higher-lower") {
-        const day = higherLowerDayFor(higherLower, sport, dayKey);
-        if (!day || day.calls.length === 0) return fresh;
-        const right = day.calls.filter(Boolean).length;
-        if (day.calls.length >= higherLowerRounds) return { state: "done", label: `${right}/${day.calls.length}`, won: right === day.calls.length };
-        return { state: "in-progress", label: `${day.calls.length}/${higherLowerRounds} CALLS` };
-      }
-
-      if (entry.format === "connections") {
-        const day = connectionsDayFor(connections, dayKey);
-        if (!day || day.guesses.length === 0) return fresh;
-        if (isConnectionsDone(day)) {
-          return day.solved.length === 4
-            ? { state: "done", label: `SOLVED · ${day.mistakes} MISS`, won: true }
-            : { state: "done", label: `${day.solved.length}/4`, won: false };
-        }
-        return { state: "in-progress", label: `${day.solved.length}/4 FOUND` };
-      }
-
-      if (entry.format === "grid") {
-        const day = gridDayFor(gridRecord, dayKey);
-        if (!day || day.guessesUsed === 0) return fresh;
-        const filled = Object.keys(day.cells).length;
-        if (day.done) return { state: "done", label: `${filled}/9`, won: filled === 9 };
-        return { state: "in-progress", label: `${filled}/9 FILLED` };
-      }
-
-      if (entry.format === "bingo") {
-        const day = bingo?.progressByDay[dayKey];
-        if (!day) return fresh;
-        const cells = gridSize * gridSize;
-        const solved = day.solvedCellIds.length;
-        if (day.completed) return { state: "done", label: `${solved}/${cells}`, won: solved === cells };
-        // A first try that missed has placed nobody, but it cost a lifeline.
-        if (solved === 0 && day.currentIndex === 0 && day.lifelines >= startingLifelines) return fresh;
-        return { state: "in-progress", label: `${solved}/${cells} PLACED` };
-      }
-
-      return fresh;
-    };
-
+    const statusOf = (game: GameId) => (dayKey === null ? fresh : dailyStatusOn(records, game, dayKey));
     const progressFor = (sport: Sport) => {
       const games = dailyGamesFor(sport);
       return {
@@ -147,5 +182,5 @@ export function useDailyBoard(dayKey: string | null): DailyBoard {
     };
 
     return { statusOf, progressFor };
-  }, [dayKey, quizRecord, guessStore, bingo, whoAreYa, gridRecord, higherLower, connections]);
+  }, [dayKey, records]);
 }

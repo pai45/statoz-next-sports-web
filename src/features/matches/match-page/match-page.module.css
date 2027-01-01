@@ -345,7 +345,7 @@
 .sheet tr > :first-child { position: sticky; left: 0; padding-left: 0; background: #111828; color: var(--ink); text-align: left; }
 .sheet thead tr > :first-child { color: var(--soft); }
 .sheet tr > :first-child > span { display: flex; align-items: center; gap: 9px; }
-.sheet a { display: inline-block; margin-block: -8px; padding-block: 8px; color: inherit; } .sheet a:hover { color: var(--ds-color-accent-cyan); }
+.sheet button { margin-block: -8px; padding: 10px 0; color: inherit; font: inherit; text-align: left; } .sheet button:hover { color: var(--ds-color-accent-cyan); }
 .sheet abbr { color: var(--ds-color-accent-gold); text-decoration: none; }
 .sheet [data-top] { color: #fff; font: 800 15px/1 var(--display); }
 .sheet [data-total] { color: #fff; font: 800 18px/1 var(--display); }

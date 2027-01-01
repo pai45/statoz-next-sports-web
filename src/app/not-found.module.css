@@ -1,0 +1,7 @@
+/* A scoreboard, like the big screen the quizzes are played on. */
+.board { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; min-height: 148px; filter: drop-shadow(0 0 40px rgb(92 223 255 / 22%)); }
+.board::before, .board::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0 calc(100% - 24px), 0 12px); background: linear-gradient(160deg, #c9f4ff, var(--ds-color-accent-cyan) 22%, #2b4467 52%, var(--ds-color-accent-cyan)); }
+.board::after { inset: 3px; background: radial-gradient(circle, rgb(255 255 255 / 7%) .8px, transparent 1.3px) 0 0 / 6px 6px, radial-gradient(90% 90% at 50% 112%, rgb(92 223 255 / 26%), transparent), linear-gradient(#0a1020, #101a30); }
+.board b { color: #fff; font: italic 900 72px/1 var(--ds-font-display); text-shadow: 0 4px 0 #1c6b7e, 0 0 34px rgb(92 223 255 / 50%); }
+.board i { width: 16px; height: 6px; background: rgb(255 255 255 / 55%); }
+.line { font: 700 20px/1.35 var(--ds-font-body); }

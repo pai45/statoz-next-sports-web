@@ -1,6 +1,6 @@
 import { colors, liftForContrast } from "@statoz/design-system/web";
 import type { SportMatch } from "@/domain/matches";
-import { leadingOutcome, payoutForShares, type PickMarket, type PickOutcome, type PickPosition, type PickPricePoint } from "@/domain/predictions";
+import { leadingOutcome, pickCardResult, type PickMarket, type PickOutcome, type PickPosition, type PickPricePoint } from "@/domain/predictions";
 import { readableOnDark } from "@/features/matches/components/football-momentum-chart";
 import { hasMarketOutcomeMark } from "@/features/matches/components/market-outcome-mark";
 import { editorialPercentageInk } from "@/features/matches/editorial-accent";
@@ -25,7 +25,7 @@ export function initialOutcome(market: PickMarket, positions: PickPosition[]): P
 }
 
 /** What a pick that is over pays back, claimed or not. */
-export const paidBack = (market: PickMarket, position: PickPosition): number => (market.status === "voided" ? position.stakeOz : position.outcomeId === market.resolvedOutcomeId ? payoutForShares(position.shareCount) : 0);
+export const paidBack = (market: PickMarket, position: PickPosition): number => pickCardResult(market, position).payout;
 
 /** An answer by the name it is known by: Man City, Max Verstappen, Over. */
 export function answerName(market: PickMarket, outcome: PickOutcome): string {
@@ -53,9 +53,11 @@ export function matchOf(market: PickMarket): SportMatch | undefined {
 
 /** The score it rides on, once there is one. "159/7 (20 ov)" is 159/7. */
 export function scoreOf(market: PickMarket, match = matchOf(market)): [string, string] | null {
-  if (!match || match.sport === "motorsport" || match.status === "scheduled" || match.homeScore == null || match.awayScore == null) return null;
+  if (market.type === "future" || market.sport === "motorsport" || market.status === "upcoming" || match?.status === "scheduled") return null;
+  const home = match?.homeScore ?? market.homeScore, away = match?.awayScore ?? market.awayScore;
+  if (home == null || away == null || home === "" || away === "") return null;
   const short = (score: string | number) => String(score).replace(/\s*\(.*$/, "");
-  return [short(match.homeScore), short(match.awayScore)];
+  return [short(home), short(away)];
 }
 
 /** An answer's own colour, bright enough to stand on the dark. */
@@ -118,9 +120,22 @@ export function chartScale(values: number[]): { min: number; max: number } {
 /** Moves labels that would sit on each other apart, keeping their order and staying within 0 to 100. */
 export function spaceLabels(places: number[], gap: number): number[] {
   const order = places.map((place, index) => ({ place, index })).sort((a, b) => a.place - b.place);
-  order.forEach((label, at) => { if (at) label.place = Math.max(label.place, order[at - 1].place + gap); });
-  for (let at = order.length - 1, limit = 100; at >= 0; at -= 1, limit = order[at + 1].place - gap) order[at].place = Math.min(order[at].place, limit);
-  return order.toSorted((a, b) => a.index - b.index).map(({ place }) => Math.max(0, place));
+  // Balance the two directions so tied outcomes straddle their shared point.
+  const result = new Array<number>(places.length);
+  let lower = 0;
+  for (const { index, place } of order) {
+    result[index] = Math.max(lower, place);
+    lower = result[index] + gap;
+  }
+  let upper = 100;
+  for (let i = order.length - 1; i >= 0; i--) {
+    const { index, place } = order[i];
+    const above = Math.min(upper, place);
+    const centered = (result[index] + above) / 2;
+    result[index] = Math.max(i * gap, Math.min(centered, 100 - (order.length - 1 - i) * gap));
+    upper = above - gap;
+  }
+  return result;
 }
 
 /** Explicit timezone keeps exported HTML and hydration identical. */

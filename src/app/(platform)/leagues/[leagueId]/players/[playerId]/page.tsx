@@ -1,15 +1,17 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
-import { LeaguePlayerDossierScreen } from "@/features/leagues";
-import { allLeaguePlayerParams, leaguePlayerById } from "@/mocks/leagues";
+import { playerPath } from "@/domain/players";
+import { leagueHubById, leagueHubs } from "@/mocks/leagues";
+import { leagueBoards, playerByPath } from "@/mocks/players";
 
+/** The old address of a league's best players. Everybody has one page now, under /players. */
 export function generateStaticParams() {
-  return allLeaguePlayerParams;
+  return leagueHubs.flatMap((hub) => [...new Set(leagueBoards(hub.sport, hub.id).flatMap(({ top }) => top.map((player) => player.id)))].map((playerId) => ({ leagueId: hub.id, playerId })));
 }
 
 export default async function LeaguePlayerPage({ params }: { params: Promise<{ leagueId: string; playerId: string }> }) {
   const { leagueId, playerId } = await params;
-  const profile = leaguePlayerById(leagueId, playerId);
-  if (!profile) notFound();
-  return <LeaguePlayerDossierScreen profile={profile} />;
+  const hub = leagueHubById(leagueId), path = hub && playerPath(hub.sport, playerId);
+  if (!path || !playerByPath(path)) notFound();
+  redirect(path);
 }

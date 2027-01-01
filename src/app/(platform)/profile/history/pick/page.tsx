@@ -4,7 +4,7 @@ import { ProfileHistoryScreen } from "@/features/profile";
 
 export const metadata: Metadata = {
   title: "Pick History | StatOz",
-  description: "Review your StatOz picks, positions, exposure, and profit.",
+  description: "Review your StatOz picks, and what they paid.",
 };
 
 export default function PickHistoryPage() {

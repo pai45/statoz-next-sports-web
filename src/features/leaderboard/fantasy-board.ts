@@ -6,10 +6,10 @@ import { rankByScore } from "./scoring";
 
 /** The boards fantasy has matches for; `all` counts every one of them. */
 export const fantasyLeagues: LeaderboardLeague[] = [
-  { id: "all", label: "ALL MATCHES", short: "ALL" },
-  { id: "epl", label: "PREMIER LEAGUE", short: "PL" },
-  { id: "fifa", label: "WORLD CUP", short: "WC" },
-  { id: "mls", label: "MLS", short: "MLS" },
+  { id: "all", label: "All matches" },
+  { id: "epl", label: "Premier League" },
+  { id: "fifa", label: "World Cup" },
+  { id: "mls", label: "MLS" },
 ];
 
 /**

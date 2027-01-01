@@ -24,7 +24,7 @@ import { playerRoleLabels, type ActionCard as ActionCardData, type PlayerCard as
 import { levelFromXp, levelProgress } from "@/domain/progression";
 import { activeLoadout, useDecks, type FootballLoadout } from "@/features/cards-decks";
 import { settleCoinReward } from "@/features/economy";
-import { avatarOptionById } from "@/features/onboarding";
+import { avatarFace } from "@/features/shop/lib/shop-art";
 import {
   actionCardForId,
   allActionCards,
@@ -146,7 +146,7 @@ export function PitchDuel({ game: _game }: PitchDuelProps) {
       initialView={session.initialView}
       playerDeck={playerDeck}
       playerName={identity.displayName || playerDisplayName}
-      playerAvatar={avatarOptionById(identity.avatarId).src}
+      playerAvatar={avatarFace(identity.avatarId)}
       opponentSeed={progress.played + session.id}
       opponentName={challengedName ?? undefined}
       cpuLevel={

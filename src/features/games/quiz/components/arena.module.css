@@ -4,11 +4,9 @@
   color: var(--ds-color-text-default); background: var(--ds-color-background-primary);
   font-family: var(--ds-font-body); font-size: var(--ds-size-p16); line-height: 1.5;
 }
-.arena button, .dialog button { font: inherit; cursor: pointer; }
-.arena button:disabled, .dialog button:disabled { cursor: default; }
-.arena :focus-visible, .dialog :focus-visible { outline: 2px solid var(--arena-accent); outline-offset: 5px; }
-.iconButton { display: inline-grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; color: var(--ds-color-text-subtle); border: 1px solid var(--ds-color-border-strong); background: var(--ds-color-background-secondary); transition: background .18s, border-color .18s; }
-.iconButton:hover { background: var(--ds-color-background-elevated); border-color: var(--arena-accent); }
+.arena button { font: inherit; cursor: pointer; }
+.arena button:disabled { cursor: default; }
+.arena :focus-visible { outline: 2px solid var(--arena-accent); outline-offset: 5px; }
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .14; }
 .world { object-fit: cover; object-position: 65% 50%; opacity: .8; }
 .artVeil { position: absolute; inset: 0; background: linear-gradient(90deg, var(--ds-color-background-primary) 3%, color-mix(in srgb, var(--ds-color-background-primary) 94%, transparent) 26%, color-mix(in srgb, var(--ds-color-background-primary) 40%, transparent) 65%, transparent), linear-gradient(0deg, var(--ds-color-background-primary), transparent 40%); }
@@ -34,24 +32,6 @@
 .secondary::before { background: var(--secondary-edge); }
 .secondary::after { inset: 1px; background: var(--secondary-fill); }
 .secondary:hover { --secondary-edge: color-mix(in srgb, var(--arena-accent) 60%, var(--ds-color-border-strong)); --secondary-fill: var(--ds-color-background-elevated); color: var(--ds-color-text-default); }
-.dialog { width: min(520px, calc(100% - 32px)); max-height: 90dvh; margin: auto; padding: 0; color: var(--ds-color-text-default); background: var(--ds-color-background-secondary); border: 1px solid var(--ds-color-border-strong); border-top: 2px solid var(--arena-accent, var(--ds-color-accent-cyan)); font-family: var(--ds-font-body); }
-.dialog::backdrop { background: var(--ds-color-overlay-scrim); }
-.dialogBody { padding: 24px; }
-.dialogHeading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-.dialogHeading h2 { font-size: var(--ds-size-p23); font-weight: 700; line-height: 1.2; }
-.bodyCopy { color: var(--ds-color-text-subtle); font-size: var(--ds-size-p16); line-height: 1.6; margin: 12px 0 20px; }
-.review { border: 1px solid var(--ds-color-border-default); background: var(--ds-color-background-secondary); overflow: hidden; margin-top: 24px; }
-.review summary { padding: 18px 22px; cursor: pointer; font-weight: 700; min-height: 56px; }
-.review ol { padding: 0 22px 8px; list-style: none; }
-.review li { padding: 18px 0; border-top: 1px solid var(--ds-color-border-default); }
-.review li strong { display: block; font-size: var(--ds-size-p15); }
-.review li p { color: var(--ds-color-text-subtle); margin-top: 8px; font-size: var(--ds-size-p14); }
-.reviewState { display: block; font-size: var(--ds-size-p12); font-weight: 700; margin-bottom: 8px; color: var(--ds-color-success); }
-.reviewState[data-correct=false] { color: var(--ds-color-danger); }
-@media (max-width: 767px) {
-  .dialog { width: 100%; max-height: 90dvh; margin: auto 0 0; }
-  .dialogBody { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .arena *, .dialog * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .arena * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

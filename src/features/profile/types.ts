@@ -17,8 +17,8 @@ export type ProfileIdentity = {
   bannerId: string;
   primarySport: Sport;
   followedLeagueIds: string[];
-  /** League id to the club chosen inside it. */
-  favoriteTeams: Record<string, string>;
+  /** The clubs they follow, first picked first, each by its key: "epl/ars". */
+  clubs: string[];
   /**
    * The shareable `XXXX-XXXX` tag. Minted on first read in the browser and
    * never regenerated, so it can be handed to another player.

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEditorialEntrance } from "../editorial-entrance";
 import { useEditorialSingleColumn } from "../editorial-layout";
 import type { CSSProperties } from "react";
-import { useProfileIdentity } from "@/features/profile/state/profile-identity";
+import { useFollows } from "./use-follows";
 import { editorialMatchAccent } from "../editorial-accent";
 import type { SportMatch } from "@/domain/matches";
 import { motorsportWeekendFor } from "@/mocks/matches/motorsport";
@@ -33,9 +33,8 @@ function EditorialTeamMatchCard({ match, compact, followed, showCompetition }: {
 }) {
     const singleColumn = useEditorialSingleColumn();
     const entrance = useEditorialEntrance('match:' + match.id + ':' + compact);
-    const profile = useProfileIdentity();
-    const favorite = profile.favoriteTeams[match.leagueId];
-    const accent = editorialMatchAccent(match, followed || favorite === match.home.id || favorite === match.away.id);
+    const follows = useFollows();
+    const accent = editorialMatchAccent(match, followed || follows(match));
     const zone=useBrowserTimeZone();
     const upcoming=match.status === "scheduled";
     const clock=upcoming?kickoffClock(match.kickoff,zone):"";

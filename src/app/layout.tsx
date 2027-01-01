@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 
 import { AuthProvider } from "@/features/auth";
+import { CoinRewardHost } from "@/features/economy/components/coin-reward-host";
+import { WelcomeBackHost } from "@/features/shell/components/welcome-back-host";
 import { StreakCelebrationHost } from "@/features/streaks";
 
 import "./globals.css";
@@ -45,6 +47,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AuthProvider>
           {children}
           <StreakCelebrationHost />
+          <CoinRewardHost />
+          <WelcomeBackHost />
         </AuthProvider>
       </body>
     </html>

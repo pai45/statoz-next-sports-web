@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Glyph, StarIcon } from "@statoz/design-system/web";
+import { useAuthSession, useRequireAuth } from "@/features/auth";
 import { spendCoins, useEconomy } from "@/features/economy";
 import { useFullScreenMoment, usePrefersReducedMotion } from "@/shared/hooks";
 
@@ -43,6 +44,8 @@ export function BingoDay({ game, dayKey, progress, now, playing, today, fresh, b
   onPast: () => void;
 }) {
   const { coins } = useEconomy();
+  const requireAuth = useRequireAuth();
+  const guest = useAuthSession().status === "guest";
   const reduced = usePrefersReducedMotion();
   const ball = useRef<HTMLSpanElement>(null);
   const [word, setWord] = useState<Word | null>(null);
@@ -106,6 +109,7 @@ export function BingoDay({ game, dayKey, progress, now, playing, today, fresh, b
   }
 
   function buyLife() {
+    if (!requireAuth({ intent: "get one more life" })) return;
     if (dayKeyFor(new Date()) !== dayKey) return;
     const saved = getBingoProgress(dayKey);
     if (!saved || !needsLifeline(saved)) return;
@@ -185,10 +189,10 @@ export function BingoDay({ game, dayKey, progress, now, playing, today, fresh, b
         {blocked ? (
           <Cta
             title="One more life"
-            disabled={coins < lifelineCost}
+            disabled={!guest && coins < lifelineCost}
             note={
               <span className={styles.price}>
-                <Oz amount={lifelineCost} /> of your <Oz amount={coins} />
+                <Oz amount={lifelineCost} />{guest ? null : <> of your <Oz amount={coins} /></>}
               </span>
             }
             onPress={buyLife}

@@ -1,0 +1,100 @@
+/*
+ * The way in: a page with the poster beside it, and a sheet over a game. Both
+ * hold the same form. Logging in is the job here, so the coins are one quiet
+ * line; they get their own moment once the player is set up.
+ */
+
+.door { --column: 400px; position: relative; isolation: isolate; display: flex; flex: 1; flex-direction: column; min-height: 100dvh; color: #fff; font: 500 15px/1.4 var(--ds-font-body); }
+.poster { flex: none; width: 100%; height: min(80vw, 37dvh); mask-image: linear-gradient(#000 84%, transparent); }
+.back { position: absolute; z-index: 2; top: max(4px, env(safe-area-inset-top)); left: 4px; display: grid; place-items: center; width: 48px; height: 48px; color: #fff; filter: drop-shadow(0 1px 4px #000); cursor: pointer; transition: translate .15s; }
+.back:hover { translate: -3px 0; }
+.side { display: flex; flex: 1; flex-direction: column; justify-content: center; width: min(var(--column), 100% - 40px); margin-inline: auto; padding-block: 10px max(28px, env(safe-area-inset-bottom)); }
+.sheet { padding: 4px 20px 10px; }
+
+/* ---- The form ---- */
+.form {
+  --cyan: var(--ds-color-accent-cyan); --display: var(--ds-font-display);
+  --cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+  display: flex; flex-direction: column; gap: 14px; color: #fff; font: 500 15px/1.4 var(--ds-font-body);
+}
+/* Both steps are as tall as each other, so a sheet does not jump between them. */
+.form[data-steps] { min-height: 300px; }
+.sheet .form[data-steps] { min-height: 322px; }
+.form button { cursor: pointer; touch-action: manipulation; }
+.form h1 { font: 800 20px/1.25 var(--display); text-align: center; }
+.form :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* What a new player gets: a hairline either side, and a coin that turns once. */
+.coins { display: flex; align-items: center; gap: 12px; margin: -2px 0 8px; color: #dbe5f4; font-size: 16px; line-height: 30px; white-space: nowrap; }
+.coins::before, .coins::after { content: ""; flex: 1; height: 1px; background: linear-gradient(270deg, rgb(253 199 0 / 50%), transparent); }
+.coins::after { rotate: 180deg; }
+.coins span { display: flex; align-items: center; gap: 9px; }
+.coins img { width: 28px; height: 28px; filter: drop-shadow(0 0 9px rgb(253 190 40 / 45%)); animation: turn .9s cubic-bezier(.2, .7, .2, 1) .25s backwards; }
+.coins b { color: #ffd44d; font-weight: 700; }
+
+.google { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; margin-bottom: 6px; color: #1f1f1f; font: 600 16px/1.1 var(--ds-font-body); transition: transform 80ms; }
+.google::before, .google::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); background: #fff; }
+.google::before { inset: 8px 0 -6px; background: #8593ad; }
+.google:hover::after { background: #eaf3ff; }
+.google:active { transform: translateY(5px); } .google:active::before { bottom: -1px; }
+
+.field { position: relative; isolation: isolate; display: flex; align-items: center; height: 54px; }
+.field::before, .field::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); background: linear-gradient(100deg, #6a80b8, #33456f 40%, #2a3a5e); }
+.field::after { inset: 1.5px; background: #0b1222; }
+.field:focus-within::before { background: var(--cyan); }
+.field[data-wrong]::before { background: #ff7b7b; }
+.field input { flex: 1; min-width: 0; height: 100%; padding: 0 8px 0 16px; background: none; color: #fff; font: 500 16px/1 var(--ds-font-body); outline: 0; }
+.field input::placeholder { color: #9fb0cc; opacity: 1; }
+/* The browser paints a remembered address on white. */
+.field input:autofill { -webkit-text-fill-color: #fff; caret-color: #fff; transition: background-color 99999s; }
+.field button { display: grid; flex: none; place-items: center; width: 48px; height: 44px; margin-right: 5px; background: linear-gradient(#aef0ff 0 2px, #6be2ff 2px, #36b6e6); color: #06141f; clip-path: var(--cut); }
+.field button:hover { filter: brightness(1.08); }
+
+.wrong, .meant { color: #ffb4b4; font-size: 15px; font-weight: 600; text-align: center; text-wrap: balance; }
+.field ~ .wrong { margin-top: 10px; }
+.meant { display: block; width: 100%; min-height: 44px; padding-top: 4px; overflow-wrap: anywhere; }
+.meant b { color: var(--cyan); font-weight: 700; }
+.terms { color: #a9b8d0; font-size: 12px; line-height: 1.45; text-align: center; }
+.terms a { color: #cad5e2; text-decoration: underline; text-underline-offset: 2px; }
+.terms a:hover { color: var(--cyan); }
+.links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: -6px; }
+.links > span { padding: 0 12px; color: #9fb0cc; font-weight: 600; font-variant-numeric: tabular-nums; }
+.links button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #cad5e2; font-size: 15px; font-weight: 600; }
+.links button:hover { color: var(--cyan); }
+
+/* ---- The code ---- */
+.form[data-code] { justify-content: center; gap: 16px; }
+.sent { color: #cdd6e3; text-align: center; }
+.sent b { display: block; color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+.code { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; height: 60px; }
+.code span { position: relative; isolation: isolate; display: grid; place-items: center; font: 800 24px/1 var(--display); }
+.code span::before, .code span::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); background: #33456f; }
+.code span::after { inset: 2px; background: #0b1222; }
+.code span[data-full]::before { background: #4f9fc4; }
+.code:focus-within span[data-at]::before { background: var(--cyan); }
+.code[data-wrong] span::before { background: #ff7b7b; }
+.code input { position: absolute; inset: 0; width: 100%; height: 100%; font-size: 16px; opacity: .01; cursor: text; }
+
+/* ---- The streak that is at stake ---- */
+.days { position: relative; isolation: isolate; display: flex; align-self: center; gap: 10px; margin-bottom: 4px; }
+.days::before { content: ""; position: absolute; z-index: -1; inset: 20px 20px auto; height: 4px; background: linear-gradient(90deg, #fba604 calc(var(--lit) * 88%), #2b3c5e calc(var(--lit) * 88%)); }
+.days span { position: relative; isolation: isolate; display: grid; place-items: center; width: 44px; height: 44px; }
+.days span::before, .days span::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--octagon); background: #42527a; }
+.days span::after { inset: 2.5px; background: #141f38; }
+.days span[data-lit]::before { background: #fdc700; } .days span[data-lit]::after { background: linear-gradient(#5a3a0c, #241a14); }
+.days span:not([data-lit]) img { filter: grayscale(1) brightness(.55); }
+
+/* ---- On a computer the poster stands beside the form ---- */
+@media (min-width: 900px) {
+  .door { flex-direction: row; }
+  .poster { flex: 1.2 1 0; height: auto; min-height: 100dvh; mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .side { flex: 1 1 0; width: auto; margin: 0; padding: 40px 20px; align-items: center; }
+  .side > * { width: min(var(--column), 100%); }
+  .form { gap: 16px; } .door .form h1 { font-size: 26px; }
+}
+/* A phone on its side has no height for a poster. */
+@media (max-height: 440px) and (max-width: 899px) { .poster { display: none; } .side { padding-top: 48px; } }
+
+@keyframes turn { from { transform: perspective(300px) rotateY(-540deg); } }
+@media (prefers-reduced-motion: reduce) { .coins img { animation: none; } .google, .back { transition: none; } }

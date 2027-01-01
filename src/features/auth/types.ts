@@ -26,8 +26,12 @@ export type AuthSessionSnapshot = {
 };
 
 export type AuthGateRequest = {
+  /** What they were about to do, after "Log in to". */
   intent: string;
-  message?: string;
-  /** Navigation target after login; mutations should omit this and be retried. */
+  /** Said in place of "Log in to ...". */
+  title?: string;
+  /** The streak is what is at stake: it is counted and shown. */
+  streak?: boolean;
+  /** Where to go once in. Without it they stay on the page they are on. */
   returnTo?: string;
 };

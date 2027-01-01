@@ -16,11 +16,23 @@ export function avatarOptionById(id: string | undefined): AvatarOption {
   return avatarOptions.find((avatar) => avatar.id === id) ?? avatarOptions[0];
 }
 
+/** The rivals have been to the Shop, so no two of them look alike. Pictures in /assets/shop/faces. */
+const rivalFaces: Record<string, string> = {
+  jarvis: "motorsport/lewis-hamilton", Vortex: "basketball/anthony_edwards", NeoStrike: "football/HAALAND", PhantomX: "basketball/victor_wembanyama",
+  Blaze: "football/ISAK", Titan: "basketball/giannis_antetokounmpo", EchoZero: "tennis/jannik-sinner", Reaper: "cricket/rashid_khan",
+  NovaQ: "football/MBAPPE", Falcon9: "motorsport/max-verstappen", Striker: "football/SALAH", Diwakar: "cricket/jasprit_bumrah",
+  monika: "tennis/aryna-sabalenka", Raja2000: "cricket/virat_kohli", Invincible51: "basketball/nikola_jokic", rocky: "cricket/hardik_pandya",
+  Mirage: "tennis/coco-gauff", Zenith: "motorsport/lando-norris", Ghost: "football/MUSIALA", Drift: "motorsport/charles-leclerc",
+  Volt: "tennis/carlos-alcaraz", Comet: "football/SAKA", Rookie7: "football/PALMER",
+};
+
 /**
- * The face a display name always wears. Rivals are fabricated, so their
- * portrait is expanded from the only seed they have — the same name maps to the
- * same face on a leaderboard row, on the podium and in their dossier.
+ * The face a display name always wears: the same one on a leaderboard row, on
+ * the podium and in their dossier. A name without one of its own gets a free
+ * face, picked by the name.
  */
 export function avatarForName(name: string): AvatarOption {
+  const face = rivalFaces[name];
+  if (face) return { id: `rival-${name}`, label: name, src: `/assets/shop/faces/${face}.webp` };
   return avatarOptions[seedHash(name) % avatarOptions.length];
 }

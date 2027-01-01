@@ -44,6 +44,12 @@ export function leaderboardCountdown(end: number, now: number): string {
   return days > 0 ? `${days}d ${hours}h` : `${hours}h ${minutes % 60}m`;
 }
 
+/** The largest part of what is left, for a small clock: `4d`, `5h` or `12m`. */
+export function shortCountdown(end: number, now: number): string {
+  const [first, second] = leaderboardCountdown(end, now).split(" ");
+  return first === "0h" ? second : first;
+}
+
 /**
  * `9 Nov – 15 Nov 2026`: the period's first and last day. Periods run on UTC
  * days, so the days are read in UTC; a local zone would push the last day

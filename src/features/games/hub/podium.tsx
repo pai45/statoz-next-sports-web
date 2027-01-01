@@ -73,7 +73,7 @@ export function Podium({ game, status, title, logo = false, sub, stars = 0 }: Po
 
   if (locked) {
     return (
-      <button type="button" {...shared} onClick={() => requireAuth({ intent: "play", message: `Log in to play ${name} and save your progress.`, returnTo: entry.href })}>
+      <button type="button" {...shared} onClick={() => requireAuth({ intent: `play ${name}`, returnTo: entry.href })}>
         {body}
       </button>
     );

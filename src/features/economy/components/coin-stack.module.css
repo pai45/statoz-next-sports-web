@@ -1,0 +1,78 @@
+.stack {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 42% at 50% 56%, #ffc01c69, #ffa00028 61%, transparent);
+}
+.stack::before, .stack::after, .frames, .glints { position: absolute; inset: 0; }
+.stack::before {
+  content: "";
+  background: var(--poster) center/contain no-repeat;
+  filter: drop-shadow(0 4px 3px #190b00a6);
+}
+.stack::after {
+  content: "";
+  mask: var(--poster) center/contain no-repeat;
+  background: linear-gradient(110deg, transparent 38%, #fff4af40 45%, #fffacaac 50%, transparent 57%) 110% 0 / 300% 100%;
+}
+.frames { display: none; background-size: 600% 500%; }
+.glints::before, .glints::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  top: 28%;
+  width: 12%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, white 15%, #fff5ab 58%, #ffb600);
+  clip-path: polygon(50% 0, 58% 40%, 100% 50%, 58% 58%, 50% 100%, 41% 58%, 0 50%, 41% 40%);
+  opacity: 0;
+}
+.glints::after { left: 74%; top: 55%; width: 9%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Six columns, five rows. The poster takes over again after frame 30. */
+  .stack:has(.play)::before, .stack:has(.play)::after { visibility: hidden; }
+  .play { display: block; animation: columns 200ms steps(6) 5, rows 1s steps(5); }
+  .stack::after { animation: sweep 5s var(--stagger, 0s) infinite; }
+  .glints::before { animation: twinkle 5s calc(var(--stagger, 0s) + 1s) infinite; }
+  .glints::after { animation: twinkle 5s calc(var(--stagger, 0s) + 1.4s) infinite; }
+}
+@keyframes columns { to { background-position-x: 120%; } }
+@keyframes rows { to { background-position-y: 125%; } }
+@keyframes sweep { 0%, 20% { background-position-x: 110%; } 40%, 100% { background-position-x: -10%; } }
+@keyframes twinkle {
+  0%, 14%, 100% { opacity: 0; transform: scale(.3) rotate(-15deg); }
+  6% { opacity: 1; transform: scale(1) rotate(15deg); }
+}
+
+.notice {
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top)) 0 auto;
+  z-index: 120;
+  margin: 0 auto;
+  padding: 0 18px 0 6px;
+  width: fit-content;
+  max-width: 95vw;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--ds-color-accent-gold) 60%, transparent);
+  border-radius: 14px;
+  background: var(--ds-color-background-secondary);
+  color: var(--ds-color-text-default);
+  box-shadow: 0 8px 28px #0007;
+  font: 700 var(--ds-size-p14)/1 var(--ds-font-body);
+}
+.notice:popover-open { display: flex; align-items: center; gap: 8px; }
+.notice > span { width: 80px; }
+.notice strong { font: 900 20px/1 var(--ds-font-display); color: var(--ds-color-accent-gold); }
+@supports not selector(:popover-open) {
+  .notice { display: flex; align-items: center; gap: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notice { animation: arrive 2300ms both; }
+}
+@keyframes arrive {
+  0%, 100% { opacity: 0; transform: translateY(-12px); }
+  10%, 88% { opacity: 1; transform: translateY(0); }
+}

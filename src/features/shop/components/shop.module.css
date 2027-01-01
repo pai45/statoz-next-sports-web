@@ -1,0 +1,278 @@
+/*
+ * The Shop, as wide as Matches and Quiz: the player on an open stage that is
+ * the page itself (scene.tsx), and what there is to have in one framed case
+ * beside them. It is a page like any other and scrolls as one. Side by side the
+ * player stays in view; on a phone held upright they go up with the rest, and a
+ * plate at the foot of the screen (.dock) has the button for what was tapped.
+ *
+ * Cyan is what can be pressed, gold is coins, lime is yours. A gold button
+ * spends coins.
+ */
+
+.shop {
+  --cyan: var(--ds-color-accent-cyan);
+  --gold: var(--ds-color-accent-gold);
+  --lime: var(--ds-color-accent-lime);
+  --page: var(--ds-color-background-primary);
+  --display: var(--ds-font-display);
+  --go: 44px;
+  /* The bar under the menu, with its line. */
+  --bar: 53px;
+  --cut: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
+  --cut-case: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  --cut-chip: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+  --metal: linear-gradient(#c9d6f6, #5a6fa5 40%, #26345c);
+  /* On a phone the bar at the bottom is lower beside its lit tab. The front of the day goes on behind that tab. */
+  --rise: var(--platform-nav-rise, 0px);
+
+  /* All of the screen that is the Shop's: how high the front of the day is. */
+  --screen: calc(100dvh - var(--ds-dashboard-header-height) - var(--platform-nav-height, 0px) - env(safe-area-inset-bottom, 0px) + var(--rise));
+
+  /* The stage: how high the player's half is, the floor in it, a step of its drawings, and the player. */
+  --high: clamp(206px, 41svh, 372px);
+  --hor: calc(var(--high) - 124px);
+  --one: min(var(--hor) / 218, 1.5px);
+  --u: var(--one);
+  --bust: calc(172 * var(--one));
+  --sink: calc(25 * var(--one));
+  --cx: 50%;
+  --side: 100vw;
+  /* What stands in the case. */
+  --podium: 346px;
+  --room: 298px;
+  --shelf: 152px;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-width: 0;
+  overflow: clip;
+  color: var(--ds-color-text-default);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+.shop :where(h1, h2, h3, p, ul, li) { margin: 0; padding: 0; list-style: none; }
+.shop button { cursor: pointer; touch-action: manipulation; }
+.shop :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* The metal of a card, round a picture and on the stage. */
+.shop [data-tier] { --rim: var(--metal); }
+/* Only its light: the stage has a back of its own. */
+.hall { --hall-mask: linear-gradient(transparent, transparent); }
+.width { display: grid; grid-template: var(--high) auto / minmax(0, 1fr); }
+
+.inside { display: contents; }
+
+/* ---- The front of the day, see front.tsx ---- */
+
+/* Shut, the Shop is as high as the screen and waits behind it. */
+.shop[data-front="shut"] { flex: none; height: var(--screen); margin-bottom: calc(-1 * var(--rise)); }
+/* These fly in. */
+.shop[data-front] [data-land] { visibility: hidden; }
+.shop[data-front="in"] [data-sport-bar] { animation: lower 420ms cubic-bezier(.2, .8, .3, 1) 120ms backwards; }
+.shop[data-front="in"] .case { animation: lighten 420ms ease 180ms backwards; }
+.shop[data-front="in"] .side { animation: lighten 300ms ease 380ms backwards; }
+
+/* ---- The bar ---- */
+
+/* The look is the sport bar's (sport-hub-tabs.module.css), with words only where there is room for all of them. */
+@media (min-width: 768px) { .shop .kinds svg { display: none; } .shop .kinds button { gap: 0; } }
+@media (max-width: 359px) { .shop .kinds [aria-selected="true"] { gap: 6px; padding-inline: 8px; } }
+@media (min-width: 768px) and (max-width: 1023px) { .shop .kinds button { min-width: 104px; } }
+.find { display: flex; align-items: center; gap: 12px; width: min(72rem, 100% - 2 * var(--ds-dashboard-gutter)); height: 52px; margin-inline: auto; }
+.find > svg { flex: none; color: var(--cyan); }
+.find input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: #fff; font: 500 18px/1.2 var(--ds-font-body); caret-color: var(--cyan); }
+.shop .find input { outline: none; }
+.find input::placeholder { color: #a9b8cc; opacity: 1; }
+.find button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin-right: -12px; color: #b6c2d4; outline-offset: -4px; }
+.find button:hover { color: var(--cyan); }
+/* The bar's lower edge is lit while it is a field. */
+.find::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--cyan) 18% 82%, transparent); opacity: .7; }
+
+/* ---- The two halves ---- */
+
+.side { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.shop .side:focus-visible { outline: none; }
+/* It measures what is in it: see shelf.module.css and today.module.css. */
+.case { container-type: inline-size; min-width: 0; padding: 10px 14px 24px; }
+/* What is found stands right under the field, however little it is. */
+.shop[data-finding] .case { min-height: calc(var(--screen) - var(--bar)); }
+
+/* ---- What was tapped, once the player is out of sight ---- */
+
+/* The plate of the Leaderboard (board.module.css), in cyan: it is being tried. */
+.dock { position: fixed; z-index: 15; right: 10px; bottom: calc(var(--platform-nav-height, 0px) + env(safe-area-inset-bottom, 0px) + 10px); left: 10px; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; max-width: 560px; margin-inline: auto; padding-left: 8px; filter: drop-shadow(0 8px 20px rgb(3 6 12 / 80%)); }
+.dock::before, .dock::after { content: ""; position: absolute; z-index: -2; inset: 0; clip-path: var(--cut); background: linear-gradient(100deg, #b5f2ff, #5cdfff 30%, #24598f); }
+.dock::after { z-index: -1; inset: 1.5px; background: linear-gradient(90deg, #17446b, #16213f 58%, #141c30); }
+.seen { display: block; width: 50px; }
+.shop[data-docked] .case { padding-bottom: 116px; }
+
+.sports { display: flex; gap: 4px; min-height: 42px; margin-bottom: 10px; }
+.sports button { display: flex; flex: 1 0 40px; align-items: center; justify-content: center; gap: 9px; min-height: 44px; color: #b6c2d4; clip-path: var(--cut-chip); font: 700 14px/1 var(--display); }
+.sports button:hover { color: #fff; }
+.sports button:focus-visible { outline-offset: -4px; }
+.sports [aria-pressed="true"] { flex: none; padding: 0 16px 0 12px; background: rgb(92 223 255 / 18%); color: var(--cyan) !important; }
+.sports [aria-pressed="false"] svg + span { display: none; }
+
+.head { display: flex; align-items: center; justify-content: space-between; min-height: 42px; margin-bottom: 10px; }
+.head h2 { font: italic 900 20px/1 var(--display); letter-spacing: -.02em; text-transform: uppercase; text-shadow: 0 2px 0 #2c6f83, 0 0 22px rgb(92 223 255 / 50%); }
+.head p { display: flex; align-items: center; gap: 8px; color: #cad5e2; font: 700 14px/1 var(--display); }
+.head p > span { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px 0 9px; clip-path: var(--cut-chip); background: rgb(5 9 20 / 62%); color: var(--gold); font: 900 16px/1 var(--display); font-variant-numeric: tabular-nums; }
+.shelves { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
+/* ---- Search results ---- */
+
+.grid { --art: 98px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 14px; }
+.grid li { display: grid; min-width: 0; }
+.none, .small { padding: 40px 0; color: #cad5e2; }
+.small { padding: 22px 0 0; font-size: 14px; }
+
+.card { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; transition: translate 160ms ease; }
+@media (hover: hover) { .card:hover { translate: 0 -4px; } }
+.card:focus-visible { outline-offset: 4px; }
+
+.art { position: relative; z-index: 1; display: block; flex: none; width: min(88%, var(--art)); }
+.art > span, .art img { display: block; width: 100%; height: 100%; }
+.art img { object-fit: cover; object-position: center top; }
+[data-kind="avatar"] .art { aspect-ratio: 1; padding: 4px; clip-path: var(--octagon); background: var(--metal); }
+[data-kind="avatar"] .art > span { clip-path: var(--octagon); background: #16264d; }
+[data-kind="frame"] .art { aspect-ratio: 10 / 11; }
+[data-kind="frame"] .art > span::before { content: ""; position: absolute; z-index: -1; inset: 15% 15% auto; aspect-ratio: 1; clip-path: var(--octagon); background: radial-gradient(circle at 50% 36%, #2c4580, #0f1a36 70%); }
+[data-kind="banner"] .art { --swallow: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); width: 100%; aspect-ratio: 1 / .58; padding: 3px; clip-path: var(--swallow); background: linear-gradient(#fff, #8fa3cc 40%, #4c5f8d); }
+[data-kind="banner"] .art > span { position: relative; overflow: hidden; clip-path: var(--swallow); background: #0d1526; }
+[data-kind="banner"] .art > span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 42%), transparent 20%), repeating-linear-gradient(94deg, rgb(0 0 0 / 26%) 0 3%, rgb(255 255 255 / 9%) 6% 8%, transparent 11% 13%, rgb(0 0 0 / 22%) 16.5%); }
+
+/* A free face is in blue steel; a player's in the metal of their card. */
+[data-kind="avatar"] .art:not([data-tier]) { --metal: linear-gradient(150deg, #fff, #5cdfff 34%, #24407c 72%, #c27aff); }
+.shop [data-tier="platinum"] { --metal: linear-gradient(150deg, #fff, #5cdfff 30%, #2b5fd0 58%, #c27aff 80%, #fff); }
+.shop [data-tier="gold"] { --metal: linear-gradient(150deg, #fff4cc, #fdc700 34%, #8a5f05 70%, #ffe9a8); }
+.shop [data-tier="silver"] { --metal: linear-gradient(150deg, #fff, #cbd5e1 34%, #56657d 70%, #f1f5f9); }
+.shop [data-tier="bronze"] { --metal: linear-gradient(150deg, #ffd9b0, #cd7f32 34%, #5c3a1a 70%, #e8a45c); }
+
+/* One quiet plate for the name and the price. The metal is the picture's alone, so there is one bright edge a card and not three. */
+.plate { --edge: #33447a; position: relative; isolation: isolate; display: flex; flex: 1; flex-direction: column; width: 100%; max-width: 172px; margin-top: -16px; padding: 1px; }
+.plate::before, .plate::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); background: var(--edge); }
+.plate::after { inset: 1px; background: linear-gradient(#1f2c52, #141d36); }
+.name { display: grid; flex: 1; place-items: center; padding: 22px 4px 4px; font: 700 14px/1.2 var(--ds-font-body); overflow-wrap: anywhere; text-wrap: balance; }
+.foot { display: flex; flex: none; align-items: center; justify-content: center; gap: 6px; min-height: 31px; padding-bottom: 7px; color: var(--gold); font: 800 15px/1 var(--display); font-variant-numeric: tabular-nums; }
+.foot img { flex: none; }
+.foot[data-yours], .foot[data-on] { color: var(--lime); font: 700 14px/1 var(--ds-font-body); }
+/* What is on you is lit all the way along. */
+.foot[data-on] { min-height: 28px; margin-top: 3px; padding: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px)); background: var(--lime); color: #06210f; }
+[data-tried] .card { filter: drop-shadow(0 0 12px rgb(92 223 255 / 70%)); }
+[data-tried] .plate { --edge: var(--cyan); }
+[data-tried] .name { color: var(--cyan); }
+/* All kinds stand together, so their plates are what lines up. */
+.card { justify-content: flex-end; }
+.card > .plate { flex: none; }
+
+/* ---- Coins ---- */
+
+/* The pack stands on the plinth, where the player is on the other pages. */
+.featuredPile { --pile: calc(1.12 * var(--bust)); position: absolute; top: calc(var(--hor) + 14 * var(--u) - .87 * var(--pile) - var(--lift, 0px)); left: 50%; width: var(--pile); aspect-ratio: 1; translate: -50% 0; background: radial-gradient(ellipse 48% 10% at 50% 87%, #ffac224d, transparent); }
+.shop .featuredPile:disabled { cursor: default; }
+.packName { display: grid; align-content: center; gap: 3px; min-height: 62px; padding-bottom: 6px; text-align: center; text-shadow: 0 2px 10px rgb(4 8 18 / 90%); }
+.packName strong { color: var(--gold); font: 900 20px/1.2 var(--display); }
+.packName span { color: #cad5e2; font-size: 14px; }
+
+/* Coins stand in piles. */
+.piles { --heap: 104px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; padding-top: 10px; }
+.piles li { display: grid; min-width: 0; }
+.pile { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; transition: transform 80ms; }
+.pile:active { transform: translateY(3px); }
+.heap { position: relative; z-index: 1; display: block; width: var(--heap); height: var(--heap); }
+.piles li:nth-child(2) { --stagger: .35s; }
+.piles li:nth-child(3) { --stagger: .7s; }
+.piles li:nth-child(4) { --stagger: 1.05s; }
+.piles li:nth-child(5) { --stagger: 1.4s; }
+.piles li:nth-child(6) { --stagger: 1.75s; }
+.pile:hover .heap { filter: brightness(1.15); }
+.piles .plate { margin-top: -22px; }
+.amount { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px 0 9px; }
+.amount strong { display: flex; align-items: center; gap: 5px; color: var(--gold); font: 900 14px/1 var(--display); font-variant-numeric: tabular-nums; }
+.amount em { color: var(--lime); font: 700 13px/1.2 var(--ds-font-body); }
+.piles .foot { min-height: 36px; margin: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px)); }
+.foot[data-pay] { padding-bottom: 4px; background: linear-gradient(#aeefff 0 2px, #6ce3ff 2px, #54c8f7); box-shadow: inset 0 -4px #316f83; color: #081019; font-weight: 900; }
+
+@media (min-width: 600px) {
+  .case { padding-inline: var(--ds-dashboard-gutter); }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); column-gap: 20px; }
+}
+
+/* ---- Side by side ---- */
+
+@media (min-width: 900px), (orientation: landscape) and (max-height: 540px) {
+  .shop { --high: calc(100svh - var(--ds-dashboard-header-height) - var(--bar) - var(--platform-nav-height, 0px) - env(safe-area-inset-bottom, 0px)); --hor: calc(var(--high) - 104px); --side: 42vw; --cx: 21vw; }
+  .shop > .hall { position: fixed; top: var(--ds-dashboard-header-height); }
+  .width { grid-template: auto / 42fr 58fr; align-items: start; }
+  .side { position: sticky; top: calc(var(--ds-dashboard-header-height) + var(--bar)); height: var(--high); }
+  .case { padding-left: 8px; }
+}
+
+/* A desktop has room for a stage as high as the window and a frame round the goods. */
+@media (min-width: 900px) and (min-height: 541px) {
+  .shop {
+    --go: 56px;
+    --gap: 20px;
+    --lift: var(--gap);
+    --tall: clamp(400px, 100dvh - var(--ds-dashboard-header-height) - var(--bar) - 49px, 880px);
+    --side: calc((min(72rem, 100vw - 2 * var(--ds-dashboard-gutter)) - var(--gap)) * .3463);
+    --cx: calc((100% - min(72rem, 100% - 2 * var(--ds-dashboard-gutter))) / 2 + var(--side) / 2);
+    --hor: calc(var(--tall) - 234px);
+    --one: min(var(--hor) / 500, 1.25px);
+    --u: calc(1.16 * var(--one));
+    --bust: min(312 * var(--one), .82 * var(--side));
+    --sink: calc(21 * var(--one));
+    /* They fill the height there is, down to what a laptop has. */
+    --podium: max(290px, (var(--tall) - 90px) * .537);
+    --room: max(250px, (var(--tall) - 90px) * .463);
+    --shelf: max(126px, (var(--tall) - 126px) / 4);
+  }
+  .width { grid-template: auto / minmax(0, 3463fr) minmax(0, 6537fr); gap: var(--gap); width: min(72rem, 100% - 2 * var(--ds-dashboard-gutter)); margin-inline: auto; padding: var(--gap) 0 29px; }
+  .side { top: calc(var(--ds-dashboard-header-height) + var(--bar) + var(--gap)); height: var(--tall); }
+
+  /* One frame, lit from the corner the player stands at. */
+  .case { position: relative; isolation: isolate; min-height: var(--tall); padding: 16px 18px 18px; }
+  .case::before, .case::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut-case); background: linear-gradient(rgb(24 36 68 / 93%), rgb(13 20 38 / 95%) 60%); }
+  .case::after { background: linear-gradient(160deg, #5cdfff, #2b4380 24%, #26345f 70%, #7a5cc0); clip-path: polygon(evenodd, 18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px, 18px 0, 18.6px 1.5px, 1.5px 18.6px, 1.5px calc(100% - 1.5px), calc(100% - 18.6px) calc(100% - 1.5px), calc(100% - 1.5px) calc(100% - 18.6px), calc(100% - 1.5px) 1.5px, 18.6px 1.5px); }
+  .sports { gap: 8px; margin-bottom: 14px; }
+  .sports button { flex: 0 0 64px; min-height: 42px; font-size: 15px; }
+  .sports [aria-pressed="true"] { padding: 0 20px 0 16px; }
+  .head { margin-bottom: 14px; }
+  .head h2 { font-size: 24px; }
+
+  .grid { --art: 104px; grid-template-columns: repeat(auto-fill, minmax(min(122px, 30%), 1fr)); gap: 30px 18px; padding-top: 8px; }
+  .name { padding: 24px 6px 5px; font-size: 15px; }
+  .foot { min-height: 34px; padding-bottom: 9px; font-size: 16px; }
+  .foot[data-on] { min-height: 30px; }
+  .packName { align-content: start; gap: 8px; min-height: 149px; }
+  .packName strong { font-size: 28px; }
+  .packName span { font-size: 15px; }
+  .piles { --heap: 164px; gap: 30px 20px; }
+  .piles .plate { max-width: 190px; }
+  .amount strong { font-size: 18px; }
+}
+
+@media (max-width: 359px) {
+  .grid { --art: 88px; column-gap: 10px; }
+  .name { font-size: 13px; }
+  .piles { --heap: 92px; column-gap: 8px; }
+  .seen { display: none; }
+  .dock { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.grid li, .shelves > *) { animation: deal 260ms cubic-bezier(.2, 1.1, .4, 1) backwards; }
+  .grid li:nth-child(n + 4), .shelves > :nth-child(2) { animation-delay: 30ms; }
+  .grid li:nth-child(n + 8), .shelves > :nth-child(3) { animation-delay: 60ms; }
+  .grid li:nth-child(n + 13), .shelves > :nth-child(n + 4) { animation-delay: 90ms; }
+}
+@media (prefers-reduced-motion: no-preference) { .dock { animation: dock 240ms cubic-bezier(.2, .9, .3, 1); } }
+@keyframes dock { from { opacity: 0; translate: 0 24px; } }
+@keyframes deal { from { opacity: 0; translate: 0 14px; } }
+@keyframes lower { from { opacity: 0; translate: 0 -100%; } }
+@keyframes lighten { from { opacity: 0; } }

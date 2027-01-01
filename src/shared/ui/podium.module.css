@@ -1,0 +1,72 @@
+/*
+ * The podium: of the leaderboard, and of a league's best. Its steps and base are drawn by scripts/illustrations/podium.mjs;
+ * --w, --base and each step's --x, --w and --h are the sizes in podiumPlan
+ * there. `--u` is one unit of the drawing, so the whole thing grows and shrinks
+ * as one.
+ */
+
+.stage { --all: 366; --base: 20; --deep: 9; --room: 252; position: relative; container-type: inline-size; width: min(100%, 470px); margin: 8px auto 14px; }
+.stage > * { --u: calc(100cqw / var(--all)); }
+.steps { position: relative; height: calc((var(--room) + 6) * var(--u)); margin: 0; padding: 0; list-style: none; clip-path: inset(-200px -40px 0); }
+.steps li { position: absolute; bottom: 0; left: calc(var(--x) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.steps li > * { position: absolute; inset: 0; display: block; width: 100%; padding: 0; text-align: center; }
+.steps [data-place="1"] { --x: 122; --w: 122; --h: 150; --bust: 98; z-index: 1; }
+.steps [data-place="2"] { --x: 4; --w: 120; --h: 116; --bust: 78; }
+.steps [data-place="3"] { --x: 242; --w: 120; --h: 96; --bust: 78; }
+.step, .step img, .base, .base img { display: block; width: 100%; }
+.step { position: absolute; inset: auto 0 0; height: calc((var(--h) + var(--deep)) * var(--u)); } .step img { height: 100%; }
+.base { position: relative; height: calc(var(--base) * var(--u)); } .base img { height: 100%; }
+
+/* Light on the leader, and only there. */
+.light { position: absolute; top: calc(-8 * var(--u)); left: 50%; width: calc(182 * var(--u)); height: calc(120 * var(--u)); translate: -50% 0; background: linear-gradient(rgb(255 246 207 / 0%), rgb(255 226 122 / 42%)); clip-path: polygon(37% 0, 63% 0, 100% 100%, 0 100%); mask-image: linear-gradient(90deg, transparent, #000 26% 74%, transparent); pointer-events: none; }
+
+/* They stand on the far half of the step, a little over its edge. */
+.who { position: absolute; bottom: calc((var(--h) + var(--deep) * .35) * var(--u)); left: 50%; width: calc(var(--bust) * var(--u)); translate: -50% 0; filter: drop-shadow(0 calc(5 * var(--u)) calc(6 * var(--u)) rgb(0 0 0 / 65%)); transition: translate .2s cubic-bezier(.22, .9, .24, 1); }
+.who > * { width: 100%; }
+.who > span { --metal: linear-gradient(#fff, #e6edfa 30%, #8d9dc0 62%, #56668c); }
+[data-place="1"] .who > span { --metal: linear-gradient(#fff6cf, #ffe27a 26%, #fdc700 56%, #9a5b00); } [data-place="3"] .who > span { --metal: linear-gradient(#ffe9d6, #f4b889 30%, #d9905a 60%, #713c1b); }
+.steps .who > span:not(:has(> [role="img"])) { padding: calc(4 * var(--u)); background: var(--metal); }
+
+/* A crest is drawn for the wide podium. */
+.who > span:has(> [role="img"]) { zoom: .7; }
+
+.plate { position: absolute; inset: calc(15 * var(--u)) calc(11 * var(--u)) calc(9 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--u)); min-width: 0; color: #fff; }
+.plate > * { max-width: 100%; }
+.plate b { padding-inline: .1em; background: linear-gradient(#fff, #e6edfa 30%, #7b8cb3); background-clip: text; color: transparent; font: italic 900 calc(30 * var(--u))/1 var(--ds-font-display); }
+[data-place="1"] .plate b { background-image: linear-gradient(#fff6cf, #fdc700 50%, #c47a00); font-size: calc(46 * var(--u)); translate: -.11em 0; }
+[data-place="3"] .plate b { background-image: linear-gradient(#ffe9d6, #e39a63 50%, #96552b); font-size: calc(22 * var(--u)); }
+.plate strong { overflow: hidden; font: 700 max(13px, 14 * var(--u))/1.15 var(--ds-font-body); text-overflow: ellipsis; white-space: nowrap; }
+.plate em { font: 700 max(14px, 16 * var(--u))/1 var(--ds-font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plate small { color: #b6c2d4; font-size: max(12px, .74em); font-weight: 600; }
+.steps [data-self] .plate strong { color: #ffe27a; }
+.steps [data-flash] .who { animation: glow 1.4s ease-out; }
+
+.steps button { cursor: pointer; } .steps a { color: inherit; text-decoration: none; }
+.steps :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+@media (hover: hover) { .steps :is(a, button):hover .who { translate: -50% -5px; } .steps :is(a, button):hover .step { filter: brightness(1.12); } }
+
+@media (min-width: 768px) {
+  .stage { --all: 720; --base: 34; --deep: 16; --room: 362; width: min(100%, max(540px, 84dvh)); margin-block: 16px 18px; }
+  .steps [data-place="1"] { --x: 246; --w: 228; --h: 210; --bust: 148; }
+  .steps [data-place="2"] { --x: 20; --w: 228; --h: 164; --bust: 118; }
+  .steps [data-place="3"] { --x: 472; --w: 228; --h: 134; --bust: 118; }
+  .light { top: calc(-16 * var(--u)); width: calc(290 * var(--u)); height: calc(182 * var(--u)); }
+  .plate { inset: calc(25 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u)); gap: calc(5 * var(--u)); }
+  .plate b { font-size: calc(42 * var(--u)); } [data-place="1"] .plate b { font-size: calc(68 * var(--u)); } [data-place="3"] .plate b { font-size: calc(30 * var(--u)); }
+  .plate strong { font-size: calc(17 * var(--u)); } .plate em { font-size: calc(21 * var(--u)); }
+  [data-place="1"] .plate strong { font-size: calc(20 * var(--u)); } [data-place="1"] .plate em { font-size: calc(27 * var(--u)); }
+  .steps .who > span:not(:has(> [role="img"])) { padding: calc(5 * var(--u)); } .who > span:has(> [role="img"]) { zoom: 1; }
+}
+
+/* Third comes up first and the winner last, each out of the base. */
+@media (prefers-reduced-motion: no-preference) {
+  .steps li { animation: up .5s var(--wait) cubic-bezier(.16, 1, .3, 1) backwards; }
+  .steps .who > span { animation: land .36s calc(var(--wait) + .26s) cubic-bezier(.2, 1.5, .4, 1) backwards; }
+  .steps [data-place="3"] { --wait: 0s; } .steps [data-place="2"] { --wait: .09s; } .steps [data-place="1"] { --wait: .18s; }
+  .light { animation: on .5s .5s ease-out backwards; }
+}
+@media (prefers-reduced-motion: reduce) { .who { transition: none; } .steps [data-flash] .who { animation: none; } }
+@keyframes up { from { transform: translateY(102%); } }
+@keyframes land { from { opacity: 0; transform: translateY(-18px) scale(.86); } }
+@keyframes on { from { opacity: 0; } }
+@keyframes glow { 0%, 45% { filter: brightness(1.4) drop-shadow(0 0 18px #fdc700); } }

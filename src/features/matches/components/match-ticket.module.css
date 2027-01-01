@@ -21,7 +21,6 @@
     radial-gradient(64% 96% at 0 26%, color-mix(in srgb, var(--a) 62%, transparent), transparent 78%),
     radial-gradient(64% 96% at 100% 26%, color-mix(in srgb, var(--b) 62%, transparent), transparent 78%), #0f1728;
 }
-.world { position: absolute; inset: 1.5px 1.5px var(--stub); z-index: -1; background: var(--world) 50% 62% / cover no-repeat; mix-blend-mode: screen; opacity: .2; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px); }
 .ticket:hover { translate: 0 -3px; filter: drop-shadow(0 10px 22px rgb(0 0 0 / 40%)); }
 .ticket:focus-visible { outline: none; filter: drop-shadow(0 0 3px var(--ds-color-accent-cyan)) drop-shadow(0 0 3px var(--ds-color-accent-cyan)); }
 
@@ -29,6 +28,8 @@
 .top em { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; margin: -2px 9px 0 auto; padding: 0 10px; background: #2b3750; color: #dbe3ef; font: 800 12px/1 var(--display); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
 .top [data-kind="live"] { background: var(--red); color: #fff; }
 .top [data-kind="live"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.4s infinite; }
+
+.ticket[data-match-only] { --stub: 8px; --shape: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); height: 180px; }
 
 /* ---- Two sides ---- */
 .main { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; padding: 0 20px 10px; }
@@ -112,6 +113,7 @@
 /* ---- Two across a phone ---- */
 @container ticket (max-width: 279px) {
   .ticket { --stub: 42px; height: 158px; }
+  .ticket[data-match-only] { height: 124px; }
   .top { min-height: 22px; padding-left: 13px; font-size: 12px; }
   .top em { min-height: 21px; margin-right: 6px; padding: 0 7px; font-size: 11px; }
   .main { padding: 0 8px 5px; }

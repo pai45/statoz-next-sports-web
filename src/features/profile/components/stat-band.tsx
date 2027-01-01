@@ -2,13 +2,14 @@
 import { typography } from "@statoz/design-system/web/tokens/typography";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { accentVar, ChevronRightIcon, FlameIcon, withAlpha } from "@statoz/design-system/web";
 import { useCountUp } from "@/shared/hooks";
 
 import type { ProfileStat } from "../types";
 
+import styles from "./clubhouse.module.css";
 import { ProfilePanel } from "./profile-panel";
 
 /**
@@ -42,6 +43,23 @@ export function StatBand({
   streak = 0,
   historyHref,
 }: StatBandProps) {
+  if (historyHref) {
+    return (
+      <Link href={historyHref} aria-label={`${title} history`} className={styles.ticket} style={{ "--tone": accent } as CSSProperties}>
+        <span className={styles.mode}>
+          {icon} {title}
+          {streak > 0 && <StreakBadge value={streak} />}
+        </span>
+        <span className={styles.numbers}>
+          {stats.map((stat) => (
+            <span key={stat.label}><b><StatValue stat={stat} /></b>{stat.label}</span>
+          ))}
+        </span>
+        <span className={styles.stub}><ChevronRightIcon size={22} />History</span>
+      </Link>
+    );
+  }
+
   return (
     <ProfilePanel>
       <div className="p-3.5">
@@ -56,16 +74,6 @@ export function StatBand({
             {title}
           </h2>
           {streak > 0 ? <StreakBadge value={streak} /> : null}
-          {historyHref ? (
-            <Link
-              href={historyHref}
-              className="ml-auto flex min-h-11 items-center gap-1 px-1.5 font-display text-2xs font-black tracking-label text-muted transition-colors hover:text-foreground"
-              aria-label={`${title} history`}
-            >
-              HISTORY
-              <ChevronRightIcon size={14} />
-            </Link>
-          ) : null}
         </div>
 
         <div className="mt-3 flex gap-2">
@@ -97,11 +105,12 @@ function StreakBadge({ value }: { value: number }) {
  * One cell. A number counts up on first paint — Flutter animates the same 600ms
  * ease-out — while anything that is not a number simply appears.
  */
-function StatCell({ stat, accent }: { stat: ProfileStat; accent: string }) {
+function StatValue({ stat }: { stat: ProfileStat }) {
   const shown = useCountUp(stat.value);
-  const value =
-    stat.value === undefined ? (stat.text ?? "") : `${shown}${stat.suffix ?? ""}`;
+  return stat.value === undefined ? (stat.text ?? "") : `${shown}${stat.suffix ?? ""}`;
+}
 
+function StatCell({ stat, accent }: { stat: ProfileStat; accent: string }) {
   // Edge layer with the fill inset a pixel inside it: a clip path crops a
   // border away, so the hairline has to be a layer of its own.
   return (
@@ -134,7 +143,7 @@ function StatCell({ stat, accent }: { stat: ProfileStat; accent: string }) {
           {stat.label}
         </span>
         <span className="ds-tabular mt-1.5 truncate font-display text-xl font-black leading-none">
-          {value}
+          <StatValue stat={stat} />
         </span>
       </div>
     </div>

@@ -1,0 +1,39 @@
+/* Days are coins on a chain: gold for played, cyan for the one still to play, a flat dark one for a miss. */
+
+.days, .letters { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; width: 100%; }
+.day { --rim: #33456a; --lip: transparent; --face: #131c33; position: relative; display: grid; place-items: center; width: 100%; color: var(--ds-color-text-muted); }
+.coin { position: relative; isolation: isolate; display: grid; place-items: center; width: var(--day, 36px); height: calc(var(--day, 36px) + 4px); padding-bottom: 4px; }
+.coin::before, .coin::after { position: absolute; inset: 0 0 4px; clip-path: var(--octagon); content: ""; }
+.coin::before { z-index: -2; translate: 0 4px; background: var(--lip); }
+.coin::after { z-index: -1; background: var(--rim); }
+.coin b { display: grid; place-items: center; width: calc(100% - 5px); height: calc(100% - 5px); background: var(--face); clip-path: var(--octagon); font: 800 var(--ds-size-p14)/1 var(--ds-font-body); font-variant-numeric: tabular-nums; }
+
+.day[data-status="complete"] { --rim: color-mix(in srgb, var(--gold) 45%, #fff); --lip: color-mix(in srgb, var(--gold) 50%, var(--page)); --face: linear-gradient(var(--gold), var(--ds-color-accent-orange)); color: #2a1503; }
+.day[data-status="pending"] { --rim: var(--cyan); --lip: color-mix(in srgb, var(--cyan) 45%, var(--page)); --face: color-mix(in srgb, var(--cyan) 30%, var(--page)); color: #fff; }
+.day[data-status="missed"] { --rim: #26334f; --face: #0b1120; }
+.day[data-status="missed"] b { text-decoration: line-through 2px #50648a; }
+.day[data-status="upcoming"] b, .day[data-status="empty"] b { opacity: .8; }
+.day[data-today][data-status="complete"] { --rim: #fff; }
+
+/* The link to the next day, drawn behind both coins. */
+.day[data-joined]::after { position: absolute; z-index: -1; top: calc(50% - 5px); left: 50%; width: 100%; height: 6px; background: linear-gradient(var(--gold), var(--ds-color-accent-orange)); box-shadow: 0 0 8px color-mix(in srgb, var(--ds-color-accent-orange) 60%, transparent); content: ""; }
+.days { position: relative; isolation: isolate; }
+
+.month { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; width: 100%; }
+.month .days { row-gap: clamp(2px, .6dvh, 6px); }
+.month .coin b { font-size: var(--ds-size-p13); }
+.letters { color: var(--ds-color-text-muted); font-size: var(--ds-size-p12); font-weight: 700; }
+.turn { display: flex; align-items: center; justify-content: center; }
+.turn h2 { flex: 0 1 9.5rem; min-width: 0; font-size: var(--ds-size-p15); font-weight: 700; }
+.turn button { display: grid; place-items: center; width: 44px; height: 40px; }
+.turn button:hover:not(:disabled) { color: var(--cyan); }
+.turn button:disabled { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .day[data-status="pending"] .coin::after { animation: beckon 1.8s infinite; }
+  .day[data-stamped] .coin { animation: stamp 460ms 620ms cubic-bezier(.2, 1.6, .4, 1) backwards; }
+  .day:has(+ [data-stamped])[data-joined]::after { animation: burn 420ms 260ms linear backwards; transform-origin: left; }
+}
+@keyframes beckon { 50% { background: color-mix(in srgb, var(--cyan) 40%, #fff); } }
+@keyframes stamp { from { opacity: 0; transform: scale(2.1); } }
+@keyframes burn { from { transform: scaleX(0); } }

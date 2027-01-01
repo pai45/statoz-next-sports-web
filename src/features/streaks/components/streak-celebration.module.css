@@ -1,156 +1,49 @@
-.dialog {
-  position: fixed;
-  inset: 0;
-  width: min(100% - 24px, 28rem);
-  max-width: none;
-  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--ds-color-text-default);
-  overscroll-behavior: contain;
+/* The torch alone, over whatever was just played. No box around it. */
+
+.dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: var(--ds-color-text-default); overscroll-behavior: contain; }
+.dialog::backdrop { background: rgb(5 9 20 / 86%); backdrop-filter: blur(10px); }
+
+.dialog .moment { --tone: var(--ds-color-accent-orange); --flame: clamp(6rem, 25dvh, 14rem); --go: clamp(48px, 6.4dvh, 56px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 2.6dvh, 26px); padding: 12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: radial-gradient(52rem 60dvh at 50% 34%, color-mix(in srgb, var(--ds-color-accent-orange) 24%, transparent), transparent); }
+
+/* Yesterday's number rolls away under today's. */
+.turn { display: inline-grid; justify-items: center; overflow: clip; overflow-clip-margin: 12px; }
+.turn > * { grid-area: 1 / 1; font: inherit; }
+.turn i { visibility: hidden; }
+
+.next { color: var(--ds-color-text-subtle); font-size: var(--ds-size-p15); font-weight: var(--ds-weight-semibold); }
+.next b { color: #fff; }
+
+.prize { position: relative; display: flex; align-items: center; gap: 14px; }
+.prize::before { position: absolute; z-index: -1; inset: -34px -30%; background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 34%, transparent), transparent); content: ""; }
+.prize svg { width: clamp(64px, 10dvh, 92px); height: auto; overflow: visible; }
+.prize p { display: grid; gap: 3px; text-align: left; }
+.prize b { color: var(--gold); font: italic 900 1.375rem/1.1 var(--ds-font-display); text-transform: uppercase; }
+.prize span { color: var(--ds-color-text-subtle); font-size: var(--ds-size-p14); font-weight: var(--ds-weight-semibold); }
+
+.act { display: grid; justify-items: center; gap: 2px; width: min(100%, 22rem); }
+.act > :first-child { width: 100%; }
+.act[data-gold] button:first-child::after { background: linear-gradient(#fff3c4 0 3px, #ffd257 3px, #ffb01f); }
+.act[data-gold] button:first-child::before { background: #8a5a0c; }
+
+@media (orientation: landscape) and (height < 32rem) {
+  .dialog .moment { --flame: clamp(4.5rem, 25dvh, 7rem); display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr); align-content: center; place-items: center; gap: 14px 28px; }
+  .moment > section { grid-area: 1 / 1 / -1 / 2; align-self: center; }
+  .moment > :nth-child(2) { grid-area: 2 / 2; }
+  .moment > .act { grid-area: 3 / 2; }
 }
-
-.dialog::backdrop {
-  background: var(--ds-color-overlay-scrim);
-  backdrop-filter: blur(6px);
-}
-
-.panel {
-  position: relative;
-  isolation: isolate;
-  padding: var(--ds-space-12) clamp(14px, 5vw, 28px) clamp(16px, 5vw, 26px);
-  text-align: center;
-}
-
-.panel::before,
-.panel::after {
-  position: absolute;
-  z-index: -1;
-  clip-path: var(--ds-clip-panel);
-  pointer-events: none;
-  content: "";
-}
-
-.panel::before {
-  inset: 0;
-  background: linear-gradient(150deg, var(--ds-color-accent-gold), var(--ds-color-border-strong) 58%, var(--ds-color-accent-cyan));
-}
-
-.panel::after {
-  inset: 1px;
-  background: radial-gradient(ellipse 60% 44% at 50% 18%, color-mix(in srgb, var(--ds-color-accent-orange) 19%, transparent), transparent),
-    var(--ds-color-background-secondary);
-}
-
-.flame {
-  position: relative;
-  display: grid;
-  justify-items: center;
-}
-
-.burst {
-  --flame-burst: color-mix(in srgb, var(--ds-color-accent-gold) 26%, transparent);
-  position: absolute;
-  top: 29%;
-  width: 170px;
-  height: 77px;
-  background: radial-gradient(ellipse 49% 46% at center, var(--flame-burst), transparent);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.panel[data-milestone] .burst {
-  --flame-burst: color-mix(in srgb, var(--ds-color-accent-gold) 43%, transparent);
-  width: 225px;
-  height: 100px;
-}
-
-.heading {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  margin: -12px 0 0;
-  font: 800 0.875rem/1.2 var(--ds-font-display);
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-
-.count {
-  display: grid;
-  align-items: center;
-  min-width: 1ch;
-  overflow: hidden;
-  color: var(--ds-color-accent-gold);
-  font-size: clamp(3.25rem, 14vw, 4.5rem);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.12;
-  letter-spacing: -.065em;
-}
-
-.count > span { grid-area: 1 / 1; }
-.previous { visibility: hidden; }
-
-.status {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: var(--ds-space-12) 0 var(--ds-space-20);
-  color: var(--ds-color-accent-gold);
-  font-size: .875rem;
-  font-weight: 700;
-}
-
-.reward {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ds-space-8);
-  margin-top: var(--ds-space-16);
-  padding: var(--ds-space-8);
-  border-block: 1px solid color-mix(in srgb, var(--ds-color-accent-gold) 35%, transparent);
-  background: color-mix(in srgb, var(--ds-color-accent-gold) 9%, transparent);
-  color: var(--ds-color-accent-gold);
-  font-size: .8125rem;
-  font-weight: 700;
-}
-
-.reward svg { flex: none; }
-.action { margin-top: var(--ds-space-20); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .flame [data-streak-flame] {
-    transform-origin: center 82%;
-    animation: spark 520ms cubic-bezier(.22,.8,.26,1) both;
-  }
-
-  .burst { animation: bloom 760ms ease-out; }
-  .panel[data-milestone] .burst { animation-duration: 1100ms; }
-  .previous { animation: roll-away 290ms ease-in 150ms both; }
-  .previous + .earned { animation: roll-in 290ms ease-out 150ms backwards; }
-  .earned:only-child { animation: roll-in 290ms ease-out 150ms backwards; }
+  .dialog::backdrop { animation: dim 260ms ease-out; }
+  .turn i { animation: away 300ms 420ms ease-in both; }
+  .turn i + b { animation: in 380ms 520ms cubic-bezier(.2, 1.4, .4, 1) backwards; }
+  .prize svg { animation: land 560ms 900ms cubic-bezier(.2, 1.5, .4, 1) backwards; }
+  .prize[data-taken] svg { animation: taken 620ms cubic-bezier(.2, 1.4, .4, 1); }
+  .prize p, .next { animation: rise 380ms 1050ms ease-out backwards; }
+  .act { animation: rise 380ms 760ms ease-out backwards; }
 }
-
-@keyframes spark {
-  0% { opacity: .38; transform: scale(.76, .5); }
-  55% { opacity: 1; transform: scale(1.04, 1.1); }
-}
-
-@keyframes bloom {
-  0% { opacity: 0; transform: scale(.35); }
-  25% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.5); }
-}
-
-@keyframes roll-away {
-  0% { visibility: visible; opacity: 1; transform: none; }
-  99% { visibility: visible; }
-  100% { visibility: hidden; opacity: 0; transform: translateY(-85%); }
-}
-
-@keyframes roll-in {
-  0% { opacity: 0; transform: translateY(85%); }
-}
+@keyframes dim { from { opacity: 0; } }
+@keyframes away { 0% { visibility: visible; } 99% { visibility: visible; } to { visibility: hidden; opacity: 0; transform: translateY(-38%) scale(.8); } }
+@keyframes in { from { opacity: 0; transform: translateY(38%) scale(.8); } }
+@keyframes land { from { opacity: 0; transform: translateY(-40px) scale(1.6); } }
+@keyframes taken { 35% { transform: translateY(-16px) scale(1.2); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }

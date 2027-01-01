@@ -2,14 +2,16 @@
 
 import { useState, type ReactNode } from "react";
 
+import { BrandIcon } from "@statoz/design-system/web";
 import type { Sport } from "@/domain/sports";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
+import { currentStreak, useStreakSnapshot } from "@/features/streaks";
 import { gameRegistry } from "@/mocks/games";
 
 import { shareResult, type ShareOutcome } from "../../daily/share";
 import { useDailyBoard } from "../../daily/daily-status";
 import { useDailyCountdown, useDayKey } from "../../daily/use-countdown";
-import { quizName, quizzesFor } from "../../hub/rows";
+import { quizTitle, quizzesFor } from "../../hub/rows";
 import type { GameId } from "../../types";
 import { nextQuiz } from "./next-quiz";
 import { Cta, Quiet, Ways } from "./stage";
@@ -17,7 +19,8 @@ import styles from "./stage.module.css";
 
 /**
  * Under a result: the next game of the day, which is the way on, then
- * everything else in quiet words, and when this one comes round again.
+ * everything else in quiet words, and when this one comes round again. A guest
+ * has a streak to lose, so that comes first.
  */
 export function After({ sport, game, share, again, children }: {
   sport: Sport;
@@ -36,20 +39,24 @@ export function After({ sport, game, share, again, children }: {
   const board = useDailyBoard(useDayKey());
   const next = nextQuiz(quizzesFor(sport).filter((id) => !guest || gameRegistry[id].guestPlayable), game, (id) => board.statusOf(id).state);
   const { done, total } = board.progressFor(sport);
+  const streak = currentStreak(useStreakSnapshot(), "overall");
 
   return (
     <div className={styles.after}>
-      {next ? <Cta title={<>Next: {title(quizName(next))}</>} note={done >= total ? `All ${total} done today` : `${done} of ${total} done today`} href={gameRegistry[next].href} /> : null}
+      {guest && streak > 0 ? (
+        <button type="button" className={styles.keep} onClick={() => requireAuth({ intent: "keep your streak", streak: true })}>
+          <BrandIcon name="streak" size={34} alt="" />
+          <span>Keep your {streak}-day streak</span>
+          <b>Log in</b>
+        </button>
+      ) : null}
+      {next ? <Cta title={<>Next: {quizTitle(next)}</>} note={done >= total ? `All ${total} done today` : `${done} of ${total} done today`} href={gameRegistry[next].href} /> : null}
       <Ways>
         {children}
         <Quiet onPress={async () => setShared(await shareResult(share))}>{shared === "copied" ? "Copied" : shared === "shared" ? "Shared" : "Share"}</Quiet>
         <Quiet href={`/quiz/${sport}`}>All games</Quiet>
       </Ways>
-      {guest ? (
-        <Quiet onPress={() => requireAuth({ intent: "keep your streak", message: "Log in to keep your daily streak.", returnTo: `/quiz/${sport}` })}>Log in to keep your streak</Quiet>
-      ) : again ? (
-        <Again>{again}</Again>
-      ) : null}
+      {again && !guest ? <Again>{again}</Again> : null}
     </div>
   );
 }
@@ -66,6 +73,3 @@ function Again({ children }: { children: ReactNode }) {
     </p>
   );
 }
-
-/** The registry shouts its names; on a button they are read. */
-const title = (name: string) => name.toLowerCase().replace(/(^|\s)(?!or\b|the\b)\p{L}/gu, (letter) => letter.toUpperCase());

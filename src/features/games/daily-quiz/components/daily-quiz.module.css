@@ -1,0 +1,47 @@
+/*
+ * What the Daily Quiz adds to Knowledge Arena's big screen: a shot clock on
+ * its top edge, a fuse burning in towards the clock, and the count before the
+ * first question. Colours and sizes come from the arena around it.
+ */
+
+/* Two short words, so they can be larger than the arena's own name. */
+.name.name { font-size: min(13cqi, 6.6dvh, 3.25rem); }
+/* Keeps the button above the microphones on the desk. */
+.begin { min-height: 36dvh; }
+
+.clock { --lit: #fff; position: absolute; isolation: isolate; top: 0; left: 50%; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 68px; height: 40px; padding-inline: 14px; color: var(--lit); font: var(--ds-weight-black) 1.375rem/1 var(--ds-font-display); white-space: nowrap; transform: translate(-50%, -50%); transition: color .25s; }
+.clock::before, .clock::after { position: absolute; z-index: -1; inset: 0; clip-path: var(--cut-chip); background: color-mix(in srgb, var(--lit) 78%, var(--page)); transition: background .25s; content: ""; }
+.clock::after { inset: 2px; background: linear-gradient(#0a1020, #101a30); }
+.clock[data-pace="bonus"], .clock[data-pace="paid"] { --lit: var(--gold); }
+.clock[data-pace="late"] { --lit: color-mix(in srgb, var(--miss) 82%, #fff); }
+.clock[data-pace="stopped"] { --lit: var(--ds-color-text-subtle); }
+.clock[data-pace="missed"] { --lit: color-mix(in srgb, var(--miss) 62%, #fff); }
+.clock:is([data-pace="paid"], [data-pace="missed"]) { font-size: 1.0625rem; }
+/* The clock dips into the screen; the words stay clear of it. */
+.clock + * { margin-top: 14px; }
+
+.fuse { --lit: #fff; position: absolute; top: 0; left: 13px; right: 13px; height: 5px; background: var(--lit); box-shadow: 0 0 12px var(--lit); transform: scaleX(var(--left)); transition: background .25s, box-shadow .25s; }
+.fuse[data-pace="bonus"] { --lit: var(--gold); }
+.fuse[data-pace="late"] { --lit: var(--miss); }
+.fuse[data-pace="stopped"] { --lit: var(--ds-color-text-muted); box-shadow: none; }
+
+.beat { color: #fff; font: italic 900 clamp(4rem, 14dvh, 7rem)/1 var(--ds-font-display); text-shadow: 0 .05em 0 color-mix(in srgb, var(--tone) 55%, #000), 0 0 .5em color-mix(in srgb, var(--tone) 55%, transparent); }
+
+@media (orientation: landscape) and (height < 32rem) {
+  .begin { min-height: 0; }
+  /* The name stands right above the screen here. */
+  .clock { top: 28px; }
+  .clock + * { margin-top: 30px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fuse { animation: burn var(--all) var(--spent) linear forwards; }
+  .fuse[data-pace="stopped"] { animation-play-state: paused; }
+  .clock[data-pace="late"] > span { animation: tick 320ms var(--ease); }
+  .clock[data-pace="paid"] { animation: pay 420ms var(--pop); }
+  .beat { animation: beat 600ms var(--ease) both; }
+}
+@keyframes burn { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes tick { from { transform: scale(1.4); } }
+@keyframes pay { from { transform: translate(-50%, -50%) scale(1.45); } }
+@keyframes beat { from { opacity: 0; transform: scale(1.9); } 35%, 75% { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.8); } }

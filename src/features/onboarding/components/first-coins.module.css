@@ -1,0 +1,68 @@
+/*
+ * The first thousand coins. The show is laid out on a board 390 wide and 844 high, shown
+ * whole in the middle of any screen; `--k` is how many pixels one step of it
+ * is. What is read and pressed keeps its own size and only takes its place
+ * from the board, so it never gets too small.
+ */
+.screen {
+  --k: 1; --cyan: var(--ds-color-accent-cyan); --gold: var(--ds-color-accent-gold); --display: var(--ds-font-display);
+  --cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+  position: fixed; z-index: 1; inset: 0; isolation: isolate; overflow: hidden; background: #0a0e17; color: #fff; font: 500 15px/1.4 var(--ds-font-body); user-select: none;
+}
+.screen button { cursor: pointer; touch-action: manipulation; }
+.screen :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.board { position: absolute; z-index: -2; top: 50%; left: 50%; width: 390px; height: 844px; margin: -422px 0 0 -195px; transform: scale(var(--k)); }
+.still { width: 100%; height: 100%; max-width: none; }
+/* The stands go on to both sides on a wide screen, in a mirror. */
+.room { position: absolute; inset: 0; transform-origin: 195px 295px; will-change: transform; }
+.room > img { position: absolute; top: 0; left: 0; width: 390px; max-width: none; height: 844px; clip-path: inset(0 1px); }
+.room > img:nth-child(1) { left: -386px; scale: -1 1; }
+.room > img:nth-child(3) { left: 386px; scale: -1 1; }
+.room > .podium { top: 262px; left: 49px; width: 292px; height: 88px; clip-path: none; }
+.coins { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+
+.title { position: absolute; top: max(20px, env(safe-area-inset-top)); right: 0; left: 0; font: italic 900 clamp(20px, 2.6dvh, 30px)/1.1 var(--display); text-align: center; text-transform: uppercase; text-shadow: 0 2px 0 #1c6b7e, 0 0 20px rgb(92 223 255 / 45%); transition: opacity .2s; }
+.screen:is([data-phase="play"], [data-phase="away"]) .title { opacity: 0; }
+.sound { position: absolute; z-index: 3; top: max(8px, env(safe-area-inset-top)); right: 4px; display: grid; place-items: center; width: 48px; height: 48px; color: #cad5e2; }
+.sound:hover { color: #fff; }
+.skip { position: absolute; z-index: 2; inset: 0; outline-offset: -4px !important; }
+.foot { position: absolute; right: 16px; bottom: max(20px, env(safe-area-inset-bottom)); left: 16px; display: grid; justify-content: center; grid-template-columns: minmax(0, 24rem); }
+
+/* ---- What they have ---- */
+.done { transition: opacity .22s; }
+.screen[data-phase="away"] .done { opacity: 0; }
+.who { position: absolute; top: calc(50% - 330px * var(--k)); right: 16px; left: 16px; display: grid; justify-items: center; gap: calc(12px * var(--k)); }
+.who > span, .who > i { width: calc(112px * var(--k)); aspect-ratio: 1; clip-path: var(--octagon); }
+.who > span { padding: calc(5px * var(--k)); background: linear-gradient(150deg, #fff3c4, #fdc700 34%, #8a6a14 72%, #ffe27a); }
+.who img { width: 100%; height: 100%; clip-path: var(--octagon); object-fit: cover; object-position: center top; background: #16264d; }
+.who > i { position: absolute; top: 0; opacity: 0; background: conic-gradient(#fdc700, #fff, #5cdfff, #fff, #fdc700); }
+.who p { max-width: 100%; font: italic 900 min(24px, calc((100vw - 48px) / var(--letters) * 1.2))/1.3 var(--display); text-transform: uppercase; white-space: nowrap; text-shadow: 0 2px 0 #1c6b7e, 0 0 20px rgb(92 223 255 / 45%); }
+.said { position: absolute; top: calc(50% + 72px * var(--k)); right: 16px; left: 16px; display: grid; justify-items: center; gap: clamp(8px, 3.4dvh, 30px); }
+.said > p { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.said section { display: grid; gap: 8px; width: min(24rem, 100%); }
+.said h2 { color: #cdd6e3; font-size: 15px; font-weight: 600; line-height: 1.3; text-align: center; }
+.said ul { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 8px; }
+.said li { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 4px 10px; font-size: 16px; font-weight: 600; line-height: 1.15; }
+.said li::before, .said li::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); background: linear-gradient(100deg, #6a80b8, #33456f 24%, #22304f); }
+.said li::after { inset: 1.5px; background: linear-gradient(90deg, #1e2e55, #131d37 62%); }
+.said b { color: var(--cyan); font: 900 16px/1 var(--display); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .board, .coins > canvas { animation: come .28s ease-out; }
+  .who > span { animation: pop .42s cubic-bezier(.2, 1.5, .4, 1); }
+  .who > i { animation: ring .8s ease-out .12s; }
+  .who p { animation: up .35s ease-out .08s backwards; }
+  .said > p { animation: up .35s ease-out .1s backwards; }
+  .said section { animation: up .35s ease-out .22s backwards; }
+  .done .foot { animation: up .35s ease-out .34s backwards; }
+}
+@keyframes come { from { opacity: 0; } }
+@keyframes up { from { transform: translateY(18px); opacity: 0; } }
+@keyframes pop { from { scale: 1.22; opacity: 0; } }
+@keyframes ring { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+
+/* A screen too low for all of it keeps the coins and the button. */
+@media (max-height: 560px) { .said section { display: none; } }
+@media (max-height: 440px) { .who { display: none; } .said { top: auto; bottom: 84px; } }

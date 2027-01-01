@@ -1,0 +1,61 @@
+/*
+ * The Shop's stage, with no box round it. The drawings are the spotlight's
+ * (scripts/illustrations/spotlight.mjs); the page says where they stand, see
+ * scene.tsx. Everything is measured from the floor, so the player is on the
+ * plinth on every screen.
+ */
+.scene { position: absolute; z-index: -1; top: var(--bar); right: 0; left: 0; height: calc(var(--hor) + 210px); overflow: hidden; pointer-events: none; --stand: calc(var(--hor) + var(--sink) - 1.1 * var(--bust)); }
+.scene > * { position: absolute; }
+
+.wash { inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(48px); opacity: .3; mask: linear-gradient(#000 40%, transparent); }
+.cloth { top: 0; left: 0; width: 100%; height: calc(var(--hor) + 92 * var(--u)); mask: linear-gradient(#000 52%, transparent 94%); }
+.cloth img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* It hangs in folds, in the shade of the truss. */
+.cloth::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 55%), transparent 24%), radial-gradient(46% 60% at 50% 60%, transparent, rgb(6 10 22 / 46%)), repeating-linear-gradient(93deg, rgb(0 0 0 / 30%) 0 2.2%, rgb(255 255 255 / 8%) 4.4% 5.6%, transparent 7.6% 9%, rgb(0 0 0 / 22%) 11.6%); }
+.shine { display: none; }
+.ground { top: calc(var(--hor) - 60px); right: 0; bottom: 0; left: 0; background: linear-gradient(transparent, rgb(7 11 23 / 72%) 40% 64%, transparent); }
+.rig, .beam, .plinth { left: var(--cx); width: calc(800 * var(--u)); max-width: none; translate: -50% 0; }
+.rig { top: 0; }
+.beam { top: calc(-20 * var(--u)); height: calc(var(--hor) + 172 * var(--u)); }
+.plinth { top: calc(var(--hor) - 222 * var(--u)); }
+
+.who { top: var(--stand); left: var(--cx); width: var(--bust); translate: -50% 0; filter: drop-shadow(0 10px 16px rgb(0 0 0 / 60%)); }
+/* A face without a frame is drawn smaller in its box, so it comes down to the plinth. */
+.who[data-bare] { top: calc(var(--stand) + .058 * var(--bust)); }
+/* The colours of a whole team look: a line of light round its owner, and rays behind. */
+.scene[data-lit] .who { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 16px var(--glow)) drop-shadow(0 0 38px var(--glow)); }
+.rays { top: var(--stand); left: var(--cx); width: calc(2 * var(--bust)); aspect-ratio: 1; translate: -50% -25%; opacity: .75; background: repeating-conic-gradient(from 4deg, color-mix(in srgb, var(--glow) 80%, #fff) 0 3deg, transparent 6deg 15deg); mask: radial-gradient(closest-side, #000 30%, rgb(0 0 0 / 35%) 62%, transparent); }
+.rays::after { content: ""; position: absolute; inset: 12%; background: radial-gradient(closest-side, var(--glow), transparent); }
+
+.cheer { top: var(--stand); left: var(--cx); width: var(--bust); aspect-ratio: 1; translate: -50% 0; }
+.cheer i { position: absolute; inset: 0; opacity: 0; background: conic-gradient(#fdc700, #fff, #5cdfff, #fff, #fdc700); clip-path: polygon(evenodd, 29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%, 29% 0, 31% 5%, 5% 31%, 5% 69%, 31% 95%, 69% 95%, 95% 69%, 95% 31%, 69% 5%, 31% 5%); }
+.cheer img { position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; opacity: 0; }
+
+/* Beside the things for sale: the banner runs out before it reaches them, and the floor is a mirror. */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 540px) {
+  /* The goods scroll past it. */
+  .scene { position: fixed; top: calc(var(--ds-dashboard-header-height) + var(--bar)); height: var(--high); }
+  .wash { mask: linear-gradient(90deg, #000 20%, transparent 78%); opacity: .2; }
+  .cloth { left: calc(var(--cx) - 1.02 * var(--side)); width: calc(2.04 * var(--side)); mask: linear-gradient(90deg, transparent, #000 22% 60%, transparent 84%), linear-gradient(#000 60%, transparent 96%); mask-composite: intersect; }
+  .rig { mask: linear-gradient(90deg, transparent, #000 16% 62%, transparent 73%); }
+}
+@media (min-width: 900px) and (min-height: 541px) {
+  .ground { background: linear-gradient(transparent, rgb(7 11 23 / 72%) 40%); }
+  .scene { bottom: 0; height: auto; }
+  .cloth { height: calc(var(--hor) + 60 * var(--u)); }
+  .beam { top: calc(-53 * var(--u)); }
+  .shine { display: block; top: var(--hor); left: calc(var(--cx) - 1.02 * var(--side)); width: calc(2.04 * var(--side)); height: 250px; object-fit: cover; object-position: 50% 100%; scale: 1 -1; filter: blur(9px); opacity: .36; mask: linear-gradient(0deg, #000, transparent 78%), linear-gradient(90deg, transparent, #000 30% 58%, transparent 84%); mask-composite: intersect; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wash, .cloth, .shine { animation: fade 420ms ease-out backwards; }
+  .who img { animation: on 420ms cubic-bezier(.2, 1.5, .4, 1); }
+  .rays { animation: burst 620ms cubic-bezier(.2, 1.2, .4, 1); }
+  .cheer i { animation: ring 800ms ease-out; }
+  .cheer img { animation: in 620ms cubic-bezier(.5, 0, .7, 1) var(--wait); }
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes on { from { opacity: 0; scale: 1.18; } }
+@keyframes burst { from { opacity: 0; scale: .4; } }
+@keyframes ring { from { opacity: 1; transform: scale(.9); } to { opacity: 0; transform: scale(1.9); } }
+@keyframes in { 0% { opacity: 0; transform: translate(var(--x), 190px) scale(.7); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -20px) scale(1.1); } }

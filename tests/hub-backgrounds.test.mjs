@@ -32,7 +32,7 @@ test("every sport has its own ground, wide and portrait", () => {
 
 test("every picture stands alone, is sound and is light to load", () => {
   // Zipped bytes, as the site serves them.
-  for (const [folder, limit] of [["backgrounds/hub", 20_000], ["backgrounds/quiz", 8_000], ["games/quiz", 4_000]]) {
+  for (const [folder, limit] of [["backgrounds/hub", 20_000], ["backgrounds/quiz", 8_000], ["backgrounds/streaks", 8_000], ["games/quiz", 4_000], ["leaderboard", 2_000]]) {
     const pictures = drawn(folder);
     assert.ok(pictures.length > 0, folder);
     for (const [file, svg] of pictures) {
@@ -59,6 +59,20 @@ test("a cover's movement joins up, so its loop never jumps", () => {
       // A stopwatch hand goes all the way round.
       assert.equal((((last.rotate - first.rotate) % 360) + 360) % 360, 0, `${game} ${id} rotate`);
     }
+  }
+});
+
+test("the streak's gate has a cold sheet and a firelit one, which fit on each other", () => {
+  const sheets = new Map(drawn("backgrounds/streaks").map(([file, svg]) => [path.basename(file, ".svg"), svg]));
+  assert.deepEqual([...sheets.keys()].sort(), ["gate-tall", "gate-tall-lit", "gate-wide", "gate-wide-lit"]);
+  for (const view of ["tall", "wide"]) {
+    const [cold, lit] = [sheets.get(`gate-${view}`), sheets.get(`gate-${view}-lit`)];
+    const box = (svg) => svg.match(/viewBox="([^"]+)"/)[1];
+    assert.equal(box(cold), box(lit), view);
+    // The light may not paint over the whole picture, or the cold gate would never be seen through it.
+    const [, , w, h] = box(cold).split(" ");
+    const whole = `M0 0h${w}v${h}H0z`;
+    assert.ok(cold.includes(whole) && !lit.includes(whole), view);
   }
 });
 

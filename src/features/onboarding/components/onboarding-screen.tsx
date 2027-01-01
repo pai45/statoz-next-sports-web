@@ -1,265 +1,169 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import dynamic from "next/dynamic";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 
-import type { Sport } from "@/domain/sports";
-import { AuthBoundary, completeOnboarding } from "@/features/auth";
-import { readEconomy } from "@/features/economy";
-import { saveProfileSetup } from "@/features/profile";
+import { ChevronLeftIcon, EditIcon } from "@statoz/design-system/web";
+import { AuthBoundary, completeOnboarding, nameFromEmail, sanitizeReturnTo, useAuthSession } from "@/features/auth";
+import { equipCosmetic } from "@/features/economy";
+import { useDailyBoard } from "@/features/games/daily/daily-status";
+import { useDayKey } from "@/features/games/daily/use-countdown";
+import { saveProfileSetup, useProfileIdentity } from "@/features/profile/state/profile-identity";
+import { Hall, Spotlight } from "@/features/shop/components/spotlight";
+import { bannerById } from "@/features/shop/lib/banners";
+import { currentStreak, useStreakSnapshot } from "@/features/streaks";
+import { avatarOptionById, avatarOptions } from "@/mocks/onboarding/avatars";
+import { clubByKey } from "@/mocks/onboarding/followable-leagues";
+import { publicAsset } from "@/shared/config";
+import { Key, Lights } from "@/shared/ui";
 
-import { afterOnboardingHref, setupSteps } from "../constants";
-import { avatarOptionById, followableLeaguesForSport, profileBannerOptions } from "@/mocks/onboarding";
-import type { FollowableLeague, ProfileSetupResult } from "../types";
+import { createCoinSound, type CoinSound } from "../engine/coin-sound";
+import { nextUp, playedQuiz } from "../next-up";
+import { pulsePurse } from "../pulse-purse";
+import { ClubCrest } from "./club-crest";
+import { ClubPicker } from "./club-picker";
+import styles from "./onboarding.module.css";
+import { SetupTrail } from "./setup-trail";
 
-import { ArenaBackdrop } from "./arena-backdrop";
-import { AvatarStep } from "./avatar-step";
-import { BannerStep } from "./banner-step";
-import { ClubsStep } from "./clubs-step";
-import { LaunchCountdown } from "./launch-countdown";
-import { NameStep } from "./name-step";
-import { OnboardingCoinReward } from "./onboarding-coin-reward";
-import styles from "./motion.module.css";
-import { SetupDock } from "./setup-dock";
-import { SetupTopBar } from "./setup-top-bar";
-import { WelcomeReveal } from "./welcome-reveal";
+const loadCoins = () => import("./first-coins");
+const FirstCoins = dynamic(() => loadCoins().then((file) => file.FirstCoins), { ssr: false });
 
-/** The splash plays first, then the wizard, countdown, and wallet payoff. */
-type Phase = "welcome" | "setup" | "launch" | "reward";
+/** The banner everybody starts with. */
+const firstBanner = "stadium_night";
+const longestName = 16;
 
-export type OnboardingScreenProps = {
-  /** Pre-selected avatar for a player who already picked one. */
-  initialAvatarId?: string;
-  /**
-   * Receives everything the player chose, in one piece. While unset, a finished
-   * setup simply carries them into the app.
-   */
-  onComplete?: (result: ProfileSetupResult) => void;
-};
+/** Signing up, after the login: who you are, your clubs, and the first thousand coins. */
+export function OnboardingScreen() {
+  return <Suspense><Gate /></Suspense>;
+}
 
-/**
- * First-run setup: a brand splash, then avatar → banner → clubs, capped by a
- * launch countdown that drops the player into the app.
- *
- * Flutter stacks the three phases and toggles them with flags; here each is a
- * whole screen in its own right, so the phase picks which one renders.
- */
-export function OnboardingScreen({
-  initialAvatarId,
-  onComplete,
-}: OnboardingScreenProps) {
+function Gate() {
+  const returnTo = sanitizeReturnTo(useSearchParams().get("returnTo"));
   return (
-    <AuthBoundary
-      intent="set up your profile"
-      message="Log in before choosing a profile avatar, banner, and clubs."
-      returnTo="/onboarding"
-      fullScreen
-    >
-      <ProfileSetupScreen
-        initialAvatarId={initialAvatarId}
-        onComplete={onComplete}
-      />
+    <AuthBoundary intent="set up your player" message="Log in to set up your player." returnTo={returnTo} fullScreen>
+      <Setup returnTo={returnTo} />
     </AuthBoundary>
   );
 }
 
-function ProfileSetupScreen({
-  initialAvatarId,
-  onComplete,
-}: OnboardingScreenProps) {
+function Setup({ returnTo }: { returnTo: string }) {
   const router = useRouter();
+  const { email, needsOnboarding } = useAuthSession();
+  // Whoever has done this before has no business here; whoever finishes it now still has coins to come.
+  const [old] = useState(!needsOnboarding);
+  useEffect(() => { if (old) router.replace(returnTo); }, [old, returnTo, router]);
+  return old ? null : <Steps returnTo={returnTo} suggested={nameFromEmail(email)} />;
+}
 
-  const [phase, setPhase] = useState<Phase>("welcome");
-  const [step, setStep] = useState(0);
-  const [rewardBalance, setRewardBalance] = useState(1000);
+function Steps({ returnTo, suggested }: { returnTo: string; suggested: string }) {
+  const router = useRouter();
+  const identity = useProfileIdentity();
+  const [name, setName] = useState(identity.displayName || suggested);
+  const [nameless, setNameless] = useState(false);
+  const [face, setFace] = useState(avatarOptionById(identity.avatarId).id);
+  const [clubs, setClubs] = useState<string[]>(identity.clubs);
+  const [set, setSet] = useState(false);
+  const sound = useRef<CoinSound | null>(null);
+  const board = useDailyBoard(useDayKey());
+  const streak = currentStreak(useStreakSnapshot(), "overall");
+  const player = name.trim();
+  // The second step is in the address, so a phone's own Back leads to the first and not out of the door.
+  const onClubs = useSearchParams().get("step") === "clubs" && player !== "";
+  const mine = clubs.flatMap((key) => clubByKey(key) ?? []);
+  const next = nextUp(returnTo, mine[0]?.sport ?? "football", board.statusOf);
 
-  const [displayName, setDisplayName] = useState("");
-  const [avatarId, setAvatarId] = useState(avatarOptionById(initialAvatarId).id);
-  const [bannerId, setBannerId] = useState(profileBannerOptions[0].id);
-  const [primarySport, setPrimarySport] = useState<Sport>("football");
-  const [followedLeagueIds, setFollowedLeagueIds] = useState<string[]>([]);
-  const [favoriteTeams, setFavoriteTeams] = useState<Record<string, string>>({});
-  const [activeLeagueId, setActiveLeagueId] = useState(
-    followableLeaguesForSport("football")[0].id,
-  );
-
-  const availableLeagues = followableLeaguesForSport(primarySport);
-  const isLastStep = step === setupSteps.length - 1;
-  const activeStep = setupSteps[step];
-  const canAdvance = activeStep.id !== "name" || displayName.trim().length > 0;
-
-  function next() {
-    if (!canAdvance) return;
-    if (isLastStep) {
-      setPhase("launch");
-      return;
-    }
-    setStep((current) => current + 1);
-  }
-
-  function previous() {
-    setStep((current) => Math.max(current - 1, 0));
-  }
-
-  /** SKIP moves on; DECIDE LATER on the last step drops the club picks. */
-  function skip() {
-    if (activeStep.id === "name") return;
-    if (!isLastStep) {
-      next();
-      return;
-    }
-    setFollowedLeagueIds([]);
-    setFavoriteTeams({});
-    setPhase("launch");
-  }
-
-  /**
-   * Finishing setup saves it. The profile reads the same record back, so the
-   * dossier opens wearing the face and colours that were just chosen rather
-   * than the defaults. `onComplete` still fires, for anything that wants to
-   * know beyond the storing of it.
-   */
-  const creditWelcomeBonus = useCallback(() => {
-    const result: ProfileSetupResult = {
-      displayName: displayName.trim(),
-      avatarId,
-      bannerId,
-      primarySport,
-      followedLeagueIds,
-      favoriteTeams,
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (!onClubs) return;
+    // The coins start the moment the last button is pressed, so all of it is here before that.
+    void loadCoins().then((file) => file.loadRoom());
+    const made = createCoinSound();
+    sound.current = made;
+    return () => {
+      sound.current = null;
+      made?.close();
     };
-    saveProfileSetup(result);
+  }, [onClubs]);
+
+  function toClubs() {
+    if (!player) return setNameless(true);
+    window.history.pushState(null, "", `${window.location.pathname}?${new URLSearchParams({ step: "clubs", returnTo })}`);
+  }
+  function finish() {
+    sound.current?.wake();
+    saveProfileSetup({ displayName: player, avatarId: face, bannerId: firstBanner, clubs });
+    equipCosmetic("avatar", face);
+    equipCosmetic("banner", firstBanner);
     completeOnboarding();
-    onComplete?.(result);
-    setRewardBalance(readEconomy().coins);
-    setPhase("reward");
-  }, [
-    onComplete,
-    avatarId,
-    displayName,
-    bannerId,
-    primarySport,
-    followedLeagueIds,
-    favoriteTeams,
-  ]);
-
-  const enterApp = useCallback(
-    () => router.push(afterOnboardingHref),
-    [router],
-  );
-
-  const startSetup = useCallback(() => setPhase("setup"), []);
-
-  function selectSport(sport: Sport) {
-    if (sport === primarySport) return;
-    setPrimarySport(sport);
-    setFollowedLeagueIds([]);
-    setFavoriteTeams({});
-    setActiveLeagueId(followableLeaguesForSport(sport)[0].id);
+    router.prefetch(next.href);
+    setSet(true);
   }
 
-  function toggleLeague(league: FollowableLeague) {
-    setFollowedLeagueIds((current) => {
-      if (current.includes(league.id)) {
-        setFavoriteTeams((teams) =>
-          Object.fromEntries(
-            Object.entries(teams).filter(([id]) => id !== league.id),
-          ),
-        );
-        return current.filter((id) => id !== league.id);
-      }
-
-      if (league.teams.length > 0) {
-        setFavoriteTeams((teams) => ({ ...teams, [league.id]: league.teams[0].id }));
-      }
-      setActiveLeagueId(league.id);
-      return [...current, league.id];
-    });
-  }
-
-  /** Naming a favourite follows its league, and switches sport if it differs. */
-  function selectTeam(league: FollowableLeague, teamId: string) {
-    if (league.sport !== primarySport) {
-      setPrimarySport(league.sport);
-      setFollowedLeagueIds([league.id]);
-      setFavoriteTeams({ [league.id]: teamId });
-      setActiveLeagueId(league.id);
-      return;
-    }
-
-    setActiveLeagueId(league.id);
-    setFollowedLeagueIds((current) =>
-      current.includes(league.id) ? current : [...current, league.id],
-    );
-    setFavoriteTeams((current) => ({ ...current, [league.id]: teamId }));
-  }
-
-  if (phase === "welcome") {
-    return <WelcomeReveal onDone={startSetup} />;
-  }
-
-  if (phase === "launch") {
-    return <LaunchCountdown onEnter={creditWelcomeBonus} />;
-  }
-
-  if (phase === "reward") {
+  if (set) {
     return (
-      <OnboardingCoinReward
-        amount={1000}
-        balanceAfter={rewardBalance}
-        onComplete={enterApp}
+      <FirstCoins
+        name={player}
+        face={publicAsset(avatarOptionById(face).src)}
+        saved={{ streak, quiz: playedQuiz(returnTo, board.statusOf) }}
+        sound={sound}
+        next={next.label}
+        onNext={() => { router.replace(next.href); pulsePurse(); }}
       />
     );
   }
 
   return (
-    <div className="relative flex h-dvh flex-col overflow-hidden">
-      <ArenaBackdrop />
-
-      <SetupTopBar
-        skipLabel={isLastStep ? "DECIDE LATER" : "SKIP"}
-        onSkip={skip}
-        showSkip={activeStep.id !== "name"}
-      />
-
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto">
-        <div
-          /* Re-keyed so the step body replays its entrance on every change. */
-          key={`${activeStep.id}-${activeLeagueId}`}
-          className={`${styles.stepEnter} mx-auto flex w-full max-w-[32.5rem] flex-1 flex-col lg:max-w-4xl lg:justify-center`}
-        >
-          {activeStep.id === "name" ? (
-            <NameStep value={displayName} onChange={setDisplayName} />
-          ) : activeStep.id === "avatar" ? (
-            <AvatarStep selectedId={avatarId} onSelect={setAvatarId} />
-          ) : activeStep.id === "banner" ? (
-            <BannerStep selectedId={bannerId} onSelect={setBannerId} />
-          ) : (
-            <ClubsStep
-              sport={primarySport}
-              activeLeagueId={activeLeagueId}
-              leagues={availableLeagues}
-              followedIds={followedLeagueIds}
-              favoriteTeams={favoriteTeams}
-              onSelectSport={selectSport}
-              onSelectLeague={(league) => setActiveLeagueId(league.id)}
-              onToggleLeague={toggleLeague}
-              onSelectTeam={selectTeam}
-            />
-          )}
-        </div>
+    <div className={styles.setup} data-step={onClubs ? "clubs" : "player"}>
+      <Lights />
+      <Hall />
+      <div className={styles.you}>
+        <Spotlight look={{ avatarId: face, frameId: null, banner: bannerById(firstBanner) }} />
+        {onClubs ? <p className={styles.plate}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- already at the size it is shown */}
+          <span className={styles.face}><img src={publicAsset(avatarOptionById(face).src)} alt="" /></span>
+          <strong>{player}</strong>
+          <span className={styles.crests} role="img" aria-label={mine.map((club) => club.name).join(", ")}>
+            {mine.slice(0, mine.length > 5 ? 4 : 5).map((club) => <ClubCrest key={club.key} club={club} size={34} />)}
+            {mine.length > 5 ? <b>+{mine.length - 4}</b> : null}
+          </span>
+        </p> : null}
       </div>
 
-      <SetupDock
-        activeStep={step}
-        stepCount={setupSteps.length}
-        ctaLabel={isLastStep ? "FINISH SETUP" : "NEXT"}
-        canGoPrevious={step > 0}
-        canAdvance={canAdvance}
-        helper={activeStep.helper}
-        onPrevious={previous}
-        onNext={next}
-      />
+      {onClubs ? (
+        <section className={styles.step}>
+          <header>
+            <button type="button" className={styles.back} aria-label="Back to your player" onClick={() => window.history.back()}><ChevronLeftIcon size={28} aria-hidden /></button>
+            <h1>Your clubs</h1>
+          </header>
+          <ClubPicker value={clubs} onChange={setClubs} />
+          <footer>
+            <SetupTrail now={2} />
+            <Key onPress={finish}>{clubs.length > 0 ? "Done" : "Skip for now"}</Key>
+          </footer>
+        </section>
+      ) : (
+        <form className={styles.step} noValidate onSubmit={(event) => { event.preventDefault(); toClubs(); }}>
+          <header><h1>Your player</h1></header>
+          <label className={styles.name} data-wrong={nameless || undefined}>
+            <input name="nickname" aria-label="Your name" aria-invalid={nameless} placeholder="Your name" autoComplete="nickname" autoCapitalize="words" spellCheck={false} enterKeyHint="next" maxLength={longestName} value={name} onChange={(event) => { setName(event.target.value); setNameless(false); }} />
+            <EditIcon size={20} aria-hidden />
+          </label>
+          {nameless ? <p className={styles.wrong} role="alert">Add a name first.</p> : null}
+          <div className={styles.faces} role="group" aria-label="Your face">
+            {avatarOptions.map((option) => (
+              <button key={option.id} type="button" aria-label={option.label} aria-pressed={option.id === face} onClick={() => setFace(option.id)}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- already at the size it is shown */}
+                <img src={publicAsset(option.src)} alt="" />
+              </button>
+            ))}
+          </div>
+          <footer>
+            <SetupTrail now={1} />
+            <Key onPress={toClubs}>Next</Key>
+          </footer>
+        </form>
+      )}
     </div>
   );
 }

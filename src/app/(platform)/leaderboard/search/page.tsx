@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { LeaderboardSearchScreen } from "@/features/leaderboard";
+import { LeaderboardDoor, LeaderboardScreen } from "@/features/leaderboard";
 import { fantasyRounds } from "@/mocks/fantasy";
 
-export const metadata: Metadata = { title: "Player Search | StatOz" };
+export const metadata: Metadata = { title: "Find a player | StatOz Sports" };
 
+/** The leaderboard with its search open: older links come here. */
 export default function LeaderboardSearchPage() {
-  return <Suspense><LeaderboardSearchScreen fantasyRounds={fantasyRounds} /></Suspense>;
+  return <Suspense fallback={<LeaderboardDoor />}><LeaderboardScreen fantasyRounds={fantasyRounds} searching /></Suspense>;
 }

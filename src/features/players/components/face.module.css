@@ -1,0 +1,5 @@
+/* The octagon of the leaderboard, in a rim of steel. */
+.face { --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); display: block; flex: none; aspect-ratio: 1; padding: 2px; clip-path: var(--octagon); background: linear-gradient(#c9d6f6, #5a6fa5 40%, #26345c); }
+.face > * { display: grid; place-items: center; width: 100%; height: 100%; clip-path: var(--octagon); background: linear-gradient(160deg, color-mix(in srgb, var(--club, #2b4a86) 62%, #16264d), #101b38); object-fit: cover; object-position: center top; }
+.face i { color: #dbe5f4; font: 800 max(11px, calc(var(--size) * .32))/1 var(--ds-font-display); }
+.face i svg { width: 74%; height: 74%; }

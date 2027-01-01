@@ -9,11 +9,7 @@ export const adPlacements: Record<AdPlacementId, AdPlacement> = {
   "games-catalog": { format: "horizontal", creative: "wireframe" },
   "profile-dossier": { format: "horizontal", creative: "campaign" },
   "history-feed": { format: "horizontal", creative: "wireframe" },
-  "leaderboard-rail": {
-    format: "rectangle",
-    creative: "campaign",
-    desktopOnly: true,
-  },
+  "leaderboard-feed": { format: "horizontal", creative: "campaign" },
   "platform-left-rail": {
     format: "skyscraper",
     creative: "wireframe",

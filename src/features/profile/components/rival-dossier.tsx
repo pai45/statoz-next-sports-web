@@ -1,7 +1,7 @@
 "use client";
 import { typography } from "@statoz/design-system/web/tokens/typography";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
 import {
@@ -12,14 +12,13 @@ import {
   feedbackVar,
   GameIcon,
   MatchIcon,
-  PersonSearchIcon,
   PickIcon,
   PlusIcon,
   withAlpha,
 } from "@statoz/design-system/web";
-import { activeLoadout, isLoadoutComplete, useDecks } from "@/features/cards-decks";
 import { FriendRequestSent, isFriend, toggleFriend, useFriends } from "@/features/friends";
 import { avatarForName } from "@/features/onboarding";
+import { Modal } from "@/shared/ui";
 
 import { rivalDossier, type RivalDossier } from "../data/rival-dossier";
 import { usePlayerProgress } from "../state/player-progress";
@@ -27,7 +26,6 @@ import type { ProfileStat } from "../types";
 
 import { AchievementShowcase } from "./achievement-showcase";
 import { LevelChip, XpMeter } from "./level-badges";
-import { ProfileOverlay } from "./profile-overlay";
 import { ProfilePanel } from "./profile-panel";
 import { StatBand } from "./stat-band";
 
@@ -43,7 +41,7 @@ import { StatBand } from "./stat-band";
  * measures yours. Nothing is stored, so a rival can never drift out of step
  * with the board that listed them.
  *
- * The app's two actions are here: CHALLENGE starts a Pitch Duel themed as this
+ * The app's two actions are here: CHALLENGE starts a Quiz Duel against this
  * rival, and ADD FRIEND bookmarks them into the arena's board.
  */
 
@@ -95,17 +93,15 @@ export function RivalDossierOverlay({
   ];
 
   return (
-    <ProfileOverlay
-      title="RIVAL DOSSIER"
-      accent={violet}
-      icon={<PersonSearchIcon size={18} />}
+    <Modal
+      title="Profile"
       size="full"
       onClose={onClose}
     >
       <div className="flex flex-col gap-3.5 p-4">
         <RivalHero name={name} rank={rank} pro={pro} rival={rival} />
 
-        <RivalActions name={name} level={rival.level} onClose={onClose} />
+        <RivalActions name={name} />
 
         <VsYouCard
           rows={[
@@ -142,7 +138,7 @@ export function RivalDossierOverlay({
           stats={pickStats}
         />
       </div>
-    </ProfileOverlay>
+    </Modal>
   );
 }
 
@@ -150,20 +146,9 @@ export function RivalDossierOverlay({
  * CHALLENGE and ADD FRIEND — the app's pair, in its order.
  *
  * CHALLENGE is the focal plate and ADD FRIEND the calm one, the same way the
- * quiz dock pairs NEXT with PREVIOUS. A challenge with no deck behind it says
- * so rather than starting a match the player cannot field.
+ * quiz dock pairs NEXT with PREVIOUS.
  */
-function RivalActions({
-  name,
-  level,
-  onClose,
-}: {
-  name: string;
-  level: number;
-  onClose: () => void;
-}) {
-  const router = useRouter();
-  const decks = useDecks();
+function RivalActions({ name }: { name: string }) {
   const friends = useFriends();
   const [notice, setNotice] = useState<string | null>(null);
   const [requestSent, setRequestSent] = useState(false);
@@ -175,21 +160,12 @@ function RivalActions({
     return () => window.clearTimeout(timer);
   }, [notice]);
 
-  function challenge() {
-    if (!isLoadoutComplete(activeLoadout(decks, "football"))) {
-      setNotice("Build a match deck to challenge a rival.");
-      return;
-    }
-    onClose();
-    router.push(`/play/pitch-duel?vs=${encodeURIComponent(name)}&level=${level}`);
-  }
-
   return (
     <div className="grid gap-2">
       <div className="grid grid-cols-2 gap-3.5">
-        <ActionPlate label="CHALLENGE" icon={<BoltIcon size={16} />} focal onSelect={challenge} />
+        <ActionPlate label="CHALLENGE" icon={<BoltIcon size={16} />} href={`/challenge?friend=${encodeURIComponent(name)}`} />
         <ActionPlate
-          label={friend ? "FRIEND ✓" : "ADD FRIEND"}
+          label={friend ? "FRIEND" : "ADD FRIEND"}
           icon={friend ? <CheckIcon size={16} /> : <PlusIcon size={16} />}
           onSelect={() => {
             const nowFriend = toggleFriend(name);
@@ -211,31 +187,29 @@ function RivalActions({
 function ActionPlate({
   label,
   icon,
-  focal = false,
+  href,
   onSelect,
 }: {
   label: string;
   icon: ReactNode;
-  focal?: boolean;
-  onSelect: () => void;
+  /** The focal plate is the one that goes somewhere. */
+  href?: string;
+  onSelect?: () => void;
 }) {
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      className="flex min-h-11.5 items-center justify-center gap-2 font-display text-2xs font-black tracking-label transition-[filter,transform] duration-150 hover:-translate-y-px hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2"
-      style={{
-        clipPath: "var(--ds-clip-compact-hud)",
-        background: focal ? cyan : "var(--ds-color-background-elevated)",
-        color: focal ? "var(--ds-color-text-inverse)" : "var(--ds-color-text-default)",
-        boxShadow: focal ? undefined : "inset 0 0 0 1px var(--ds-color-border-strong)",
-        outlineColor: cyan,
-      }}
-    >
-      {label}
-      {icon}
-    </button>
-  );
+  const focal = href !== undefined;
+  const plate = {
+    className: "flex min-h-11.5 items-center justify-center gap-2 font-display text-2xs font-black tracking-label transition-[filter,transform] duration-150 hover:-translate-y-px hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2",
+    style: {
+      clipPath: "var(--ds-clip-compact-hud)",
+      background: focal ? cyan : "var(--ds-color-background-elevated)",
+      color: focal ? "var(--ds-color-text-inverse)" : "var(--ds-color-text-default)",
+      boxShadow: focal ? undefined : "inset 0 0 0 1px var(--ds-color-border-strong)",
+      outlineColor: cyan,
+    },
+  };
+  return href === undefined
+    ? <button type="button" onClick={onSelect} {...plate}>{label}{icon}</button>
+    : <Link href={href} {...plate}>{label}{icon}</Link>;
 }
 
 function RivalHero({
