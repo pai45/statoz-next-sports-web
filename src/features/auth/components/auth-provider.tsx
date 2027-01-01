@@ -6,12 +6,15 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
 
+import { isLogin } from "../return-path";
 import { useAuthSession } from "../state/auth-session";
+import { forgetCard } from "../state/signed-card";
 import type { AuthGateRequest } from "../types";
 
 // Only a guest who presses something needs it, so it does not weigh on every page.
@@ -27,6 +30,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const session = useAuthSession();
   const [request, setRequest] = useState<AuthGateRequest | null>(null);
+
+  // The card somebody signed belongs to the login page and goes when they leave it.
+  useEffect(() => { if (!isLogin(pathname)) forgetCard(); }, [pathname]);
 
   const requireAuth = useCallback(
     (next: AuthGateRequest): boolean => {
@@ -45,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return (
     <AuthGateContext.Provider value={value}>
       {children}
-      {request ? <LoginSheet request={request} here={`${pathname}${window.location.search}`} onClose={close} /> : null}
+      {request ? <LoginSheet request={request} onClose={close} /> : null}
     </AuthGateContext.Provider>
   );
 }

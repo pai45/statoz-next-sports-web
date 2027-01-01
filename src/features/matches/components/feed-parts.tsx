@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Children, isValidElement, type ReactNode } from "react";
 
-import type { SportMatch } from "@/domain/matches";
+import type { SportMatch, SportTeam } from "@/domain/matches";
 import type { PickMarket } from "@/domain/predictions";
 import { useAuthSession } from "@/features/auth";
 import { usePickTrading } from "@/features/picks/components/pick-trading";
@@ -33,7 +33,7 @@ export function Row({ id, kind, children }: { /** What the line is, so that it c
 }
 
 /** Picks to buy and claim in place. Put `overlays` once on the page: the trade sheet and the win screen. */
-export function usePickCovers() {
+export function usePickCovers(/** On a side's own page that side is one of the answers. */ team?: SportTeam) {
   const picks = usePicks();
   const { isAuthenticated } = useAuthSession();
   const { openTrade, claim, overlays } = usePickTrading();
@@ -41,7 +41,7 @@ export function usePickCovers() {
   return {
     /** Picks with a result of yours to collect. */
     waiting: isAuthenticated ? [...new Set(selectClaimable(picks).flatMap(({ marketId }) => pickMarketById(marketId) ?? []))] : [],
-    cover: (market: PickMarket) => <PickCover key={market.id} market={market} about={pickAbout(market)} positions={yours(market)} onPick={openTrade} onClaim={claim} />,
+    cover: (market: PickMarket) => <PickCover key={market.id} market={market} team={team} about={pickAbout(market)} positions={yours(market)} onPick={openTrade} onClaim={claim} />,
     overlays,
   };
 }

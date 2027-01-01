@@ -23,6 +23,7 @@ export type ProgressTrack =
   | "tennis"
   | "prediction"
   | "fantasy"
+  | "duel"
   | "cardsMeta";
 
 /** Stable display order, mirroring the Flutter enum. */
@@ -39,6 +40,7 @@ export const progressTracks: ProgressTrack[] = [
   "tennis",
   "prediction",
   "fantasy",
+  "duel",
   "cardsMeta",
 ];
 
@@ -56,6 +58,7 @@ export const trackShortLabels: Record<ProgressTrack, string> = {
   tennis: "TENNIS",
   prediction: "PREDICT",
   fantasy: "FANTASY",
+  duel: "DUELS",
   cardsMeta: "CARDS",
 };
 
@@ -73,6 +76,7 @@ export const trackDisplayLabels: Record<ProgressTrack, string> = {
   tennis: "TENNIS RALLY",
   prediction: "PREDICTIONS",
   fantasy: "FANTASY",
+  duel: "DUELS",
   cardsMeta: "CARDS / META",
 };
 

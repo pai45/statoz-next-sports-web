@@ -2,6 +2,7 @@ import { colors, liftForContrast } from "@statoz/design-system/web";
 import type { SportMatch } from "@/domain/matches";
 import { leadingOutcome, pickCardResult, type PickMarket, type PickOutcome, type PickPosition, type PickPricePoint } from "@/domain/predictions";
 import { readableOnDark } from "@/features/matches/components/football-momentum-chart";
+import { clock24, type ClockFormat } from "@/features/matches/clock-format";
 import { hasMarketOutcomeMark } from "@/features/matches/components/market-outcome-mark";
 import { editorialPercentageInk } from "@/features/matches/editorial-accent";
 import { isDrawOutcome, teamForMarketOutcome } from "@/features/matches/market-team";
@@ -17,6 +18,16 @@ export function answersInOrder(market: PickMarket): PickOutcome[] {
   const draw = market.outcomes.filter((outcome) => isDrawOutcome(market, outcome));
   const sides = market.outcomes.filter((outcome) => !draw.includes(outcome));
   return draw.length && sides.length === 2 ? [sides[0], ...draw, sides[1]] : market.outcomes;
+}
+
+const plainWords = (text: string) => ` ${text.toLowerCase().replaceAll("ø", "o").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, " ").trim()}`;
+
+/** Everybody whose name or letters have a word that starts so: "gsw", "golden st" and "warriors" all find one team, "perez" finds Pérez. Failing that, one with it inside: "wolves". */
+export function findAnswers(market: PickMarket, query: string): PickOutcome[] {
+  const asked = plainWords(query);
+  const named = market.outcomes.map((outcome) => ({ outcome, words: plainWords([outcome.label, answerName(market, outcome), teamForMarketOutcome(market, outcome)?.shortName ?? outcome.id].join(" ")) }));
+  const starts = asked.trim() ? named.filter(({ words }) => words.includes(asked)) : [];
+  return (starts.length || asked.length < 4 ? starts : named.filter(({ words }) => words.includes(asked.trim()))).map(({ outcome }) => outcome);
 }
 
 /** The one you backed, or else the favourite. */
@@ -81,15 +92,15 @@ const spare = ["#c4ced4", "#ffb14a", "#b78bff", "#5ddfff"];
 const plain = ["#8c99ae", "#f4f7fb"];
 
 /** A line for every side, no two alike, and for the draw the plain colour that is furthest from them. */
-export function lineColors(market: PickMarket): Record<string, string> {
+export function lineColors(market: PickMarket, answers = answersInOrder(market)): Record<string, string> {
   const taken: Record<string, string> = {};
   const room = (color: string) => Math.min(...Object.values(taken).map((other) => apart(color, other)));
-  for (const outcome of answersInOrder(market).filter(({ color }) => color !== drawColor)) {
+  for (const outcome of answers.filter(({ color }) => color !== drawColor)) {
     const choices = [...kitColors({ color: outcome.color ?? "", secondaryColor: teamForMarketOutcome(market, outcome)?.secondaryColor }), ...spare].map(readableOnDark);
     taken[outcome.id] = choices.find((color) => room(color) >= farEnough) ?? choices[0];
   }
   const draw = plain.toSorted((a, b) => room(b) - room(a))[0];
-  return Object.fromEntries(market.outcomes.map(({ id }) => [id, taken[id] ?? draw]));
+  return Object.fromEntries(answers.map(({ id }) => [id, taken[id] ?? draw]));
 }
 
 export type HistoryRange = "All" | "Week" | "Day";
@@ -139,12 +150,12 @@ export function spaceLabels(places: number[], gap: number): number[] {
 }
 
 /** Explicit timezone keeps exported HTML and hydration identical. */
-export function marketTimestamp(value: string | undefined, compact = false, timeZone = "Asia/Kolkata"): string {
+export function marketTimestamp(value: string | undefined, compact = false, timeZone = "Asia/Kolkata", clock: ClockFormat = clock24): string {
   if (!value || !Number.isFinite(Date.parse(value))) return "Not available";
   return new Intl.DateTimeFormat("en-IN", {
     timeZone, day: "numeric", month: "short",
     ...(compact ? {} : { year: "numeric" as const }),
-    hour: "2-digit", minute: "2-digit", hour12: false,
+    ...clock,
     ...(compact ? {} : { timeZoneName: "short" as const }),
   }).format(new Date(value));
 }

@@ -4,8 +4,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { colors, liftForContrast } from "@statoz/design-system/web";
-import type { SportMatch } from "@/domain/matches";
-import { marketCanBuy, type PickMarket, type PickOutcome, type PickPosition } from "@/domain/predictions";
+import type { SportMatch, SportTeam } from "@/domain/matches";
+import { marketCanBuy, ticketAnswers, ticketRoom, type PickMarket, type PickOutcome, type PickPosition } from "@/domain/predictions";
 import { useAuthSession } from "@/features/auth";
 import { usePickTrading } from "@/features/picks/components/pick-trading";
 import { selectPositionsForMarket, usePicks } from "@/features/picks/state/picks-store";
@@ -13,7 +13,7 @@ import { selectPositionsForMarket, usePicks } from "@/features/picks/state/picks
 import { MarketOutcomeMark, hasMarketOutcomeMark } from "../components/market-outcome-mark";
 import { TeamBadge } from "../components/team-badge";
 import { editorialPercentageInk } from "../editorial-accent";
-import { isDrawOutcome, teamForMarketOutcome } from "../market-team";
+import { isDrawOutcome, kindOf, teamForMarketOutcome } from "../market-team";
 import { isDemoPick, pickTitle, type About } from "../pick-titles";
 import { shortTeamName } from "../short-names";
 import { Go, Oz, Start } from "./covers";
@@ -51,6 +51,8 @@ type PickCoverProps = {
   onClaim: (position: PickPosition) => void;
   /** Which match, race or season it is on, where that is not the page itself. */
   about?: About;
+  /** The side whose page it is on, so that it is one of the answers. */
+  team?: SportTeam;
   /** The most answers to show; the rest are on the pick's own page. */
   most?: number;
 };
@@ -61,7 +63,7 @@ type PickCoverProps = {
  * The stub holds everything else: when it starts, how it stands, the claim, and
  * the way to the pick's own page. It brings its own size to any line of cards.
  */
-export function PickCover({ market, positions, onPick, onClaim, about, most = 4 }: PickCoverProps) {
+export function PickCover({ market, positions, onPick, onClaim, about, team, most = 4 }: PickCoverProps) {
   const open = marketCanBuy(market);
   const settled = market.status === "settled";
   // A result to collect, a winning one first. Only coins that come back are gold.
@@ -75,7 +77,11 @@ export function PickCover({ market, positions, onPick, onClaim, about, most = 4 
   // Cut short, it still shows the answer that came in and the one you backed.
   const matters = (outcome: PickOutcome) => (settled && market.resolvedOutcomeId === outcome.id) || positions.some((position) => position.outcomeId === outcome.id);
   const kept = new Set([...every.filter(matters), ...every.filter((outcome) => !matters(outcome))].slice(0, most));
-  const outcomes = every.filter((outcome) => kept.has(outcome));
+  // A whole league of answers: the likeliest, and one more or the way to all of them.
+  const own = team && market.outcomes.find((outcome) => shortLabel(market, outcome) === shortTeamName(market.sport, team));
+  const { shown, others } = ticketAnswers(market, positions, own?.id);
+  const outcomes = others.length ? shown : every.filter((outcome) => kept.has(outcome));
+  const more = others.length > 0 && shown.length < ticketRoom, count = outcomes.length + (more ? 1 : 0);
   // Crests say which match it is, but not which season. A race or a season is named in the title, or else on the stub.
   const crests = every.some((outcome) => hasMarketOutcomeMark(market, outcome));
   const asked = pickTitle(market);
@@ -84,7 +90,7 @@ export function PickCover({ market, positions, onPick, onClaim, about, most = 4 
   return (
     <article className={t.ticket} data-kind={collect && collect !== "Result" ? "ready" : market.status === "live" ? "live" : open ? "open" : "shut"} aria-label={about ? `${market.question} ${about.text}` : market.question}>
       {title ? <h3 className={t.title}>{title.split(/(\d[\d.,/]*)/).map((part, index) => (index % 2 ? <span key={index}>{part}</span> : part))}</h3> : null}
-      <div className={t.sides} data-count={outcomes.length}>
+      <div className={t.sides} data-count={count}>
         {outcomes.map((outcome) => {
           const fill = fillOf(outcome);
           const won = settled && market.resolvedOutcomeId === outcome.id;
@@ -92,14 +98,15 @@ export function PickCover({ market, positions, onPick, onClaim, about, most = 4 
           const staked = positions.filter((position) => position.outcomeId === outcome.id).reduce((sum, position) => sum + position.stakeOz, 0);
           const side = { className: t.side, style: css({ "--fill": fill, "--on": inkOn(fill), "--chance": outcome.probabilityPercent / 100 }), "data-held": staked > 0 || undefined };
           const face = <>
-            <span className={t.mark}><Mark market={market} outcome={outcome} small={outcomes.length > 3} />{staked ? <em aria-label={`Your pick, ${staked} coins`}><Oz />{inShort(staked)}</em> : null}</span>
-            <span className={t.name} data-long={/\S{10}/.test(label) || undefined}>{label}</span>
+            <span className={t.mark}><Mark market={market} outcome={outcome} small={count > 3} />{staked ? <em aria-label={`Your pick, ${staked} coins`}><Oz />{inShort(staked)}</em> : null}</span>
+            <span className={t.name} data-long={/\S{10}/.test(label) || (count > 3 && label.length > 10) || undefined}>{label}</span>
             <b>{won ? "Won" : `${outcome.probabilityPercent}%`}</b>
           </>;
           return open
             ? <button key={outcome.id} type="button" {...side} aria-label={`Pick ${outcome.label}, ${outcome.probabilityPercent}% chance${staked ? `, you have ${staked} coins on it` : ""}`} onClick={() => onPick(market, outcome.id)}>{face}</button>
             : <div key={outcome.id} {...side} data-won={won || undefined} data-lost={(settled && !won) || undefined}>{face}</div>;
         })}
+        {more ? <Link className={t.side} href={`/picks/${market.id}#more`} style={css({ "--fill": "#4a5d82", "--on": "#fff", "--chance": 0.3 })} aria-label={`${market.question} ${others.length} more to choose from`}><span className={t.name}>More {kindOf(market)}s</span><b>+{others.length}</b></Link> : null}
       </div>
       {claimable
         ? <button type="button" className={t.claim} onClick={() => onClaim(claimable)}><Go>{collect}</Go></button>

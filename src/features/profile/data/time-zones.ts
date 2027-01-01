@@ -61,28 +61,5 @@ export function timeZoneOptionById(id: string): TimeZoneOption | undefined {
   return timeZoneOptions.find((zone) => zone.id === id);
 }
 
-/**
- * What the device's own zone is called, e.g. `India Standard Time · UTC+05:30`.
- *
- * Flutter reads `DateTime.now().timeZoneName`; the browser's equivalent is the
- * IANA id, which is more useful, so it is preferred when available. Must only
- * be called in the browser — the server's zone is not the player's.
- */
-export function deviceTimeZoneDescription(now: Date = new Date()): string {
-  // getTimezoneOffset counts minutes *behind* UTC, so the sign is inverted.
-  const minutes = -now.getTimezoneOffset();
-  const sign = minutes < 0 ? "−" : "+";
-  const absolute = Math.abs(minutes);
-  const hours = String(Math.floor(absolute / 60)).padStart(2, "0");
-  const rest = String(absolute % 60).padStart(2, "0");
-  const offset = `UTC${sign}${hours}:${rest}`;
-
-  let name = "";
-  try {
-    name = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
-  } catch {
-    // An environment without a full ICU build reports nothing; the offset alone
-    // still tells the player what they are on.
-  }
-  return name ? `${name} · ${offset}` : offset;
-}
+/** The chosen place by name. Nothing chosen is where the device is. */
+export const placeName = (id: string | null): string => (id ? timeZoneOptionById(id)?.label : undefined) ?? "This device";

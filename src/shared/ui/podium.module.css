@@ -22,7 +22,8 @@
 
 /* They stand on the far half of the step, a little over its edge. */
 .who { position: absolute; bottom: calc((var(--h) + var(--deep) * .35) * var(--u)); left: 50%; width: calc(var(--bust) * var(--u)); translate: -50% 0; filter: drop-shadow(0 calc(5 * var(--u)) calc(6 * var(--u)) rgb(0 0 0 / 65%)); transition: translate .2s cubic-bezier(.22, .9, .24, 1); }
-.who > * { width: 100%; }
+/* Two classes, so it beats a face's own row size whichever stylesheet loads first. */
+.steps .who > * { width: 100%; }
 .who > span { --metal: linear-gradient(#fff, #e6edfa 30%, #8d9dc0 62%, #56668c); }
 [data-place="1"] .who > span { --metal: linear-gradient(#fff6cf, #ffe27a 26%, #fdc700 56%, #9a5b00); } [data-place="3"] .who > span { --metal: linear-gradient(#ffe9d6, #f4b889 30%, #d9905a 60%, #713c1b); }
 .steps .who > span:not(:has(> [role="img"])) { padding: calc(4 * var(--u)); background: var(--metal); }

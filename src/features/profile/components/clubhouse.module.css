@@ -25,7 +25,6 @@
 .social :is(button, a) { position: relative; gap: 6px; min-height: 44px; font-weight: 600; color: #d5e0ef; }
 .social svg, .social :is(button, a):hover { color: var(--cyan); }
 .social [role=status]:not(:empty) { position: absolute; bottom: 88%; padding: 5px 12px; background: #090f1c; color: var(--cyan); white-space: nowrap; }
-.online { color: var(--ds-color-accent-lime); font-size: 13px; }
 
 .hero .xp { --tone: var(--gold); grid-template-columns: 1fr minmax(260px, 2.4fr) 1fr; text-align: left; }
 .xp strong, .xpLink { display: flex; align-items: center; gap: 9px; font: 800 18px/1.1 var(--display); }

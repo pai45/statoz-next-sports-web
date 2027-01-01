@@ -1,7 +1,14 @@
-import { board, boom, burst, floorAt, hits, leaving, rested, shakeAt, shown } from "./coin-motion";
+import { board, boom, burst, floorAt, flyAway, hits, isFast, leaving, lightsAt, looseAt, numberAt, rested, shakeAt, shineAt, shown } from "./coin-motion";
 import type { CoinSound } from "./coin-sound";
-import { createCoinToss } from "./coin-toss";
+import { createCoinToss, type GoldShow } from "./coin-toss";
 
+const firstCoins: GoldShow = {
+  pieces: (t, view, gone) => {
+    const all = [...numberAt(t), ...looseAt(t, view)];
+    return gone ? flyAway(all, gone, view) : all;
+  },
+  lights: lightsAt, shake: shakeAt, shine: shineAt, fast: isFast, fullest: boom + 0.3,
+};
 /** The middle of the purse in the top bar of the page that comes next, in from the corner. */
 const purse = { x: 24, y: 28 };
 /** More pixels than this cost a phone its smoothness and cannot be seen. */
@@ -36,7 +43,7 @@ export function placeRoom(room: HTMLElement, t: number) {
  */
 export function startCoinShow(host: HTMLElement, room: HTMLElement, sound: CoinSound | null, { onShown, onGone }: { onShown: () => void; onGone: () => void }): CoinShow | null {
   const canvas = document.createElement("canvas");
-  const toss = createCoinToss(canvas);
+  const toss = createCoinToss(canvas, firstCoins);
   if (!toss) return null;
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
   host.append(canvas);

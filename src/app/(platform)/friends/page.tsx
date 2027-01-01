@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { FriendsArena } from "@/features/friends";
+import { FriendsScreen } from "@/features/friends";
+import { fantasyRounds } from "@/mocks/fantasy";
 
 export const metadata: Metadata = {
-  title: "Friends Arena | StatOz",
-  description:
-    "Search the rival network by tag or username, add friends, and challenge them from a friends-scoped leaderboard.",
+  title: "Friends | StatOz Sports",
+  description: "Your friends by XP, and a duel with any of them in a quiz, a match or a fantasy team.",
 };
 
 export default function FriendsPage() {
-  return <FriendsArena />;
+  return <Suspense><FriendsScreen fantasy={fantasyRounds.filter(({ finished }) => !finished).map(({ matchId }) => matchId)} /></Suspense>;
 }

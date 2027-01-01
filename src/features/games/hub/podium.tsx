@@ -24,6 +24,8 @@ export type PodiumProps = {
   sub?: string;
   /** Knowledge Arena only: the stars earned so far. */
   stars?: number;
+  /** Chooses the quiz instead of opening it. */
+  onPick?: () => void;
 };
 
 /**
@@ -31,13 +33,14 @@ export type PodiumProps = {
  * stage: no frame around the art, and one coin on the front that says where
  * you stand. All of it is the way in.
  */
-export function Podium({ game, status, title, logo = false, sub, stars = 0 }: PodiumProps) {
+export function Podium({ game, status, title, logo = false, sub, stars = 0, onPick }: PodiumProps) {
   const entry = gameRegistry[game];
   const session = useAuthSession();
   const requireAuth = useRequireAuth();
   const [lit, setLit] = useState(false);
   const locked = !entry.guestPlayable && session.status === "guest";
-  const name = quizName(game);
+  // Where it is chosen rather than opened, it may stand for another quiz than its own.
+  const name = onPick ? title : quizName(game);
   const standing = locked
     ? "Log in to play"
     : status.state === "done"
@@ -78,6 +81,7 @@ export function Podium({ game, status, title, logo = false, sub, stars = 0 }: Po
       </button>
     );
   }
+  if (onPick) return <button type="button" {...shared} onClick={onPick}>{body}</button>;
   return (
     <Link href={entry.href} {...shared}>
       {body}

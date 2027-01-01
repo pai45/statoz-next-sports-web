@@ -29,7 +29,6 @@
 
 .cheer { top: var(--stand); left: var(--cx); width: var(--bust); aspect-ratio: 1; translate: -50% 0; }
 .cheer i { position: absolute; inset: 0; opacity: 0; background: conic-gradient(#fdc700, #fff, #5cdfff, #fff, #fdc700); clip-path: polygon(evenodd, 29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%, 29% 0, 31% 5%, 5% 31%, 5% 69%, 31% 95%, 69% 95%, 95% 69%, 95% 31%, 69% 5%, 31% 5%); }
-.cheer img { position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; opacity: 0; }
 
 /* Beside the things for sale: the banner runs out before it reaches them, and the floor is a mirror. */
 @media (min-width: 900px), (orientation: landscape) and (max-height: 540px) {
@@ -52,10 +51,8 @@
   .who img { animation: on 420ms cubic-bezier(.2, 1.5, .4, 1); }
   .rays { animation: burst 620ms cubic-bezier(.2, 1.2, .4, 1); }
   .cheer i { animation: ring 800ms ease-out; }
-  .cheer img { animation: in 620ms cubic-bezier(.5, 0, .7, 1) var(--wait); }
 }
 @keyframes fade { from { opacity: 0; } }
 @keyframes on { from { opacity: 0; scale: 1.18; } }
 @keyframes burst { from { opacity: 0; scale: .4; } }
 @keyframes ring { from { opacity: 1; transform: scale(.9); } to { opacity: 0; transform: scale(1.9); } }
-@keyframes in { 0% { opacity: 0; transform: translate(var(--x), 190px) scale(.7); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -20px) scale(1.1); } }

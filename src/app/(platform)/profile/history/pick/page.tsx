@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ProfileHistoryScreen } from "@/features/profile";
+import { ProfileHistoryScreen } from "@/features/profile/history/history-screen";
 
 export const metadata: Metadata = {
   title: "Pick History | StatOz",

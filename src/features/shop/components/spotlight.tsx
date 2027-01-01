@@ -14,13 +14,13 @@ export function Hall({ className }: { className?: string }) {
   return <div className={`${styles.hall} ${className ?? ""}`} style={{ "--stands": `url("${publicAsset("/assets/backgrounds/hub/trending-wide.svg")}")` } as CSSProperties} aria-hidden />;
 }
 
-/** The player's face in their frame. */
-export function Bust({ avatarId, frameId, alt = "", className }: { avatarId: string | null; frameId: string | null; alt?: string; className?: string }) {
+/** The player's face in their frame. `src` is the picture itself, for somebody whose face is known by their name. */
+export function Bust({ avatarId = null, src, frameId, alt = "", className }: { avatarId?: string | null; src?: string; frameId: string | null; alt?: string; className?: string }) {
   return (
     <span className={`${styles.bust} ${className ?? ""}`}>
       <span className={styles.mug} data-bare={frameId ? undefined : true}>
         {/* eslint-disable-next-line @next/next/no-img-element -- already at the size it is shown */}
-        <img key={avatarId} src={publicAsset(avatarFace(avatarId ?? undefined))} alt={alt} />
+        <img key={src ?? avatarId} src={publicAsset(src ?? avatarFace(avatarId ?? undefined))} alt={alt} />
       </span>
       {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing */}
       {frameId ? <img key={frameId} className={styles.frame} src={publicAsset(frameArt(frameId))} alt="" /> : null}

@@ -1,69 +1,27 @@
-import type { GlyphName, PaletteName } from "@statoz/design-system/web";
+import type { GlyphName } from "@statoz/design-system/web";
 
-/**
- * The playable modes that carry a guide, in the order the hub lists them.
- *
- * The app keys its guides by enum index and warns that new modes must be
- * appended. A slug is a stabler key than a position, so each guide names
- * itself — and names itself the way the rest of the web already names that
- * game, which is what lets a lobby link straight to its own guide.
- */
-export type HowToPlayMode =
-  | "predict"
-  | "pick"
-  | "fantasy"
-  | "quiz-duel"
-  | "daily-quiz"
-  | "quiz-paths"
-  | "guess-player"
-  | "who-are-ya"
-  | "higher-lower"
-  | "football-grid"
-  | "connections"
-  | "football-bingo";
+import type { GameFormat } from "@/features/games/types";
 
-/**
- * Which palette token drives a guide's edges, tiles and step numbers.
- *
- * The whole palette, not a hand-picked subset: the modes take accents, but the
- * bingo lives counter takes danger.
- */
-export type GuideAccent = PaletteName;
+/** The guides, by the name in their address. A quiz is called what the rest of the site calls it. */
+export type GuideId =
+  | "predict" | "pick" | "fantasy" | "duels"
+  | "daily-quiz" | "quiz-paths" | "guess-player" | "who-are-ya" | "higher-lower" | "football-grid" | "connections" | "football-bingo"
+  | "coins" | "streaks" | "levels";
 
-/** One cell of the three-up strip that opens a guide: the mode at a glance. */
-export type GuideStat = {
-  icon: GlyphName;
-  label: string;
-  sub: string;
-  accent: GuideAccent;
-};
+export const guideGroups = ["Play", "Quizzes", "You"] as const;
+export type GuideGroup = (typeof guideGroups)[number];
 
-/** One numbered move in HOW IT WORKS. */
-export type GuideStep = {
+export type Guide = {
+  id: GuideId;
   title: string;
-  body: string;
-};
-
-/** One rule worth knowing that is not a step. */
-export type GuideFact = {
+  group: GuideGroup;
   icon: GlyphName;
-  label: string;
-  body: string;
-};
-
-export type ModeGuide = {
-  id: HowToPlayMode;
-  /** Display name, on the hub card and as the guide's own title. */
-  title: string;
-  /** The hub card's one-line pitch. */
-  tagline: string;
-  /** The guide header's `// SUB LINE`. */
-  subtitle: string;
-  /** What the mode is for, in a sentence or two. */
-  purpose: string;
-  icon: GlyphName;
-  accent: GuideAccent;
-  stats: GuideStat[];
-  steps: GuideStep[];
-  facts: GuideFact[];
+  /** One line for search engines. The page does not show it. */
+  about: string;
+  /** What you do, in order. Each has its picture in guide-pictures.tsx. */
+  steps: readonly string[];
+  /** The one rule that is not a step. */
+  note?: string;
+  /** Its button: a page, or the quiz of this kind in the player's own sport. */
+  go: { label: string; href: string } | { label: string; format: GameFormat };
 };

@@ -6,7 +6,7 @@ import type { Sport } from "@/domain/sports";
 import { clubByKey } from "@/mocks/onboarding/followable-leagues";
 import { randomPlayerTag } from "@/shared/utils";
 
-import type { ProfileIdentity } from "../types";
+import type { Clock, ProfileIdentity } from "../types";
 
 /**
  * Who the player is, kept in this browser.
@@ -34,6 +34,11 @@ const noIdentity: ProfileIdentity = Object.freeze({
   clubs: Object.freeze([]) as unknown as string[],
   playerTag: null,
   timeZoneId: null,
+  clock: "24",
+  title: null,
+  pins: Object.freeze([]) as unknown as string[],
+  medalsSeen: null,
+  levelsTaken: Object.freeze([]) as unknown as number[],
 });
 
 /**
@@ -63,6 +68,7 @@ function parse(raw: string): ProfileIdentity {
   const strings = (value: unknown) => (Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string") : []);
   // Before 2027 a profile held one club per league, and two leagues went by other ids.
   const league = (id: string) => ({ "23810": "t20i", formula1: "f1" })[id] ?? id;
+  const numbers = (value: unknown) => (value && typeof value === "object" ? Object.entries(value).filter((entry): entry is [string, number] => Number.isInteger(entry[1])) : []);
   const clubs = Array.isArray(record.clubs) ? strings(record.clubs) : Object.entries(record.favoriteTeams ?? {}).map(([id, team]) => `${league(id)}/${team}`);
 
   return {
@@ -77,6 +83,11 @@ function parse(raw: string): ProfileIdentity {
     clubs: clubs.filter((key) => clubByKey(key)),
     playerTag: typeof record.playerTag === "string" ? record.playerTag : null,
     timeZoneId: typeof record.timeZoneId === "string" ? record.timeZoneId : null,
+    clock: record.clock === "12" ? "12" : "24",
+    title: typeof record.title === "string" ? record.title : null,
+    pins: strings(record.pins),
+    medalsSeen: record.medalsSeen ? Object.fromEntries(numbers(record.medalsSeen)) : null,
+    levelsTaken: numbers(record.levelsTaken).map(([, level]) => level),
   };
 }
 
@@ -184,8 +195,37 @@ export function saveBanner(bannerId: string): void {
   patch({ bannerId });
 }
 
+export function saveName(displayName: string): void {
+  patch({ displayName: displayName.trim() });
+}
+
 export function saveTimeZone(timeZoneId: string): void {
   patch({ timeZoneId });
+}
+
+export function saveClock(clock: Clock): void {
+  patch({ clock });
+}
+
+export function saveTitle(title: string | null): void {
+  patch({ title });
+}
+
+/** Hangs a medal on the stage. Three fit: two on the stage and a third on the pass. */
+export function pinMedal(id: string, hanging: readonly string[]): void {
+  patch({ pins: [id, ...hanging.filter((other) => other !== id)].slice(0, 3) });
+}
+
+export function saveMedalsSeen(medalsSeen: Record<string, number>): void {
+  patch({ medalsSeen });
+}
+
+/** False when its coins were taken before. */
+export function takeLevel(level: number): boolean {
+  const { levelsTaken } = getSnapshot();
+  if (levelsTaken.includes(level)) return false;
+  patch({ levelsTaken: [...levelsTaken, level] });
+  return true;
 }
 
 /** The leagues you follow are your clubs', and your sport is your first club's. */

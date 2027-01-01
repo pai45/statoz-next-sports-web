@@ -12,23 +12,15 @@ const src = fileURLToPath(new URL('../../src/', import.meta.url));
 const slashed = new Set([
   'features/cards-decks/components/deck-editor.tsx',
   'features/cards-decks/components/deck-locker.tsx',
-  'features/friends/components/friend-request-sent.tsx',
-  'features/friends/components/friends-arena.tsx',
-  'features/friends/components/referral-screen.tsx',
   'features/games/components/game-launcher.tsx',
   'features/games/penalty-shootout/components/kick-phase.tsx',
   'features/games/penalty-shootout/components/lineup-phase.tsx',
   'features/games/pitch-duel/components/pitch-duel-how-to.tsx',
   'features/games/shared/components/match-chrome.tsx',
   'features/games/shared/components/matchmaking/game-matchmaking-view.tsx',
-  'features/how-to-play/data/guides.ts',
-  'features/how-to-play/data/quiz-guides.ts',
-  'features/how-to-play/types.ts',
   'features/matches/components/match-search-screen.tsx',
   'features/profile/components/all-cards-screen.tsx',
   'features/profile/components/loadout-card.tsx',
-  'features/profile/components/talk-to-statoz.tsx',
-  'features/profile/data/support-channels.ts',
 ]);
 
 const missing = new Set([

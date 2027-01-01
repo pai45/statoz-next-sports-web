@@ -9,6 +9,8 @@ import type { AuthHeroMedia } from "../types";
 export type AuthHeroProps = {
   media: AuthHeroMedia | null;
   className?: string;
+  /** Only the picture, for when something stands in front of it. */
+  still?: boolean;
 };
 
 const MOBILE = "(max-width: 1023px)";
@@ -26,7 +28,7 @@ function readPreferences() {
 }
 
 /** Mount only the active composition, after reading the browser's preferences. */
-export function AuthHero({ media, className }: AuthHeroProps) {
+export function AuthHero({ media, className, still }: AuthHeroProps) {
   const preferences = useSyncExternalStore(subscribePreferences, readPreferences, () => "pending");
   const [mobile, reducedMotion] = preferences.split(":").map((value) => value === "true");
   const source = mobile && media?.mobile ? media.mobile : media;
@@ -50,7 +52,7 @@ export function AuthHero({ media, className }: AuthHeroProps) {
               />
             </picture>
           )}
-          {preferences !== "pending" && source && (
+          {preferences !== "pending" && source && !still && (
             <HeroVideo
               key={`${source.src}:${reducedMotion}`}
               source={source}

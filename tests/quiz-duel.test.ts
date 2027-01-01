@@ -78,7 +78,7 @@ test("the history is finished quizzes only, newest day first, and only today's o
   const plays = quizHistory(records, [duel({ startedAt: yesterday.getTime() }), duel({ seed: "half00", mine: [] })], today);
   assert.deepEqual(plays.map(({ name, dayKey, score, tone }) => [name, dayKey, score, tone]), [
     ["Daily Quiz", today, "5/5", "hit"],
-    ["Quiz Duel", dayKeyFor(yesterday), "3–1", "hit"],
+    ["Five Questions", dayKeyFor(yesterday), "3–1", "hit"],
     ["Daily Quiz", "2026-12-30", "2/5", undefined],
   ]);
   assert.equal(plays[0].href, "/play/daily-quiz/football");

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SyncAltIcon } from "@statoz/design-system/web";
 import { Button } from "@/design-system/components/actions/button/button";
 import type { Sport } from "@/domain/sports";
+import { DuelRow } from "@/features/duels/components/duel-row";
 import { usePrefersReducedMotion } from "@/shared/hooks";
 
 import { DailyFrame, DailyIntro, DailyNotice, DailyResult, DailyStats } from "../../daily/components/daily-kit";
@@ -227,6 +228,7 @@ function Result({ dayKey, puzzle, day }: { dayKey: string; puzzle: ConnectionsPu
         heading={perfect ? "Perfect" : won ? "All four found" : "Out of mistakes"}
         nextLabel="Next puzzle in"
         shareText={shareText}
+        actions={<DuelRow game="football-connections" />}
         score={
           <div className={round.scoreCard} data-perfect={perfect}>
             <p className={round.scoreCaption}>Today’s clubs</p>

@@ -111,7 +111,7 @@
 .key { display: grid; place-items: center; min-height: var(--key); padding: 6px 40px; font-size: clamp(.9375rem, 1.95dvh, 1.125rem); font-weight: var(--ds-weight-bold); line-height: 1.2; text-wrap: balance; }
 .key:not(:disabled):hover { --edge: var(--cyan); --face: color-mix(in srgb, var(--cyan) 24%, var(--ds-color-background-elevated)); }
 .key:not(:disabled):active, .path:active { transform: translateY(3px); }
-.key svg { position: absolute; top: calc(50% - 12px); right: 14px; }
+.key > svg { position: absolute; top: calc(50% - 12px); right: 14px; }
 .key[data-state="picked"] { --edge: #fff; --face: color-mix(in srgb, var(--cyan) 46%, var(--page)); --low: color-mix(in srgb, var(--cyan) 30%, var(--page)); }
 .key[data-state="hit"] { --edge: color-mix(in srgb, var(--hit) 60%, #fff); --face: var(--hit); --low: color-mix(in srgb, var(--hit) 86%, #000); --lip: color-mix(in srgb, var(--hit) 50%, #000); color: var(--ds-color-text-inverse); }
 .key[data-state="miss"] { --edge: color-mix(in srgb, var(--miss) 70%, #fff); --face: color-mix(in srgb, var(--miss) 62%, #000); --low: color-mix(in srgb, var(--miss) 48%, #000); --lip: color-mix(in srgb, var(--miss) 30%, #000); }
@@ -223,7 +223,7 @@
 @media (width < 24rem) {
   .arena { --gap: 10px; --node: 24px; }
   .key { padding-inline: 32px; }
-  .key svg { right: 9px; width: 20px; }
+  .key > svg { right: 9px; width: 20px; }
   .cta { padding-inline: 46px; }
   .chase { right: 12px; width: 32px; }
 }

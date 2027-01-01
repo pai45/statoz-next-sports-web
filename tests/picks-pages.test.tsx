@@ -5,7 +5,7 @@ import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { marketCanBuy, type PickMarket, type PickPosition } from "../src/domain/predictions";
+import { marketCanBuy, ticketAnswers, type PickMarket, type PickPosition } from "../src/domain/predictions";
 import { AuthProvider } from "../src/features/auth/components/auth-provider";
 import { readEconomy } from "../src/features/economy";
 import { isDrawOutcome } from "../src/features/matches/market-team";
@@ -35,7 +35,8 @@ test("every pick has a page: each answer once, a chance or a result on it, and a
   for (const market of pickMarkets) {
     const html = page(market), text = seen(render(<MarketDetailScreen market={market} />));
     assert.equal(html.match(/<h1/g)?.length, 1, market.id);
-    assert.equal(html.match(/class="side"/g)?.length, market.outcomes.length, market.id);
+    // A season pick with a whole league in it has three sides and one for everybody else (title-picks.test.tsx).
+    assert.equal(html.match(/class="side"/g)?.length, Math.min(4, market.outcomes.length), market.id);
     assert.equal(/<form/.test(html), marketCanBuy(market), market.id);
     assert.equal(/>Won</.test(html), market.status === "settled", market.id);
     assert.doesNotMatch(text, /NaN|undefined|null|\[object|Invalid/, market.id);
@@ -46,11 +47,11 @@ test("every pick has a page: each answer once, a chance or a result on it, and a
 
 test("every answer has its own line on the chart, in a colour you can tell from the others", () => {
   for (const market of pickMarkets) {
-    const colors = lineColors(market), all = Object.values(colors);
-    assert.equal(all.length, market.outcomes.length, market.id);
+    const { shown } = ticketAnswers(market), all = Object.values(lineColors(market, shown));
+    assert.equal(all.length, shown.length, market.id);
     for (const [index, color] of all.entries()) for (const other of all.slice(index + 1)) assert.ok(apart(color, other) > 75, `${market.id}: ${color} and ${other}`);
     const ends = /class="ends"[^>]*>(.*?)<\/ul>/.exec(page(market))?.[1];
-    if (ends) assert.equal(ends.match(/<li/g)?.length, market.outcomes.length, market.id);
+    if (ends) assert.equal(ends.match(/<li/g)?.length, shown.length, market.id);
   }
 });
 

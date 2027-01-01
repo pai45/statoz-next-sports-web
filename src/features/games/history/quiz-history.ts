@@ -50,7 +50,7 @@ export function quizHistory(records: DailyRecords, duels: readonly Duel[], today
     const result = duelResult(duel), mine = rightIn(duel.mine);
     return {
       id: duel.id, sport: duel.sport, game: "duel", dayKey: dayKeyFor(new Date(duel.startedAt)),
-      name: "Quiz Duel",
+      name: "Five Questions",
       opponent: duel.opponent || undefined,
       score: result ? `${mine}–${rightIn(duel.theirs)}` : `${mine}/${duelLength}`,
       tone: result === "won" ? "hit" : result === "lost" ? "miss" : undefined,

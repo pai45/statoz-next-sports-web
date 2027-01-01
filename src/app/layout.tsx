@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 
 import { AuthProvider } from "@/features/auth";
 import { CoinRewardHost } from "@/features/economy/components/coin-reward-host";
+import { StillHost } from "@/features/shell/components/still-host";
 import { WelcomeBackHost } from "@/features/shell/components/welcome-back-host";
 import { StreakCelebrationHost } from "@/features/streaks";
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <StreakCelebrationHost />
           <CoinRewardHost />
           <WelcomeBackHost />
+          <StillHost />
         </AuthProvider>
       </body>
     </html>

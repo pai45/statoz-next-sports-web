@@ -7,7 +7,7 @@ import type { MatchDetailScoreboard, SportMatch } from "@/domain/matches";
 import { matchDemoAnchor } from "@/mocks/matches/anchor";
 
 import { TeamBadge } from "../components/team-badge";
-import { useBrowserTimeZone } from "../use-browser-time-zone";
+import { useBrowserTimeZone, useClockFormat } from "../use-browser-time-zone";
 import { leagueName } from "./labels";
 import { Back } from "./parts";
 import s from "./match-page.module.css";
@@ -16,13 +16,13 @@ type Side = "home" | "away";
 
 /** Kick-off in the reader's own time, the way the match cards show it. */
 export function useKickoff(match: Pick<SportMatch, "kickoff" | "playedAt" | "status">): { time: string; day: string | null } {
-  const timeZone = useBrowserTimeZone();
+  const timeZone = useBrowserTimeZone(), clock = useClockFormat();
   const format = (iso: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { ...options, timeZone }).format(new Date(iso));
   const when = match.playedAt ?? match.kickoff;
   const day = (iso: string) => format(iso, { weekday: "short", day: "numeric", month: "short" });
   const daysAhead = (count: number) => day(new Date(Date.parse(matchDemoAnchor) + count * 86_400_000).toISOString());
   return {
-    time: format(match.kickoff, { hour: "2-digit", minute: "2-digit", hour12: false }),
+    time: format(match.kickoff, clock),
     day: match.status === "live" ? null : match.status === "finished" ? day(when) : day(when) === daysAhead(0) ? "Today" : day(when) === daysAhead(1) ? "Tomorrow" : day(when),
   };
 }

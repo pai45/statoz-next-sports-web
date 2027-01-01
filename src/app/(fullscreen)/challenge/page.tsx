@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { QuizDuel } from "@/features/games/duel/components/quiz-duel";
 
 export const metadata: Metadata = {
-  title: "Quiz Duel | StatOz Sports",
+  title: "Five Questions | StatOz Sports",
   description: "Challenge a friend to the same five questions.",
 };
 

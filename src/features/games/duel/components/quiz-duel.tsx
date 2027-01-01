@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { accentVar, CheckIcon, ShareIcon } from "@statoz/design-system/web";
 import { sportOrder, type Sport } from "@/domain/sports";
@@ -23,14 +23,15 @@ import { Arena, BigScreen, Confetti, Cta, QuestionBoard, QuestionTrail, Top } fr
 import { ensureLoaded, poolFor } from "../../quiz/state/question-bank";
 import type { TriviaQuestion } from "../../quiz/types";
 import { Quiet, Score, Ways } from "../../shared/stage/stage";
-import { duelLength, duelQuestions, friendMarks, nameless, newSeed, readChallenge, rightIn, secondsIn, writeChallenge } from "../engine/duel";
+import { duelLength, duelQuestions, friendMarks, isSeed, nameless, newSeed, readChallenge, rightIn, secondsIn, writeChallenge } from "../engine/duel";
 import { duelId, duelResult, isDuelDone, openDuel, recordDuelAnswer, tallyAgainst, useDuels, type Duel } from "../state/duel-store";
 import styles from "./quiz-duel.module.css";
 
 /**
- * Quiz Duel, on the Daily Quiz's own screen: you against a friend on the same
+ * Five Questions, on the Daily Quiz's own screen: you against a friend on the same
  * five questions. `?friend=` names one from the list. `?c=` is a link somebody
  * sent, with the score to beat. `?duel=` is one from your history. Without any, you choose here.
+ * With a friend, `&seed=` is the duel they asked you for and `&go=1` starts it straight away.
  */
 export function QuizDuel() {
   const router = useRouter();
@@ -40,6 +41,8 @@ export function QuizDuel() {
   const asked = params.get("friend");
   const named = asked && rivalSeedByName(asked) ? asked : null;
   const wanted = sportOrder.find((one) => one === params.get("sport")) ?? null;
+  const asking = named && isSeed(params.get("seed")) ? params.get("seed") : null;
+  const go = params.get("go") === "1" && named !== null;
 
   const duels = useDuels();
   const { friends } = useFriends();
@@ -48,8 +51,8 @@ export function QuizDuel() {
 
   const [chosenSport, setSport] = useState<Sport | null>(null);
   const [chosen, setChosen] = useState<{ friend: string | null } | null>(null);
-  const [id, setId] = useState(params.get("duel"));
-  const [playing, setPlaying] = useState(false);
+  const [id, setId] = useState(params.get("duel") ?? (asking && duelId("friend", asking)));
+  const [playing, setPlaying] = useState(() => go && !duels.some((duel) => duel.id === id && isDuelDone(duel)));
   /** Played just now, so it may be celebrated. */
   const [fresh, setFresh] = useState(false);
   /** A received link has been answered with a new duel. */
@@ -68,6 +71,15 @@ export function QuizDuel() {
     () => (open && ready ? duelQuestions(sport, open.seed, Object.fromEntries(dailyQuizMix.map(({ mode }) => [mode, poolFor(sport, mode)]))) : []),
     [open, ready, sport],
   );
+
+  const started = useRef(false);
+  useEffect(() => {
+    if (!go || started.current) return;
+    started.current = true;
+    if (open || !named) return;
+    const seed = asking ?? newSeed();
+    openDuel({ kind: "friend", sport, seed, opponent: named, theirs: friendMarks(named, seed) });
+  }, [go, open, named, asking, sport]);
 
   const leave = () => (window.history.length > 1 ? router.back() : router.push("/quiz"));
   const stage = { sport, room: "daily-quiz", tone: accentVar("violet") } as const;
@@ -100,7 +112,7 @@ export function QuizDuel() {
     return (
       <Arena {...stage} phase="start">
         <div className={arena.game}>
-          <Top backLabel="Leave Quiz Duel" onBack={leave} />
+          <Top backLabel="Leave Five Questions" onBack={leave} />
           <BigScreen><p className={arena.question}>This challenge link is incomplete</p><p className={arena.line}>Ask your friend to send it again</p></BigScreen>
           <div className={arena.start}><Cta title="Start your own" onPress={() => router.replace("/challenge")} /></div>
         </div>
@@ -113,12 +125,12 @@ export function QuizDuel() {
       <Arena {...stage} phase="play">
         <DailyPlay
           key={open.id}
-          name="Quiz Duel"
+          name="Five Questions"
           title={open.kind === "sent" ? undefined : (answers) => <Running mine={answers.filter(Boolean).length} theirs={rightIn(open.theirs.slice(0, answers.length))} name={open.opponent} />}
           paid={false}
           questions={questions}
           previous={open.mine.map((answer) => answer.correct)}
-          onAnswer={({ picked, correct, seconds }, index) => recordDuelAnswer(open.id, index, { picked, correct, seconds })}
+          onAnswer={({ picked, correct, seconds }, index) => { setId(open.id); recordDuelAnswer(open.id, index, { picked, correct, seconds }); }}
           onLeave={leave}
           onDone={() => { setPlaying(false); setFresh(true); }}
         />
@@ -141,9 +153,9 @@ export function QuizDuel() {
   return (
     <Arena {...stage} phase="start">
       <div className={arena.game}>
-        <Top backLabel="Leave Quiz Duel" onBack={leave} />
+        <Top backLabel="Leave Five Questions" onBack={leave} />
         <BigScreen>
-          <h1 className={`${arena.logo} ${styles.name}`}>Quiz Duel</h1>
+          <h1 className={`${arena.logo} ${styles.name}`}>Five Questions</h1>
           <Versus you={me.avatarSrc} them={them} />
           <p className={arena.line} role="status">
             {failed ? "The questions didn’t load"
@@ -243,14 +255,14 @@ function Result({ duel, questions, fresh, duels, you, yourName, onLeave, onAgain
 
   async function send() {
     const url = `${window.location.origin}${basePath}/challenge?c=${encodeURIComponent(writeChallenge({ sport: duel.sport, seed: duel.seed, name: yourName, marks: duel.mine }))}`;
-    setShared(await shareResult(`I got ${mine} of ${duelLength} in a StatOz ${labelFor(duel.sport)} Quiz Duel. Beat it: ${url}`));
+    setShared(await shareResult(`I got ${mine} of ${duelLength} in Five Questions, StatOz ${labelFor(duel.sport)}. Beat it: ${url}`));
   }
 
   return (
     <div className={arena.game}>
       <Top
-        title={other ? <span className={styles.other}>{other.correct ? <CheckIcon size={16} aria-hidden /> : null}{other.correct ? `${duel.opponent} got it in ${other.seconds}s` : `${duel.opponent} missed it`}</span> : "Quiz Duel"}
-        backLabel={shown === null ? "Leave Quiz Duel" : "Back to the result"}
+        title={other ? <span className={styles.other}>{other.correct ? <CheckIcon size={16} aria-hidden /> : null}{other.correct ? `${duel.opponent} got it in ${other.seconds}s` : `${duel.opponent} missed it`}</span> : "Five Questions"}
+        backLabel={shown === null ? "Leave Five Questions" : "Back to the result"}
         onBack={() => (shown === null ? onLeave() : setShown(null))}
       />
       {shown !== null && questions[shown] ? (

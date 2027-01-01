@@ -40,7 +40,7 @@ export function PlatformTopBar({ coins }: PlatformTopBarProps) {
         <BrandIcon name="logo" size={36} alt="" />
         <span>StatOz<small>SPORTS</small></span>
       </Link>
-      {/* Coins won or bought fly to the coin in here (shop/lib/coin-flight.ts), 18px in from the left. A guest has none yet: the first ones come with signing up. */}
+      {/* Coins bought fly to the coin in here, and coins spent leave from it (shop/components/moment.tsx), 18px in from the left. A guest has none yet: the first ones come with signing up. */}
       {session.status === "authenticated" ? <Link href="/shop?tab=coins" className={styles.purse} data-purse aria-label={`${formatInt(purse)} Oz Coins. Add coins`}>
         <BrandIcon name="ozCoins" size={24} alt="" /><b>{purse < longCount ? formatInt(purse) : formatOzCompact(purse)}</b><i aria-hidden="true" />
       </Link> : null}

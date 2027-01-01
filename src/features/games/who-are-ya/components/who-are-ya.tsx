@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import type { Sport } from "@/domain/sports";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
+import { DuelRow } from "@/features/duels/components/duel-row";
 import { sportForGame } from "@/mocks/games";
 
 import type { GameLauncherProps } from "../../components/game-launcher";
@@ -139,6 +140,7 @@ function After({ sport, dayKey, won, rows }: { sport: WhoAreYaSport; dayKey: str
     <>
       <Cta title={shared === "copied" ? "Copied" : shared === "shared" ? "Shared" : "Share"} onPress={async () => setShared(await shareResult(text))} />
       <div className={styles.ways}>
+        <DuelRow game={`${sport}-who-are-ya`} />
         <Link href={`/quiz/${sport}`} className={styles.quiet}>
           More games
         </Link>

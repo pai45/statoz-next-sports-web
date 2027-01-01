@@ -1,0 +1,39 @@
+/*
+ * A guest's own card. It is 244 by 336 of `--unit`, which is 1px unless the
+ * page that shows it says otherwise, so it is the same drawing at any size.
+ */
+.card {
+  --u: var(--unit, 1px);
+  --gild: linear-gradient(150deg, #fff6cf, #fdc700 34%, #9a5b00 68%, #ffdf6b);
+  position: relative; width: calc(244 * var(--u)); height: calc(336 * var(--u)); transform-style: preserve-3d; color: #fff;
+}
+.front, .back { --at: calc(13 * var(--u)); position: absolute; inset: 0; backface-visibility: hidden; clip-path: polygon(var(--at) 0, calc(100% - var(--at)) 0, 100% var(--at), 100% calc(100% - var(--at)), calc(100% - var(--at)) 100%, var(--at) 100%, 0 calc(100% - var(--at)), 0 var(--at)); background: var(--gild); }
+.back { transform: rotateY(180deg); }
+.face, .back > div { --at: calc(12 * var(--u)); position: absolute; inset: max(1px, calc(2 * var(--u))); overflow: hidden; isolation: isolate; clip-path: polygon(var(--at) 0, calc(100% - var(--at)) 0, 100% var(--at), 100% calc(100% - var(--at)), calc(100% - var(--at)) 100%, var(--at) 100%, 0 calc(100% - var(--at)), 0 var(--at)); background: linear-gradient(#14233c, #0c1526); }
+.back > div { display: grid; place-items: center; background: radial-gradient(70% 50% at 50% 46%, #1d4a86, transparent), repeating-linear-gradient(125deg, transparent 0 13px, rgb(92 223 255 / 7%) 13px 14px), #0b1428; }
+.label { position: absolute; top: 0; left: 13px; display: flex; align-items: center; height: 34px; color: #fdc700; font: 800 11px/1 var(--ds-font-display); letter-spacing: .07em; text-transform: uppercase; }
+.logo { position: absolute; top: calc(8 * var(--u)); right: calc(11 * var(--u)); width: calc(19 * var(--u)); height: auto; }
+
+.picture { position: absolute; top: calc(34 * var(--u)); left: calc(10 * var(--u)); width: calc(220 * var(--u)); height: calc(238 * var(--u)); overflow: hidden; background: #071022; }
+.picture img { position: absolute; top: 0; left: 0; width: 100%; height: calc(241 * var(--u)); max-width: none; }
+.picture::before, .picture::after { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: calc(16 * var(--u)); height: calc(16 * var(--u)); border: solid #fdc700; border-width: max(1px, calc(1.5 * var(--u))) 0 0 max(1px, calc(1.5 * var(--u))); }
+.picture::after { inset: auto 0 0 auto; rotate: 180deg; }
+
+/* StatOz's blue, violet and gold in the foil; it runs as the card turns. */
+.foil { position: absolute; inset: 0; opacity: .58; mix-blend-mode: color-dodge; background-image: repeating-linear-gradient(112deg, transparent 0 22px, rgb(92 223 255 / 26%) 40px, rgb(168 120 255 / 24%) 56px, rgb(253 199 0 / 26%) 72px, transparent 92px 120px), repeating-linear-gradient(64deg, transparent 0 40px, rgb(255 255 255 / 10%) 54px, transparent 68px 110px); }
+.glare { position: absolute; inset: -40px; background: radial-gradient(46% 34% at 32% 22%, rgb(255 255 255 / 15%), transparent); }
+.sweep { position: absolute; top: -10px; left: 0; width: 90px; height: 360px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 34%), transparent); transform: translateX(-170px) skewX(-18deg); }
+.white { position: absolute; inset: 0; opacity: 0; background: #fff; }
+.name { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(6 * var(--u)); height: calc(60 * var(--u)); font: 900 calc(25 * var(--u))/1 var(--ds-font-display); letter-spacing: .06em; text-transform: uppercase; }
+.name::after { content: ""; width: calc(26 * var(--u)); height: max(1.5px, calc(3 * var(--u))); background: #fdc700; }
+
+.ask { position: absolute; top: 218px; left: 34px; width: 176px; font: 600 14px/20px var(--ds-font-body); text-align: center; text-shadow: 0 1px 4px #000; transition: opacity .15s; }
+.ask svg { display: block; width: 176px; height: 24px; fill: none; stroke: rgb(255 255 255 / 75%); stroke-width: 1.5; }
+.ask svg path:first-child { stroke: #fdc700; stroke-width: 2.4; stroke-linecap: square; }
+.ask span { display: block; padding-left: 20px; }
+.example { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #ffe17a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.example path { opacity: 0; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 calc(1.5 * var(--u)) 1px rgb(40 18 0 / 70%)); }
+/* The pen is the pointer here, and a finger writes in place of scrolling. */
+.ink[data-live] { pointer-events: auto; touch-action: none; cursor: none; }
+.pen { position: absolute; top: -10px; left: 0; width: 138px; height: 20px; overflow: visible; transform-origin: 0 50%; pointer-events: none; }

@@ -1,37 +1,9 @@
 /**
- * The friends feature's public API.
- *
- * The arena and the referral screen it opens, plus the two stores behind them —
- * who you have bookmarked, and where your invites have got to.
+ * The friends feature's public API: the page, and the two stores behind it —
+ * who your friends are, and the invite you sent.
  */
-export { FriendsArena } from "./components/friends-arena";
-export { ReferralScreen } from "./components/referral-screen";
-export { ReferralInviteCard } from "./components/referral-invite-card";
-export { FriendRequestSent } from "./components/friend-request-sent";
+export { FriendsScreen } from "./components/friends-screen";
 
-export {
-  addFriend,
-  isFriend,
-  readFriends,
-  removeFriend,
-  resetFriends,
-  toggleFriend,
-  useFriendCounts,
-  useFriends,
-  type FriendCounts,
-  type FriendsSnapshot,
-} from "./state/friends-store";
+export { addFriend, isFriend, readFriends, removeFriend, resetFriends, toggleFriend, useFriends, type FriendsSnapshot } from "./state/friends-store";
 
-export {
-  readReferrals,
-  referralLink,
-  referralRewardOz,
-  referralTotals,
-  resetReferrals,
-  simulateFriendJoined,
-  useReferralTotals,
-  useReferrals,
-  type ReferralsSnapshot,
-} from "./state/referral-store";
-
-export type { ReferralEntry, ReferralStatus, ReferralTotals } from "./types";
+export { inviteCoins, inviteLink, isAnswered, noteInviteSent, useInvites, welcomeFriend, type Invites } from "./state/referral-store";

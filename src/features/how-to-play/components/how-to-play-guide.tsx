@@ -1,148 +1,37 @@
-import { typography } from "@statoz/design-system/web/tokens/typography";
-import Link from "next/link";
-import type { CSSProperties } from "react";
+"use client";
 
-import {
-  AccentPanel,
-  ChevronLeftIcon,
-  Glyph,
-  GlyphTile,
-  paletteVar,
-} from "@statoz/design-system/web";
+import { ChevronRightIcon } from "@statoz/design-system/web";
+import { quizzesFor } from "@/features/games/hub/rows";
+import type { GameFormat } from "@/features/games/types";
+import { useProfileIdentity } from "@/features/profile/state/profile-identity";
+import { gameRegistry } from "@/mocks/games";
+import { Head, Key, Page, Quiet } from "@/shared/ui";
 
-import type { GuideFact, GuideStat, GuideStep, ModeGuide } from "../types";
-import { accentStyle, SectionLabel } from "./guide-parts";
-import styles from "./how-to-play.module.css";
+import { guideAfter } from "../data/guides";
+import type { Guide } from "../types";
+import { guidePictures } from "./guide-pictures";
+import s from "./how-to-play.module.css";
+import { TryPick } from "./try-pick";
 
-/**
- * One mode's reference page: what it is, three facts at a glance, the numbered
- * run of play, and the rules that are not steps — the app's order exactly.
- *
- * A phone reads it straight down. On a desktop the steps take a column of their
- * own beside the other two, because they are much the longest thing here and
- * would otherwise leave the rest of the page empty.
- */
-export function HowToPlayGuide({ guide }: { guide: ModeGuide }) {
-  const accent = paletteVar(guide.accent);
-
+/** Three steps, each with what it looks like, one rule, and the way to do it. */
+export function HowToPlayGuide({ guide }: { guide: Guide }) {
+  const { title, steps, note, go } = guide, pictures = guidePictures[guide.id], after = guideAfter(guide);
   return (
-    <div className="min-h-full bg-background text-default" style={accentStyle(guide.accent)}>
-      <header className="mx-auto flex min-h-14 w-full max-w-260 items-center gap-2 px-2 pt-2 lg:px-6 lg:pt-4">
-        <Link
-          href="/how-to-play"
-          aria-label="Back to How To Play"
-          className="grid h-9 w-9 place-items-center text-default hover:bg-overlay-subtle"
-        >
-          <ChevronLeftIcon size={22} />
-        </Link>
-        <div className="min-w-0">
-          <h1
-            className="truncate font-display font-black leading-none"
-            style={{
-              fontSize: typography.sizeRem.p19,
-              color: accent,
-              letterSpacing: "var(--ds-tracking-label)",
-            }}
-          >
-            {guide.title}
-          </h1>
-          <p
-            className="mt-1 font-display font-black leading-none text-muted"
-            style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-ultra)" }}
-          >
-            {guide.subtitle}
-          </p>
-        </div>
-      </header>
-
-      <div className={styles.guidePage}>
-        <div className={styles.introBlock}>
-          <AccentPanel accent={accent}>
-            <div className={styles.headerRow}>
-              <GlyphTile icon={guide.icon} accent={accent} size={48} />
-              <div className="min-w-0 flex-1">
-                <h2 className={styles.headerTitle}>{guide.title}</h2>
-                <p className={styles.headerPurpose}>{guide.purpose}</p>
-              </div>
-            </div>
-          </AccentPanel>
-
-          <div className={styles.overview}>
-            {guide.stats.map((stat) => (
-              <StatCell key={stat.label} stat={stat} />
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.stepsBlock}>
-          <AccentPanel accent={accent}>
-            <div className={styles.panelBody}>
-              <SectionLabel label="How It Works" />
-              <ol className={styles.steps}>
-                {guide.steps.map((step, index) => (
-                  <StepTile key={step.title} index={index + 1} step={step} />
-                ))}
-              </ol>
-            </div>
-          </AccentPanel>
-        </div>
-
-        <div className={styles.factsBlock}>
-          <AccentPanel accent={accent}>
-            <div className={styles.panelBody}>
-              <SectionLabel label="Good to Know" />
-              <ul className={styles.facts}>
-                {guide.facts.map((fact, index) => (
-                  <li key={fact.label}>
-                    {index > 0 ? <hr className={`${styles.hairline} mb-2.5`} /> : null}
-                    <FactTile fact={fact} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </AccentPanel>
-        </div>
+    <Page>
+      <Head title={title} back="/how-to-play" backLabel="All guides" />
+      {steps.length ? <ol className={s.steps}>{steps.map((step, i) => <li key={step}><b aria-hidden>{i + 1}</b><strong>{step}</strong><span className={s.bit} aria-hidden>{pictures[i]}</span></li>)}</ol> : <TryPick />}
+      {note ? <p className={s.note}>{note}</p> : null}
+      <div className={s.go}>
+        {"href" in go ? <Key href={go.href}>{go.label}</Key> : <PlayKey format={go.format}>{go.label}</PlayKey>}
+        <Quiet href={`/how-to-play/${after.id}`}>{after.title}<ChevronRightIcon size={18} aria-hidden /></Quiet>
       </div>
-    </div>
+    </Page>
   );
 }
 
-/** One cell of the three-up strip. Each carries its own accent, not the guide's. */
-function StatCell({ stat }: { stat: GuideStat }) {
-  return (
-    <div
-      className={styles.statCell}
-      style={{ "--stat-accent": paletteVar(stat.accent) } as CSSProperties}
-    >
-      <Glyph name={stat.icon} size={22} className={styles.statGlyph} aria-hidden="true" />
-      <p className={styles.statLabel}>{stat.label}</p>
-      <p className={styles.statSub}>{stat.sub}</p>
-    </div>
-  );
-}
-
-function StepTile({ index, step }: { index: number; step: GuideStep }) {
-  return (
-    <li className={styles.step}>
-      <span className={styles.stepIndex} aria-hidden="true">
-        {index}
-      </span>
-      <div className="min-w-0 flex-1">
-        <h3 className={styles.stepTitle}>{step.title}</h3>
-        <p className={styles.stepBody}>{step.body}</p>
-      </div>
-    </li>
-  );
-}
-
-function FactTile({ fact }: { fact: GuideFact }) {
-  return (
-    <div className={styles.fact}>
-      <Glyph name={fact.icon} size={16} className={styles.factGlyph} aria-hidden="true" />
-      <div className="min-w-0 flex-1">
-        <h3 className={styles.factLabel}>{fact.label}</h3>
-        <p className={styles.factBody}>{fact.body}</p>
-      </div>
-    </div>
-  );
+/** The quiz of this kind in the sport they play most, or in football where theirs has none. */
+function PlayKey({ format, children }: { format: GameFormat; children: string }) {
+  const { primarySport } = useProfileIdentity();
+  const game = [...(primarySport ? quizzesFor(primarySport) : []), ...quizzesFor("football")].find((one) => gameRegistry[one].format === format);
+  return <Key href={game ? gameRegistry[game].href : "/quiz"}>{children}</Key>;
 }

@@ -7,7 +7,7 @@ import { seededPermutation, seededRandom } from "../../daily/seeded";
 import type { QuizMode, TriviaQuestion } from "../../quiz/types";
 
 /**
- * A Quiz Duel: two players, the same five questions. More right answers win,
+ * Five Questions: two players, the same five. More right answers win,
  * and when that is level the faster player does.
  *
  * There is no server, so everything both players need comes out of a short
@@ -25,6 +25,8 @@ const seedLength = 6;
 export function newSeed(random: () => number = Math.random): string {
   return Array.from({ length: seedLength }, () => Math.floor(random() * 36).toString(36)).join("");
 }
+
+export const isSeed = (seed: string | null | undefined): seed is string => /^[0-9a-z]{6}$/.test(seed ?? "");
 
 /** The seed's five questions, easy to hard, in the Daily Quiz's own mix. */
 export function duelQuestions(sport: Sport, seed: string, pools: Partial<Record<QuizMode, TriviaQuestion[]>>): TriviaQuestion[] {
@@ -73,7 +75,7 @@ export function writeChallenge({ sport, seed, name, marks }: Challenge): string 
 
 export function readChallenge(code: string): Challenge | null {
   const [sport, seed, marks, ...name] = code.split(".");
-  if (!sportOrder.includes(sport as Sport) || !/^[0-9a-z]{6}$/.test(seed ?? "") || !/^(?:[0-9a-f][rw]){5}$/.test(marks ?? "")) return null;
+  if (!sportOrder.includes(sport as Sport) || !isSeed(seed) || !/^(?:[0-9a-f][rw]){5}$/.test(marks ?? "")) return null;
   return {
     sport: sport as Sport,
     seed,

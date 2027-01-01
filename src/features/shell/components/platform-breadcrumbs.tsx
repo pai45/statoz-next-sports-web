@@ -50,9 +50,7 @@ export function breadcrumbsForPath(pathname: string, name?: string | null): Brea
         ? [HOME, { label: "DECK LOCKER", href: "/decks" }, { label: `${labelFor(detail)} LOADOUT` }]
         : [HOME, { label: "DECK LOCKER" }];
     case "friends":
-      return detail === "referrals"
-        ? [HOME, { label: "FRIENDS", href: "/friends" }, { label: "REFER A FRIEND" }]
-        : [HOME, { label: "PROFILE", href: "/profile" }, { label: "FRIENDS" }];
+      return [HOME, { label: "PROFILE", href: "/profile" }, { label: "FRIENDS" }];
     case "games":
       return [HOME, { label: `${labelFor(detail ?? "games")} GAMES` }];
     case "how-to-play":

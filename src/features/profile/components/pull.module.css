@@ -1,0 +1,5 @@
+/* You in gold from the left, them in cyan from the right. Whoever is behind is dimmed. */
+.pull { --gold: var(--ds-color-accent-gold); --cyan: var(--ds-color-accent-cyan); }
+.pull { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; row-gap: 5px; } .pull dt { grid-area: 1 / 2; color: #d3dced; font-size: 14px; font-weight: 600; text-align: center; } .pull dd { grid-area: 1 / 1; font-size: 18px; font-weight: 700; line-height: 1.3; } .pull dd + dd { grid-column: 3; text-align: right; } .pull [data-ahead] { color: var(--gold); } .pull dd + [data-ahead] { color: var(--cyan); }
+.pull::before, .pull::after { content: ""; grid-area: 2 / 1 / auto / -1; width: calc(var(--mine) + 1px); height: 10px; background: linear-gradient(90deg, #9a5b00, #fdc700); clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 0 100%); } .pull::after { justify-self: end; width: calc(100% - var(--mine) + 1px); background: linear-gradient(90deg, #5cdfff, #2b6dd0); clip-path: polygon(5px 0, 100% 0, 100% 100%, 0 100%); }
+.pull:not(:has(dt + [data-ahead]))::before, .pull:not(:has(dd + [data-ahead]))::after { opacity: .5; }

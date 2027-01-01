@@ -1,4 +1,5 @@
 import {matchDiscovery} from '@statoz/design-system/web/tokens/match-discovery.generated';
+import {clock24,type ClockFormat} from './clock-format';
 export function editorialStatus(status: string | undefined): string {
   return matchDiscovery.status[status as keyof typeof matchDiscovery.status] ?? "";
 }
@@ -16,7 +17,7 @@ export function deadlineLabel(iso: string | undefined, status: string | undefine
 }
 
 /** Hydration supplies the browser zone; invalid fixture times remain unavailable. */
-export function kickoffClock(iso:string,timeZone='UTC'):string {
+export function kickoffClock(iso:string,timeZone='UTC',clock:ClockFormat=clock24):string {
   const date=new Date(iso);if(!Number.isFinite(date.getTime()))return '';
-  return date.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone});
+  return date.toLocaleTimeString('en-GB',{...clock,timeZone});
 }

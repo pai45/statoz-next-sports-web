@@ -3,11 +3,10 @@
 import { useSyncExternalStore } from "react";
 
 import { sportOrder, type Sport } from "@/domain/sports";
-
 import { duelLength, resultOf, type DuelMark, type DuelResult } from "../engine/duel";
 
 /**
- * Every Quiz Duel played in this browser. An answer is saved as it lands, so a
+ * Every Five Questions played in this browser. An answer is saved as it lands, so a
  * duel that is left goes on at its next question and nobody gets a second look.
  */
 

@@ -4,7 +4,7 @@ import { teamPaletteRegistry } from "@/mocks/identity/team-palettes.generated";
 import { leagueById } from "@/mocks/matches/catalog";
 
 /** Teams the registry does not hold, or holds under a name too long for a ticket. */
-const known: Record<string, string> = { "Portland Trail Blazers": "Blazers", "Red Bull New York": "Red Bulls", "Desert Vipers": "Vipers" };
+const known: Record<string, string> = { "Portland Trail Blazers": "Blazers", "Red Bull New York": "Red Bulls", "Desert Vipers": "Vipers", "Paris Saint-Germain": "PSG", "Borussia Dortmund": "Dortmund", "Shakhtar Donetsk": "Shakhtar", "Slovan Bratislava": "Slovan" };
 const endings = / (?:FC|CF|Fire FC|Union|Revolution|Crew|Knight Riders|Warriorz)$/;
 
 /** A side as people say it: Man City, Bengaluru, Lakers. The full name decides, since two leagues can share a code. */

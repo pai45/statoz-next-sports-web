@@ -29,7 +29,7 @@ const rules: Array<[RegExp, Glyph]> = [
   [/^basketball\.main\.q2/, "hoop"], [/^basketball\.main\.q3/, "gap"],
   [/^cricket\.main\.q1/, "toss"], [/^cricket\.main\.q2/, "six"], [/^cricket\.main\.q4/, "bat"],
   [/^cricket\.events\.q1/, "bolt"], [/^cricket\.events\.q2/, "stumps"], [/^cricket\.events\.q3/, "clock"],
-  [/pole_wins/, "pole"], [/retirements/, "retired"], [/winning_gap/, "timer"], [/^(basketball|cricket|motorsport)\./, "trophy"],
+  [/pole_wins/, "pole"], [/retirements/, "retired"], [/winning_gap/, "timer"], [/^tennis\.main\.q2/, "clock"], [/^tennis\.main\.q3/, "gap"], [/^(basketball|cricket|motorsport|tennis)\./, "trophy"],
   [/^q3$|card/, "card"], [/corner/, "flag"], [/window|before_30|halftime/, "clock"], [/clean_sheet/, "shield"], [/foul/, "whistle"],
   [/shots|possession/, "target"], [/draw/, "level"], [/^q1$|result|wins_match|first_scorer_wins/, "trophy"], [/./, "ball"],
 ];

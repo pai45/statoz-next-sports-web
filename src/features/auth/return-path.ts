@@ -12,6 +12,9 @@ export function sanitizeReturnTo(value: string | null | undefined): string {
   }
 }
 
+/** Whether an address is the login page's. */
+export const isLogin = (pathname: string | null) => /^\/login\/?$/.test(pathname ?? "");
+
 export function loginHref(returnTo: string | null | undefined): string {
   return `/login?returnTo=${encodeURIComponent(sanitizeReturnTo(returnTo))}`;
 }

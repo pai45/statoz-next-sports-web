@@ -159,3 +159,12 @@ input[data-ds-input-field]:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The same, for somebody who turned the moving lights off on the site. */
+html[data-still] *,
+html[data-still] *::before,
+html[data-still] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

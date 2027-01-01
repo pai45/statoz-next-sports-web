@@ -47,9 +47,11 @@ const playerStorageKeys = [
   "statoz.next.sports-web.players.v1",
   "statoz.next.sports-web.fantasy.v1",
   "statoz.next.sports-web.predictions.v1",
-  "statoz.next.sports-web.xp-ledger.v1",
+  "statoz.next.sports-web.xp-days.v1",
   "statoz.next.sports-web.friends.v1",
   "statoz.next.sports-web.referrals.v1",
+  "statoz.next.sports-web.invites.v1",
+  "statoz.next.sports-web.friend-duels.v1",
   ...quizKeys,
 ] as const;
 /** What a guest has when they first log in moves in with them: the days of their streak, and the quizzes behind them. */
@@ -239,6 +241,37 @@ export function completeOnboarding(): void {
   writeDirectory({ ...accounts, [session.email]: { onboardingComplete: true } });
   cachedRaw = undefined;
   notify();
+}
+
+/** Everything kept about the player who is logged in, each record under its own name. */
+export function copyPlayerData(): Record<string, unknown> {
+  const copy: Record<string, unknown> = { email: getSnapshot().email };
+  for (const key of playerStorageKeys) {
+    const raw = window.localStorage.getItem(key);
+    if (raw === null) continue;
+    const name = key.slice("statoz.next.sports-web.".length);
+    try { copy[name] = JSON.parse(raw); } catch { copy[name] = raw; }
+  }
+  return copy;
+}
+
+/** Forgets the player who is logged in, here and among the accounts, and logs them out. */
+export function deletePlayer(): void {
+  const { email } = getSnapshot();
+  if (!email) return;
+  try {
+    for (const key of playerStorageKeys) {
+      window.localStorage.removeItem(key);
+      window.localStorage.removeItem(accountBackupKey(email, key));
+    }
+    window.localStorage.removeItem(activeDataOwnerKey);
+  } catch {
+    // Nothing was kept where nothing can be kept.
+  }
+  const accounts = readDirectory();
+  delete accounts[email];
+  writeDirectory(accounts);
+  signOut();
 }
 
 export function signOut(): void {

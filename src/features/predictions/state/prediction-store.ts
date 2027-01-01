@@ -80,6 +80,9 @@ const liveCards: Record<string, Pick<UserPrediction, "answers" | "multipliersByQ
 /** Raised when a demo card is added, so a browser that already has entries gets it too. */
 const seedVersion = 3;
 
+/** A match every new player starts with a card on, not one they predicted themselves. */
+export const isExampleCard = (matchId: string) => matchId === liveMatchId || finishedMatchIds.includes(matchId);
+
 function seededPredictions(): Record<string, UserPrediction> {
   return Object.assign(liveSeeds(), ...finishedMatchIds.map(finishedSeed));
 }

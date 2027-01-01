@@ -1,0 +1,179 @@
+/*
+ * What a match quiz adds to Knowledge Arena's big screen and keys: the match's
+ * own ground lit by its two sides, answers one below the other, and the medals of the
+ * match page for the card. Colours, cuts and sizes come from the arena around it
+ * (knowledge-arena.module.css), and the plate on the screen's edge is the Daily
+ * Quiz's clock.
+ */
+
+.room { --node: 34px; }
+.room ol, .room ul { margin: 0; padding: 0; list-style: none; }
+.room h2:focus { outline: none; }
+
+/* ---- The ground ---------------------------------------------------------------- */
+
+.ground { position: absolute; z-index: -1; inset: 0 0 auto; height: 100dvh; pointer-events: none; }
+.ground img { object-fit: cover; object-position: 50% 50%; filter: brightness(.5) saturate(.75); mask-image: linear-gradient(transparent 2%, #000 15% 40%, transparent 66%); }
+.room[data-opening] .ground img { filter: brightness(.85); mask-image: linear-gradient(transparent 2%, #000 15% 62%, transparent 96%); }
+/* Each side lights its own half, and the quiz the floor. */
+.ground::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(56% 78% at 0 12%, color-mix(in srgb, var(--home) 34%, transparent), transparent), radial-gradient(56% 78% at 100% 12%, color-mix(in srgb, var(--away) 34%, transparent), transparent), radial-gradient(60% 34% at 50% 102%, color-mix(in srgb, var(--tone) 24%, transparent), transparent); }
+.room section:not([data-verdict]) { box-shadow: -34px 0 70px -26px color-mix(in srgb, var(--home) 46%, transparent), 34px 0 70px -26px color-mix(in srgb, var(--away) 46%, transparent), 0 24px 50px var(--page); }
+.room section:not([data-verdict])::before { background: linear-gradient(100deg, color-mix(in srgb, var(--home) 55%, #fff), var(--home) 16%, color-mix(in srgb, var(--home) 40%, #1c2740) 44%, color-mix(in srgb, var(--away) 40%, #1c2740) 56%, var(--away) 84%, color-mix(in srgb, var(--away) 55%, #fff)); }
+
+/* ---- The match, along the top ---------------------------------------------------- */
+
+.room .fixture { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; width: min(100%, 34rem); min-height: 62px; font: var(--ds-weight-semibold) var(--ds-size-p15)/1.15 var(--ds-font-body); letter-spacing: 0; text-transform: none; text-shadow: 0 1px 6px var(--page); white-space: normal; }
+.room .fixture[data-race] { grid-template-columns: minmax(0, 1fr); }
+.side { display: flex; align-items: center; justify-content: flex-end; gap: 9px; min-width: 0; text-align: right; }
+.side > span { text-wrap: balance; }
+.middle ~ .side { flex-direction: row-reverse; text-align: left; }
+.middle { display: grid; justify-items: center; gap: 3px; }
+.middle strong { font: var(--ds-weight-black) var(--ds-size-p20)/1.1 var(--ds-font-display); font-variant-numeric: tabular-nums; }
+.fixture:not([data-race]) .middle strong { white-space: nowrap; }
+.middle small { color: var(--ds-color-text-subtle); font-size: var(--ds-size-p13); line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.middle small[data-tone="lock"] { color: var(--gold); }
+.middle small[data-tone="live"] { color: color-mix(in srgb, var(--miss) 82%, #fff); }
+
+/* ---- On the big screen ------------------------------------------------------------- */
+
+.room .name { font-size: min(13cqi, 6.6dvh, 3.25rem); }
+.room .stake { font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.lights { color: #fff; font: italic 900 min(8.6cqi, 4.6dvh, 2.25rem)/1.05 var(--ds-font-display); letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 .06em 0 color-mix(in srgb, var(--tone) 55%, #000), 0 0 .6em color-mix(in srgb, var(--tone) 60%, transparent); }
+.prize { margin-left: 10px; color: var(--gold); font-weight: var(--ds-weight-bold); }
+
+/* ---- The keys ------------------------------------------------------------------------- */
+
+/* The question on the screen, and under it the answers one below the other, on every size. The room
+   for the longest question is always kept, so the big screen hangs still. */
+.room .keys { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: var(--below); }
+.room .keys button { padding-inline: 78px; transition: transform 90ms, filter .2s; }
+.keys .label { overflow-wrap: anywhere; }
+/* Filled as far as players chose it. */
+.room .keys [data-share]::after { background: linear-gradient(color-mix(in srgb, var(--fill, var(--cyan)) 34%, transparent), color-mix(in srgb, var(--fill, var(--cyan)) 34%, transparent)) 0 0 / var(--share) 100% no-repeat, linear-gradient(var(--face), var(--low)); }
+.room .keys [data-state="rest"] { --fill: var(--ds-color-text-muted); color: var(--ds-color-text-subtle); }
+.room .keys [data-state="picked"] { --fill: var(--cyan); --face: color-mix(in srgb, var(--cyan) 34%, var(--page)); --low: color-mix(in srgb, var(--cyan) 20%, var(--page)); color: #fff; }
+.room .keys [data-state="hit"] { --fill: #fff; }
+.room .keys [data-state="miss"] { --fill: #fff; }
+.keys .share { position: absolute; top: 50%; right: 16px; translate: 0 -50%; font-size: var(--ds-size-p15); font-weight: var(--ds-weight-bold); line-height: 1; font-variant-numeric: tabular-nums; }
+.room .keys [data-share] > svg { right: 58px; }
+/* The crest, or for a level score and no goal a sign, in front of the name. */
+.face { position: absolute; top: 50%; left: 18px; display: grid; place-items: center; width: 30px; translate: 0 -50%; }
+.face > svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+
+.room .call { align-content: start; }
+/* A side to a row, with its goals between a minus and a plus. */
+.steps { display: grid; gap: var(--key-gap); width: min(100%, 26rem); margin-bottom: 4px; }
+.steps > div { position: relative; isolation: isolate; display: grid; grid-template-columns: 30px minmax(0, 1fr) 54px 46px 54px; align-items: center; gap: 8px; padding-left: 18px; font-size: clamp(.9375rem, 1.95dvh, 1.125rem); font-weight: var(--ds-weight-bold); line-height: 1.15; text-align: left; }
+.steps > div::before { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut-chip); background: color-mix(in srgb, var(--ds-color-background-secondary) 88%, transparent); }
+.steps > div > span { display: grid; }
+.steps output { font: var(--ds-weight-black) 1.625rem/1 var(--ds-font-display); font-variant-numeric: tabular-nums; text-align: center; }
+.steps output b { display: block; font-weight: inherit; }
+.room .steps button { min-height: var(--key); padding: 0; }
+.steps button > i { width: 16px; height: 3px; background: currentColor; }
+.steps button > i[data-plus] { height: 16px; background: linear-gradient(currentColor, currentColor) 50% / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) 50% / 3px 100% no-repeat; }
+.steps button:disabled { color: var(--ds-color-text-muted); --edge: var(--ds-color-border-default); --lip: var(--page); }
+
+/* ---- The card --------------------------------------------------------------------------- */
+
+/* The match page's medals: gold is yours, green and red say how it is going. */
+.room .medals { display: flex; justify-content: center; gap: clamp(2px, 1.4cqi, 10px); width: 100%; }
+.medals li { flex: 0 1 8.25rem; min-width: 0; }
+.medals button { position: relative; display: grid; justify-items: center; align-content: start; gap: 5px; width: 100%; height: 100%; padding: 2px; transition: transform .18s var(--pop); }
+.medals button:hover { transform: translateY(-3px); }
+.medals b { font-size: clamp(.8125rem, min(3.6cqi, 1.9dvh), 1rem); font-weight: var(--ds-weight-bold); line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; }
+.medal { --mark: var(--gold); position: relative; isolation: isolate; display: grid; place-items: center; width: clamp(46px, min(14cqi, 7dvh), 62px); aspect-ratio: 1 / 1.1; }
+.medal::before, .medal::after { content: ""; position: absolute; clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); }
+.medal::before { inset: 0; z-index: -2; background: linear-gradient(150deg, #fff, color-mix(in srgb, var(--mark) 70%, #fff) 14%, var(--mark) 44%, color-mix(in srgb, var(--mark) 42%, #000) 78%, var(--mark)); }
+.medal::after { inset: 4px; z-index: -1; background: linear-gradient(115deg, rgb(255 255 255 / 20%) 0 38%, transparent 38.6%), radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--mark) 62%, #131c30), color-mix(in srgb, var(--mark) 20%, #0b111f) 78%); }
+.medal svg { width: 48%; fill: none; stroke: #fff; color: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.medal[data-mark="right"], .medal[data-mark="on"] { --mark: var(--hit); }
+.medal[data-mark="wrong"], .medal[data-mark="off"] { --mark: var(--miss); }
+.medal[data-mark="unknown"], .medal[data-mark="todo"] { --mark: #72839f; }
+/* A boost sits on the medal it lifts. */
+.medals em { position: absolute; top: -3px; left: calc(50% + 7px); padding: 3px 6px; clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); background: var(--boost); color: #0b111f; font: var(--ds-weight-bold) var(--ds-size-p13)/1 var(--ds-font-body); }
+.room [data-boost="x2"] { --boost: #ffb020; } .room [data-boost="x15"] { --boost: var(--cyan); }
+.medals[data-placing] .medal { filter: drop-shadow(0 0 10px var(--cyan)); }
+
+.boosts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--key-gap); width: min(100%, 24rem); margin-bottom: 4px; }
+.room .boosts button { min-height: 46px; padding-inline: 10px; font-size: var(--ds-size-p15); }
+.boosts button > span { display: inline-flex; align-items: center; gap: 5px; }
+.room .boosts svg { position: static; color: var(--boost); }
+.room .boosts [aria-pressed="true"] { --edge: #fff; --face: color-mix(in srgb, var(--cyan) 46%, var(--page)); --low: color-mix(in srgb, var(--cyan) 30%, var(--page)); }
+.short { color: color-mix(in srgb, var(--miss) 62%, #fff); font-size: var(--ds-size-p15); font-weight: var(--ds-weight-semibold); }
+.short a { display: inline-block; padding: 10px 4px; color: var(--cyan); text-decoration: underline; text-underline-offset: .2em; }
+
+/* ---- Moving on ------------------------------------------------------------------------------ */
+
+/* While an answer waits it can still be changed, and a coin still pressed, so those stand in front. */
+.room .hurry { z-index: 1; }
+.room .keys, .room .trail, .room .call { position: relative; z-index: 2; }
+.room .skip { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top) + 8px); right: calc(env(safe-area-inset-right) + 2px); }
+
+/* ---- The trail -------------------------------------------------------------------------------- */
+
+/* Few coins, so each has a thumb's room. */
+.room .trail button > span::before { inset: -10px -8px; }
+.room .trail button:not([aria-current])[data-state="in"] { --rim: var(--cyan); --lip: color-mix(in srgb, var(--cyan) 45%, var(--page)); color: var(--ds-color-text-default); }
+.room .trail button > span { font-size: var(--ds-size-p14); }
+.room .wait[data-back] { --start: calc(var(--from) - var(--node) * .5); --end: calc(var(--to) + var(--node) * .5); clip-path: inset(-50% calc(100% - var(--start)) -50% var(--end)); }
+
+/* ---- Sizes --------------------------------------------------------------------------------------- */
+
+@media (width < 30rem) {
+  /* The names stand under the crests, clear of the arrow and the way out of the reveal. */
+  .room .fixture { gap: 4px; min-height: 64px; padding-inline: 40px; font-size: var(--ds-size-p13); }
+  .room .side { flex-direction: column; justify-content: center; gap: 3px; text-align: center; }
+  .room .keys button { padding-inline: 64px; }
+  .keys .share { right: 13px; }
+  .face { left: 13px; }
+  .room .keys [data-share] > svg { right: 48px; }
+  .steps > div { padding-left: 13px; }
+  .middle strong { font-size: var(--ds-size-p18); }
+}
+@media (width >= 48rem) and (height >= 32rem) {
+  .room { --node: 38px; --screen: clamp(11rem, 27dvh, 16rem); }
+  .room .fixture { min-height: 72px; font-size: var(--ds-size-p16); }
+  .room .skip { top: 18px; right: 18px; }
+}
+/* Seven answers under a question only fit when each is a little lower. */
+.room { --slim: clamp(38px, 5dvh, 50px); }
+.room[data-many] { --below: calc(var(--rows) * (var(--slim) + 7px) - 7px); }
+.room .keys[data-many] { --key: var(--slim); --key-gap: 7px; }
+@media (height < 44rem) {
+  .room[data-many] { --screen: 19dvh; }
+  /* The card itself is taller, and has no seven answers under it. */
+  .room[data-many][data-phase="result"] { --below: 12rem; }
+}
+@media (height < 37rem) { .room, .room[data-many] { --slim: 36px; --screen: 92px; } }
+/* A phone on its side keeps the same order, top to bottom, and scrolls when the answers need it. */
+@media (orientation: landscape) and (height < 32rem) {
+  .room, .room[data-many] { --screen: 84px; --slim: 42px; --key: 42px; --key-gap: 8px; --between: 10px; overflow: hidden auto; }
+  .room .ground { position: fixed; }
+  .room .game { display: flex; flex: 1 0 auto; gap: var(--between); }
+  .room .fixture { min-height: 46px; margin-bottom: 10px; }
+  .room section { height: auto; min-height: var(--screen); margin-top: 0; }
+  .room .game > div { align-self: auto; min-height: calc(3 * var(--key) + 2 * var(--key-gap)); margin-bottom: auto; }
+  .room .trail { width: calc(min(100%, var(--column)) - var(--node) - 8px); }
+  .room .stake { top: 0; height: 34px; }
+  .room .stake + * { margin-top: 12px; }
+  .room .name span { display: inline; }
+  .room .name { font-size: 2rem; }
+  .medal { width: 40px; }
+}
+
+/* ---- Movement --------------------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ground img { transition: filter .7s; }
+  .room .keys [data-share]::after { animation: fill 620ms var(--ease) backwards; }
+  .share { animation: land 300ms 260ms var(--ease) backwards; }
+  .steps output b { animation: tick 220ms var(--ease); }
+  .medals li { animation: medal 460ms calc(.12s + var(--i) * 90ms) var(--pop) backwards; }
+  .medals em { animation: medal 380ms .5s var(--pop) backwards; }
+  .medals[data-placing] .medal { animation: call 900ms ease-in-out infinite alternate; }
+}
+@keyframes fill { from { background-size: 0 100%, auto; } }
+@keyframes land { from { opacity: 0; } }
+@keyframes tick { from { opacity: .3; transform: translateY(10px); } }
+@keyframes medal { from { opacity: 0; transform: scale(.4); } }
+@keyframes call { to { transform: translateY(-3px); } }

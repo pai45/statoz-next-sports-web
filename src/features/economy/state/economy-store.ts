@@ -563,6 +563,13 @@ export function equipCosmetic(
   });
 }
 
+/** Something that is earned and never sold, such as the frame of a level. It costs nothing, so the purse has no entry of it. */
+export function grantFrame(id: string): void {
+  const current = readEconomy();
+  if (current.owned.frameIds.includes(id)) return;
+  write({ ...current, owned: { ...current.owned, frameIds: [...current.owned.frameIds, id] } });
+}
+
 export function resetEconomy(): void {
   write(freshEconomy());
 }

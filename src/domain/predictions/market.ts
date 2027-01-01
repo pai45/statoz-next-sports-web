@@ -13,7 +13,11 @@ export type PickOutcome = {
   color?: string;
   /** Change in percentage points since the previous tick. */
   delta?: number;
+  /** Its crest, where the answer brings it along instead of being looked up. */
+  crest?: PickCrest;
 };
+
+export type PickCrest = { code: string; color: string; secondaryColor: string; textColor: string };
 
 export type PickPricePoint = { at: string; percentsByOutcome: Record<string, number> };
 
@@ -27,6 +31,8 @@ export type PickMarket = {
   status?: PickMarketStatus;
   outcomes: PickOutcome[];
   volumeOz: number;
+  /** The most one answer can pay one player. It limits what you can stake and never cuts a win. */
+  maxPayoutOz?: number;
   closesAt?: string;
   priceHistory?: PickPricePoint[];
   matchId?: string;
@@ -92,6 +98,39 @@ export function marketResultKnown(market: PickMarket): boolean { return market.s
 export function outcomeFor(market: PickMarket, outcomeId: string): PickOutcome | undefined {
   return market.outcomes.find((outcome) => outcome.id === outcomeId);
 }
+
+/** The most coins an answer still takes from you: what it pays, your open bets on it included, stays within the pick's limit. */
+export function stakeLimit(market: PickMarket, outcome: PickOutcome, positions: PickPosition[] = []): number {
+  if (market.maxPayoutOz == null) return Number.MAX_SAFE_INTEGER;
+  const yours = positions.filter((position) => position.marketId === market.id && position.outcomeId === outcome.id && !positionIsFinal(position));
+  const room = market.maxPayoutOz - yours.reduce((sum, position) => sum + positionMaxPayout(position), 0);
+  // The last whole stake before the payout, rounded down, would pass the room there is.
+  return Math.max(0, Math.ceil((room + 1) * outcome.probabilityPercent / 100) - 1);
+}
+
+/** A ticket has room for four answers. */
+export const ticketRoom = 4;
+
+/**
+ * The answers a ticket shows. With more than it has room for, an open pick shows
+ * the likeliest three and, as the fourth, the one asked for or else the one you
+ * backed; without either, that place is the way to the `others`. Once it is over
+ * the answer that came in and yours stand before the rest.
+ */
+export function ticketAnswers(market: PickMarket, positions: PickPosition[] = [], asked = ""): { shown: PickOutcome[]; others: PickOutcome[] } {
+  if (market.outcomes.length <= ticketRoom) return { shown: market.outcomes, others: [] };
+  const ranked = market.outcomes.toSorted((a, b) => b.probabilityPercent - a.probabilityPercent);
+  const yours = positions.map((position) => position.outcomeId);
+  if (!marketCanBuy(market)) {
+    const first = [market.resolvedOutcomeId, ...yours].flatMap((id) => ranked.find((outcome) => outcome.id === id) ?? []);
+    const kept = [...new Set([...first, ...ranked])].slice(0, ticketRoom);
+    return { shown: ranked.filter((outcome) => kept.includes(outcome)), others: [] };
+  }
+  const others = ranked.slice(ticketRoom - 1);
+  const fourth = [asked, ...yours].flatMap((id) => others.find((outcome) => outcome.id === id) ?? [])[0];
+  return { shown: [...ranked.slice(0, ticketRoom - 1), ...(fourth ? [fourth] : [])], others };
+}
+
 export function leadingOutcome(market: PickMarket): PickOutcome {
   return market.outcomes.reduce((leader, outcome) => outcome.probabilityPercent > leader.probabilityPercent ? outcome : leader);
 }

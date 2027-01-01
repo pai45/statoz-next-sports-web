@@ -15,12 +15,12 @@ import {
 // some of those import the profile barrel back, which leaves a module undefined
 // mid-evaluation under webpack.
 import { useGameCareer } from "@/features/games/state/game-career";
+import { duelGains, useDuelRecord } from "@/features/duels/store";
 import { useEconomy } from "@/features/economy";
 import { fantasyXp, useFantasy } from "@/features/fantasy/state/fantasy-store";
 import { collectionFromIds } from "@/features/packs";
 import { predictionCareer, usePredictions } from "@/features/predictions";
 
-import type { AchievementStats, CareerRecord } from "../types";
 
 /**
  * Everything the dossier reports about the player, assembled from the stores
@@ -41,8 +41,6 @@ export type PlayerProgress = {
   band: LevelProgress;
   /** Tracks carrying any XP, in display order. */
   tracks: ProgressTrack[];
-  career: CareerRecord;
-  achievements: AchievementStats;
 };
 
 /** A track's own level, on the same curve as the profile total. */
@@ -55,6 +53,7 @@ export function usePlayerProgress(): PlayerProgress {
   const economy = useEconomy();
   const predictions = usePredictions();
   const fantasy = useFantasy();
+  const duels = useDuelRecord();
 
   return useMemo(() => {
     const predicting = predictionCareer(predictions);
@@ -71,41 +70,11 @@ export function usePlayerProgress(): PlayerProgress {
     if (predicting.xp > 0) xpByTrack.prediction = predicting.xp;
     const fantasyEarned = fantasyXp(fantasy);
     if (fantasyEarned > 0) xpByTrack.fantasy = fantasyEarned;
+    const duelEarned = duelGains(duels).reduce((sum, { xp }) => sum + xp, 0);
+    if (duelEarned > 0) xpByTrack.duel = duelEarned;
 
     const totalXp = totalTrackXp(xpByTrack);
     const band = levelProgress(totalXp);
-
-    const career: CareerRecord = {
-      played: games.played,
-      won: games.won,
-      winRate: games.winRate,
-      bestStreak: games.bestStreak,
-      currentStreak: games.currentStreak,
-    };
-
-    const achievements: AchievementStats = {
-      level: band.level,
-      totalXp,
-      matchesPlayed: games.played,
-      matchWins: games.won,
-      bestMatchStreak: games.bestStreak,
-      // Clean sheets and the picks ledger belong to features the web has not
-      // built yet. They read zero, which is what an untouched badge looks like
-      // either way.
-      cleanSheets: 0,
-      shootoutWins: games.shootoutWins,
-      basketballWins: games.basketballWins,
-      tennisAchievements: games.tennisAchievements,
-      predictionsMade: predicting.made,
-      correctPredictions: predicting.correct,
-      picksPlaced: 0,
-      picksWon: 0,
-      pickStreak: 0,
-      pickProfit: 0,
-      ownedCards: collection.totalCards,
-      platinumOwned: collection.platinumOwned,
-      coins: economy.coins,
-    };
 
     return {
       xpByTrack,
@@ -113,8 +82,6 @@ export function usePlayerProgress(): PlayerProgress {
       level: band.level,
       band,
       tracks: earnedTracks(xpByTrack),
-      career,
-      achievements,
     };
-  }, [economy, fantasy, games, predictions]);
+  }, [duels, economy, fantasy, games, predictions]);
 }

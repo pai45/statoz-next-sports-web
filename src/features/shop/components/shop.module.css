@@ -72,7 +72,7 @@
 /* Shut, the Shop is as high as the screen and waits behind it. */
 .shop[data-front="shut"] { flex: none; height: var(--screen); margin-bottom: calc(-1 * var(--rise)); }
 /* These fly in. */
-.shop[data-front] [data-land] { visibility: hidden; }
+.shop[data-front] [data-land], .shop[data-moment] [data-land="star"] { visibility: hidden; }
 .shop[data-front="in"] [data-sport-bar] { animation: lower 420ms cubic-bezier(.2, .8, .3, 1) 120ms backwards; }
 .shop[data-front="in"] .case { animation: lighten 420ms ease 180ms backwards; }
 .shop[data-front="in"] .side { animation: lighten 300ms ease 380ms backwards; }

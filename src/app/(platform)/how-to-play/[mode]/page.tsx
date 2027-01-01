@@ -12,10 +12,10 @@ export async function generateMetadata({
 }: PageProps<"/how-to-play/[mode]">): Promise<Metadata> {
   const { mode } = await params;
   const guide = guideFor(mode);
-  if (!guide) return { title: "How to Play | StatOz" };
+  if (!guide) return { title: "How to play | StatOz" };
   return {
-    title: `${guide.title} | How to Play | StatOz`,
-    description: guide.purpose,
+    title: `${guide.title} | How to play | StatOz`,
+    description: guide.about,
   };
 }
 

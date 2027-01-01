@@ -1,0 +1,36 @@
+/* The stage, drawn 360 wide. `--glow` comes from the page. */
+.stage { position: relative; width: 360px; max-width: 100%; margin: 0 auto; }
+.rig { position: absolute; top: -2px; left: 50%; max-width: none; translate: -50% 0; mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent); }
+.lens { fill: color-mix(in srgb, var(--glow) 55%, #fff); transition: fill .3s; }
+.beam { position: absolute; top: 34px; left: 50%; width: 150px; height: 200px; margin-left: -118px; background: linear-gradient(color-mix(in srgb, var(--glow) 55%, transparent), transparent 92%); clip-path: polygon(4% 0, 18% 0, 100% 100%, 38% 100%); pointer-events: none; animation: beam 9s ease-in-out infinite; }
+.beam[data-right] { margin-left: -32px; clip-path: polygon(82% 0, 96% 0, 62% 100%, 0 100%); animation-delay: -4s; }
+@keyframes beam { 0%, 100% { opacity: .8; } 50% { opacity: 1; } }
+.flag { position: absolute; top: 24px; left: 50%; width: 344px; max-width: 100%; height: 176px; overflow: hidden; translate: -50% 0; opacity: .75; mask: linear-gradient(#000 40%, transparent), linear-gradient(90deg, transparent, #000 16% 84%, transparent); mask-composite: intersect; }
+.flag[data-low] { height: 130px; opacity: .5; }
+.flag img { width: 100%; height: 100%; max-width: none; object-fit: cover; animation: in .35s; }
+@keyframes in { from { opacity: 0; } }
+
+.thing { position: relative; z-index: 1; display: grid; justify-items: center; padding-top: 26px; }
+.you { position: relative; display: block; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 50%)); }
+.you > .hex { position: absolute; bottom: 14px; left: 50%; translate: -50% 0; }
+.hex { display: inline-grid; place-items: center; min-width: calc(var(--h) * 1.24); height: var(--h); padding: 0 calc(var(--h) * .18); background: linear-gradient(#a878ff, #7434e8); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); color: #fff; font: 700 calc(var(--h) * .56)/1 var(--ds-font-body); font-variant-numeric: tabular-nums; }
+.hex[data-off] { background: #3a4870; }
+
+.plinth { position: relative; display: block; width: 100%; max-width: 360px; height: auto; margin: -38px auto 0; overflow: visible; }
+.pool { fill: var(--glow); opacity: .16; }
+.edge { fill: none; stroke: var(--glow); stroke-width: 2.4; }
+.top { fill: color-mix(in srgb, var(--glow) 42%, #17213f); }
+.lamp { fill: #1a2344; stroke: #3a4a7c; stroke-width: .7; }
+.lamp[data-on] { fill: #d9c2ff; stroke: none; animation: strike .5s calc(var(--n) * 45ms) backwards; }
+@keyframes strike { 0% { fill: #1a2344; } 50% { fill: #fff; } }
+
+.plate { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr; align-items: center; width: 300px; max-width: 100%; height: 64px; margin: -8px auto 0; padding: 0 8px; }
+.plate[data-ends] { grid-template-columns: 48px minmax(0, 1fr) 48px; }
+.plate::before, .plate::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); background: linear-gradient(160deg, #e9f0ff, #8c9dc4 22%, #3a4a75 55%, #a9b8dc); }
+.plate::after { inset: 2px; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 8%) 40% 52%, transparent 52%), linear-gradient(#26345f, #131b36); }
+.plate > i { display: grid; place-items: center; }
+.plate > span { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.plate strong { font: italic 900 27px/1 var(--ds-font-display); text-shadow: 0 2px 0 color-mix(in srgb, var(--glow) 60%, #000), 0 0 18px color-mix(in srgb, var(--glow) 70%, transparent); text-transform: uppercase; white-space: nowrap; }
+.plate [data-coins] { display: flex; align-items: center; gap: 9px; color: #ffe48a; font-style: normal; font-variant-numeric: tabular-nums; } .plate [data-coins] svg { width: 1em; height: 1em; color: var(--gold); }
+.plate small { color: #dbe5f7; font-size: 14px; font-weight: 600; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .beam, .lamp[data-on], .flag img { animation: none; } }

@@ -18,14 +18,10 @@ const resendAfter = 30;
 /**
  * The whole way in: Google, or an email and the code sent to it. New and old
  * players do the same thing, and there is no password. It stands on the login
- * page and in the sheet over a game; `children` is what is said above it.
+ * page and nowhere else; `children` is what is said above it.
  */
-export function LoginForm({ children, end, onCode, onDone }: {
+export function LoginForm({ children, onDone }: {
   children?: ReactNode;
-  /** Under the form, while it asks for an email. */
-  end?: ReactNode;
-  /** Told when the code is asked for, by whoever has a title of its own to change. Without it the step brings its own. */
-  onCode?: (asking: boolean) => void;
   onDone: (session: AuthSessionSnapshot) => void;
 }) {
   const [email, setEmail] = useState("");
@@ -49,10 +45,9 @@ export function LoginForm({ children, end, onCode, onDone }: {
     await loginService.sendCode(email);
     setBusy(false);
     setSentTo(email.trim());
-    onCode?.(true);
   }
 
-  if (sentTo) return <CodeStep email={sentTo} titled={!onCode} onGood={() => enter(sentTo)} onBack={() => { setSentTo(null); onCode?.(false); }} />;
+  if (sentTo) return <CodeStep email={sentTo} onGood={() => enter(sentTo)} onBack={() => setSentTo(null)} />;
 
   return (
     <div className={styles.form} data-steps={loginService.codes || undefined}>
@@ -69,12 +64,11 @@ export function LoginForm({ children, end, onCode, onDone }: {
           : incomplete ? <p className={styles.wrong} role="alert">That email looks incomplete.</p> : null}
       </form>
       <p className={styles.terms}>By continuing you agree to the <a href="https://www.statoz.in/termsAndConditions" target="_blank" rel="noreferrer">Terms</a> and <a href="https://www.statoz.in/privacyPolicy" target="_blank" rel="noreferrer">Privacy Policy</a>.</p>
-      {end}
     </div>
   );
 }
 
-function CodeStep({ email, titled, onGood, onBack }: { email: string; titled: boolean; onGood: () => void; onBack: () => void }) {
+function CodeStep({ email, onGood, onBack }: { email: string; onGood: () => void; onBack: () => void }) {
   const [code, setCode] = useState("");
   const [wrong, setWrong] = useState(false);
   const [left, setLeft] = useState(resendAfter);
@@ -99,7 +93,7 @@ function CodeStep({ email, titled, onGood, onBack }: { email: string; titled: bo
 
   return (
     <div className={styles.form} data-steps data-code>
-      {titled ? <h1>Check your email</h1> : null}
+      <h1>Check your email</h1>
       <p className={styles.sent}>We sent a 6-digit code to <b>{email}</b></p>
       <label className={styles.code} data-wrong={wrong || undefined}>
         {Array.from({ length: digits }, (_, at) => <span key={at} data-at={at === code.length || undefined} data-full={at < code.length || undefined} aria-hidden>{code[at]}</span>)}

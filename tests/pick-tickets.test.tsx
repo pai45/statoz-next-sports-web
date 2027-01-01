@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { marketCanBuy, type PickMarket, type PickPosition } from "../src/domain/predictions";
+import { marketCanBuy, ticketAnswers, type PickMarket, type PickPosition } from "../src/domain/predictions";
 import { AuthProvider } from "../src/features/auth/components/auth-provider";
 import { PickCover } from "../src/features/matches/match-page/picks";
 import { hasMarketOutcomeMark } from "../src/features/matches/components/market-outcome-mark";
@@ -27,10 +27,12 @@ const markets = pickMarkets.filter(({ sport }) => sport !== "tennis");
 test("a pick shows every answer once, with the draw between the two sides", () => {
   for (const market of markets) {
     const html = ticket(market), shown = answers(html), draw = market.outcomes.find((outcome) => isDrawOutcome(market, outcome));
-    assert.equal(shown.length, market.outcomes.length, market.id);
-    assert.match(html, new RegExp(`data-count="${market.outcomes.length}"`), market.id);
+    // A season pick with a whole league in it has the first three, and the way to the others as its fourth.
+    const own = ticketAnswers(market).shown, count = Math.min(4, market.outcomes.length);
+    assert.equal(shown.length, count, market.id);
+    assert.match(html, new RegExp(`data-count="${count}"`), market.id);
     if (draw && market.outcomes.length === 3) assert.equal(shown[1], draw.id === market.resolvedOutcomeId ? "Won" : `${draw.probabilityPercent}%`, market.id);
-    for (const { label, probabilityPercent } of marketCanBuy(market) ? market.outcomes : []) assert.ok(html.includes(`aria-label="Pick ${label.replace("'", "&#x27;")}, ${probabilityPercent}% chance"`), `${market.id}: ${label}`);
+    for (const { label, probabilityPercent } of marketCanBuy(market) ? own : []) assert.ok(html.includes(`aria-label="Pick ${label.replace("'", "&#x27;")}, ${probabilityPercent}% chance"`), `${market.id}: ${label}`);
     assert.equal(/<button/.test(html), marketCanBuy(market), `${market.id}: only an open pick can be tapped`);
     assert.doesNotMatch(text(html), /NaN|undefined|null|\[object/, market.id);
   }

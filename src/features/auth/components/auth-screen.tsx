@@ -10,17 +10,30 @@ import { Lights } from "@/shared/ui";
 import { authHeroMedia } from "../constants";
 import { sanitizeReturnTo, setupHref } from "../return-path";
 import { useAuthSession } from "../state/auth-session";
+import { placeStand, useSignedCard } from "../state/signed-card";
 import { AuthHero } from "./auth-hero";
 import { LoginForm } from "./login-form";
+import { PlayerCard } from "./player-card";
 import styles from "./login.module.css";
 
-/** The login page: the poster, and the way in beside it. Over a page the same form is a sheet, see login-sheet.tsx. */
+/**
+ * The login page: the poster, and the way in beside it. Whoever comes from the
+ * pop-up (login-sheet.tsx) brings their card, and it stands in front of the five.
+ */
 export function AuthScreen() {
   const router = useRouter();
+  const card = useSignedCard();
   return (
-    <div className={styles.door}>
+    <div className={styles.door} data-card={card ? "" : undefined}>
       <Lights />
-      <AuthHero media={authHeroMedia} className={styles.poster} />
+      <div className={styles.stage}>
+        <AuthHero media={authHeroMedia} className={styles.poster} still={Boolean(card)} />
+        {card ? (
+          <div ref={placeStand} className={styles.stand} data-empty={card.flying || undefined}>
+            <PlayerCard ink={card.ink} />
+          </div>
+        ) : null}
+      </div>
       <button type="button" className={styles.back} aria-label="Back" onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))}><ChevronLeftIcon size={28} aria-hidden /></button>
       <div className={styles.side}><Suspense><Door /></Suspense></div>
     </div>

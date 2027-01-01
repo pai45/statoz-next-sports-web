@@ -79,8 +79,8 @@ const Figures = ({ data: { figures } }: Props) => (figures.length ? (
 ) : null);
 
 function Season({ data }: Props) {
-  const { cover, overlays } = usePickCovers();
   const { league, team, path, standing, stars } = data;
+  const { cover, overlays } = usePickCovers(team);
   const next = data.matches.filter((match) => match.status !== "finished").slice(0, 2);
   return (
     <div className={s.feed}>

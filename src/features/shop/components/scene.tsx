@@ -11,6 +11,8 @@ import styles from "./scene.module.css";
  * have on is the back of the stage and runs out into the page, the floor shines
  * with it, and they are on the plinth in the light. `glow` is a team's colour,
  * for somebody who wears all of its look. Without a look the plinth is empty.
+ * A new `cheer` is a ring of light round them, for when they come back from a
+ * purchase.
  *
  * The page places it with `--cx`, the middle of the player, `--hor`, how far
  * down the floor is, `--u`, one step of the drawings, and `--bust`, how wide
@@ -34,12 +36,7 @@ export function Scene({ look, glow, tier, cheer }: { look?: Look; glow?: string;
       <img className={styles.plinth} src={publicAsset("/assets/shop/stage/floor-phone.svg")} alt="" />
       {glow ? <div key={glow} className={styles.rays} /> : null}
       {look ? <div className={styles.who} data-land="star" data-tier={look.frameId ? undefined : tier} data-bare={look.frameId ? undefined : true}><Bust avatarId={look.avatarId} frameId={look.frameId} /></div> : null}
-      {cheer ? (
-        <span key={cheer} className={styles.cheer}>
-          <i />
-          {[-90, -52, -18, 20, 56, 92].map((x, index) => <img key={x} src={publicAsset("/assets/icons/oz_coins.svg")} alt="" style={{ "--x": `${x}px`, "--wait": `${index * 60}ms` } as CSSProperties} />)}
-        </span>
-      ) : null}
+      {cheer ? <span key={cheer} className={styles.cheer}><i /></span> : null}
     </div>
   );
   /* eslint-enable @next/next/no-img-element */

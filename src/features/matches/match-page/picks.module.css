@@ -54,7 +54,7 @@
 /* The seams lean, and the figures between them lean along. */
 .side:first-child b { translate: calc(var(--slant) * -.4) 0; } .side:not(:first-child, :last-child) b { translate: calc(var(--slant) * -.35) 0; }
 [data-count="3"] .name { font-size: 13px; } [data-count="3"] .name[data-long] { padding-inline: 0; font-size: 10.5px; } .sides[data-count="3"] b { font-size: 19px; }
-button.side:hover::before { filter: brightness(1.22); } button.side:hover .mark { translate: 0 -2px; }
+:is(button, a).side:hover::before { filter: brightness(1.22); } button.side:hover .mark { translate: 0 -2px; }
 button.side:active::before { filter: brightness(.9); }
 
 /* Four stand two by two, each with its crest beside its name. */
@@ -63,6 +63,8 @@ button.side:active::before { filter: brightness(.9); }
 .ticket [data-count="4"] .side:nth-child(3) { --lt: 0px; margin-left: 0; } .ticket [data-count="4"] .side:nth-child(2) { --rb: 0px; margin-right: 0; }
 [data-count="4"] .mark { display: contents; } [data-count="4"] .mark > :first-child:not(em) { grid-area: 1 / 2; margin-right: 5px; }
 [data-count="4"] .name { grid-area: 1 / 3; padding: 0; }
+/* A long name beside a crest: Real Madrid, Timberwolves. */
+[data-count="4"] .mark:has(> :not(em)) + .name[data-long] { max-width: none; margin-left: -3px; font-size: 11px; }
 .sides[data-count="4"] b { grid-area: 2 / 1 / 3 / -1; font-size: 17px; }
 
 /* The one you backed, the one that won and the one in focus are drawn round, each in its own colour. */

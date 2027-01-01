@@ -114,6 +114,11 @@ test("the page sizes the podium as it was drawn", () => {
   }
 });
 
+test("a face fills its place on the podium, whichever stylesheet loads first", () => {
+  // A face brings its own row size in one class, so the podium's rule needs two.
+  assert.match(fs.readFileSync("src/shared/ui/podium.module.css", "utf8"), /^\.steps \.who > \* \{ width: 100%; \}/m);
+});
+
 test("weekly boards run Monday to Monday in UTC; seasons are calendar quarters", () => {
   const wednesday = Date.UTC(2026, 10, 11, 15, 30);
   const week = leaderboardWindow("weekly", wednesday);

@@ -1,0 +1,16 @@
+.ground { display: flex; flex: 1; flex-direction: column; min-width: 0; --body: var(--ds-font-body); --xp: #cfa8ff; --glow: #4c8dff; }
+/* Over the blue of the ordinary page, in the colour of what they wear. */
+.light {
+  position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 620px at 0 50px, color-mix(in srgb, var(--glow) 32%, transparent), color-mix(in srgb, var(--glow) 9%, transparent) 52%, transparent),
+    radial-gradient(54% 620px at 100% 50px, rgb(146 84 255 / 28%), rgb(146 84 255 / 8%) 50%, transparent), #0a0e17;
+}
+@media (max-width: 767px) { .light { background: radial-gradient(90% 560px at 0 50px, color-mix(in srgb, var(--glow) 32%, transparent), color-mix(in srgb, var(--glow) 9%, transparent) 52%, transparent), radial-gradient(80% 540px at 100% 50px, rgb(146 84 255 / 28%), rgb(146 84 255 / 8%) 50%, transparent), #0a0e17; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.side { padding-top: 2px; }
+.col { min-width: 0; }
+@media (min-width: 768px) {
+  .two { grid-template-columns: minmax(310px, 400px) minmax(0, 1fr); gap: 32px; }
+  .side { position: sticky; top: calc(var(--ds-dashboard-header-height, 4rem) + 18px); padding-top: 18px; }
+}

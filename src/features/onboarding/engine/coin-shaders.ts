@@ -1,7 +1,7 @@
 /*
  * The shaders of the coin show, see coin-toss.ts. A coin is lit by a room made
  * of a few lamps, warm from above, blue from the left and violet from the right,
- * like the pages around it. Every light in the air is one of eight shapes on a
+ * like the pages around it. Every light in the air is one of nine shapes on a
  * card. The screen pass blurs what is brighter than white back over the picture.
  */
 
@@ -31,7 +31,7 @@ if(ve.w>.5){if(abs(ln.z)>.9){if(r<.775){vec2 uv=vec2(lp.x*s,lp.y)/1.6+.5;float e
 vec2 g=vec2(texture(T,uv+vec2(e,0.)).g-texture(T,uv-vec2(e,0.)).g,texture(T,uv+vec2(0.,e)).g-texture(T,uv-vec2(0.,e)).g);
 n.xy+=vec2(g.x*s,g.y)*1.5;ao=mix(.5,.84,smoothstep(.775,.69,r));}
 n.xy+=lp.xy*.24;}
-else if(abs(ln.z)<.3){float f=length(fwidth(lp.xy))*96./6.2832;float w=atan(lp.y,lp.x)*96.;n.xy+=vec2(-lp.y,lp.x)*sin(w)*.5*smoothstep(.55,.12,f);ao=.9;}}
+else if(ve.w<1.5&&abs(ln.z)<.3){float f=length(fwidth(lp.xy))*96./6.2832;float w=atan(lp.y,lp.x)*96.;n.xy+=vec2(-lp.y,lp.x)*sin(w)*.5*smoothstep(.55,.12,f);ao=.9;}}
 else n.xy+=lp.xy*vec2(.12,.26)*step(.9,abs(ln.z));
 n=normalize(rot(vq,n));vec3 v=normalize(wp-vec3(0.,0.,V.z)),R=reflect(v,n);float nv=max(dot(n,-v),0.);
 vec3 F0=vec3(1.,.585,.125),F=F0+(1.-F0)*pow(1.-nv,5.),E=env(R);
@@ -50,6 +50,7 @@ else if(ty<1.5)i=pow(max(0.,1.-x),4.)/(1.+y*90.)+pow(max(0.,1.-y),4.)/(1.+x*90.)
 else if(ty<2.5)i=exp(-pow((r-.84)*15.,2.))+.35*exp(-pow((r-.7)*7.,2.));
 else if(ty<3.5){float a=atan(u.y,u.x);i=(pow(.5+.5*sin(a*7.+.6),5.)+.7*pow(.5+.5*sin(a*11.+2.1),7.)+.18)*exp(-r*2.3)*max(0.,1.-r)*smoothstep(.02,.2,r);}
 else if(ty<4.5)i=exp(-x*x*9.)*(1.-y)*(1.-y);
+else if(ty>7.5){float d=max(max(x,y),(x+y)*.70711);i=exp(-pow((d-.9)*64.,2.))+.3*exp(-max(0.,.9-d)*16.)*step(d,.9);}
 else if(ty>6.5)i=exp(-pow((r-.9)*34.,2.));
 else i=exp(-r*r*3.)*max(0.,1.-r*r);
 o=ty>5.5&&ty<6.5?vec4(0.,0.,0.,i*vc.a):vec4(vc.rgb*vc.a*i,0.);}`;

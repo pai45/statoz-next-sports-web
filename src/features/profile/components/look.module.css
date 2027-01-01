@@ -1,0 +1,25 @@
+/* Your look: the mirror on the left, what there is to put on beside it. */
+.nobody { display: block; width: 150px; height: 150px; margin: 13px 0 31px; background: #1b2747; clip-path: var(--octagon); }
+.waiting { display: grid; gap: 12px; padding-top: 26px; }
+.options { display: grid; grid-auto-columns: 84px; grid-auto-flow: column; grid-template-rows: repeat(2, auto); align-content: start; gap: 4px 6px; min-height: 246px; margin: 14px -12px 0; padding: 0 12px 4px; overflow-x: auto; scrollbar-width: none; }
+.options[data-part="banner"] { grid-auto-columns: 124px; min-height: 226px; } .options[data-part="title"] { grid-auto-columns: auto; grid-auto-flow: row; grid-template: none / repeat(2, minmax(0, 1fr)); gap: 6px; }
+.pick { position: relative; display: grid; align-content: start; justify-items: center; gap: 3px; min-width: 0; padding: 6px 5px 8px; text-align: center; clip-path: var(--cut); transition: background .15s; } .pick:hover { background: rgb(92 223 255 / 10%); }
+.pick[aria-pressed="true"] { background: linear-gradient(rgb(92 223 255 / 28%), rgb(92 223 255 / 9%)); }
+.pick > span:first-child { width: 100%; } .pick strong { overflow: hidden; max-width: 100%; margin-top: 2px; font-size: 13px; font-weight: 600; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; } .pick small { color: #c8d4ea; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.pick em, .title em { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 22px; height: 22px; background: var(--hit); clip-path: var(--octagon); color: #04160c; }
+.face { display: block; } .none { display: grid; place-items: center; aspect-ratio: 1 / 1.1; color: #7f91b8; }
+.cloth { display: block; overflow: hidden; aspect-ratio: 1.8; clip-path: var(--cut); background: #16264d; } .cloth img { width: 100%; height: 100%; object-fit: cover; }
+.price { display: flex; align-items: center; justify-content: center; gap: 4px; color: #ffe48a; } .price svg { width: 13px; height: 13px; color: var(--gold); } .level { color: #cfa8ff; }
+.title { position: relative; display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 2px 30px 2px 8px; background: #151f3c; clip-path: var(--cut); text-align: left; } .title:hover { background: #1d2a50; } .title strong { font-size: 15px; font-weight: 600; line-height: 1.2; } .title[aria-pressed="true"] { background: linear-gradient(#3d6ba8, #274673); } .title em { top: 13px; }
+.untitled { grid-column: 1 / -1; align-self: center; font-size: 17px; font-weight: 600; text-align: center; }
+.do { display: grid; align-items: center; justify-items: center; min-height: 62px; margin-top: 12px; } .do > :is(a, button) { width: min(100%, 400px); }
+.pay { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; } .pay svg { width: 18px; height: 18px; }
+.worn { display: flex; align-items: center; gap: 8px; color: #a9f5cc; font-size: 16px; font-weight: 600; }
+.closed { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: min(100%, 400px); font-size: 16px; font-weight: 600; } .closed b { color: var(--gold); }
+.more { display: grid; justify-items: center; }
+:is(.pick, .title):focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (max-width: 767px) { .mirror { zoom: .84; } }
+@media (min-width: 768px) {
+  .options { grid-auto-flow: row; grid-template: none / repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; min-height: 0; margin: 18px 0 0; padding: 0; overflow: visible; } .options[data-part="banner"] { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); min-height: 0; }
+  .do { margin-top: 20px; }
+}

@@ -91,7 +91,7 @@ export function FullBoard({ match, detail, yours }: { match: SportMatch; detail:
         })}
       </ol>
       {!you && missing ? <p className={s.quiet}>{missing}</p> : null}
-      {rival ? <RivalDossierOverlay name={rival.name} rank={rival.rank} xp={rival.xp} pro={rival.badge === "PRO"} userRank={you?.rank ?? rival.rank} onClose={() => setRival(null)} /> : null}
+      {rival ? <RivalDossierOverlay name={rival.name} rank={rival.rank} board={entry.quiz.title} score={`${rival.score} points`} userRank={you?.rank} onClose={() => setRival(null)} /> : null}
     </div>
   );
 }

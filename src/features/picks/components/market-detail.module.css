@@ -64,20 +64,23 @@ a.about:hover { color: #fff; }
 .mark > :first-child { zoom: 1.5; }
 .name { flex: 1; max-width: 100%; padding: 14px 12px 12px; font-size: 18px; font-weight: 600; line-height: 1.15; text-shadow: 0 1px 6px #0a0e17; text-wrap: balance; translate: calc(var(--slant) * var(--at-name)) 0; }
 .side b { display: grid; flex: none; place-items: center; height: var(--foot); color: var(--on); font: 900 29px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; translate: calc(var(--slant) * var(--at-foot)) 0; }
+/* The side for everybody else: the next three, fanned out. And the sign that a side can be swapped for another of them. */
+.fan { display: flex; align-items: center; } .fan > * { position: relative; margin: 0 -3px; zoom: .7; } .fan > :nth-child(2) { z-index: 1; zoom: .87; }
+.cue { position: absolute; top: 12px; right: 12px; color: var(--ds-color-accent-cyan); }
 /* Your coins, pinned to the crest. */
 .mark em { position: absolute; bottom: -11px; display: flex; align-items: center; gap: 6px; padding: 6px 11px; background: var(--ds-color-accent-gold); color: #0b111f; font: 800 15px/1 var(--display); letter-spacing: .03em; white-space: nowrap; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
 .mark:has(em) + .name { padding-top: 20px; }
 button.side:hover::before { filter: brightness(1.2); } button.side:hover .mark { translate: calc(var(--slant) * var(--at-crest)) -3px; }
 button.side:active::before { filter: brightness(.9); }
-.side[aria-pressed="true"]::before { filter: brightness(1.12); }
+.side:is([aria-pressed="true"], [aria-expanded="true"])::before { filter: brightness(1.12); }
 
 /* The one you are on, the one that won and the one in focus are drawn round. */
-.side:is([aria-pressed="true"], [data-won], [role="img"][data-held], :focus-visible)::after {
+.side:is([aria-pressed="true"], [aria-expanded="true"], [data-won], [role="img"][data-held], :focus-visible)::after {
   --w: 3px; content: ""; position: absolute; inset: 0; background: var(--ring);
   clip-path: polygon(evenodd, var(--shape), calc(var(--lt) + var(--a)) 0, calc(var(--lt) + var(--a) + var(--w)) var(--w), calc(100% - var(--w)) var(--w), calc(100% - var(--rb) - var(--w)) calc(100% - var(--c) - var(--w)), calc(100% - var(--rb) - var(--c) - var(--w)) calc(100% - var(--w)), calc(var(--b) + var(--w)) calc(100% - var(--w)), var(--w) calc(100% - var(--b) - var(--w)), calc(var(--lt) + var(--w)) calc(var(--a) + var(--w)), calc(var(--lt) + var(--a) + var(--w)) var(--w));
 }
 .side[data-held] { --ring: var(--ds-color-accent-gold); }
-.side[aria-pressed="true"] { --ring: var(--ds-color-accent-cyan); }
+.side:is([aria-pressed="true"], [aria-expanded="true"]) { --ring: var(--ds-color-accent-cyan); }
 
 .side[data-won] { --ring: var(--ds-color-accent-lime); --fill: var(--ds-color-accent-lime) !important; --on: #0b111f !important; }
 .sides .side:focus-visible { --ring: #fff; outline: 0; }
@@ -94,9 +97,17 @@ button.side:active::before { filter: brightness(.9); }
 .stub[data-steel] > div::before { background: linear-gradient(100deg, var(--tone), #3a4663 30% 70%, var(--tone)); }
 .stub[data-held] > div::after { background: #161f33; }
 /* Too narrow for one line: what to do next gets a line of its own, all of it. */
-@container (max-width: 559px) { .stub > div > button { flex: 1 0 100%; justify-content: center; } }
+@container (max-width: 559px) {
+  .stub > div > button:not([data-change]) { order: 3; flex: 1 0 100%; justify-content: center; }
+  /* The way to another side goes up beside how you stand, and your coins under them both. */
+  .stub > div > [data-change] { order: 1; margin-left: auto; }
+  .stub > div:has(> [data-change]) > strong + * { order: 2; flex: 1 0 100%; margin-left: 0; }
+}
 /* Under the middle of a foot, which on the last answer does not lean. */
 .point { position: absolute; top: -1px; left: calc((100% - var(--slant)) * (var(--at) + .5) / var(--n) + var(--slant) * .5 * var(--last)); z-index: 2; width: 24px; height: 11px; background: var(--ds-color-accent-cyan); clip-path: polygon(0 0, 100% 0, 50% 100%); translate: -50% 0; transition: left .24s cubic-bezier(.2, .8, .2, 1); }
+
+/* A side that gets the keys back after the list stands clear of the bar at the top. */
+.side { scroll-margin-block: 110px 24px; }
 
 /* ---- Odds ---- */
 .stage > section:has(.chart) > header {

@@ -24,7 +24,7 @@ export const board = { width: 390, height: 844 } as const;
 
 type Quat = [number, number, number, number];
 /** A thing of gold: which shape, where, how big, how it is turned, how much it glows. */
-export type Piece = { shape: 0 | 1 | 2 | 3; x: number; y: number; z: number; r: number; q: Quat; glow: number };
+export type Piece = { shape: number; x: number; y: number; z: number; r: number; q: Quat; glow: number };
 /** The part of the board that is on the screen, and where the wallet is on it. */
 export type View = { width: number; height: number; wallet: { x: number; y: number } };
 

@@ -2,17 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { outcomeFor, pickCardResult, type PickMarket, type PickPosition } from "@/domain/predictions";
+import type { ClockFormat } from "@/features/matches/clock-format";
 import { Oz } from "@/features/matches/match-page/covers";
 import { css } from "@/features/matches/match-page/parts";
 import { Mark } from "@/features/matches/match-page/picks";
-import { useBrowserTimeZone } from "@/features/matches/use-browser-time-zone";
+import { useBrowserTimeZone, useClockFormat } from "@/features/matches/use-browser-time-zone";
 import { formatInt } from "@/shared/utils";
 import { marketTimestamp, matchOf, outcomeFill } from "../market-detail-presentation";
 import b from "./my-bets.module.css";
 
 const states = { open: "Pending", live: "Live", unresolved: "Checking", won: "Won", lost: "Lost", void: "Refunded" };
 
-export function betSummary(market: PickMarket, position: PickPosition, timeZone: string) {
+export function betSummary(market: PickMarket, position: PickPosition, timeZone: string, clock?: ClockFormat) {
   const result = pickCardResult(market, position);
   const status = states[result.state];
   const value = result.resolved ? result.payout : result.potential;
@@ -25,7 +26,7 @@ export function betSummary(market: PickMarket, position: PickPosition, timeZone:
     position.marketQuestion,
     `${position.outcomeLabel} · ${status}`,
     `Stake ${formatInt(position.stakeOz)} Oz · ${label} ${formatInt(value)} Oz`,
-    marketTimestamp(position.submittedAt, false, timeZone),
+    marketTimestamp(position.submittedAt, false, timeZone, clock),
   ].filter(Boolean).join("\n");
   return { status, value, label, text, state: result.state };
 }
@@ -58,11 +59,11 @@ export function MyBets({ market, positions, onClaim }: Props) {
 type SlipProps = Omit<Props, "positions"> & { position: PickPosition };
 
 function BetSlip({ market, position, onClaim }: SlipProps) {
-  const timeZone = useBrowserTimeZone();
+  const timeZone = useBrowserTimeZone(), clock = useClockFormat();
   const [manual, setManual] = useState("");
   const outcome = outcomeFor(market, position.outcomeId);
-  const summary = betSummary(market, position, timeZone);
-  const placed = marketTimestamp(position.submittedAt, true, timeZone);
+  const summary = betSummary(market, position, timeZone, clock);
+  const placed = marketTimestamp(position.submittedAt, true, timeZone, clock);
   const label = `${position.outcomeLabel}, ${formatInt(position.stakeOz)} Oz, ${placed}`;
   return (
     <li>

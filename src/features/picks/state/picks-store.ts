@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import { outcomeFor, positionMaxPayout, isValidStake, type PickMarket, type PickMarketStatus, type PickMarketType, type PickPosition } from "@/domain/predictions";
+import { outcomeFor, positionMaxPayout, isValidStake, stakeLimit, type PickMarket, type PickMarketStatus, type PickMarketType, type PickPosition } from "@/domain/predictions";
 import type { Sport } from "@/domain/sports";
 import { readEconomy, settleCoinReward, spendCoins } from "@/features/economy";
 import { recordStreakActivity } from "@/features/streaks/activity";
@@ -16,7 +16,7 @@ export type PicksSnapshot = {
   typeFilter: PickMarketType | "all"; sportFilter: Sport | "all";
   leagueFilter: string; statusFilter: PickStatusFilter; sort: PickSort;
 };
-export type PlacePickResult = { ok: true; position: PickPosition } | { ok: false; reason: "market" | "outcome" | "closed" | "stake" | "insufficient" };
+export type PlacePickResult = { ok: true; position: PickPosition } | { ok: false; reason: "market" | "outcome" | "closed" | "stake" | "limit" | "insufficient" };
 /** What one Claim All pass settled, so the caller credits and reveals once. */
 export type BatchSettlement = { settledCount: number; wonCount: number; refundedCount: number; stakeOz: number; payoutOz: number };
 
@@ -40,6 +40,9 @@ function seed(id: string, marketId: string, outcomeId: string, stakeOz: number, 
   if (!market || !outcome) return null;
   return { id, marketId, marketQuestion: market.question, marketType: market.type ?? "event", leagueLabel: market.leagueLabel, outcomeId, outcomeLabel: outcome.label, stakeOz, shareCount, averageProbabilityPercent: stakeOz / shareCount, submittedAt: picksDemoAnchor, status, payoutOz: 0 };
 }
+
+/** One of the examples every new player starts with, not a pick of their own. */
+export const isExamplePick = ({ id }: Pick<PickPosition, "id">) => id.startsWith("demo-");
 
 function coercePositions(value: unknown): PickPosition[] {
   if (!Array.isArray(value)) return seededPositions();
@@ -182,6 +185,7 @@ export function placePick(input: { marketId: string; outcomeId: string; stakeOz:
   const balanceOz = readEconomy().coins;
   if (input.stakeOz > balanceOz) return { ok: false, reason: "insufficient" };
   if (!isValidStake({ stakeOz: input.stakeOz, probabilityPercent: outcome.probabilityPercent, balanceOz })) return { ok: false, reason: "stake" };
+  if (input.stakeOz > stakeLimit(market, outcome, getSnapshot().positions)) return { ok: false, reason: "limit" };
   const id = `pick-${crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join("-")}`;
   const paid = spendCoins({ id, coins: input.stakeOz, title: "PICK STAKE", subtitle: `${outcome.label} · ${market.leagueLabel}` });
   if (!paid.ok) return { ok: false, reason: "insufficient" };

@@ -12,7 +12,7 @@ import { usePlayerLists } from "@/features/players/state/player-list-store";
 import { motorsportWeekendFor } from "@/mocks/matches";
 import { kickoffClock } from "../editorial-format";
 import { leaguesForQuery, matchesForQuery, teamsForQuery, type SearchDirectory } from "../match-search";
-import { useBrowserTimeZone } from "../use-browser-time-zone";
+import { useBrowserTimeZone, useClockFormat } from "../use-browser-time-zone";
 import { SportIcon } from "./sport-icon";
 import { TeamBadge } from "./team-badge";
 import styles from "./hub-search-results.module.css";
@@ -65,13 +65,13 @@ function Text({ title, note }: { title: string; note?: string }) {
 
 function Matches({ matches, from }: { matches: SportMatch[]; from: number }) {
   const [all, setAll] = useState(false);
-  const zone = useBrowserTimeZone();
+  const zone = useBrowserTimeZone(), clock = useClockFormat();
   const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: zone });
   return <div><section><Head title="Matches">{matches.length > 6 && !all && <button type="button" onClick={() => setAll(true)}>Show all {matches.length}</button>}</Head>
     <ul className={styles.rows}>{(all ? matches : matches.slice(0, 6)).map((match, i) => {
       const weekend = motorsportWeekendFor(match), live = match.status === "live", next = match.status === "scheduled";
       return <li key={match.id} style={tint(match.sport, from + i)}><Link data-hit prefetch={false} className={`${styles.row} ${styles.match}`} href={`/matches/${match.id}`}>
-        <span className={styles.when} data-live={live || undefined}><b>{live ? match.sport === "football" && match.liveMinute != null ? `${match.liveMinute}′` : "Live" : next ? kickoffClock(match.kickoff, zone) : match.leagueLabel}</b>
+        <span className={styles.when} data-live={live || undefined}><b>{live ? match.sport === "football" && match.liveMinute != null ? `${match.liveMinute}′` : "Live" : next ? kickoffClock(match.kickoff, zone, clock) : match.leagueLabel}</b>
           <small>{live ? match.leagueLabel : day(match.kickoff)}</small></span>
         {weekend ? <Text title={weekend.title} note={weekend.circuit} /> : <span className={styles.sides}>{([[match.home, match.homeScore], [match.away, match.awayScore]] as const).map(([team, score]) =>
           <span key={team.id}><span aria-hidden><TeamBadge team={team} size={24} /></span><em>{team.name}</em>{!next && score != null && <b>{String(score).replace(/\s*\(.*/, "")}</b>}</span>)}</span>}

@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 
-import { TalkToStatoz } from "@/features/profile";
+import { TalkScreen } from "@/features/profile/components/talk-screen";
 
-export const metadata: Metadata = {
-  title: "Talk to StatOz | StatOz",
-  description:
-    "The 1:1 direct line: report a bug, request a feature, flag a data mismatch, or send a shoutout.",
-};
+export const metadata: Metadata = { title: "Talk to us | StatOz", description: "Something broke, a wrong score or an idea: write to us." };
 
-export default function TalkToStatozPage() {
-  return <TalkToStatoz />;
+export default function TalkPage() {
+  return <TalkScreen />;
 }

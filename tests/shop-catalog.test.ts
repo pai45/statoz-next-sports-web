@@ -105,5 +105,6 @@ test("the Shop keeps its rules: no locker, no loadout, gold only where coins are
   const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((name) => /\.(tsx?|css)$/.test(name));
   for (const name of files) assert.doesNotMatch(readFileSync(new URL(name.replaceAll("\\", "/"), root), "utf8"), /locker|loadout/i, name);
   const gold = files.flatMap((name) => readFileSync(new URL(name.replaceAll("\\", "/"), root), "utf8").match(/<Cta [^>]*\bprice=[^>]*>/g) ?? []);
-  assert.deepEqual(gold, ['<Cta title="Buy" price={buy.price} was={buy.was} onPress={buy.onBuy} />']);
+  // Both spend coins: Buy, and the rest of a set right after a purchase.
+  assert.deepEqual(gold.map((button) => button.match(/title="([^"]+)"/)?.[1]).sort(), ["Buy", "Complete the set"]);
 });

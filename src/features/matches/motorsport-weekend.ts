@@ -1,6 +1,8 @@
 import type { MotorsportSession, MotorsportWeekend } from '@/domain/matches';
 import { marketCanBuy, type PickMarket } from '@/domain/predictions';
 
+import { clock24, type ClockFormat } from './clock-format';
+
 const sessionLabels = {
   scheduled: 'Upcoming',
   live: 'Live',
@@ -59,7 +61,7 @@ function validStart(value?: string): number | undefined {
   return Number.isFinite(time) ? time : undefined;
 }
 
-export function sessionStartLabel(value: string | undefined, timeZone: string): string {
+export function sessionStartLabel(value: string | undefined, timeZone: string, format: ClockFormat = clock24): string {
   const time = validStart(value);
   if (time == null) return '';
   const date = new Intl.DateTimeFormat('en-GB', {
@@ -67,7 +69,7 @@ export function sessionStartLabel(value: string | undefined, timeZone: string): 
   }).format(time);
   const indianTime = timeZone === 'Asia/Kolkata' || timeZone === 'Asia/Calcutta';
   const clock = new Intl.DateTimeFormat(indianTime ? 'en-IN' : 'en-GB', {
-    timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short',
+    timeZone, ...format, timeZoneName: 'short',
   }).format(time);
   return `${date} · ${clock}`;
 }

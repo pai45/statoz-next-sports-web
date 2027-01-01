@@ -125,7 +125,7 @@ function Circuit({ match }: { match: SportMatch }) {
 
 /* ---- The stub -------------------------------------------------------------- */
 
-const glyphs: Record<TicketGame["glyph"], ReactNode> = {
+export const gameGlyphs: Record<TicketGame["glyph"], ReactNode> = {
   score: <path d="M4 6h7v12H4zM13 6h7v12h-7zM4 12h7M13 12h7" />,
   basics: <><circle cx="12" cy="12" r="7.5" /><circle cx="12" cy="12" r="3" /><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" /></>,
   events: <><path d="M10.5 9H21v3.5h-5.2A5.7 5.7 0 1 1 10.5 9Z" /><circle cx="10.5" cy="14.5" r="1.6" /><path d="M12 5.5V3M8 6 6.7 4M16 6l1.3-2" /></>,
@@ -137,7 +137,7 @@ const glyphs: Record<TicketGame["glyph"], ReactNode> = {
 /** The games of a match as coins: hollow to play, full once you are in. */
 const Trail = ({ games }: { games: TicketGame[] }) => (
   <span className={s.trail}>
-    {games.map(({ glyph, tone, state }) => <span key={glyph} data-tone={tone} data-state={state}><svg viewBox="0 0 24 24">{state === "in" ? <path d="m6 12.5 4 4 8-9" /> : glyphs[glyph]}</svg></span>)}
+    {games.map(({ glyph, tone, state }) => <span key={glyph} data-tone={tone} data-state={state}><svg viewBox="0 0 24 24">{state === "in" ? <path d="m6 12.5 4 4 8-9" /> : gameGlyphs[glyph]}</svg></span>)}
   </span>
 );
 

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
-import { ChevronLeftIcon } from "@statoz/design-system/web";
+import { ChevronLeftIcon, ChevronRightIcon } from "@statoz/design-system/web";
 
+import { BackLink } from "./back-link";
 import styles from "./kit.module.css";
 
 /**
@@ -35,10 +36,10 @@ export function Page({ wide, center, full, label, scene, children }: {
   );
 }
 
-export function Head({ title, back, backLabel, end }: { title: string; back: string; backLabel: string; end?: ReactNode }) {
+export function Head({ title, back, backLabel, came, end }: { title: string; back: string; backLabel: string; /** Several pages lead here, so it goes back to the one they came from, and to `back` for somebody who opened this one directly. */ came?: boolean; end?: ReactNode }) {
   return (
     <header className={styles.head}>
-      <Link href={back} className={styles.back} aria-label={backLabel}><ChevronLeftIcon size={28} aria-hidden /></Link>
+      {came ? <BackLink href={back} label={backLabel} /> : <Link href={back} className={styles.back} aria-label={backLabel}><ChevronLeftIcon size={28} aria-hidden /></Link>}
       <h1 className={styles.title}>{title}</h1>
       {end ? <div className={styles.end}>{end}</div> : null}
     </header>
@@ -86,12 +87,15 @@ export function Chips<Id extends string>({ label, items, selected, onSelect }: {
   );
 }
 
+/** The name of a part of a page, with what it comes to at the other end of its line. */
+export const Title = ({ children, end }: { children: ReactNode; end?: ReactNode }) => <div className={styles.part}><h2>{children}</h2>{end}</div>;
+
 export const Group = ({ title, children }: { title: string; children: ReactNode }) => <section className={styles.group}><h2>{title}</h2><ul className={styles.rows}>{children}</ul></section>;
 
 export type RowTone = "hit" | "miss" | "gold" | "live";
 
-/** One plate: what it is on the left, how it ended on the right. With an address all of it is the link. */
-export function Row({ mark, title, note, value, tone, under, href, action }: {
+/** One plate: what it is on the left, how it ended on the right. With an address all of it is the link, with `onPress` it is a button, and either gets an arrow where nothing else stands at its end. */
+export function Row({ mark, title, note, value, tone, under, href, onPress, gold, action, end }: {
   mark: ReactNode;
   title: string;
   note?: ReactNode;
@@ -99,26 +103,39 @@ export function Row({ mark, title, note, value, tone, under, href, action }: {
   tone?: RowTone;
   under?: ReactNode;
   href?: string;
+  onPress?: () => void;
+  /** Something of yours that waits for you. */
+  gold?: boolean;
   /** Said of the link, when its words do not say where it goes. */
   action?: string;
+  /** A key of its own, in place of how it ended. */
+  end?: ReactNode;
 }) {
   const body = (
     <>
       <i className={styles.mark} aria-hidden>{mark}</i>
       <span><strong>{title}</strong>{note ? <small>{note}</small> : null}</span>
-      <span>{value === undefined ? null : <em data-tone={tone}>{value}</em>}{under ? <small>{under}</small> : null}</span>
+      {end ?? <span>{value === undefined ? under || !(href || onPress) ? null : <ChevronRightIcon size={20} className={styles.go} aria-hidden /> : <em data-tone={tone}>{value}</em>}{under ? <small>{under}</small> : null}</span>}
     </>
   );
-  return <li>{href ? <Link href={href} className={styles.row} title={action}>{body}</Link> : <div className={styles.row}>{body}</div>}</li>;
+  const look = { className: styles.row, "data-gold": gold || undefined };
+  return <li>{href ? <Link href={href} title={action} {...look}>{body}</Link> : onPress ? <button type="button" title={action} onClick={onPress} {...look}>{body}</button> : <div {...look}>{body}</div>}</li>;
 }
 
 type Press = { href: string; onPress?: undefined; disabled?: undefined } | { href?: undefined; onPress: () => void; disabled?: boolean };
 
-/** The one main button of a screen. */
-export function Key({ children, href, onPress, disabled }: Press & { children: ReactNode }) {
+/** The one main button of a screen. Gold is only for spending coins, red for what cannot be undone. `replace` takes the place of this step in the browser's history, for a link on a pop-up that fills the screen. */
+export function Key({ children, href, onPress, disabled, replace, tone }: Press & { children: ReactNode; replace?: boolean; tone?: "gold" | "red" }) {
   return href === undefined
-    ? <button type="button" className={styles.key} disabled={disabled} onClick={onPress}>{children}</button>
-    : <Link href={href} className={styles.key}>{children}</Link>;
+    ? <button type="button" className={styles.key} data-tone={tone} disabled={disabled} onClick={onPress}>{children}</button>
+    : <Link href={href} replace={replace} className={styles.key} data-tone={tone}>{children}</Link>;
+}
+
+/** The same, small, for the end of a row or a ticket. Gold is for what is yours to take. `label` says what it is about where the word alone does not. */
+export function SmallKey({ children, href, onPress, gold, label }: Press & { children: ReactNode; gold?: boolean; label?: string }) {
+  return href === undefined
+    ? <button type="button" className={styles.small} data-gold={gold || undefined} aria-label={label} onClick={onPress}>{children}</button>
+    : <Link href={href} className={styles.small} data-gold={gold || undefined} aria-label={label}>{children}</Link>;
 }
 
 /** Words to press, for everything that is not the main thing. */

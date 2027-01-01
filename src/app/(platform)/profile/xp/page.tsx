@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
-import { XpProgressScreen } from "@/features/profile";
+import { XpScreen } from "@/features/profile/xp/xp-screen";
 
 export const metadata: Metadata = {
-  title: "XP Progress | StatOz",
-  description: "Review your StatOz level, XP history, and mastery tracks.",
+  title: "XP | StatOz",
+  description: "Your level, and where your XP came from.",
 };
 
-export default function XpProgressPage() {
-  return (
-    <Suspense fallback={null}>
-      <XpProgressScreen />
-    </Suspense>
-  );
+export default function XpPage() {
+  return <XpScreen />;
 }

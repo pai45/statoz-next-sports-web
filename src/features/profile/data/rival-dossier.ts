@@ -1,7 +1,7 @@
 import { levelProgress, type LevelProgress } from "@/domain/progression";
 import { seedHash } from "@/shared/utils";
 
-import type { AchievementStats } from "../types";
+import type { MedalCounts } from "./medals";
 
 /**
  * A deterministic, fabricated profile for a leaderboard rival.
@@ -37,8 +37,8 @@ export type RivalDossier = {
   pickWinRate: number;
   ownedCards: number;
   platinumOwned: number;
-  /** What the achievement catalogue measures this rival against. */
-  achievements: AchievementStats;
+  /** What their medals are counted from, as yours are. */
+  medals: MedalCounts;
 };
 
 /**
@@ -134,27 +134,19 @@ export function rivalDossier({
     pickWinRate,
     ownedCards,
     platinumOwned,
-    achievements: {
-      level: band.level,
-      totalXp: xp,
-      matchesPlayed,
-      matchWins,
-      bestMatchStreak: bestStreak,
-      cleanSheets,
-      shootoutWins,
-      // Rivals have not hit the court yet — no fabricated hoop record.
-      basketballWins: 0,
-      tennisAchievements: [],
-      predictionsMade,
-      correctPredictions,
-      picksPlaced,
-      picksWon,
-      pickStreak: bestStreak,
-      pickProfit: (picksWon - (picksPlaced - picksWon)) * 20,
-      ownedCards,
-      platinumOwned,
-      // A rival's wallet is private.
-      coins: 0,
+    medals: {
+      eye: correctPredictions,
+      sweep: Math.round(correctPredictions / 9),
+      days: predictionsMade,
+      call: picksWon,
+      profit: Math.max(0, (picksWon - (picksPlaced - picksWon)) * 20),
+      shot: Math.round(picksWon / 8),
+      quiz: matchesPlayed,
+      solve: matchWins,
+      all: 2 + Math.round(strength * 2),
+      fire: bestStreak,
+      look: Math.round(strength * 3),
+      rival: shootoutWins,
     },
   };
 }

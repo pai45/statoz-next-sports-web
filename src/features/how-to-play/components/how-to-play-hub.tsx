@@ -1,68 +1,28 @@
-import { typography } from "@statoz/design-system/web/tokens/typography";
+"use client";
 
-import { DirectoryCard, paletteVar } from "@statoz/design-system/web";
+import Link from "next/link";
 
-import { guides } from "../data/guides";
-import { HowToPlayBackLink } from "./back-link";
-import styles from "./how-to-play.module.css";
+import { Glyph } from "@statoz/design-system/web";
+import { Tile } from "@/features/profile/components/parts";
+import { Head, Page, Title } from "@/shared/ui";
 
-/**
- * HOW TO PLAY — one card per mode that carries a guide, each opening a flat
- * reference page built from the product docs.
- *
- * The app is explicit that this surface is gradient-free and glow-free: depth
- * comes from flat fills, the cut silhouette and accent borders. Nothing here
- * competes for the eye, because everything here is equally a starting point.
- *
- * A phone gets the app's column. Once there is room the cards deal two-up
- * rather than stretching into very wide rows.
- */
+import { guidesIn } from "../data/guides";
+import { guideGroups } from "../types";
+import s from "./how-to-play.module.css";
 
+/** Every guide as a plate: what you can play, each quiz, and what is yours. */
 export function HowToPlayHub() {
   return (
-    <div className="min-h-full bg-background text-default">
-      <header className="mx-auto flex min-h-14 w-full max-w-260 items-center gap-2 px-2 pt-2 lg:px-6 lg:pt-4">
-        <HowToPlayBackLink />
-        <div className="min-w-0">
-          <h1
-            className="truncate font-display font-black leading-none"
-            style={{
-              fontSize: typography.sizeRem.p19,
-              color: "var(--ds-color-accent-cyan)",
-              letterSpacing: "var(--ds-tracking-label)",
-            }}
-          >
-            HOW TO PLAY
-          </h1>
-          <p
-            className="mt-1 font-display font-black leading-none text-muted"
-            style={{ fontSize: typography.sizeRem.p10, letterSpacing: "var(--ds-tracking-ultra)" }}
-          >
-            Pick one to learn
-          </p>
-        </div>
-      </header>
-
-      <div className={styles.page}>
-        <div className={styles.intro}>
-          <p className={styles.introBody}>Predict matches, make picks, build a fantasy team or play the quizzes.</p>
-        </div>
-
-        <ul className={styles.modeGrid}>
-          {guides.map((guide) => (
-            <li key={guide.id}>
-              <DirectoryCard
-                href={`/how-to-play/${guide.id}`}
-                accent={paletteVar(guide.accent)}
-                icon={guide.icon}
-                title={guide.title}
-                tagline={guide.tagline}
-                meta={`${guide.steps.length} STEPS`}
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <Page>
+      <Head title="How to play" back="/" backLabel="Go back" came />
+      {guideGroups.map((group) => (
+        <section key={group}>
+          <Title>{group}</Title>
+          <ul className={s.plates} data-of={guidesIn(group).length}>
+            {guidesIn(group).map(({ id, title, icon }) => <li key={id}><Link href={`/how-to-play/${id}`} className={s.plate}><Tile><Glyph name={icon} size={24} aria-hidden /></Tile><strong>{title}</strong></Link></li>)}
+          </ul>
+        </section>
+      ))}
+    </Page>
   );
 }

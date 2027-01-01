@@ -1,0 +1,55 @@
+/*
+ * A duel on a match: your side is lit gold from the left, theirs blue from the
+ * right, and the cut between them leans towards whoever is ahead. The same
+ * questions run down the middle. For a fantasy duel both teams share a pitch.
+ */
+.duel { position: relative; isolation: isolate; width: min(38rem, 100%); margin: 0 auto; }
+.players { position: relative; display: flex; align-items: flex-start; justify-content: space-between; margin-top: 4px; padding: 0 4px; }
+/* As wide as the screen and no wider, or a phone would scroll past the page. */
+.lean { position: absolute; z-index: -1; inset: -76px max(50% - 50vw, 50% - 450px) auto; height: 350px; overflow: hidden; mask-image: linear-gradient(#000 62%, transparent); pointer-events: none; }
+.lean::before { content: ""; position: absolute; inset: 0 -30px; background: linear-gradient(106deg, transparent calc(50% - 1.5px), rgb(255 255 255 / 55%) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + 1.5px)), radial-gradient(300px 260px at calc(50% - 150px) 46%, rgb(253 199 0 / 42%), transparent), radial-gradient(300px 260px at calc(50% + 150px) 46%, rgb(40 120 255 / 62%), transparent); translate: var(--lean) 0; transition: translate .8s cubic-bezier(.3, .9, .3, 1); }
+.player { display: grid; flex: 0 0 124px; justify-items: center; transition: opacity .4s; } .player[data-dim] { opacity: .5; }
+.player b { overflow: hidden; max-width: 100%; margin-top: 12px; font-size: 17px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; }
+.player strong { display: grid; place-items: center; height: 40px; font: 900 30px/1 var(--display); letter-spacing: .03em; transition: color .3s; } .player strong[data-word] { color: var(--hit); font: 700 15px/1 var(--ds-font-body); letter-spacing: 0; }
+.player[data-tone="you"] strong { color: var(--gold); } .player[data-tone="them"] strong { color: var(--cyan); }
+.middle, .verdict { display: grid; flex: 1; align-content: center; justify-items: center; min-height: 104px; text-align: center; }
+.verdict { gap: 9px; animation: land .35s cubic-bezier(.2, .8, .3, 1); } .verdict strong { font: italic 900 clamp(22px, 6.4vw, 30px)/1.04 var(--display); text-shadow: 0 2px 0 #7a5f00, 0 0 20px rgb(253 199 0 / 55%); text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; } .verdict small { display: flex; align-items: center; gap: 7px; color: #e6ecf5; font-size: 14px; font-weight: 600; }
+@keyframes land { from { opacity: 0; transform: scale(1.7); } }
+
+.board { display: grid; justify-items: center; gap: 9px; margin-top: 4px; }
+.board > em { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; background: #2b3750; color: #dbe3ef; font: 800 11px/1 var(--display); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); } .board > em[data-live] { background: #ff4d4d; color: #fff; }
+.board > div { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 64px; } .board time { font: 800 32px/1 var(--display); } .board strong { font: italic 900 22px/1.1 var(--display); text-transform: uppercase; } .board div > span:has(> strong) { display: grid; gap: 5px; } .board small { font-size: 15px; font-weight: 600; } .board div time:not(:only-of-type) { font-size: 22px; }
+.tiles { display: flex; align-items: center; gap: 10px; }
+.tiles b { display: grid; place-items: center; min-width: 52px; height: 64px; padding: 0 6px; background: linear-gradient(180deg, #26345a 0 49.2%, #05080f 49.2% 50.8%, #16203a 50.8%); color: #eef3fb; font: 900 35px/1 var(--display); clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); animation: flip .5s cubic-bezier(.3, .7, .3, 1); } .tiles u { width: 11px; height: 4px; background: #8795b3; }
+[data-sealed] .tiles b { background: repeating-linear-gradient(115deg, #fdc700 0 9px, #c79c00 9px 18px); color: #0b111f; animation: none; }
+@keyframes flip { 0% { transform: perspective(300px) rotateX(-88deg); } 55% { transform: perspective(300px) rotateX(16deg); } 100% { transform: none; } }
+
+.asks { display: grid; gap: 13px; margin-top: 20px; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr); align-items: center; gap: 4px 3px; } .ask p { grid-column: 1 / -1; color: #d3dced; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; }
+.ask > i { --edge: #5d76ab; position: relative; isolation: isolate; display: grid; place-items: center; height: 46px; } .ask[data-ahead="you"] > i { --edge: #fdc700; } .ask[data-ahead="them"] > i { --edge: #5cdfff; }
+.ask > i::before, .ask > i::after { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--edge); clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); transition: background .3s; } .ask > i::after { z-index: -1; inset: 2.5px; background: linear-gradient(115deg, rgb(255 255 255 / 14%) 0 38%, transparent 38.6%), linear-gradient(160deg, #223052, #0b111f); }
+.ask > i svg { width: 21px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.answer { --shape: polygon(9px 0, 100% 0, calc(100% - 11px) 100%, 0 100%, 0 9px); --edge: linear-gradient(100deg, #6a80b8, #33456f 24%, #22304f); --fill: linear-gradient(90deg, #1b294b, #121b33 62%); position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 50px; padding: 4px 20px 4px 14px; font-size: 16px; line-height: 1.15; clip-path: var(--shape); }
+.answer[data-side="them"] { --shape: polygon(11px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%); flex-direction: row-reverse; padding: 4px 14px 4px 20px; text-align: right; }
+.answer::before, .answer::after { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--edge); clip-path: var(--shape); } .answer::after { z-index: -1; inset: 1.5px; background: var(--fill); }
+.answer b { min-width: 0; font-weight: 700; overflow-wrap: break-word; } .answer em { color: var(--hit); font-size: 15px; font-style: normal; font-weight: 700; }
+.answer[data-tone="hit"] { --edge: linear-gradient(100deg, #4be39a, #2b6d57 60%, #2a4a5c); --fill: linear-gradient(90deg, #163f36, #122036 90%); } .answer[data-side="them"][data-tone="hit"] { --edge: linear-gradient(260deg, #4be39a, #2b6d57 60%, #2a4a5c); --fill: linear-gradient(270deg, #163f36, #122036 90%); }
+.answer[data-tone="miss"] { --edge: #563346; --fill: #1c1727; color: #b9a3b3; }
+.shutter, .gate { position: absolute; inset: 0; display: grid; place-items: center; background: repeating-linear-gradient(180deg, #4a639c 0 1px, #25386a 1px 7px, #1a2950 7px 9px); box-shadow: inset 0 -5px 0 #5f7fc4; } :is(.shutter, .gate) svg { width: 20px; fill: none; stroke: #9fb6e6; stroke-width: 2.2; }
+.foot { display: grid; justify-items: center; align-items: center; min-height: 58px; margin-top: 16px; }
+
+/* ---- Two teams, one pitch ---- */
+.fantasy { width: min(35rem, 100%); margin: 0 auto; }
+.same { display: flex; align-items: center; gap: 6px; height: 48px; color: #dbe3ef; font-size: 15px; font-weight: 700; white-space: nowrap; } .same[aria-pressed="true"] { color: var(--cyan); } .same svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; } .same:focus-visible { outline: 2px solid #fff; }
+.bench { display: flex; align-items: center; gap: 12px; height: 62px; padding: 0 6px; } .bench b { flex: 1; font-size: 18px; } .bench strong { min-width: 50px; font: 900 30px/1 var(--display); letter-spacing: .03em; text-align: right; } .bench[data-ahead="you"] strong { color: var(--gold); } .bench[data-ahead="them"] strong { color: var(--cyan); }
+.bench em { font: italic 900 20px/1 var(--display); text-shadow: 0 2px 0 #7a5f00, 0 0 20px rgb(253 199 0 / 55%); text-transform: uppercase; animation: land .35s cubic-bezier(.2, .8, .3, 1); }
+.pitch { position: relative; isolation: isolate; height: clamp(560px, 156vw, 680px); overflow: hidden; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); } .pitch > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pitch li { position: absolute; display: grid; justify-items: center; width: min(88px, 97% / var(--row)); translate: -50% 0; transition: opacity .25s; } .pitch li[data-faded] { opacity: .16; }
+.pitch li > span { position: relative; width: 38px; height: 38px; } .pitch li > span::before { content: ""; position: absolute; inset: auto -5px -4px; height: 13px; background: radial-gradient(closest-side, rgb(2 8 14 / 60%), transparent); } .pitch li > [data-armband="captain"]::before { background: radial-gradient(closest-side, rgb(253 199 0 / 80%), transparent); } .pitch li svg { position: relative; display: block; width: 100%; }
+.pitch li i { position: absolute; top: -4px; right: -9px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #fff; color: #0b111f; font-size: 11px; font-style: normal; font-weight: 700; line-height: 1; } .pitch [data-armband="captain"] i { background: var(--gold); }
+.pitch li small { display: flex; max-width: 100%; height: 18px; margin-top: 1px; border-radius: 3px; overflow: hidden; background: rgb(6 14 26 / 90%); color: #fff; font-size: 12px; font-weight: 700; line-height: 18px; white-space: nowrap; } .pitch small b { overflow: hidden; padding: 0 5px; text-overflow: ellipsis; } .pitch [data-tight] small { font-size: 11px; } .pitch [data-tight] small > * { padding: 0 3px; } .pitch small em { flex: none; padding: 0 5px; background: #22304f; font-style: normal; animation: tell .35s calc(var(--in) * 70ms) backwards; } .pitch em[data-big] { background: var(--cyan); color: #06202a; }
+@keyframes tell { from { opacity: 0; transform: translateY(-8px); } }
+.gate { inset: 0 0 50%; box-shadow: inset 0 -7px 0 #5f7fc4; } .gate svg { width: 38px; }
+.centre { --at: 9px; position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 14px; background: #0d1526; box-shadow: 0 0 0 1.5px #55658f; translate: -50% -50%; white-space: nowrap; }
+@media (max-width: 374px) { .player { flex-basis: 108px; } .answer { padding-inline: 10px 16px; font-size: 15px; } .answer[data-side="them"] { padding-inline: 16px 10px; } .pitch li small { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .lean::before { transition: none; } .verdict, .tiles b, .bench em, .pitch small em { animation: none !important; } }

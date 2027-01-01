@@ -7,7 +7,7 @@ import type { LeagueTableRow } from "@/domain/leagues";
 import type { SportTeam } from "@/domain/matches";
 import type { Sport } from "@/domain/sports";
 import { TeamBadge } from "@/features/matches/components/team-badge";
-import { useBrowserTimeZone } from "@/features/matches/use-browser-time-zone";
+import { useBrowserTimeZone, useClockFormat } from "@/features/matches/use-browser-time-zone";
 import { useProfileIdentity } from "@/features/profile/state/profile-identity";
 import { clubOf } from "@/mocks/onboarding/followable-leagues";
 import { publicAsset } from "@/shared/config";
@@ -39,12 +39,12 @@ export function useYours(sport: Sport): (team?: SportTeam) => boolean {
 
 /** Dates and times where the reader is. */
 export function useDates() {
-  const timeZone = useBrowserTimeZone();
+  const timeZone = useBrowserTimeZone(), clock = useClockFormat();
   const write = (iso: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { ...options, timeZone }).format(new Date(iso));
   return {
     day: (iso: string) => write(iso, { weekday: "short", day: "numeric", month: "short" }),
     date: (iso: string) => write(iso, { day: "numeric", month: "short" }),
-    time: (iso: string) => write(iso, { hour: "2-digit", minute: "2-digit", hour12: false }),
+    time: (iso: string) => write(iso, clock),
   };
 }
 

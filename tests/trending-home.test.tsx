@@ -33,8 +33,8 @@ const page = shell(<TrendingFeed />);
 test("Trending has the sections of web.statoz.in in its order, each with the cards chosen for it", () => {
   const sections = page.split(/<section /).slice(1).map((html) => [
     /aria-label="([^"]+)"/.exec(html)?.[1],
-    // Every card has one way in; the heading's own link is left out.
-    [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href]) => href).filter((href) => !["/picks", "/quiz"].includes(href) && !href.startsWith("/?")),
+    // Every card has one way in, and a season pick one more to the rest of its league; the heading's own link is left out.
+    [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href]) => href).filter((href) => !["/picks", "/quiz"].includes(href) && !href.startsWith("/?") && !href.endsWith("#more")),
   ]);
   const picks = (ids: string[]) => ids.map((id) => `/picks/${id}`), matches = (ids: string[]) => ids.map((id) => `/matches/${id}`);
   // Signed out there is no result to reveal, so that section, second in line, is not there.

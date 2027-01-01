@@ -1,5 +1,3 @@
-import type { GlyphName } from "@statoz/design-system/web";
-import type { CardTier } from "@/domain/cards";
 import type { Sport } from "@/domain/sports";
 
 /**
@@ -26,90 +24,19 @@ export type ProfileIdentity = {
   playerTag: string | null;
   /** IANA zone id, or `device` to follow the browser. Null until chosen. */
   timeZoneId: string | null;
+  /** How they read a clock: 19:30, or 7:30 pm. */
+  clock: Clock;
+  /** The medal whose name stands under theirs. Without one it is their best. */
+  title: string | null;
+  /** The medals hanging on their stage and on their pass, the last one chosen first. */
+  pins: string[];
+  /** The metal of each medal when it was last celebrated. Null until the first look. */
+  medalsSeen: Record<string, number> | null;
+  /** The levels whose coins they have taken. */
+  levelsTaken: number[];
 };
 
-/** A career line derived from every mode this browser has played. */
-export type CareerRecord = {
-  played: number;
-  won: number;
-  /** Whole percent, 0–100. */
-  winRate: number;
-  /** Best win streak reached in any single mode. */
-  bestStreak: number;
-  /** Win streak currently running in any mode. */
-  currentStreak: number;
-};
-
-/**
- * A snapshot of every value the achievement catalog measures, built once from
- * the stores the modes write to. Plain data, so the catalog stays pure.
- *
- * Fields whose feature has not shipped yet read zero, which is exactly what a
- * player who has not done that thing sees.
- */
-export type AchievementStats = {
-  level: number;
-  totalXp: number;
-  matchesPlayed: number;
-  matchWins: number;
-  bestMatchStreak: number;
-  cleanSheets: number;
-  shootoutWins: number;
-  basketballWins: number;
-  tennisAchievements: string[];
-  predictionsMade: number;
-  correctPredictions: number;
-  picksPlaced: number;
-  picksWon: number;
-  pickStreak: number;
-  pickProfit: number;
-  ownedCards: number;
-  platinumOwned: number;
-  coins: number;
-};
-
-export type AchievementCategory =
-  | "matches"
-  | "progression"
-  | "predictions"
-  | "picks"
-  | "collection";
-
-/**
- * The three groups the showcase files badges under. Categories fold into them:
- * predictions and picks keep their own, and everything about the card game
- * itself — matches, progression, collection — is one "GAMES" group.
- */
-export type AchievementGroup = "prediction" | "picks" | "games";
-
-/**
- * One earnable badge. Unlock state and progress are derived live from
- * [AchievementStats] through `measure`; there is no stored unlocked flag.
- */
-export type Achievement = {
-  id: string;
-  title: string;
-  description: string;
-  /** The glyph the badge plate shows, named as the registry knows it. */
-  icon: GlyphName;
-  /** Drives the plate colour, bronze through platinum, grading difficulty. */
-  tier: CardTier;
-  category: AchievementCategory;
-  target: number;
-  measure: (stats: AchievementStats) => number;
-};
-
-/**
- * One cell of a telemetry band. `value` counts up on first paint; `text` is a
- * static string for anything that is not a number.
- */
-export type ProfileStat = {
-  label: string;
-  value?: number;
-  text?: string;
-  /** Appended to a counted value, e.g. `%`. */
-  suffix?: string;
-};
+export type Clock = "24" | "12";
 
 export type TimeZoneOption = {
   /** IANA zone id. */

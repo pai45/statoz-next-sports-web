@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -11,15 +12,14 @@ import { sportModuleFor, sportOrder, type Sport } from "@/domain/sports";
 import { AdSlot } from "@/features/ads";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
 import { SportHubTabs } from "@/features/matches/components/sport-hub-tabs";
-import { RivalDossierOverlay } from "@/features/profile/components/rival-dossier";
 import { usePlayerStanding, type PlayerStanding } from "@/features/profile/state/player-standing";
 import { gameRegistry } from "@/mocks/games";
-import { isPro, rivalSeedByName } from "@/mocks/leaderboard";
+import { rivalSeedByName } from "@/mocks/leaderboard";
 import { publicAsset } from "@/shared/config";
 
 import { boardIn, neighbours, openBoard } from "../boards";
 import { leaderboardCountdown, leaderboardWindow, shortCountdown, type LeaderboardWindow } from "../periods";
-import { searchEntries } from "../scoring";
+import { amountIn, searchEntries } from "../scoring";
 import { leaderboardHref, normalizeSelection, parseLeaderboardSelection, searchBoardSelection, type LeaderboardSelection } from "../selection";
 import { useBoardEntries } from "../state/use-board-entries";
 import { useDemoMinute, useLeaderboardClock } from "../state/use-leaderboard-clock";
@@ -32,10 +32,12 @@ import { Standings } from "./standings";
 import { YourStanding } from "./your-standing";
 import styles from "./board.module.css";
 
+/** A whole screen of its own, so it comes when somebody is pressed. */
+const RivalDossierOverlay = dynamic(() => import("@/features/profile/components/rival-dossier").then((file) => file.RivalDossierOverlay));
+
 const ranked: readonly (readonly [MatchesBoard, string])[] = [["players", "Players"], ["teams", "Teams"]];
 const scopes: readonly (readonly [TournamentScope, string])[] = [["weekly", "Week"], ["season", "Season"], ["allTime", "All time"]];
 
-type OpenRival = { name: string; rank: number; xp: number; pro: boolean };
 type Props = { fantasyRounds: readonly FantasyRound[]; searching?: boolean };
 
 /** The ground every state of the page stands on: the sport's arena, lit blue and violet. */
@@ -79,7 +81,7 @@ function Leaderboard({ player = null, authenticated = false, fantasyRounds, sear
   /** What is being looked for, or null while nobody is looking. */
   const [query, setQuery] = useState<string | null>(searching ? "" : null);
   const [rules, setRules] = useState(false);
-  const [rival, setRival] = useState<OpenRival | null>(null);
+  const [rival, setRival] = useState<LeaderboardEntry | null>(null);
   const field = useRef<HTMLInputElement>(null);
   const glass = useRef<HTMLButtonElement>(null);
   const rulesButton = useRef<HTMLButtonElement>(null);
@@ -117,10 +119,9 @@ function Leaderboard({ player = null, authenticated = false, fantasyRounds, sear
       router.push("/profile");
       return;
     }
-    const seed = rivalSeedByName(entry.name);
-    if (!seed) return;
+    if (!rivalSeedByName(entry.name)) return;
     opener.current = document.activeElement as HTMLElement | null;
-    setRival({ name: seed.name, rank: entry.rank, xp: seed.base, pro: isPro(seed) });
+    setRival(entry);
   }, [authenticated, href, requireAuth, router]);
   const onOpen = isTeamBoard ? undefined : open;
 
@@ -204,7 +205,7 @@ function Leaderboard({ player = null, authenticated = false, fantasyRounds, sear
       </div>
 
       {rules ? <LeaderboardDetails selection={selection} name={current.name} period={period} comparison={meta.comparison} anchor={rulesButton} onClose={() => setRules(false)} /> : null}
-      {rival && authenticated ? <RivalDossierOverlay name={rival.name} rank={rival.rank} xp={rival.xp} pro={rival.pro} userRank={user?.rank ?? rival.rank}
+      {rival && authenticated ? <RivalDossierOverlay name={rival.name} rank={rival.rank} board={current.name} score={meta.unit === "XP" ? undefined : amountIn(meta.unit, rival.score)} userRank={user?.rank}
         onClose={() => { setRival(null); requestAnimationFrame(() => opener.current?.focus()); }} /> : null}
     </div>
   );

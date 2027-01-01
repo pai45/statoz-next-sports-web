@@ -1,0 +1,35 @@
+/* The cabinet, a medal of its own, and the moment one is won. */
+.count { font-size: 16px; font-variant-numeric: tabular-nums; }
+.cabinet { display: grid; gap: 14px; margin-top: 14px; }
+.cabinet > section { position: relative; padding: 14px 10px 0; background: radial-gradient(70% 90% at 50% 0, rgb(150 200 255 / 20%), transparent), linear-gradient(#111b36, #0b1124); clip-path: var(--cut); }
+.cabinet h2 { color: #dbe6f8; font: 800 15px/1.2 var(--display); text-align: center; }
+.cabinet ul { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; }
+/* The shelf they stand on. */
+.cabinet ul::after { content: ""; position: absolute; top: 112px; right: -10px; left: -10px; height: 12px; background: linear-gradient(#d5e8ff 0 1.5px, rgb(140 190 255 / 32%) 1.5px, rgb(60 90 160 / 8%)); pointer-events: none; }
+.cabinet a { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; padding: 4px 2px 18px; text-align: center; } .cabinet a > svg { position: relative; transition: translate .2s; } .cabinet a:hover > svg { translate: 0 -4px; }
+.cabinet strong { margin-top: 20px; font-size: 14px; font-weight: 600; line-height: 1.25; } .cabinet small { color: var(--soft); font-size: 14px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.cabinet [data-near] small { color: #ffe48a; font-weight: 600; } .cabinet [data-near]::before { content: ""; position: absolute; top: 70px; right: 10%; left: 10%; height: 46px; background: radial-gradient(50% 50% at 50% 100%, rgb(255 226 120 / 55%), transparent); }
+.cabinet a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+/* ---- One of them ---- */
+.waiting { display: grid; justify-items: center; gap: 18px; padding-top: 40px; }
+.metal { margin-top: 2px; color: #dbe6f8; font-size: 16px; font-weight: 600; text-align: center; }
+.left { margin-top: 14px; font-size: 21px; font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; } .for { margin-top: 4px; color: #cdd9ee; font-size: 16px; text-align: center; }
+.steps { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; max-width: 380px; margin: 24px auto 0; }
+.steps::before, .steps::after { content: ""; position: absolute; z-index: -1; top: 33px; left: 12.5%; width: 75%; height: 5px; background: #26345a; } .steps::after { width: calc(75% * var(--way)); background: linear-gradient(90deg, #e0954f, #dfe7f4); }
+.steps li { display: grid; justify-items: center; gap: 6px; color: var(--soft); } .steps b { font-size: 15px; font-variant-numeric: tabular-nums; } .steps [data-have] { color: #fff; } .steps [data-next] { color: #ffe48a; }
+.do { display: grid; justify-items: center; gap: 6px; width: min(100%, 360px); margin: 26px auto 0; } .do > :first-child { width: 100%; } .do > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; } .do > div p { display: grid; place-items: center; min-height: 44px; padding: 0 12px; color: #a9f5cc; font-size: 15px; font-weight: 600; }
+@media (min-width: 768px) { .cabinet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .one { margin-top: 20px; } .one > div { align-items: center; } }
+
+/* ---- Won ---- */
+.won { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 20px; border: 0; overflow: hidden auto; color: #fff; font: 500 15px/1.4 var(--ds-font-body); --display: var(--ds-font-display); --octagon: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); background: radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--glow) 34%, #0a0e17), #0a0e17 76%); animation: dim .25s; }
+.won[open] { display: grid; place-content: center; justify-items: center; } .won:focus { outline: 0; } .won button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; } .won::backdrop { background: rgb(4 7 14 / 80%); }
+.turn { position: relative; display: block; } .turn > :nth-child(2) { position: absolute; inset: 0; animation: up 1.6s .5s cubic-bezier(.5, 0, .2, 1) backwards; }
+@keyframes up { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+.turn i { position: absolute; inset: auto 0 0; aspect-ratio: 1.02; background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / 75%) 50%, transparent 58%) -40% 0 / 300% 100% no-repeat; clip-path: var(--octagon); animation: glint 1s 2.1s backwards; }
+@keyframes glint { from { background-position: 130% 0; } }
+.won h2 { margin-top: 16px; font: italic 900 30px/1.14 var(--display); text-align: center; text-shadow: 0 2px 0 #4b5d80, 0 0 24px rgb(220 232 255 / 50%); text-transform: uppercase; animation: dim .4s 1.5s backwards; } .won > p { margin-top: 6px; color: #cdd9ee; font-size: 16px; animation: dim .4s 1.7s backwards; }
+.also { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.keys { display: grid; justify-items: center; gap: 4px; width: min(320px, 86vw); margin-top: 24px; } .keys > :first-child { width: 100%; }
+@keyframes dim { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .won, .won *, .cabinet a > svg { animation: none; transition: none; } }

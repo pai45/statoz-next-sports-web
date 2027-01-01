@@ -1,29 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { supportChannelFor, supportChannels, TransmissionCompose } from "@/features/profile";
+import { TalkScreen } from "@/features/profile/components/talk-screen";
+import { topicFor, topics } from "@/features/profile/data/topics";
+
+export const metadata: Metadata = { title: "Talk to us | StatOz" };
 
 export function generateStaticParams() {
-  return supportChannels.map((channel) => ({ channel: channel.id }));
+  return topics.map(({ id }) => ({ channel: id }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/profile/talk-to-statoz/[channel]">): Promise<Metadata> {
+/** The same page with what it is about already chosen. */
+export default async function TalkAboutPage({ params }: PageProps<"/profile/talk-to-statoz/[channel]">) {
   const { channel } = await params;
-  const found = supportChannelFor(channel);
-  if (!found) return { title: "Talk to StatOz | StatOz" };
-  return {
-    title: `${found.title} | Talk to StatOz | StatOz`,
-    description: found.composeHint,
-  };
-}
-
-export default async function TransmissionPage({
-  params,
-}: PageProps<"/profile/talk-to-statoz/[channel]">) {
-  const { channel } = await params;
-  const found = supportChannelFor(channel);
-  if (!found) notFound();
-  return <TransmissionCompose channel={found} />;
+  if (!topicFor(channel)) notFound();
+  return <TalkScreen topic={channel} />;
 }

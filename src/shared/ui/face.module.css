@@ -1,0 +1,9 @@
+/* A player's face, cut to the octagon every face on the site has. */
+.face { position: relative; display: block; flex: none; width: var(--s); height: var(--s); color: #fff; }
+.rim { position: absolute; inset: 0; background: var(--rim, linear-gradient(150deg, #dfe9ff, #6a80b8 40%, #33456f)); clip-path: var(--oct); --oct: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
+.face[data-you] .rim { background: linear-gradient(150deg, #fff6cf, #fdc700 40%, #9a5b00); }
+.rim > :is(img, i) { position: absolute; inset: var(--p); width: calc(100% - 2 * var(--p)); height: calc(100% - 2 * var(--p)); background: #16264d; clip-path: var(--oct); }
+.rim > img { object-fit: cover; object-position: center top; }
+.rim > i { display: grid; place-items: center; background: linear-gradient(#35598a, #213a60); font: italic 900 calc(var(--s) * .42)/1 var(--ds-font-display); }
+.level { position: absolute; inset: auto 0 -5px; display: grid; place-items: center; }
+.level b { display: inline-grid; place-items: center; min-width: calc(var(--h) * 1.25); height: var(--h); padding: 0 calc(var(--h) * .28); background: linear-gradient(#a878ff, #7434e8); font: 700 calc(var(--h) * .64)/1 var(--ds-font-body); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }

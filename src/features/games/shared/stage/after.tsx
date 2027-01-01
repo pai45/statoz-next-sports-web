@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { BrandIcon } from "@statoz/design-system/web";
 import type { Sport } from "@/domain/sports";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
+import { DuelRow } from "@/features/duels/components/duel-row";
 import { currentStreak, useStreakSnapshot } from "@/features/streaks";
 import { gameRegistry } from "@/mocks/games";
 
@@ -18,8 +19,8 @@ import { Cta, Quiet, Ways } from "./stage";
 import styles from "./stage.module.css";
 
 /**
- * Under a result: the next game of the day, which is the way on, then
- * everything else in quiet words, and when this one comes round again. A guest
+ * Under a result: the next game of the day, which is the way on, then the
+ * friends to duel with the score, everything else in quiet words, and when this one comes round again. A guest
  * has a streak to lose, so that comes first.
  */
 export function After({ sport, game, share, again, children }: {
@@ -52,6 +53,7 @@ export function After({ sport, game, share, again, children }: {
       ) : null}
       {next ? <Cta title={<>Next: {quizTitle(next)}</>} note={done >= total ? `All ${total} done today` : `${done} of ${total} done today`} href={gameRegistry[next].href} /> : null}
       <Ways>
+        {again ? <DuelRow game={game} /> : null}
         {children}
         <Quiet onPress={async () => setShared(await shareResult(share))}>{shared === "copied" ? "Copied" : shared === "shared" ? "Shared" : "Share"}</Quiet>
         <Quiet href={`/quiz/${sport}`}>All games</Quiet>

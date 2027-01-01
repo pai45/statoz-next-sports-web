@@ -9,7 +9,7 @@ import { matchById, motorsportWeekendFor } from "@/mocks/matches";
 
 import { readableOnDark } from "../../components/football-momentum-chart";
 import { motorsportSessionStatus, sessionForWeekend, weekendScheduleId } from "../../motorsport-weekend";
-import { useBrowserTimeZone } from "../../use-browser-time-zone";
+import { useBrowserTimeZone, useClockFormat } from "../../use-browser-time-zone";
 import type { TabProps } from "../match-page";
 import { Section, css } from "../parts";
 import { Circle, Waiting } from "../side-column";
@@ -79,11 +79,11 @@ function Grid({ cars }: { cars: F1RaceReport["race"] }) {
 
 /** Every session of the weekend: who came first, or when it starts. */
 function Weekend({ weekend, currentId }: { weekend: MotorsportWeekend; currentId: string }) {
-  const timeZone = useBrowserTimeZone();
+  const timeZone = useBrowserTimeZone(), clock = useClockFormat();
   const place = useRef<HTMLDivElement>(null);
   // A link from the home page asks for the schedule itself.
   useEffect(() => { if (window.location.hash === `#${weekendScheduleId}`) place.current?.scrollIntoView({ block: "center" }); }, []);
-  const when = (iso: string) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone }).format(new Date(iso)).replace(/, (?=\d\d:)/, " · ").replace(",", "");
+  const when = (iso: string) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", ...clock, timeZone }).format(new Date(iso)).replace(/, (?=\d\d?:)/, " · ").replace(",", "");
   return (
     <div ref={place} id={weekendScheduleId} className={s.holder}>
       <Section title="Weekend" end={weekend.status ? <span className={s.quiet}>{motorsportSessionStatus(weekend.status)}</span> : null}>

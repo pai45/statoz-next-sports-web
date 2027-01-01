@@ -17,7 +17,8 @@ export type TicketWord =
   | { kind: "prize"; coins?: number; xp?: number }
   | { kind: "call"; text: string };
 
-const glyphOf = (match: SportMatch, quiz: PredictionQuiz) =>
+/** Which of them stands for a quiz. */
+export const glyphOf = (match: SportMatch, quiz: PredictionQuiz): TicketGame["glyph"] =>
   quiz.entryFee > 0 ? "score" : quiz.id === "events" || quiz.id === "bonus" ? quiz.id : match.sport === "motorsport" ? "race" : "basics";
 
 /** The games on a match, and how you stand in them. */

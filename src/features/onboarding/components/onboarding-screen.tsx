@@ -9,6 +9,7 @@ import { AuthBoundary, completeOnboarding, nameFromEmail, sanitizeReturnTo, useA
 import { equipCosmetic } from "@/features/economy";
 import { useDailyBoard } from "@/features/games/daily/daily-status";
 import { useDayKey } from "@/features/games/daily/use-countdown";
+import { longestName } from "@/features/profile/data/names";
 import { saveProfileSetup, useProfileIdentity } from "@/features/profile/state/profile-identity";
 import { Hall, Spotlight } from "@/features/shop/components/spotlight";
 import { bannerById } from "@/features/shop/lib/banners";
@@ -31,7 +32,6 @@ const FirstCoins = dynamic(() => loadCoins().then((file) => file.FirstCoins), { 
 
 /** The banner everybody starts with. */
 const firstBanner = "stadium_night";
-const longestName = 16;
 
 /** Signing up, after the login: who you are, your clubs, and the first thousand coins. */
 export function OnboardingScreen() {

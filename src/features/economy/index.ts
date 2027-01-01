@@ -3,6 +3,7 @@ export {
   claimStarterPack,
   equipCosmetic,
   grantCards,
+  grantFrame,
   owns,
   purchaseItem,
   purchasePack,

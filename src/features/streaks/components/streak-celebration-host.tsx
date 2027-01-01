@@ -3,7 +3,7 @@
 import { useEffect, useState, type ComponentType } from "react";
 
 import { useAuthSession } from "@/features/auth/state/auth-session";
-import { useFullScreenMomentActive } from "@/shared/hooks";
+import { holdFullScreenMoment, useFullScreenMomentActive } from "@/shared/hooks";
 
 import { presentStreakCelebration, usePendingStreakCelebration } from "../state/streak-store";
 import type { StreakCelebration } from "../types";
@@ -41,6 +41,9 @@ function SignedInCelebration({ pending, momentActive }: { pending: StreakCelebra
       window.clearTimeout(timer);
     };
   }, [pending, shown, momentActive]);
+
+  // Another moment, such as a new level, waits for this one.
+  useEffect(() => (shown ? holdFullScreenMoment() : undefined), [shown]);
 
   return shown ? <shown.Moment celebration={shown.celebration} onDismiss={() => setShown(null)} /> : null;
 }

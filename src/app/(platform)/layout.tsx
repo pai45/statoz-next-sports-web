@@ -1,4 +1,5 @@
 import { HomeHubSurface } from "@/features/shell/components/home-hub-surface";
+import { LevelHost } from "@/features/profile/xp/level-host";
 import { PlatformBreadcrumbs, PlatformTopBar } from "@/features/shell";
 import styles from "@/features/shell/components/platform-frame.module.css";
 import { PlatformPrimaryNav } from "@/features/shell/components/platform-primary-nav";
@@ -14,6 +15,7 @@ export default function PlatformLayout({ children }: LayoutProps<"/">) {
         <main id="platform-content" className={styles.main}>{children}</main>
       </HomeHubSurface>
       <PlatformPrimaryNav mobile />
+      <LevelHost />
     </div>
   );
 }

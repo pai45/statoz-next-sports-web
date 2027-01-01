@@ -9,12 +9,12 @@ import {
   motorsportSessionStatus, selectWeekendUpdate, sessionForWeekend, sessionLiveContext, sessionResultLabel,
   sessionStartLabel, weekendScheduleId,
 } from '../motorsport-weekend';
-import { useBrowserTimeZone } from '../use-browser-time-zone';
+import { useBrowserTimeZone, useClockFormat } from '../use-browser-time-zone';
 import styles from './motorsport-weekend.module.css';
 
 export function MotorsportSessionTime({ startsAt, fallback = 'Time TBA' }: { startsAt?: string; fallback?: string }) {
-  const timeZone = useBrowserTimeZone();
-  const label = sessionStartLabel(startsAt, timeZone);
+  const timeZone = useBrowserTimeZone(), format = useClockFormat();
+  const label = sessionStartLabel(startsAt, timeZone, format);
   return label ? <time dateTime={startsAt}>{label}</time> : <span>{fallback}</span>;
 }
 

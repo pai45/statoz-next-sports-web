@@ -168,9 +168,9 @@ export function MatchLeaderboardTab({
         <RivalDossierOverlay
           name={openRival.name}
           rank={openRival.rank}
-          xp={openRival.xp}
-          pro={openRival.badge === "PRO"}
-          userRank={entries.find((entry) => entry.isUser)?.rank ?? openRival.rank}
+          board={quiz.title}
+          score={`${openRival.score} points`}
+          userRank={entries.find((entry) => entry.isUser)?.rank}
           onClose={() => setOpenRival(null)}
         />
       ) : null}

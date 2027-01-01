@@ -10,7 +10,7 @@ import arena from "../../quiz/components/knowledge-arena.module.css";
 import { BigScreen, Confetti, QuestionBoard, QuestionTrail, Top } from "../../quiz/components/stage";
 import type { TriviaQuestion } from "../../quiz/types";
 import { After } from "../../shared/stage/after";
-import { Earned, Quiet, Score } from "../../shared/stage/stage";
+import { Earned, Score } from "../../shared/stage/stage";
 import type { GameId } from "../../types";
 import type { DailyQuizDay } from "../state/daily-quiz-store";
 import { ClockVerdict } from "./shot-clock";
@@ -45,9 +45,7 @@ export function DailyResult({ sport, game, day, questions, fresh, good, onLeave 
             <p className={arena.line}>in {seconds} seconds</p>
           </BigScreen>
           <div className={arena.after}>
-            <After sport={sport} game={game} share={share} again="Next quiz in">
-              <Quiet href={`/challenge?sport=${sport}`}>Challenge a friend</Quiet>
-            </After>
+            <After sport={sport} game={game} share={share} again="Next quiz in" />
           </div>
         </>
       ) : (

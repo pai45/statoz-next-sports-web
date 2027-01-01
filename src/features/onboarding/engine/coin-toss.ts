@@ -1,13 +1,28 @@
-import { board, boom, flyAway, isFast, lightsAt, looseAt, numberAt, shakeAt, shineAt, type Piece, type View } from "./coin-motion";
+import { board, type Glow, type Piece, type View } from "./coin-motion";
 import { coinFragment, coinVertex, lightFragment, lightVertex, screenFragment, screenVertex } from "./coin-shaders";
 
 /*
- * Draws the coin show: real 3D coins on a see-through canvas, in plain WebGL.
+ * Draws a show of gold: real 3D coins on a see-through canvas, in plain WebGL.
  * The StatOz mark is pressed into every coin. There is nothing to download.
+ * What happens in it is the show's own: the first coins (coin-show.ts), or a
+ * purchase in the Shop (features/shop/lib/buy-motion.ts).
  */
 
-type Shape = { vertices: number[]; index: number[] };
-type Point = readonly [number, number];
+/** `face`: 1 has the mark and a milled edge, like a coin; 2 has the mark alone. */
+export type Shape = { vertices: number[]; index: number[]; face?: 1 | 2 };
+export type Point = readonly [number, number];
+/** Where everything is at any second. The same t is always the same picture. */
+export type GoldShow = {
+  pieces: (t: number, view: View, gone: number) => Piece[];
+  lights: (t: number) => Glow[];
+  shake: (t: number) => readonly [number, number];
+  /** How bright the room is on the gold: from the front, and from above. */
+  shine: (t: number) => readonly [number, number];
+  /** When the gold moves too fast for one picture a frame. */
+  fast: (t: number) => boolean;
+  /** The moment with the most to draw. */
+  fullest: number;
+};
 type Mesh = { array: WebGLVertexArrayObject; count: number };
 type Target = { texture: WebGLTexture; frame: WebGLFramebuffer; width: number; height: number };
 
@@ -23,12 +38,12 @@ function lathe(around: number): Shape {
       if (i < around) index.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
     }
   }
-  return { vertices, index };
+  return { vertices, index, face: 1 };
 }
 
 /** A flat shape cut from the same gold, its edges bevelled. */
-function cut(points: readonly Point[], triangles: readonly number[]): Shape {
-  const h = 0.2, bevel = 0.075, n = points.length, vertices: number[] = [], index: number[] = [];
+export function cut(points: readonly Point[], triangles: readonly number[], h = 0.2, bevel = 0.075): Shape {
+  const n = points.length, vertices: number[] = [], index: number[] = [];
   const normals = points.map((p, i): Point => {
     const q = points[(i + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]);
     return [(q[1] - p[1]) / l, (p[0] - q[0]) / l];
@@ -98,6 +113,8 @@ function drawMark(): Uint8Array {
 export type CoinToss = {
   /** `sharpness` is pixels to a CSS pixel. */
   size: (width: number, height: number, sharpness: number, view: View) => void;
+  /** Another show on the same canvas. */
+  play: (show: GoldShow) => void;
   /** `t` since the start, `gone` since it all left for the wallet. */
   draw: (t: number, gone?: number) => void;
   /** How many ms the fullest moment takes to draw here. */
@@ -105,8 +122,8 @@ export type CoinToss = {
   free: () => void;
 };
 
-/** Null where there is no WebGL: the still pictures take its place. */
-export function createCoinToss(canvas: HTMLCanvasElement): CoinToss | null {
+/** Null where there is no WebGL: the still pictures take its place. `more` are shapes of the show's own, from number 4 on. */
+export function createCoinToss(canvas: HTMLCanvasElement, first: GoldShow, more: readonly Shape[] = []): CoinToss | null {
   const context = canvas.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true });
   if (!context) return null;
   const gl: WebGL2RenderingContext = context;
@@ -152,7 +169,7 @@ export function createCoinToss(canvas: HTMLCanvasElement): CoinToss | null {
     return { array, count: index.length };
   };
   // In the order of Piece["shape"]: the big coin, the 1, the comma, and a small coin with fewer sides.
-  const meshes = [mesh(lathe(112)), mesh(one()), mesh(comma()), mesh(lathe(36))];
+  const shapes = [lathe(112), one(), comma(), lathe(36), ...more], meshes = shapes.map((shape) => mesh(shape));
   const card = mesh({ vertices: [-1, -1, 1, -1, 1, 1, -1, 1], index: [0, 1, 2, 0, 2, 3] }, true);
   const nothing = gl.createVertexArray();
 
@@ -166,6 +183,7 @@ export function createCoinToss(canvas: HTMLCanvasElement): CoinToss | null {
 
   let view: View = { ...board, wallet: { x: 24, y: 28 } };
   let sharp = { frame: null as WebGLFramebuffer | null, parts: [] as WebGLRenderbuffer[] };
+  let show = first;
   let scene: Target | null = null;
   let blurs: Target[] = [];
 
@@ -209,7 +227,7 @@ export function createCoinToss(canvas: HTMLCanvasElement): CoinToss | null {
       const some = list.filter((piece) => piece.shape === shape);
       if (!some.length) return;
       const data = new Float32Array(some.length * 12);
-      some.forEach((p, i) => data.set([p.x + dx, p.y - dy, p.z, p.r, ...p.q, weight, 1, p.glow, shape === 0 || shape === 3 ? 1 : 0], i * 12));
+      some.forEach((p, i) => data.set([p.x + dx, p.y - dy, p.z, p.r, ...p.q, weight, 1, p.glow, shapes[shape].face ?? 0], i * 12));
       gl.bindVertexArray(array);
       fill(data);
       gl.drawElementsInstanced(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0, some.length);
@@ -229,14 +247,14 @@ export function createCoinToss(canvas: HTMLCanvasElement): CoinToss | null {
 
   function draw(t: number, gone = 0) {
     if (!scene || gl.isContextLost()) return;
-    const shake = shakeAt(t), eye = [view.width / 2, view.height / 2, 1500], { width: w, height: h } = canvas;
+    const shake = show.shake(t), eye = [view.width / 2, view.height / 2, 1500], { width: w, height: h } = canvas;
     gl.bindFramebuffer(gl.FRAMEBUFFER, sharp.frame);
     gl.viewport(0, 0, w, h);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.BLEND);
 
-    const lights = lightsAt(t), data = new Float32Array(lights.length * 12), dim = Math.max(0, 1 - gone / 0.3);
+    const lights = show.lights(t), data = new Float32Array(lights.length * 12), dim = Math.max(0, 1 - gone / 0.3);
     lights.forEach((light, i) => data.set([light[0] + shake[0], light[1] - shake[1], ...light.slice(2, 11), light[11] * dim], i * 12));
     gl.disable(gl.DEPTH_TEST);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -252,19 +270,18 @@ export function createCoinToss(canvas: HTMLCanvasElement): CoinToss | null {
     gl.uniform1i(coins.at.T, 0);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, mark);
-    gl.uniform2f(coins.at.L, ...shineAt(t));
-    if (isFast(t)) {
+    gl.uniform2f(coins.at.L, ...show.shine(t));
+    if (show.fast(t)) {
       // Seven moments of the same frame, laid over each other.
       const moments = 7;
       gl.blendFunc(gl.ONE, gl.ONE);
       for (let i = 0; i < moments; i++) {
         if (i) gl.clear(gl.DEPTH_BUFFER_BIT);
-        put(numberAt(t - (i / moments) * 0.0115), 1 / moments, shake);
+        put(show.pieces(t - (i / moments) * 0.0115, view, gone), 1 / moments, shake);
       }
     } else {
       gl.disable(gl.BLEND);
-      const all = [...numberAt(t), ...looseAt(t, view)];
-      put(gone ? flyAway(all, gone, view) : all, 1, shake);
+      put(show.pieces(t, view, gone), 1, shake);
     }
 
     gl.disable(gl.BLEND);
@@ -290,11 +307,11 @@ export function createCoinToss(canvas: HTMLCanvasElement): CoinToss | null {
     // Reading a pixel back waits until the picture is there. The first ones make the shaders, so the quickest one counts.
     return Math.min(...[1, 2, 3].map(() => {
       const from = performance.now();
-      draw(boom + 0.3);
+      draw(show.fullest);
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
       return performance.now() - from;
     }));
   }
 
-  return { size, draw, cost, free: () => gl.getExtension("WEBGL_lose_context")?.loseContext() };
+  return { size, play: (next) => { show = next; }, draw, cost, free: () => gl.getExtension("WEBGL_lose_context")?.loseContext() };
 }

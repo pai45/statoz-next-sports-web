@@ -6,6 +6,7 @@ import { useEconomy } from "@/features/economy";
 import { avatarFace } from "@/features/shop/lib/shop-art";
 import { shopFrames } from "@/mocks/shop";
 
+import { levelFrameById } from "../data/levels";
 import { usePlayerProgress } from "./player-progress";
 import { useIsHydrated, useProfileIdentity } from "./profile-identity";
 
@@ -51,7 +52,7 @@ export function usePlayerStanding(): PlayerStanding {
       totalXp: progress.totalXp,
       level: progress.level,
       ready: hydrated,
-      frameColor: economy.equipped.frameId ? shopFrames.find((frame) => frame.id === economy.equipped.frameId)?.color : undefined,
+      frameColor: shopFrames.find((frame) => frame.id === economy.equipped.frameId)?.color ?? levelFrameById(economy.equipped.frameId)?.glow,
     }),
     [economy.equipped.avatarId, economy.equipped.frameId, economy.owned.avatarIds, hydrated, identity.avatarId, identity.displayName, progress.totalXp, progress.level],
   );

@@ -1,0 +1,123 @@
+/*
+ * History: the line of how you have done, and under it a ticket for everything
+ * you played. The panel and its graph are a pick's page's own
+ * (match-page.module.css, market-detail.module.css); this sheet gives them the
+ * names they use and draws the tickets.
+ */
+.layout {
+  --home: #4d8dff; --away: #9f6bff; --home-kit: #2878ff; --away-kit: #9254ff; --ink: #f8fafc; --line: rgb(148 163 184 / 14%);
+  display: grid; gap: 6px; width: min(36rem, 100%); margin: 18px auto 0;
+}
+.graph { --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); --small-cut: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); min-width: 0; }
+.graph > section { padding-bottom: 16px; }
+.graph > section > header { position: relative; gap: 14px; min-height: 42px; margin-bottom: 0; padding-bottom: 12px; }
+.graph > section > header::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, var(--home), #384962 24% 76%, var(--away)); }
+.graph h3 { white-space: nowrap; }
+.says { display: grid; justify-items: end; gap: 2px; min-width: 0; color: #cdd6e3; font-size: 14px; font-weight: 600; line-height: 1.15; text-align: right; text-wrap: balance; }
+.says b { color: #fff; font-size: 16px; font-weight: 700; }
+.says b[data-tone="hit"] { color: var(--hit); } .says b[data-tone="miss"] { color: var(--miss); }
+.tag { justify-content: center !important; min-width: 74px; }
+.tag b { animation: pop .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop { from { scale: 1.6; opacity: 0; } }
+
+/* ---- Which sport, over the line and its tickets ---- */
+.pickers { display: flex; justify-content: center; margin-bottom: 10px; } .pickers > * { margin-top: 0; }
+
+/* ---- Four weeks of quizzes ---- */
+.weeks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; padding-top: 14px; }
+.weeks small { color: var(--soft); font-size: 13px; font-weight: 600; text-align: center; }
+.weeks i { height: 30px; background: #1d2947; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+.weeks [data-n="1"] { background: #5b3aa8; } .weeks [data-n="2"] { background: #8a55f0; } .weeks [data-n="3"] { background: linear-gradient(#e3d3ff, #b285ff); }
+.weeks [data-ahead] { opacity: .35; } .weeks [data-today][data-n="0"] { background: linear-gradient(#5cdfff, #2c86a8); opacity: .55; }
+
+/* ---- A day ---- */
+.day { display: flex; align-items: center; gap: 12px; margin-top: 20px; color: #fff; font: 800 17px/1.2 var(--display); }
+.day::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgb(148 163 184 / 34%), transparent); }
+.day small { order: 1; color: var(--soft); font: 600 14px/1.2 var(--ds-font-body); }
+.tickets { display: grid; gap: 10px; margin-top: 12px; }
+
+/* ---- A ticket ---- */
+.ticket { --stub: 108px; --edge: linear-gradient(100deg, #8fe9ff, #3f7ba6 26%, #2b3f6b); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); height: 82px; transition: filter .18s; }
+.ticket[data-kind="live"] { --edge: linear-gradient(100deg, #ff8d8d, #8a3348 30%, #33456f); }
+.ticket:is([data-kind="ready"], [data-kind="perfect"]) { --edge: linear-gradient(100deg, #ffe27a, var(--gold) 30%, #7a5f12); }
+.ticket[data-kind="done"] { --edge: linear-gradient(100deg, #5d70a0, #2f3f66 24%, #243353); }
+.face, .stub { position: relative; isolation: isolate; display: grid; align-items: center; min-width: 0; }
+.face { --shape: polygon(9px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 9px); }
+.stub { --shape: polygon(5px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px); align-content: center; justify-items: center; gap: 6px; padding: 0 4px; text-align: center; transform-origin: 0 50%; transition: transform .35s cubic-bezier(.2, 1.6, .4, 1); }
+:is(.face, .stub)::before, :is(.face, .stub)::after { content: ""; position: absolute; clip-path: var(--shape); }
+:is(.face, .stub)::before { inset: 0; z-index: -2; background: var(--edge); }
+:is(.face, .stub)::after { inset: 1.5px; z-index: -1; }
+.face::after { background: linear-gradient(90deg, color-mix(in srgb, var(--a) 52%, #0f1730), transparent 40%), linear-gradient(270deg, color-mix(in srgb, var(--b) 52%, #0f1730), transparent 40%), linear-gradient(#17223f, #101930); }
+.stub::after { background: linear-gradient(#15203c, #0f172c); }
+.ticket[data-kind="ready"] .stub::after { background: linear-gradient(#3a2f12, #1f1b1d); }
+/* The line it will be torn along. */
+.ticket:not([data-torn]) .stub > :first-child::before { content: ""; position: absolute; top: 10px; bottom: 10px; left: -.75px; width: 1.5px; background: repeating-linear-gradient(#6f86b8 0 5px, transparent 5px 10px); }
+.ticket[data-kind="ready"]:not([data-torn]) .stub > :first-child::before { background: repeating-linear-gradient(var(--gold) 0 5px, transparent 5px 10px); }
+.ticket[data-torn] { column-gap: 4px; grid-template-columns: minmax(0, 1fr) calc(var(--stub) - 4px); }
+.ticket[data-torn] .face { --shape: var(--torn-right); }
+.ticket[data-torn] .stub { --shape: var(--torn-left); transform: translateY(1px) rotate(1.3deg); }
+.ticket[data-torn] .stub::after { background: linear-gradient(#131c35, #0e1629); }
+.all { position: absolute; z-index: 1; inset: 0; }
+.all:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ticket:has(.all:hover) { filter: brightness(1.18); }
+
+/* ---- What is on it: two sides and the score, as the match card has them ---- */
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; padding: 0 8px; }
+.side { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1px; }
+.side b { overflow: hidden; max-width: 100%; font-size: 12px; font-weight: 600; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.score { display: grid; justify-items: center; gap: 7px; min-width: 76px; }
+.score strong { display: flex; align-items: center; gap: 7px; font: 900 24px/1 var(--display); white-space: nowrap; }
+.score i { margin-right: -.04em; font-style: normal; letter-spacing: .04em; }
+.score u { width: 9px; height: 3px; background: currentColor; opacity: .5; }
+.score [data-lost] { opacity: .5; }
+.score[data-long] strong { gap: 5px; font-size: 20px; }
+.score[data-innings] { width: 84px; } .score[data-innings] strong { display: grid; justify-self: stretch; gap: 4px; font-size: 18px; } .score[data-innings] i:last-child { justify-self: end; }
+.score[data-sealed] strong { color: var(--gold); }
+.score time { font: 800 22px/1 var(--display); } .score small { color: #e6ecf5; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.score em { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; background: #2b3750; color: #dbe3ef; font: 800 11px/1 var(--display); white-space: nowrap; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+.score em[data-live] { background: #ff4d4d; color: #fff; } .score em[data-live]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.4s infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+
+.who { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 0 10px 0 14px; }
+.who > i { display: grid; flex: none; place-items: center; width: 44px; height: 44px; font-style: normal; }
+.who > span { display: grid; gap: 3px; min-width: 0; }
+.who strong { overflow: hidden; display: -webkit-box; font-size: 16px; font-weight: 700; line-height: 1.15; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.who small { overflow: hidden; display: -webkit-box; color: var(--soft); font-size: 13px; font-weight: 600; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.who small [data-tone="live"] { color: #ffb0b0; } .who small [data-tone="live"]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: #ff6b6b; vertical-align: 1px; }
+.who small [data-tone="hit"] { color: var(--hit); } .who small [data-tone="miss"] { color: var(--miss); }
+.who small[data-now] { display: flex; gap: 8px; white-space: nowrap; } .who span:has(> [data-now]) :is(strong, small:not([data-now])) { -webkit-line-clamp: 1; }
+/* The circuit is a hair line at this size, so its glow gives it some weight. */
+.circuit { --lit: color-mix(in srgb, var(--a) 24%, #fff); display: block; width: 52px; height: 52px; margin-inline: -4px; filter: drop-shadow(0 0 .6px var(--lit)) drop-shadow(0 0 .6px var(--lit)) drop-shadow(0 0 5px var(--a)); }
+.circuit::before { content: ""; display: block; height: 100%; background: var(--lit); mask: var(--track) 50% / contain no-repeat; }
+.scene { position: relative; width: 52px; height: 52px; }
+
+/* ---- What is on the stub ---- */
+.marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 94px; }
+.marks i { --ring: #3a4b72; --lamp: #141f38; display: block; width: 13px; height: 13px; padding: 1.5px; background: var(--ring); clip-path: var(--octagon); transition: background .2s; }
+.marks i::after { content: ""; display: block; height: 100%; background: var(--lamp); clip-path: var(--octagon); transition: background .2s; }
+.marks[data-many] { gap: 3px; } .marks[data-many] i { width: 11px; height: 11px; }
+.marks [data-mark="right"], .marks [data-mark="on"] { --ring: #9dffcb; --lamp: linear-gradient(#c9ffe2, #2fd07c 45%, #1ba85f); }
+.marks :is([data-mark="wrong"], [data-mark="off"]) { --ring: #8a4655; --lamp: #2a1a28; }
+.marks [data-mark="in"] { --ring: #8fe9ff; --lamp: #1f6f93; }
+.marks [data-mark="sealed"] { --ring: #9a7a24; --lamp: #1d1a14; }
+.stub b { display: inline-flex; align-items: center; gap: 5px; color: #fff; font-size: 17px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.stub b[data-tone="hit"] { color: var(--hit); } .stub b[data-tone="miss"] { color: var(--miss); } .stub b[data-tone="gold"] { color: var(--gold); } .stub b[data-tone="xp"] { color: #cfa8ff; font-size: 15px; }
+.stub b svg { width: 16px; height: 16px; color: var(--gold); }
+.stub small { color: var(--soft); font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.stub [data-lands] { animation: land .5s cubic-bezier(.2, 1.6, .4, 1); } .stub b[data-lands] { font-size: 21px; } .stub b[data-tone="xp"][data-lands] { font-size: 15px; }
+@keyframes land { from { scale: .4; opacity: 0; } }
+
+/* Its key stands over the link that is the rest of the ticket. */
+.stub > :is(button, a) { z-index: 2; }
+
+.nothing { display: grid; justify-items: center; gap: 18px; margin-top: 26px; text-align: center; } .nothing p { font-size: 17px; font-weight: 600; }
+
+@media (min-width: 1000px) {
+  .layout { grid-template-columns: 420px minmax(0, 36rem); align-items: start; justify-content: center; gap: 40px; width: 100%; margin-top: 30px; }
+  .layout[data-alone] { grid-template-columns: minmax(0, 36rem); } .pickers { grid-column: 1 / -1; margin-bottom: -18px; }
+  .layout > .graph { position: sticky; top: 90px; }
+  .list > section:first-child > .day { margin-top: 0; }
+}
+@media (min-width: 560px) { .ticket { --stub: 138px; } .side { gap: 2px; } .side b { font-size: 13px; } .score { min-width: 96px; } }
+@media (max-width: 374px) { .ticket { --stub: 96px; } .score { min-width: 66px; } .score strong { font-size: 21px; } .who { gap: 8px; padding-left: 10px; } .stub > :is(button, a) { min-width: 76px; padding-inline: 6px; } .marks { max-width: 84px; } }
+@media (prefers-reduced-motion: reduce) { .layout *, .layout *::before, .layout *::after { animation: none !important; transition: none !important; } }

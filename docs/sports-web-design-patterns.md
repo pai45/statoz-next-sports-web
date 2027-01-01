@@ -34,18 +34,20 @@ Rebuilt 1 January 2027, twice that day: the [top bar](../src/features/shell/comp
 
 ## The kit
 
-Added 1 January 2027: the parts an ordinary page is made of, in [shared/ui](../src/shared/ui/kit.tsx) with one [stylesheet](../src/shared/ui/kit.module.css). A page with a stage of its own (a match, a quiz, the shop, the leaderboard, the streak) keeps its own sheet. [History](../src/features/profile/components/profile-history.tsx) and the [login wall](../src/features/auth/components/auth-boundary.tsx) show how the parts go together.
+Added 1 January 2027: the parts an ordinary page is made of, in [shared/ui](../src/shared/ui/kit.tsx) with one [stylesheet](../src/shared/ui/kit.module.css). A page with a stage of its own (a match, a quiz, the shop, the leaderboard, the streak) keeps its own sheet. [History](../src/features/profile/history/history-screen.tsx) and the [login wall](../src/features/auth/components/auth-boundary.tsx) show how the parts go together.
 
 | Part | What it is for |
 | --- | --- |
 | `Page`, `Lights` | The page's own blue and violet light, and a reading width of 46rem (`wide` is 72rem). `center` is for one message and its button, `full` for a page without the bars. `scene` puts the sport's arena behind the top, lit in two colours. |
-| `Head`, `BackLink` | A bare chevron and the page's name in lights. It takes the place of the breadcrumb. `BackLink` goes back to where the visitor came from, or to the page above when they came from outside. |
+| `Head`, `BackLink` | A bare chevron and the page's name in lights. It takes the place of the breadcrumb. `BackLink` goes back to where the visitor came from, or to the page above when they came from outside. `came` gives `Head` the same, for a page that is opened from many places. |
 | `Podium` | The first three of anything on the drawn [podium](hub-backgrounds.md): the leaderboard, a league's best players, a race. |
 | `TabLinks`, `Tabs`, `Chips` | Tabs that are pages, tabs within a page, and one of a few. Six short chips fit one line at 360px. |
-| `Group`, `Row` | A heading and its plates. What it is stands on the left, how it ended on the right. |
-| `Key`, `Quiet` | The one main button, and words to press for everything else. |
+| `Group`, `Row` | A heading and its plates. What it is stands on the left, how it ended on the right, or a key of its own (`end`). |
+| `Title` | The name of a part of a page on its line, with what it comes to at the other end. |
+| `Face` | A player's octagon portrait. Gold round it is you; the violet sign under it is the level. |
+| `Key`, `SmallKey`, `Quiet` | The one main button (`tone="gold"` for spending or taking coins, `"red"` for what cannot be undone), the same small for the end of a row or a ticket (gold is for what is yours to take), and words to press for everything else. |
 | `Empty`, `Medal` | One line that says what is missing, and the way to put something there. |
-| `Modal`, `Ask` | The only frame for a pop-up. `dialog` asks a question, `sheet` holds a list, `full` a page's worth. It comes up from the bottom on a phone and hands focus back when it closes. |
+| `Modal`, `Ask` | The only frame for a pop-up. `dialog` asks a question, `sheet` holds a list, `full` a page's worth. `screen` has no frame, for something with a stage of its own; the browser's Back closes it, and a link on it needs `replace`. It comes up from the bottom on a phone and hands focus back when it closes. The sheet itself takes the focus, so no ring stands round its close button. |
 
 Rules for every page:
 
@@ -58,11 +60,51 @@ Rules for every page:
 
 [page-rules.test.mjs](../tests/operations/page-rules.test.mjs) holds the third and the last. Its lists are what is left from before; they only get shorter.
 
+### Friends and duels
+
+- [FriendsScreen](../src/features/friends/components/friends-screen.tsx): the duels that wait for you, then one table by XP with you in gold. `?with=` is a friend's own page. On a computer the [invite ticket](../src/features/friends/components/friend-sheets.tsx) stands beside the table.
+- A duel is played on something that is there anyway: a quiz of the day, a match's questions or a fantasy team. [The store](../src/features/duels/store.ts) keeps only who, on what, and how it ended; [play](../src/features/duels/play.ts) works out both sides and [the book](../src/features/duels/book.ts) says what each duel waits for. Under every quiz of today stands a [DuelRow](../src/features/duels/components/duel-row.tsx).
+- Without a server a friend plays as their profile says they would, always the same way, and never by looking at how the match ended.
+- Winning pays 10 XP, once a day against each friend, and no coins.
+
+### Your profile
+
+Rebuilt 2 January 2027. Three tabs that are pages: [Career](../src/features/profile/components/career-screen.tsx), [Wallet](../src/features/profile/components/wallet-screen.tsx) and [Account](../src/features/profile/components/account-screen.tsx). Each stands you, your coins or your pass on the same [stage](../src/features/profile/components/stage.tsx), on the left from 768px, and what to do beside it.
+
+- The stage takes its light from the frame you wear, and the banner you own hangs behind it ([glow](../src/features/profile/data/glow.ts)). Without a frame it is StatOz blue.
+- Everything is counted from what was really played: [medals](../src/features/profile/data/medals.ts), the record, the best nights. Nothing is shown that cannot be won. A new medal is added in `medals.ts` and `countMedals`.
+- Twelve medals, each in bronze, silver, gold and platinum. The next metal fills up inside the medal. A new one is celebrated once, after a new level, and never over an open pop-up.
+- [Levels](../src/features/profile/data/levels.ts) give frames that the Shop does not sell. The road is on the XP page, and a reward not taken waits there.
+- Every new player starts with example picks and match cards, so that results can be opened. `isExamplePick` and `isExampleCard` tell them from their own.
+- A name on the page is the player's, chosen in [Your look](../src/features/profile/components/look-screen.tsx). Buying there and in the wallet goes through [useBuyLook](../src/features/profile/state/use-buy-look.tsx), which shows the Shop's own moment.
+- Every kick-off goes by the place and the clock in Match times: use `useKickoff` or `useClockFormat`, never a format of your own.
+- "Moving lights" off in Account does what the device's own setting for less motion does: `usePrefersReducedMotion` answers for both, and so does `html[data-still]` in CSS.
+
+### How to play
+
+[Fifteen guides](../src/features/how-to-play/data/guides.ts) in three groups, three steps each at most. Every step has a [picture](../src/features/how-to-play/components/guide-pictures.tsx) made of the real thing and no more than one line; picks have [one to try](../src/features/how-to-play/components/try-pick.tsx). The numbers come from the rules in the code, not from the text.
+
+### XP
+
+Nothing stores the total. [xp-gains](../src/features/profile/state/xp-gains.ts) reads every record that paid XP, and [xp-days](../src/features/profile/state/xp-days.ts) only remembers the day. A new way to earn XP is added in both `xpGains` and `usePlayerProgress`.
+
 ## Browsing
 
 ### The Shop scrolls as one page
 
 On a phone the stage goes up with everything else: nothing but the bars stays put ([shop.module.css](../src/features/shop/components/shop.module.css)). What was tapped further down brings a slim plate to the foot of the screen, with the player wearing it and the one Buy button. Without a tap there is no plate. Side by side, on a desktop or a phone on its side, the player stays beside the goods.
+
+### Buying is a show
+
+Added 2 January 2027. Whatever is bought in the Shop gets all of the screen ([moment.tsx](../src/features/shop/components/moment.tsx)): the coins that were spent leave the purse, melt into one gold octagon, and it cracks open on the thing they paid for. A coin pack falls into a heap and flies into the purse.
+
+- Everything is paid, kept and put on before the show starts. It can be skipped or closed at any moment and nothing is lost.
+- What costs more takes longer to open: one knock to four. A second purchase in a row is quicker.
+- At the end there is at most one gold button: the rest of the team's set, with its price. It is offered only if they can pay for it, and cannot be pressed until everything has settled. Without it the thing flies to the stage by itself.
+- No lucky draws, no countdowns, no "only today" in here. What they get is what they chose.
+- Somebody who asked for less motion buys without the show. The sound has a button, and it is remembered.
+- The gold is the coin painter from signup ([coin-toss.ts](../src/features/onboarding/engine/coin-toss.ts)) with other shapes. Each picture depends only on the time ([buy-motion.ts](../src/features/shop/lib/buy-motion.ts)), so it can be tested and filmed.
+- The pictures of the opening are drawn one after the other while it is still dark (`data-drawn`), and the sound is made when the browser is idle. Doing either at the opening makes it stutter.
 
 ### Matches and Quiz share the sport bar
 
@@ -126,11 +168,25 @@ Added 1 January 2027. [Quiz Duel](../src/features/games/duel/components/quiz-due
 - The score stands along the top while you play. In the result, a press on a coin of the trail shows the question and how the other player did on it.
 - It opens from the Quiz tab, a Daily Quiz result, the Friends page and a rival's profile. Finished duels are in the history with the day's quizzes ([quiz-history.ts](../src/features/games/history/quiz-history.ts)), which reads the quizzes' own records and nothing else.
 
+### Match quizzes
+
+Rebuilt 2 January 2027. Every quiz on a match (Scoreline, Match Events, Match Basics, Race and the others) is one screen, [MatchQuiz](../src/features/predictions/components/match-quiz.tsx), played on Knowledge Arena's big screen, keys and trail like the Daily Quiz. It adds the match: its own ground, lit from each side in that team's colour ([pieces](../src/features/predictions/components/quiz-stage.tsx), [card](../src/features/predictions/components/quiz-card.tsx), [styles](../src/features/predictions/components/match-quiz.module.css)).
+
+- The question is on top and the answers stand one below the other, at every width and on a phone on its side, where the screen scrolls if it must. Never the question on the left and the answers on the right, and never two answers to a row.
+- The name is up for a moment, then question 1 comes by itself. What an answer is worth is on the screen's top edge, where the Daily Quiz has its clock.
+- Nobody knows who is right before the match, so a tap fills every answer up to how many players chose it. It stays 1.9 seconds, shown on the trail, and can be changed in that time. A tap anywhere goes on sooner.
+- The star at the end of the trail is the card. A free quiz enters itself; a paid one has the one gold button. Boosts place themselves and can be moved.
+- After the match the questions play again: your answer alone, then green or red, then the score. Every coin opens its question afterwards.
+- The room under the screen is kept for the quiz's longest question, so the big screen hangs still from one question to the next.
+
 ## The way in
 
 Built 1 January 2027: login, signup and the first coins. The drawings are on a private canvas, "StatOz login and signup".
 
-- One form for new and old players, no password: [login-form.tsx](../src/features/auth/components/login-form.tsx). It stands on `/login` beside the poster, and in a sheet over a game, so nobody leaves the page they were on. Call `requireAuth({ intent })`; add `streak: true` when the streak is what is at stake, and `returnTo` only to go somewhere else.
+- One form for new and old players, no password: [login-form.tsx](../src/features/auth/components/login-form.tsx). It stands on `/login` beside the poster, and nowhere else.
+- Whatever needs an account calls `requireAuth({ intent })`; add `streak: true` when the streak is what is at stake, and `returnTo` only to go somewhere else. That opens the pop-up "Sign your card to ..." ([login-sheet.tsx](../src/features/auth/components/login-sheet.tsx), 2 January 2027). It asks for nothing and has no email field: it leads to `/login`, and from there back to the same page. What is held only on the screen, such as a stake that was typed, is not kept.
+- In the pop-up a guest signs their own player card, or just presses the button. The lights go on and the card flies to the login page, where it stands in front of the five stars. Signing is never needed. The pop-up sits in the root layout, so it lives through the change of page: [card-show.ts](../src/features/auth/signing/card-show.ts) runs it on one clock, and [signed-card.ts](../src/features/auth/state/signed-card.ts) hands the card over. The signature is kept nowhere and is gone when they leave the login page. The pop-up must not be able to scroll (`overflow: clip`): the browser scrolls to a focused button while the sheet is still below the screen, and the card is then measured in the wrong place.
+- While the card stands there the poster is a still picture without its tagline: the film shows large cards in the same spot.
 - [login-service.ts](../src/features/auth/login-service.ts) is the one place a real login server plugs in. Until there is one, Google and the emailed code show only in development, where any six digits except 000000 pass. The built site asks for an email and lets it in.
 - Logging in is the job of that screen, so the coins are one quiet line there. They get their own moment later.
 - Signing up is two steps, [onboarding-screen.tsx](../src/features/onboarding/components/onboarding-screen.tsx): a name and a face, then clubs. The name is filled in from the email. Clubs can be skipped. The second step is in the address, so a phone's Back leads to the first.
@@ -165,6 +221,7 @@ Rebuilt 1 January 2027 on the sport's own ground, like Quiz. [Screen](../src/fea
 - Cyan is what can be pressed. The key on the plate leads to where that board's points are earned.
 - Search opens in the sport bar, on the same page, and keeps everyone's place. `/leaderboard/search` still works and opens the page with the search ready.
 - The dates and how a board counts are behind "How ranking works", under the list. That pop-up and the chooser are one [sheet](../src/features/leaderboard/components/sheet.tsx). It closes when what it hangs from moves on screen; do not go by the scroll position, which also changes when the page above grows or shrinks.
+- Anybody else's row opens [their profile](../src/features/profile/components/rival-dossier.tsx) over the whole screen (`Modal` with `screen`): your own profile's stage in what they wear ([looks](../src/mocks/leaderboard/looks.ts)), then their place, level, finest medals, career and the two of you side by side. Its colour is their team's; gold is only your side. A match's board opens the same one.
 - Rivals each have a face of their own (`rivalFaces` in [avatars.ts](../src/mocks/onboarding/avatars.ts)), the same one on every page.
 
 ## Choosing a reference for the next screen

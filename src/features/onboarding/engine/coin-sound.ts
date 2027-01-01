@@ -4,8 +4,15 @@ export type CoinSound = { wake: () => void; mute: (muted: boolean) => void; clos
 const loudness = 1.2;
 const scale = [1046, 1318, 1568, 2093, 2637];
 
+/** What the sounds of a show are made of: a note that may slide, a struck piece of metal, and air. Times are seconds from now. */
+export type Voice = {
+  tone: (pitch: number, gain: number, down: number, at?: number, to?: number) => void;
+  ring: (pitch: number, gain: number, down: number, at?: number) => void;
+  wind: (from: number, to: number, gain: number, up: number, down: number, at?: number) => void;
+} & Pick<CoinSound, "wake" | "mute" | "close">;
+
 /** Make it before the tap that starts the show, and wake it in that tap: making it takes a third of a second, and a phone only lets a tap turn sound on. */
-export function createCoinSound(): CoinSound | null {
+export function createVoice(): Voice | null {
   if (typeof AudioContext === "undefined") return null;
   const audio = new AudioContext(), out = audio.createGain(), limit = audio.createDynamicsCompressor();
   out.gain.value = loudness;
@@ -45,10 +52,15 @@ export function createCoinSound(): CoinSound | null {
     voice.stop(end);
   };
 
+  return { tone, ring, wind, wake: () => void audio.resume(), mute: (muted) => { out.gain.value = muted ? 0 : loudness; }, close: () => void audio.close() };
+}
+
+export function createCoinSound(): CoinSound | null {
+  const voice = createVoice();
+  if (!voice) return null;
+  const { tone, ring, wind, wake, mute, close } = voice;
   return {
-    wake: () => void audio.resume(),
-    mute: (muted) => { out.gain.value = muted ? 0 : loudness; },
-    close: () => void audio.close(),
+    wake, mute, close,
     burst: () => {
       ring(1980, 0.2, 1);
       wind(2600, 420, 0.24, 0.08, 0.6);

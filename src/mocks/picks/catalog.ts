@@ -5,6 +5,7 @@ import { matchDemoAnchor } from "@/mocks/matches/anchor";
 
 import { matchDayMarkets } from "./match-day";
 import { drawColor, noColor, yesColor } from "./outcome-colors";
+import { f1Title, nbaTitle, titlePickLimitOz, uclTitle } from "./title-picks";
 
 export const picksDemoAnchor = "2026-08-25T12:00:00.000Z";
 
@@ -20,7 +21,7 @@ function sideColor(matchId: string, side: "home" | "away"): string {
 
 type MarketInput = {
   id: string; sport: Sport; leagueId: string; leagueLabel: string; question: string;
-  type: PickMarketType; status?: PickMarketStatus; outcomes: PickOutcome[]; volumeOz: number;
+  type: PickMarketType; status?: PickMarketStatus; outcomes: PickOutcome[]; volumeOz: number; maxPayoutOz?: number;
   closesAt: string; matchId?: string; contextTitle?: string; contextSubtitle?: string;
   homeLabel?: string; awayLabel?: string; homeScore?: string; awayScore?: string;
   liveLabel?: string; resultNote?: string; resolvedOutcomeId?: string; voidReason?: string;
@@ -71,9 +72,9 @@ function normalizedTrending(market: PickMarket, index: number): PickMarket {
 
 const authoredMarkets: PickMarket[] = [
 // User-approved illustrative championship examples; never a live odds feed.
-  defineMarket({"id":"demo_ucl_2027_champion","sport":"football","leagueId":"ucl","leagueLabel":"UCL · DEMO","question":"Who wins the UCL 2026/27 title?","type":"future","status":"upcoming","outcomes":[{"id":"rma","label":"Real Madrid","probabilityPercent":36,"color":"#febe10"},{"id":"mci","label":"Manchester City","probabilityPercent":34,"color":"#6cabdd"},{"id":"bay","label":"Bayern Munich","probabilityPercent":30,"color":"#dc052d"}],"volumeOz":0,"closesAt":"2027-06-01T18:00:00.000Z","resultNote":"Illustrative demo championship; percentages are sample data."}),
-  defineMarket({"id":"demo_nba_2027_champion","sport":"basketball","leagueId":"nba","leagueLabel":"NBA · DEMO","question":"Who wins the NBA 2027 championship?","type":"future","status":"upcoming","outcomes":[{"id":"bos","label":"Boston Celtics","probabilityPercent":35,"color":"#007a33"},{"id":"okc","label":"Oklahoma City Thunder","probabilityPercent":34,"color":"#007ac1"},{"id":"lal","label":"Los Angeles Lakers","probabilityPercent":31,"color":"#fdb927"}],"volumeOz":0,"closesAt":"2027-06-30T18:00:00.000Z","resultNote":"Illustrative demo championship; percentages are sample data."}),
-  defineMarket({"id":"demo_f1_2027_drivers_champion","sport":"motorsport","leagueId":"f1","leagueLabel":"F1 · DEMO","question":"Who wins the 2027 drivers’ championship?","type":"future","status":"upcoming","outcomes":[{"id":"ver","label":"Max Verstappen","probabilityPercent":38,"color":"#3671c6"},{"id":"nor","label":"Lando Norris","probabilityPercent":34,"color":"#ff8000"},{"id":"lec","label":"Charles Leclerc","probabilityPercent":28,"color":"#e8002d"}],"volumeOz":0,"closesAt":"2027-12-01T18:00:00.000Z","resultNote":"Illustrative demo championship; percentages are sample data."}),
+  defineMarket({"id":"demo_ucl_2027_champion","sport":"football","leagueId":"ucl","leagueLabel":"UCL · DEMO","question":"Who wins the UCL 2026/27 title?","type":"future","status":"upcoming","outcomes":uclTitle,"maxPayoutOz":titlePickLimitOz,"volumeOz":0,"closesAt":"2027-06-01T18:00:00.000Z","resultNote":"Illustrative demo championship; percentages are sample data."}),
+  defineMarket({"id":"demo_nba_2027_champion","sport":"basketball","leagueId":"nba","leagueLabel":"NBA · DEMO","question":"Who wins the NBA 2027 championship?","type":"future","status":"upcoming","outcomes":nbaTitle,"maxPayoutOz":titlePickLimitOz,"volumeOz":0,"closesAt":"2027-06-30T18:00:00.000Z","resultNote":"Illustrative demo championship; percentages are sample data."}),
+  defineMarket({"id":"demo_f1_2027_drivers_champion","sport":"motorsport","leagueId":"f1","leagueLabel":"F1 · DEMO","question":"Who wins the 2027 drivers’ championship?","type":"future","status":"upcoming","outcomes":f1Title,"maxPayoutOz":titlePickLimitOz,"volumeOz":0,"closesAt":"2027-12-01T18:00:00.000Z","resultNote":"Illustrative demo championship; percentages are sample data."}),
 
   defineMarket({ id: "epl_cfc_new_result", sport: "football", leagueId: "epl", leagueLabel: "EPL", question: "Chelsea vs Newcastle result", type: "match", status: "live", outcomes: [{ id: "cfc", label: "Chelsea", probabilityPercent: 17, delta: -8, color: sideColor("epl_cfc_new", "home") }, { id: "draw", label: "Draw", probabilityPercent: 29, delta: 0, color: drawColor }, { id: "new", label: "Newcastle", probabilityPercent: 54, delta: 8, color: sideColor("epl_cfc_new", "away") }], volumeOz: 28200, closesAt: "2026-08-25T19:00:00.000Z", matchId: "epl_cfc_new", contextTitle: "Chelsea vs Newcastle", liveLabel: "67'" }),
   defineMarket({ id: "epl_cfc_new_next_goal", sport: "football", leagueId: "epl", leagueLabel: "EPL", question: "Which side scores the next goal?", type: "event", status: "live", outcomes: [{ id: "cfc", label: "Chelsea", probabilityPercent: 61, delta: 4, color: sideColor("epl_cfc_new", "home") }, { id: "new", label: "Newcastle", probabilityPercent: 39, delta: -4, color: sideColor("epl_cfc_new", "away") }], volumeOz: 20000, closesAt: "2026-08-25T19:00:00.000Z", matchId: "epl_cfc_new", contextTitle: "Chelsea 0 — 1 Newcastle", contextSubtitle: "Live at 67 minutes", homeLabel: "CHE", awayLabel: "NEW", homeScore: "0", awayScore: "1", liveLabel: "67'" }),

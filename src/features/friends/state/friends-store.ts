@@ -1,14 +1,12 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
-
-import { rivalIsOnline } from "@/features/leaderboard";
+import { useSyncExternalStore } from "react";
 
 /**
  * The player's friends list, kept in browser storage.
  *
  * There is no backend, so a friend is a personal bookmark: a rival's display
- * name, added from the arena's search or from their dossier. The store keeps
+ * name, added on the friends page or from their profile. The store keeps
  * the same shape the other features use — a versioned key, a frozen server
  * snapshot, and a `storage` listener so a second tab moves this one.
  */
@@ -133,18 +131,4 @@ export function resetFriends(): void {
   }
   current = null;
   notify();
-}
-
-export type FriendCounts = { total: number; online: number };
-
-/** What the profile's FRIENDS pill counts. */
-export function useFriendCounts(): FriendCounts {
-  const snapshot = useFriends();
-  return useMemo(
-    () => ({
-      total: snapshot.friends.length,
-      online: snapshot.friends.filter(rivalIsOnline).length,
-    }),
-    [snapshot],
-  );
 }

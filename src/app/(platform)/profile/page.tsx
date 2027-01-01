@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
-import { ProfileScreen } from "@/features/profile";
+import { CareerScreen } from "@/features/profile/components/career-screen";
 
 export const metadata: Metadata = {
   title: "Profile | StatOz",
-  description: "Track your level, achievements, match history and Oz Coins, and customise your player profile.",
+  description: "You on your own stage: your level, your medals, how you do and your best nights.",
 };
 
 export default function ProfilePage() {
-  return <ProfileScreen />;
+  return <CareerScreen />;
 }
