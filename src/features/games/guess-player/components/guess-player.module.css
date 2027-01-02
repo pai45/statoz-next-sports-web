@@ -59,7 +59,7 @@ button.hint:hover::before, .hint[data-armed]::before { background: var(--cyan); 
 
 /* ---- Room for the names while they are searched ---- */
 
-@container game (height < 26rem) and (width < 40rem) {
+@container game (height < 26.375rem) and (width < 42rem) {
   .scene:has(~ * [data-open]) .line { grid-template-columns: repeat(6, 1fr); gap: 4px; width: 100%; }
   .scene:has(~ * [data-open]) .line li { --high: 58px; }
   .scene:has(~ * [data-open]) .pennant { padding-inline: 1px; }

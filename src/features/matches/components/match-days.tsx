@@ -17,7 +17,7 @@ const countOf = ({ matches, live }: SportDay) => `${matches.length} ${matches.le
  * past on either side. The arrows go to the next day with a match, however far
  * off, so nobody lands on an empty page.
  */
-export function MatchDays({ days, today, current, onChoose }: { days: SportDay[]; today: string; current: string; onChoose: (day: string) => void }) {
+export function MatchDays({ days, today, current, waiting, onChoose }: { days: SportDay[]; today: string; current: string; /** Days with a result of yours to open. */ waiting?: readonly string[]; onChoose: (day: string) => void }) {
   const [calendar, setCalendar] = useState(false);
   const [from, setFrom] = useState(0);
   const chosen = useRef<HTMLButtonElement>(null);
@@ -48,8 +48,8 @@ export function MatchDays({ days, today, current, onChoose }: { days: SportDay[]
         const key = shiftDay(current, offset), day = days.find((entry) => entry.key === key), here = offset === 0;
         const { over, weekday, date, full } = dayTile(key, today);
         return (
-          <button key={offset} ref={here ? chosen : undefined} type="button" className={s.day} data-far={Math.abs(offset) > 1 ? Math.abs(offset) : undefined} data-live={day?.live || undefined}
-            aria-label={here ? `${full}: ${countOf(days[at])}. Open the calendar` : `${full}: ${day ? countOf(day) : "no matches"}`}
+          <button key={offset} ref={here ? chosen : undefined} type="button" className={s.day} data-far={Math.abs(offset) > 1 ? Math.abs(offset) : undefined} data-live={day?.live || undefined} data-waiting={(!here && waiting?.includes(key)) || undefined}
+            aria-label={here ? `${full}: ${countOf(days[at])}. Open the calendar` : `${full}: ${day ? countOf(day) : "no matches"}${waiting?.includes(key) ? ", results to reveal" : ""}`}
             aria-current={here ? "date" : undefined} aria-haspopup={here ? "dialog" : undefined} aria-expanded={here ? calendar : undefined}
             aria-disabled={!day || undefined} tabIndex={day ? undefined : -1} onClick={() => here ? setCalendar(true) : go(day)}>
             <span key={key} className={from ? s.moved : undefined}>{here ? over : key === today ? "Today" : weekday}<b>{date}</b></span>

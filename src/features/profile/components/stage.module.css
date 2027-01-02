@@ -1,6 +1,7 @@
 /* The stage, drawn 360 wide. `--glow` comes from the page. */
-.stage { position: relative; width: 360px; max-width: 100%; margin: 0 auto; }
-.rig { position: absolute; top: -2px; left: 50%; max-width: none; translate: -50% 0; mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent); }
+.stage { position: relative; width: 400px; max-width: 100%; margin: 0 auto; }
+/* A narrow stage cuts its ends off. Wider than the screen it would let a phone slide sideways. */
+.rig { position: absolute; top: -2px; left: 50%; width: min(400px, 100% + 24px); max-width: none; translate: -50% 0; mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent); }
 .lens { fill: color-mix(in srgb, var(--glow) 55%, #fff); transition: fill .3s; }
 .beam { position: absolute; top: 34px; left: 50%; width: 150px; height: 200px; margin-left: -118px; background: linear-gradient(color-mix(in srgb, var(--glow) 55%, transparent), transparent 92%); clip-path: polygon(4% 0, 18% 0, 100% 100%, 38% 100%); pointer-events: none; animation: beam 9s ease-in-out infinite; }
 .beam[data-right] { margin-left: -32px; clip-path: polygon(82% 0, 96% 0, 62% 100%, 0 100%); animation-delay: -4s; }

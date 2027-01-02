@@ -163,4 +163,24 @@
 .ticket[data-upright] .figures strong { gap: 11px; font-size: 36px; } .ticket[data-upright] .figures u { width: 12px; height: 4px; }
 .ticket[data-upright] .race strong { font-size: 21px; } .ticket[data-upright] .race small { font-size: 14px; }
 .ticket[data-upright] .tear { font-size: 15px; }
+/*
+ * Dealt with its tab, each ticket is a small kick-off: the sides come in from
+ * their own edges, the seam flashes as they meet, and the score or the time
+ * lands between them. A race drives its circuit instead. `--at` is the moment
+ * the ticket itself is dealt (home-feed.module.css). Not when a day changes.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter]:not([data-pass]) .side { animation: meet .42s calc(var(--at, 0ms) + 120ms) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  [data-enter]:not([data-pass]) .side:last-child { --edge: 1; }
+  [data-enter]:not([data-pass]) .main::after { content: ""; position: absolute; z-index: -1; inset: 1.5px; clip-path: var(--shape); background: linear-gradient(107deg, transparent 44%, rgb(255 255 255 / 26%) 49.3%, #fff 49.7% 50.1%, rgb(255 255 255 / 26%) 50.5%, transparent 56%); mask: linear-gradient(#000 calc(100% - var(--stub)), transparent 0); opacity: 0; animation: clash .5s calc(var(--at, 0ms) + 250ms) ease-out; pointer-events: none; }
+  [data-enter]:not([data-pass]) .figures { animation: land .34s calc(var(--at, 0ms) + 280ms) cubic-bezier(.2, 1.5, .4, 1) backwards; }
+  [data-enter]:not([data-pass]) .circuit { animation: drive .7s calc(var(--at, 0ms) + 120ms) cubic-bezier(.4, 0, .3, 1) backwards; }
+  [data-enter]:not([data-pass]) .stub > * { animation: show .3s calc(var(--at, 0ms) + 360ms) ease-out backwards; }
+  [data-enter]:not([data-pass]) [data-wait] :is(.side, .figures, .circuit, .stub > *), [data-enter]:not([data-pass]) [data-wait] .main::after { animation: none; }
+}
+@keyframes meet { from { opacity: 0; transform: translateX(calc(var(--edge, -1) * 26%)); } }
+@keyframes clash { 25% { opacity: .85; } }
+@keyframes land { from { opacity: 0; transform: scale(1.4); } }
+@keyframes drive { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px); } }
+@keyframes show { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ticket, .ticket *, .ticket *::before { animation: none !important; transition: none !important; } .ticket:hover { translate: none; } }

@@ -4,12 +4,15 @@ import { useMemo } from "react";
 
 import type { FantasyRound } from "@/domain/fantasy";
 import { useFantasyScores } from "@/features/fantasy/state/fantasy-store";
+import { useFriends } from "@/features/friends/state/friends-store";
 import type { PlayerStanding } from "@/features/profile";
+import { scorelineRounds } from "@/features/scoreline/field";
+import { useScorelinePoints } from "@/features/scoreline/state/use-scoreline";
 
 import { nationalTeams, rivalRoster, rivalSeedByName } from "@/mocks/leaderboard";
 import { fantasyBoard } from "../fantasy-board";
 import { leaderboardWindow } from "../periods";
-import { rankByScore, scoreFor, scoreMetaFor } from "../scoring";
+import { addsUpMatches, rankByScore, scoreFor, scoreMetaFor } from "../scoring";
 import type {
   GameMode,
   LeaderboardEntry,
@@ -48,7 +51,7 @@ export type BoardState = {
   user: LeaderboardEntry | null;
   /** True while the board ranks teams, which have no dossier to open. */
   isTeamBoard: boolean;
-  /** Matches added up so far, on a fantasy board. */
+  /** Matches added up so far, on a Scoreline or fantasy board. */
   matches?: number;
 };
 
@@ -64,18 +67,23 @@ export function useBoardEntries({
 }: BoardSelection): BoardState {
   const isTeamBoard = type === "matches" && board === "teams";
   const personalized = player !== null;
-  const own = useFantasyScores();
+  const fantasyScores = useFantasyScores(), scorelinePoints = useScorelinePoints();
+  const own = type === "scoreline" ? scorelinePoints : fantasyScores;
+  const { friends } = useFriends();
   // Changes only when the period turns over, so a ticking clock re-ranks nothing.
-  const periodStart = type === "fantasy" && now !== null ? leaderboardWindow(scope, now).start : null;
+  const periodStart = addsUpMatches(type) && now !== null ? leaderboardWindow(scope, now).start : null;
 
   return useMemo(() => {
     const meta = scoreMetaFor(type, isTeamBoard, scope);
 
-    if (type === "fantasy") {
+    if (addsUpMatches(type)) {
       // Which matches count depends on today's date, so there is no board to show before there is a clock.
       if (periodStart === null) return { entries: [], meta, user: null, isTeamBoard };
       const { matches, ranked } = fantasyBoard({
-        rounds: fantasyRounds, leagueId, period: leaderboardWindow(scope, periodStart),
+        rounds: type === "fantasy" ? fantasyRounds
+          : board === "friends" && personalized ? scorelineRounds.map((round) => ({ ...round, scores: Object.fromEntries(Object.entries(round.scores).filter(([name]) => friends.includes(name))) }))
+            : scorelineRounds,
+        leagueId, period: leaderboardWindow(scope, periodStart),
         own: player?.ready ? own : undefined, ownName: player?.displayName,
       });
       const entries: LeaderboardEntry[] = ranked.map((entry) => ({
@@ -152,5 +160,5 @@ export function useBoardEntries({
       user: entries.find((entry) => entry.isUser) ?? null,
       isTeamBoard,
     };
-  }, [type, scope, mode, leagueId, isTeamBoard, personalized, player, own, fantasyRounds, periodStart]);
+  }, [type, board, friends, scope, mode, leagueId, isTeamBoard, personalized, player, own, fantasyRounds, periodStart]);
 }

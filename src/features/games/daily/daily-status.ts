@@ -15,6 +15,7 @@ import type { GameId } from "../types";
 import { isWhoAreYaSport, maxGuesses as whoAreYaGuesses } from "../who-are-ya/constants";
 import { useWhoAreYaRecord, whoAreYaDayFor, type WhoAreYaRecord } from "../who-are-ya/state/who-are-ya-store";
 import { gridDayFor, useGridRecord, type GridRecord } from "../grid/state/grid-store";
+import { foundAlone } from "../connections/engine/connections";
 import { connectionsDayFor, isConnectionsDone, useConnectionsRecord, type ConnectionsRecord } from "../connections/state/connections-store";
 import { dailyRounds as higherLowerRounds } from "../higher-lower/constants";
 import { higherLowerDayFor, useHigherLowerRecord, type HigherLowerRecord } from "../higher-lower/state/higher-lower-store";
@@ -132,13 +133,12 @@ export function dailyStatusOn(records: DailyRecords, game: GameId, dayKey: strin
 
   if (entry.format === "connections") {
     const day = connectionsDayFor(records.connections, dayKey);
-    if (!day || day.guesses.length === 0) return fresh;
+    if (!day) return fresh;
     if (isConnectionsDone(day)) {
-      return day.solved.length === 4
-        ? { state: "done", label: `SOLVED · ${day.mistakes} MISS`, won: true }
-        : { state: "done", label: `${day.solved.length}/4`, won: false };
+      const found = foundAlone(day).length;
+      return found === 4 ? { state: "done", label: `SOLVED · ${day.mistakes} MISS`, won: true } : { state: "done", label: `${found}/4`, won: false };
     }
-    return { state: "in-progress", label: `${day.solved.length}/4 FOUND` };
+    return { state: "in-progress", label: `${day.solved.length}/4 DONE` };
   }
 
   if (entry.format === "grid") {

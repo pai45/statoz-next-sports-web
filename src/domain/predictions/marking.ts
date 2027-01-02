@@ -23,6 +23,8 @@ export type Rule<Moment extends BaseMoment> = {
   fixed: (moment: Moment) => boolean;
   /** False once this answer can no longer come true. */
   open?: (moment: Moment, answer: number) => boolean;
+  /** Whether an answer is right against the one that stands. Without it, only the same answer is. */
+  right?: (stands: number, answer: number) => boolean;
 };
 
 /**
@@ -50,13 +52,14 @@ export function markerFrom<Moment extends BaseMoment>(moments: Moment[], ruleFor
       const rule = ruleFor(quizId, question);
       const standing = last && rule?.stands(last);
       if (!rule || standing == null) return { mark: "unknown" };
+      const right = (stands: number) => rule.right?.(stands, answer) ?? stands === answer;
       for (const moment of moments) {
         const stands = rule.stands(moment);
         if (stands == null) continue;
-        if (rule.fixed(moment)) return { mark: stands === answer ? "right" : "wrong", at: moment.stamp };
+        if (rule.fixed(moment)) return { mark: right(stands) ? "right" : "wrong", at: moment.stamp };
         if (rule.open && !rule.open(moment, answer)) return { mark: "wrong", at: moment.stamp };
       }
-      return { mark: standing === answer ? "on" : "off" };
+      return { mark: right(standing) ? "on" : "off" };
     },
   };
 }

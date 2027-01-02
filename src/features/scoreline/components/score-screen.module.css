@@ -1,0 +1,54 @@
+/*
+ * Scoreline, full screen: Knowledge Arena's big screen, grown into a
+ * scoreboard you can set. Everything is sized by the height there is, so the
+ * button under it stays in view on any phone.
+ */
+.game .title { font-size: 1.375rem; }
+.game .screen { --h: clamp(92px, 18dvh, 188px); --w: calc(var(--h) * .85); --f: calc(var(--h) * .56); --reach: clamp(32px, 5.2dvh, 50px); --air: clamp(7px, 1.4dvh, 13px); --arrow: 34px; gap: 0; height: auto; min-height: 0; padding: clamp(26px, 4dvh, 44px) 12px clamp(8px, 1.4dvh, 18px); }
+/* In: gold runs round the screen, as it does round a ticket. */
+.game .screen[data-gold]:not([data-verdict])::before { background: linear-gradient(100deg, #fff4c4, #fdc700 22%, #8a6d10 50%, #fdc700 78%, #fff4c4); }
+
+.screen .board { display: grid; grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr); width: min(100%, 30rem); margin: 0; }
+/* The dash stands level with the middle of the tiles. */
+.board > em { align-self: end; height: 5px; margin-bottom: calc(var(--reach) + var(--h) / 2 - 3px); background: #7385a8; }
+/* With nothing to press the arrows' room goes. */
+.board:not([data-set]) { --reach: 14px; }
+.side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; justify-items: center; gap: clamp(0px, .6dvh, 8px); }
+.team { display: grid; justify-items: center; gap: clamp(4px, .9dvh, 9px); max-width: 100%; }
+.team > span { filter: drop-shadow(0 6px 10px rgb(0 0 0 / 45%)); }
+.team b { font: 600 clamp(.9375rem, 2dvh, 1.3125rem)/1.2 var(--ds-font-body); text-align: center; text-wrap: balance; }
+
+.screen .line { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 30px; margin: 0; color: #dbe3ef; font-size: 1rem; font-weight: 500; line-height: 1.2; }
+.line b { color: #fff; font: 800 1.0625rem/1 var(--ds-font-display); letter-spacing: .03em; }
+.line strong { color: var(--ds-color-accent-gold); font-weight: 700; }
+
+.game .after { --go: clamp(50px, 6.4dvh, 58px); min-height: 112px; gap: 4px; }
+.after small { text-align: center; }
+.game .lock { padding-inline: 15px; }
+.game .all.all { gap: 9px; color: var(--ds-color-accent-cyan) !important; } .all i { width: 8px; height: 8px; border: solid; border-width: 2px 2px 0 0; rotate: 45deg; }
+
+@media (height < 44rem) {
+  .team > span { zoom: .76; }
+  .game .after { min-height: 102px; }
+}
+@media (width >= 48rem) and (height >= 32rem) {
+  .game .title { min-height: 84px; font-size: 2rem; }
+  .game .screen { --h: clamp(92px, 21dvh, 188px); }
+  .game .after { margin-bottom: auto; }
+}
+@media (width >= 48rem) and (height >= 52rem) { .team > span { zoom: 1.2; } }
+
+/* A phone on its side: each side's crest stands beside its tile, not over it. */
+@media (orientation: landscape) and (height < 32rem) {
+  .game .title { grid-area: auto; min-height: 44px; margin-bottom: 0; font-size: 1.125rem; }
+  .game .screen { --h: clamp(76px, 27dvh, 110px); --reach: 30px; --air: 7px; --arrow: 28px; width: min(100%, 40rem); padding: 20px 20px 4px; }
+  .screen .board { width: 100%; }
+  .side { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+  .side:last-child { grid-template-columns: auto minmax(0, 1fr); } .side:last-child .team { order: 1; }
+  .team > span { zoom: .76; }
+  .game > .after { grid-template-columns: minmax(0, auto) auto; align-items: center; justify-content: center; column-gap: 12px; min-height: 60px; }
+  .after > button, .after > a:first-child { width: 20rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) { .pop { animation: pop .25s backwards; } }
+@keyframes pop { from { opacity: 0; scale: .5; } }

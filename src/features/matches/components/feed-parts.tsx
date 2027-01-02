@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { Children, isValidElement, type ReactNode } from "react";
+import { Children, isValidElement, type CSSProperties, type ReactNode } from "react";
 
 import type { SportMatch, SportTeam } from "@/domain/matches";
-import type { PickMarket } from "@/domain/predictions";
+import { isScoreline, type PickMarket } from "@/domain/predictions";
 import { useAuthSession } from "@/features/auth";
 import { usePickTrading } from "@/features/picks/components/pick-trading";
 import { selectClaimable, selectPositionsForMarket, usePicks } from "@/features/picks/state/picks-store";
 import { predictionFor, usePredictions } from "@/features/predictions/state/prediction-store";
 import { matchById, quizForMatch, quizzesForMatch } from "@/mocks/matches";
 import { pickMarketById } from "@/mocks/picks";
+import { useLateEntrance } from "@/shared/hooks";
 
 import { useEditorialEntrance } from "../editorial-entrance";
 import { selectPersonalPredictions } from "../editorial-personal-predictions";
@@ -25,11 +26,17 @@ export const Heading = ({ href, onOpen, children }: { href?: string; onOpen?: ()
   <h2 className={s.heading}>{href ? <Link href={href} onClick={onOpen}>{children}<i aria-hidden="true" /></Link> : children}</h2>
 );
 
-/** One line of cards, brought in as it comes into view. A short line stands in the middle. */
-export function Row({ id, kind, children }: { /** What the line is, so that it comes in only once. */ id: string; kind: "matches" | "picks" | "games" | "quizzes" | "sports"; children: ReactNode }) {
+/** A heading and what stands under it, dealt together: with the page, or once it is scrolled to. */
+export const Band = ({ id, label, children }: { /** What it is, so that it waits to be scrolled to only once. */ id: string; label: string; children: ReactNode }) => <section ref={useLateEntrance(id)} aria-label={label}>{children}</section>;
+
+/** A card's place in its line, for the order they are dealt in. */
+export const dealt = (index: number) => ({ "--i": Math.min(index, 7) }) as CSSProperties;
+
+/** One line of cards. A short line stands in the middle. On a page that makes no entrance of its own, an `id` brings the line in as it comes into view. */
+export function Row({ id, kind, children }: { id?: string; kind: "matches" | "picks" | "games" | "quizzes" | "sports"; children: ReactNode }) {
   const entrance = useEditorialEntrance(`${id}:${kind}`);
   const cards = Children.toArray(children).filter(isValidElement);
-  return cards.length ? <ul ref={entrance} className={s.row} data-kind={kind}>{cards.map((card) => <li key={card.key}>{card}</li>)}</ul> : null;
+  return cards.length ? <ul ref={id ? entrance : undefined} className={s.row} data-kind={kind}>{cards.map((card, index) => <li key={card.key} style={dealt(index)}>{card}</li>)}</ul> : null;
 }
 
 /** Picks to buy and claim in place. Put `overlays` once on the page: the trade sheet and the win screen. */
@@ -54,8 +61,8 @@ export function useSealedResults(): SportMatch[] {
   return [...new Set(selectPersonalPredictions(Object.values(predictions), matchById, quizForMatch, (match) => match.sport !== "tennis").filter(({ reveal }) => reveal).map(({ match }) => match))];
 }
 
-/** The free quiz of a match: the one there is always something to win on. */
-export const freeQuiz = (match: SportMatch) => quizzesForMatch(match).find(({ entryFee }) => entryFee === 0);
+/** The free quiz of a match: the one there is always something to win on. Scoreline is called on its own page. */
+export const freeQuiz = (match: SportMatch) => quizzesForMatch(match).find((quiz) => quiz.entryFee === 0 && !isScoreline(quiz));
 
 /** Of these matches, the ones whose free quiz you have not played yet. */
 export function useOpenPredictions(matches: SportMatch[]) {

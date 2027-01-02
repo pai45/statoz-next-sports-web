@@ -102,10 +102,11 @@ const play = (id: string, entries: Array<UserPrediction | undefined> = []) => {
 
 test("a quiz you missed opens its answers once the match is over, and is not on the page before that", () => {
   const over = play("401879213");
-  assert.match(over, /aria-label="Final score: 3 – 0"/);
-  assert.match(over, /aria-label="Scoreline: see the answers"/);
+  assert.match(over, /aria-label="Match Events: see the answers"/);
+  // A score you never called has nothing to show here.
+  assert.doesNotMatch(over, /Scoreline/);
   const during = play("401878753");
-  assert.doesNotMatch(during, /Scoreline|Match Events|Final score/);
+  assert.doesNotMatch(during, /Scoreline|Match Events/);
   assert.match(during, /aria-label="Leaderboard: full board"/);
 });
 

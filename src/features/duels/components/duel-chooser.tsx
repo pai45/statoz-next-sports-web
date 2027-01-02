@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { SportMatch } from "@/domain/matches";
+import { isScoreline } from "@/domain/predictions";
 import { sportOrder, type Sport } from "@/domain/sports";
 import { useFantasy } from "@/features/fantasy/state/fantasy-store";
 import { GameScene } from "@/features/games/components/game-scenes";
@@ -99,7 +100,7 @@ function Fixture({ match, friend, fantasy, onPick }: { match: SportMatch; friend
   const race = match.sport === "motorsport", colors = sideColors({ match });
   const name = race ? raceName(match.home.name) : `${match.home.name} v ${match.away.name}`;
   const games = [
-    ...quizzesForMatch(match).map((quiz) => ({ id: quiz.id, name: quizShort(quiz), short: quizShort(quiz).replace(/^Match /, ""), tone: quiz.entryFee > 0 ? "gold" : "violet", glyph: gameGlyphs[glyphOf(match, quiz)], on: { kind: "match", matchId: match.id, quizId: quiz.id } satisfies DuelOn })),
+    ...quizzesForMatch(match).map((quiz) => ({ id: quiz.id, name: quizShort(quiz), short: quizShort(quiz).replace(/^Match /, ""), tone: isScoreline(quiz) ? "gold" : "violet", glyph: gameGlyphs[glyphOf(match, quiz)], on: { kind: "match", matchId: match.id, quizId: quiz.id } satisfies DuelOn })),
     ...(fantasy ? [{ id: "fantasy", name: "Fantasy", short: "Fantasy", tone: "lime", glyph: shirt, on: { kind: "fantasy", matchId: match.id } satisfies DuelOn }] : []),
   ];
   return (

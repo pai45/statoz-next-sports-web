@@ -8,7 +8,7 @@ import { LeaderboardIcon, MatchesIcon, QuizIcon, ShopIcon } from "./nav-icons";
 import styles from "./platform-top-bar.module.css";
 
 const destinations = [
-  { label: "Matches", href: "/", icon: <MatchesIcon />, owns: /^\/($|(matches|leagues|players|picks)(\/|$))/ },
+  { label: "Matches", href: "/", icon: <MatchesIcon />, owns: /^\/($|(matches|leagues|players|picks|scoreline)(\/|$))/ },
   { label: "Quiz", href: "/quiz", icon: <QuizIcon />, owns: /^\/(quiz|games)(\/|$)/ },
   { label: "Shop", href: "/shop", icon: <ShopIcon />, owns: /^\/shop/ },
   { label: "Leaderboard", href: "/leaderboard", icon: <LeaderboardIcon />, owns: /^\/leaderboard/ },

@@ -7,8 +7,9 @@ import { matchSportOrder } from "@/domain/sports";
 import { setTypeFilter } from "@/features/picks/state/picks-store";
 import { matchById } from "@/mocks/matches";
 import { pickMarketById } from "@/mocks/picks";
+import { useEntrance } from "@/shared/hooks";
 
-import { Heading, Row, useOpenPredictions, usePickCovers, useSealedResults } from "./feed-parts";
+import { Band, Heading, Row, useOpenPredictions, usePickCovers, useSealedResults } from "./feed-parts";
 import { MatchTicket } from "./match-ticket";
 import { PredictionCover, SportQuizCover } from "./play-covers";
 import { Rail } from "./rail";
@@ -29,7 +30,7 @@ export function TrendingFeed() {
   // A result still to be revealed has its ticket at the top, and only there.
   const tickets = (ids: string[]) => ids.flatMap((id) => matchById(id) ?? []).filter((match) => !sealed.includes(match)).map((match) => <MatchTicket key={match.id} match={match} />);
   return (
-    <div className={s.feed} data-testid="match-trending-feed">
+    <div className={s.feed} data-enter={useEntrance()} data-testid="match-trending-feed">
       <Rail id="picks" title="Trending Picks" noun="pick" heading={<AllPicks of="all">Trending Picks</AllPicks>}>{picks(trending.picks)}</Rail>
       <Rail id="results" title="Reveal Results" noun="result" heading={<Heading>Reveal Results</Heading>}>{[...sealed.map((match) => <MatchTicket key={match.id} match={match} upright />), ...waiting.map(cover)]}</Rail>
       <Section title="Trending Matches" kind="matches">{tickets(trending.matches)}</Section>
@@ -46,7 +47,7 @@ export function TrendingFeed() {
 }
 
 function Section({ title, href, heading = <Heading href={href}>{title}</Heading>, kind, children }: { title: string; href?: string; heading?: ReactNode; kind: Parameters<typeof Row>[0]["kind"]; children: ReactNode[] }) {
-  return children.length ? <section aria-label={title}>{heading}<Row id={`trending:${title}`} kind={kind}>{children}</Row></section> : null;
+  return children.length ? <Band id={`trending:${title}`} label={title}>{heading}<Row kind={kind}>{children}</Row></Band> : null;
 }
 
 /** A heading that opens All Picks on the kind of pick it stands over. */

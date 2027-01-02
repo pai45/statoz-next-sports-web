@@ -56,7 +56,7 @@ export function YourMatchStrip({ match, next, yours, hydrated, onPlayTab, onPlay
         )) : null}
       </div>
       <div className={s.yoursEnd}>
-        {match.status === "scheduled" ? <LocksIn match={match} /> : hydrated && place ? <span className={s.gain}><span title={`${ordinal(place.rank)} of ${place.fieldSize}`}>{ordinal(place.rank)}</span><b>+{yours.xp} XP</b></span> : null}
+        {match.status === "scheduled" ? <LocksIn match={match} /> : hydrated && told ? <span className={s.gain}>{place ? <span title={`${ordinal(place.rank)} of ${place.fieldSize}`}>{ordinal(place.rank)}</span> : null}<b>+{yours.xp} XP</b></span> : null}
         {hydrated && action ? <button type="button" className={c.play} onClick={action.run}><Go>{action.label}</Go></button> : null}
       </div>
     </Plate>

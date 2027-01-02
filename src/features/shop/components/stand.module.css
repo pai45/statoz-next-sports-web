@@ -26,9 +26,9 @@
 .pay { position: relative; text-shadow: none; }
 .save { position: absolute; z-index: 2; top: -12px; right: 8px; padding: 4px 8px; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); background: var(--lime); color: #04200f; font: 900 12px/1 var(--display); white-space: nowrap; }
 /* The shared button, small enough to stand beside the name. */
-.pay > button { width: auto; margin: 0 0 5px; padding: 0 13px 0 15px; gap: 9px !important; }
+.pay > button { width: auto; margin: 0 0 5px; padding: 0 16px; gap: 8px !important; }
 .pay > button strong { font-size: 16px !important; }
-.pay > button > b { min-height: 30px; padding: 0 10px 0 7px; font-size: 16px; }
+.pay > button > b { font-size: 20px; }
 .pay > button > svg { display: none; }
 
 .blue, .dark { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; clip-path: var(--cut-chip); font: 900 13px/1 var(--display); text-shadow: none; white-space: nowrap; }
@@ -43,6 +43,9 @@
 /* The green tag still says what is saved. */
 @media (max-width: 359px) {
   .pay > button s { display: none; }
+  .pay > button { padding: 0 12px; gap: 6px !important; }
+  .pay > button strong { font-size: 15px !important; }
+  .pay > button > b { font-size: 18px; }
   .title { font-size: 15px; }
   .line { font-size: 12px; }
   .rest { gap: 4px; padding: 0 7px; font-size: 12px; }
@@ -81,7 +84,8 @@
   .stand[data-rest] .pay { grid-row: auto; }
   .pay > button { width: 100%; min-height: 62px; margin-bottom: 6px; padding: 0 16px; gap: 12px !important; }
   .pay > button strong { font-size: 19px !important; }
-  .pay > button > b { min-height: 34px; padding: 0 13px 0 9px; font-size: 19px; }
+  .pay > button > b { font-size: 25px; }
+  .stand[data-rest] .pay > button > b { font-size: 22px; }
   .stand:not([data-rest]) .pay > button > svg { display: block; position: static; margin-left: 2px; }
   .save { top: -13px; right: 14px; padding: 5px 10px; font-size: 13px; }
   .rest { position: relative; display: grid; grid-row: auto; grid-template-columns: auto auto; align-content: center; align-items: center; justify-content: center; justify-self: stretch; gap: 6px 10px; height: 62px; margin-bottom: 6px; padding: 0 8px; background: linear-gradient(#1d4a66, #12304a); color: #fff; text-align: left; }
@@ -110,7 +114,7 @@
 @media (min-width: 900px) and (max-width: 1139px) and (min-height: 541px) {
   .stand[data-rest] .pay > button { padding: 0 8px; gap: 7px !important; }
   .stand[data-rest] .pay > button strong { font-size: 16px !important; }
-  .stand[data-rest] .pay > button > b { padding: 0 8px 0 6px; font-size: 16px; }
+  .stand[data-rest] .pay > button > b { font-size: 20px; }
   .stand[data-rest]:has(.pay) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 8px; }
   .ways { gap: 8px; }
   .ways > * { padding: 0 6px; font-size: 14px; }

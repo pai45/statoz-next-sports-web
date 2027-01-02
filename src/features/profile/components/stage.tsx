@@ -31,7 +31,7 @@ export function Stage({ label, bannerId, low, className, children }: { label: st
 
 const truss = Array.from({ length: 20 }, (_, i) => `L${i * 20 + 10} 4L${i * 20 + 20} 18`).join("");
 const Rig = () => (
-  <svg className={s.rig} viewBox="0 0 400 40" width="400" height="40" aria-hidden>
+  <svg className={s.rig} viewBox="0 0 400 40" width="400" height="40" preserveAspectRatio="xMidYMid slice" aria-hidden>
     <path d="M0 4h400M0 18h400" stroke="#3d4d7d" strokeWidth="2.5" /><path d={`M0 18${truss}`} fill="none" stroke="#2a365e" strokeWidth="1.8" />
     {[92, 308].map((x) => <g key={x} transform={`translate(${x} 18) rotate(${x < 200 ? -16 : 16})`}><path d="M-9 0h18v5H-9z" fill="#4a5b8e" /><path d="M-8 5H8l3 13h-22z" fill="#232e52" /><path className={s.lens} d="M-11 18h22v3h-22z" /></g>)}
   </svg>

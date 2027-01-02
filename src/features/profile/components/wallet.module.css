@@ -2,7 +2,7 @@
 .nopile { display: block; width: 130px; height: 120px; margin-bottom: 26px; }
 .pile { position: relative; z-index: 1; width: 166px; height: 150px; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 10px 12px rgb(0 0 0 / 45%)); } .pile[data-few] { width: 120px; height: 108px; margin-top: 42px; }
 .under { margin-top: 14px; }
-.login { display: grid; justify-items: center; gap: 8px; } .login > :first-child { width: 300px; max-width: 100%; } .login p { color: #c8d4ea; font-size: 14px; }
+.login { display: grid; justify-items: center; gap: 8px; zoom: calc(1 / var(--big, 1)); } .login > :first-child { width: 300px; max-width: 100%; } .login p { color: #c8d4ea; font-size: 14px; }
 .waiting { display: grid; gap: 10px; padding-top: 30px; }
 .waits { display: grid; margin-top: 18px; }
 .rows { display: grid; gap: 6px; margin-top: 12px; }

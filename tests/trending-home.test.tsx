@@ -159,11 +159,15 @@ test("each sport page lists only the selected day's matches by league", () => {
     const html = shell(<SportMatchFeed sport={sport} />), today = todayIn("UTC"), day = openingDay(sportDays(sport, "UTC"), today)!;
     assert.doesNotMatch(text(html), /NaN|undefined|Infinity|\[object|null/, sport);
     const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href]) => href);
-    assert.deepEqual(links, byLeague(day.matches, () => false).flatMap(({ league, matches }) => [
-      `/leagues/${league.id}`,
-      ...matches.map(({ id }) => `/matches/${id}`),
-    ]), sport);
-    assert.doesNotMatch(html, /data-tone=|data-reveal=|Picks and games|Your results/, sport);
+    assert.deepEqual(links, [
+      ...(sport === "football" ? ["/scoreline"] : []),
+      ...byLeague(day.matches, () => false).flatMap(({ league, matches }) => [
+        `/leagues/${league.id}`,
+        ...matches.map(({ id }) => `/matches/${id}`),
+      ]),
+    ], sport);
+    // Nothing else to play stands between the matches: football's way to Scoreline is the one thing over them.
+    assert.doesNotMatch(html.replace(/<a [^>]*href="\/scoreline">/, ""), /data-tone=|data-reveal=|Picks and games|Your results/, sport);
   }
 });
 
@@ -213,4 +217,12 @@ test("a sport's page opens on the day asked for, and on its own day when it has 
   const other = sportDays("football", "UTC").find(({ key }) => key !== today)!;
   assert.equal(pressed("football", other.key), dayTile(other.key, today).full);
   assert.equal(pressed("motorsport", "2001-01-01"), dayTile(openingDay(sportDays("motorsport", "UTC"), today)!.key, today).full);
+});
+
+test("both home pages are sent ready for their entrance, each card with its place in the line", () => {
+  const football = shell(<SportMatchFeed sport="football" />);
+  for (const html of [page, football]) assert.match(html, /^<div [^>]*data-enter="true"/);
+  assert.doesNotMatch(page + football, /data-wait|data-pass/, "without script nothing stays hidden");
+  const first = page.split("<section ")[2];
+  assert.deepEqual([...first.matchAll(/<li style="--i:(\d)"/g)].map(([, place]) => Number(place)), trending.matches.map((_, index) => Math.min(index, 7)));
 });

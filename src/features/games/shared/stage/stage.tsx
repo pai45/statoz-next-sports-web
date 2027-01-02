@@ -93,6 +93,15 @@ export function LeaderboardTool({ sport, game }: { sport: Sport; game: GameId })
   );
 }
 
+/** A button opposite the back arrow, such as the way back to the practice. */
+export function Tool({ label, onPress, children }: { label?: string; onPress: () => void; children: ReactNode }) {
+  return (
+    <button type="button" className={styles.tool} aria-label={label} onClick={onPress}>
+      {children}
+    </button>
+  );
+}
+
 /** The way in: the name, one line, one button. Under it, anything else there is to open. */
 export function Start({ name, line, action = "Play", onPlay, children }: { name: readonly [string, string]; line: ReactNode; action?: string; onPlay: () => void; children?: ReactNode }) {
   return (
@@ -155,7 +164,7 @@ export function Cta({ title, note, price, was, disabled = false, onPress, href }
       {pays ? (
         <b className={styles.cost}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, a small local icon */}
-          <img src={publicAsset("/assets/icons/oz_coins.svg")} alt="" width={22} height={22} />
+          <img src={publicAsset("/assets/oz-coins/on-gold.webp")} alt="" width={36} height={36} />
           {was ? <s aria-label={`${formatInt(was)} before`}>{formatInt(was)}</s> : null}
           {formatInt(price!)}
           <span className="sr-only"> coins</span>

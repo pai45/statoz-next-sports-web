@@ -14,6 +14,7 @@
     "test:fantasy": "node --import tsx --test tests/fantasy.test.ts tests/leaderboard.test.ts",
     "test:picks": "node --import ./tests/helpers/register-picks.mjs --test tests/picks-market-detail.test.tsx tests/picks-pages.test.tsx tests/title-picks.test.tsx tests/match-day-picks.test.ts",
     "test:duels": "node --import ./tests/helpers/register-picks.mjs --test tests/duels.test.ts",
+    "test:friends": "node --import tsx --test tests/friends.test.ts tests/logout.test.ts",
     "test:leagues": "node --import ./tests/helpers/register-picks.mjs --test tests/leagues.test.tsx",
     "test:discovery": "node --import ./tests/helpers/register-discovery.mjs --test tests/sports-discovery-cards.test.tsx",
     "data:export": "node scripts/statoz.mjs transfer export",

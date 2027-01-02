@@ -14,10 +14,7 @@
 /** The default quiz set every fixture carries. */
 export const defaultPredictionQuizId = "main";
 
-/** Oz charged once when a player first enters the paid Scoreline Quiz. */
-export const scorelineQuizEntryFee = 25;
-
-/** The Scoreline Quiz prize pool, indexed by finish rank. */
+/** What the first three win: each week on the Scoreline board, and in any quiz that charges to enter. */
 export const scorelineContestPrizes = [2000, 1000, 500];
 
 /** Prize for finishing a contest at `rank` (1-based). Zero off the podium. */
@@ -84,6 +81,20 @@ export const ScoreAnswer = {
   },
 };
 
+/** What the exact score is worth in Scoreline; the right result alone is one less. */
+export const exactScorePoints = 3;
+const rightResultPoints = 2;
+
+/** Scoreline's points for one call, both scores as an answer slot holds them. */
+export function scorelinePoints(called: number, score: number): number {
+  if (called === score) return exactScorePoints;
+  const result = (encoded: number) => {
+    const { home, away } = ScoreAnswer.decode(encoded);
+    return Math.sign(home - away);
+  };
+  return result(called) === result(score) ? rightResultPoints : 0;
+}
+
 /* ---- Questions and quizzes ------------------------------------------------- */
 
 export type QuizQuestion = {
@@ -122,6 +133,18 @@ export type PredictionQuiz = {
 
 export function isScoreQuestion(question: QuizQuestion): boolean {
   return question.type === "exactScore";
+}
+
+/** Scoreline: nothing but the score to call. */
+export function isScoreline(quiz: PredictionQuiz): boolean {
+  return quiz.questions.length > 0 && quiz.questions.every(isScoreQuestion);
+}
+
+/** What an answer earns before its boost. Anything above nothing is a right answer. */
+export function rewardFor(question: QuizQuestion, picked: number | null | undefined, actual: number | null): number {
+  if (picked == null || actual == null) return 0;
+  if (isScoreQuestion(question)) return Math.round((question.reward * scorelinePoints(picked, actual)) / exactScorePoints);
+  return picked === actual ? question.reward : 0;
 }
 
 /** The correct answer in the encoding an answer slot uses, or null. */
@@ -224,9 +247,9 @@ export function settleQuiz(
   for (const question of quiz.questions) {
     const picked = prediction.answers[question.id];
     const actual = settledAnswerFor(question);
-    const correct = picked != null && actual != null && picked === actual;
     const multiplier = prediction.multipliersByQuestion[question.id];
-    const earnedXp = correct ? applyMultiplier(question.reward, multiplier) : 0;
+    const earnedXp = applyMultiplier(rewardFor(question, picked, actual), multiplier);
+    const correct = earnedXp > 0;
     if (correct) correctCount += 1;
     xp += earnedXp;
     results.push({

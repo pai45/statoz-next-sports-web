@@ -14,7 +14,10 @@ import type {
  * or hook behind it — is what makes that checkable.
  */
 
-export const leaderboardTypeOrder: LeaderboardType[] = ["matches", "fantasy", "games"];
+export const leaderboardTypeOrder: LeaderboardType[] = ["matches", "scoreline", "fantasy", "games"];
+
+/** Boards that add up what each match gave, on the demo's own calendar. Nothing is known from before this season. */
+export const addsUpMatches = (type: LeaderboardType): type is "scoreline" | "fantasy" => type === "scoreline" || type === "fantasy";
 
 export const matchesBoardOrder: MatchesBoard[] = ["players", "teams"];
 
@@ -38,13 +41,13 @@ export function leagueAdjustedScore(base: number, leagueId: string): number {
   return Math.max(0, base + (jsSafeHash(leagueId) % 700) - 320);
 }
 
-/** What the score column is measured in. All-time still moves weekly; fantasy moves with each match. */
+/** What the score column is measured in. All-time still moves weekly; a board that adds up matches moves with each of them. */
 export function scoreMetaFor(
   type: LeaderboardType,
   isTeamBoard: boolean,
   scope: TournamentScope,
 ): BoardMeta {
-  if (type === "fantasy") return { unit: "PTS", comparison: "last match" };
+  if (addsUpMatches(type)) return { unit: "PTS", comparison: "last match" };
   const comparison = scope === "season" ? "last season" : "last week";
   if (isTeamBoard) return { unit: "PTS", comparison };
   return { unit: type === "games" ? "W" : "XP", comparison };
@@ -57,7 +60,7 @@ function weeksIn(scope: TournamentScope): number {
 
 /** A rival's canonical XP, read through the active board's lens. */
 export function scoreFor(
-  type: Exclude<LeaderboardType, "fantasy">,
+  type: Exclude<LeaderboardType, "scoreline" | "fantasy">,
   base: number,
   scope: TournamentScope,
   mode: GameMode,

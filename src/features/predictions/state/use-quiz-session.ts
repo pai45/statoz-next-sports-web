@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 
 import type { SportMatch } from "@/domain/matches";
 import {
-  ScoreAnswer,
   applyMultiplier,
   predictionStorageKey,
   type PredictionMultiplierId,
@@ -84,7 +83,6 @@ export function useQuizSession(
     beforeDeadline,
     allAnswered: questions.every((question) => answers[question.id] != null),
     potentialXp: questions.reduce((sum, question) => sum + applyMultiplier(question.reward, boosts[question.id]), 0),
-    scoreFor: (questionId: string) => ScoreAnswer.decode(answers[questionId] ?? 0),
     /** The next question without an answer after this one, wrapping round; null when there is none. */
     nextOpen: (after: number): number | null => {
       for (let step = 1; step <= questions.length; step += 1) {

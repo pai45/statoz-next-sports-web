@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 
 import { usePrefersReducedMotion } from "@/shared/hooks";
 
+import { Coach, type Spot } from "../../shared/stage/coach";
 import { maxGuesses } from "../constants";
 import { clueRulesOut, compareGuess } from "../engine/compare";
 import { tourOf, type Lesson } from "../engine/lesson";
 import type { WhoAreYaSport, WhoAthlete } from "../engine/pool";
-import { Coach, type Spot } from "./coach";
 import { Round, type RoundStatus } from "./round";
 import { Cta } from "./stage";
 import styles from "./who-are-ya.module.css";

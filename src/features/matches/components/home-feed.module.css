@@ -82,4 +82,28 @@
 }
 @media (max-width: 679px) { .row[data-kind="sports"] > li { --across: 2; } }
 @media (max-width: 559px) { .row[data-kind="matches"] > li { --across: 2; } }
+
+/*
+ * Coming in (shared/hooks/use-entrance.ts). The cards are dealt one after
+ * another and each heading's line runs out from its name; on a ticket the two
+ * sides then meet (match-ticket.module.css). Never further than the page's own
+ * edge, or a sideways scrollbar would flash up. Nothing waits to be pressed.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .feed > section:nth-of-type(2) { --late: 90ms; } .feed > section:nth-of-type(3) { --late: 150ms; }
+  .row > li, .slide { --at: calc(var(--late, 0ms) + var(--i, 0) * 50ms); }
+  .feed[data-enter] :is(.row > li, .slide) { animation: deal .44s var(--at) cubic-bezier(.2, .9, .3, 1) backwards; }
+  .feed[data-enter] .heading { animation: lit .4s var(--late, 0ms) ease-out backwards; }
+  .feed[data-enter] .heading::before, .feed[data-enter] .heading::after { animation: run .5s calc(var(--late, 0ms) + 80ms) cubic-bezier(.2, .8, .3, 1) backwards; }
+  /* Another day comes past from its own side, quickly, and its tickets are whole already. */
+  .feed[data-pass] { --from: 1; --pass: 20px; } .feed[data-pass="previous"] { --from: -1; }
+  .feed[data-pass] .row > li { --at: calc(var(--i, 0) * 30ms); animation: pass .28s var(--at) cubic-bezier(.2, .8, .3, 1) backwards; }
+  /* Not scrolled to yet. */
+  .feed[data-enter] [data-wait] :is(.row > li, .slide, .heading) { animation: none; opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) { .feed[data-pass] { --pass: 12px; } }
+@keyframes deal { from { opacity: 0; transform: translateY(16px); } }
+@keyframes pass { from { opacity: 0; transform: translateX(calc(var(--from) * var(--pass))); } }
+@keyframes lit { from { opacity: 0; } }
+@keyframes run { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @media (prefers-reduced-motion: reduce) { .feed *, .feed *::before { transition: none !important; } }

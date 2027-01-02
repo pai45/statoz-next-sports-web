@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import type { SportMatch } from "@/domain/matches";
 import type { Sport } from "@/domain/sports";
 import { publicAsset } from "@/shared/config/base-path";
 
@@ -10,7 +9,7 @@ import type { About } from "../pick-titles";
 import { AskGlyph } from "./glyphs";
 import { useStart } from "./hero";
 import { css, markIcon, markText } from "./parts";
-import type { CoinMark, YourAnswer } from "./your-match";
+import type { YourAnswer } from "./your-match";
 import c from "./covers.module.css";
 
 /** Each game keeps one colour: gold is the coin contest, violet the free quiz, lime fantasy, cyan the picks, steel the board. */
@@ -52,22 +51,8 @@ export const Oz = () => (
   <svg className={c.oz} viewBox="0 0 21 20" aria-hidden="true"><path fill="currentColor" d="M13.242 8.933 11.109 6.8H8.975L6.842 8.933v2.134L8.975 13.2h2.132l2.134-2.133ZM15.885 0a4.1 4.1 0 0 1 3.531 2.068c.390.615.584 1.304.584 2.068l.057 8.877h-5.39l-.040-7.662H5.361l.040 7.662H0V4.141c0-.764.165-1.458.536-2.073A4.1 4.1 0 0 1 4.095 0ZM20.043 14.664v-.051h-20v.070c0 .961.165 1.832.536 2.649A4.3 4.3 0 0 0 4.138 20h11.81a4.3 4.3 0 0 0 3.559-2.721c.370-.817.536-1.687.536-2.615Z" /></svg>
 );
 
-export type BoardLook = "empty" | "mine" | "final" | "sealed";
-
-/** The stadium scoreboard: your score, or the real one. A tick or a cross between the tiles says how yours did. */
-export function Board({ match, home, away, look, mark, label }: { match: SportMatch; home: ReactNode; away: ReactNode; look: BoardLook; mark?: CoinMark; label?: string }) {
-  const told = mark ? markIcon[mark] : null;
-  return (
-    <div className={c.board} data-look={look} data-mark={mark}>
-      <div className={c.tiles} role={label ? "img" : undefined} aria-label={label && told && mark ? `${label}, ${markText[mark]}` : label} aria-hidden={label ? undefined : true}>
-        <TeamBadge team={match.home} size={54} /><b>{home}</b>{told ? <i><svg viewBox="0 0 24 24" aria-hidden="true">{told}</svg></i> : <em />}<b>{away}</b><TeamBadge team={match.away} size={54} />
-      </div>
-    </div>
-  );
-}
-
 /**
- * What a quiz without a score is about, as medals to win. A cover sells the
+ * What a quiz is about, as medals to win. A cover sells the
  * game, so the questions themselves wait inside; once played, each medal
  * says how its answer is doing.
  */

@@ -7,7 +7,6 @@ import {
   applyMultiplier,
   isContestQuiz,
   isQuizSettleable,
-  isScoreQuestion,
   predictionCardVerdicts,
   predictionMultiplierById,
   scorelineContestPrizes,
@@ -31,15 +30,13 @@ import { formatInt } from "@/shared/utils/format";
 import { chargeContestEntry, predictionFor, settlePrediction, settlementFor, usePredictions, type PredictionsSnapshot, type SettlementOutcome } from "../state/prediction-store";
 import { useQuizSession } from "../state/use-quiz-session";
 import { QuizCard, type CardPhase, type NextQuiz } from "./quiz-card";
-import { AnswerKeys, MatchLine, Question, QuizRoom, QuizTrail, ScoreKeys, Stake, rowsFor, sideName, teamForOption, tight, type CoinState, type TrailMove } from "./quiz-stage";
+import { AnswerKeys, MatchLine, Question, QuizRoom, QuizTrail, Stake, rowsFor, sideName, teamForOption, tight, type CoinState, type TrailMove } from "./quiz-stage";
 import styles from "./match-quiz.module.css";
 
 /** How long the name is up before the first question. */
 const openingMs = 1700;
 /** How long an answer stays before the next question: time to see how everyone else went, and to change it. */
 const answerHoldMs = 1900;
-/** After a button that says "Next" the trail only has to be seen moving. */
-const buttonHoldMs = 400;
 /** In the reveal, how long your answer stands alone before its result. */
 const suspenseMs = 900;
 const enteredMs = 1800;
@@ -147,15 +144,10 @@ export function MatchQuiz({ match, quiz }: { match: SportMatch; quiz: Prediction
     if (reveal) endReveal(stop);
     else setChosen(stop);
   };
-  const record = (answer: number) => {
-    session.answer(question.id, answer);
-    setLeaving(null);
-    setChosen(at);
-  };
   /** Where the trail goes from here, counting this question as answered. */
   const upcoming = session.nextOpen(at);
   const following = upcoming == null || upcoming === at ? cardStop : upcoming;
-  const pick = (answer: number, ms = answerHoldMs) => {
+  const pick = (answer: number) => {
     const now = performance.now();
     if (leaving && session.answers[question.id] === answer) {
       // The same answer again means it: on at once, unless it is the end of the same tap.
@@ -164,8 +156,9 @@ export function MatchQuiz({ match, quiz }: { match: SportMatch; quiz: Prediction
     }
     tappedAt.current = now;
     buzz("hit");
-    record(answer);
-    setLeaving({ to: following, ms, key: now });
+    session.answer(question.id, answer);
+    setChosen(at);
+    setLeaving({ to: following, ms: answerHoldMs, key: now });
   };
 
   /* ---- One clock for everything that goes on by itself ----------------------- */
@@ -268,25 +261,17 @@ export function MatchQuiz({ match, quiz }: { match: SportMatch; quiz: Prediction
         {phase === "crowd" ? null : <AnswerStake quiz={quiz} index={at} session={session} told={told} verdict={verdicts[at]} outcome={outcome} entered={phase !== "play"} />}
         <Question text={question.text} headingRef={heading} />
       </BigScreen>
-      {session.editable && isScoreQuestion(question) ? (
-        <div className={`${arena.after} ${styles.call}`}>
-          <ScoreKeys match={match} score={session.scoreFor(question.id)} onChange={record} />
-          {/* Nil-nil is a real call, so the button takes the score as it stands. */}
-          <Cta title={following === cardStop ? "Done" : "Next"} onPress={() => pick(session.answers[question.id] ?? 0, buttonHoldMs)} />
-        </div>
-      ) : (
-        <AnswerKeys
-          match={match}
-          question={question}
-          picked={picked}
-          votes={votes[question.id]}
-          // The reveal has one thing to say, so how everyone went is left out of it.
-          crowd={!reveal && (picked != null || phase !== "play")}
-          told={told}
-          waiting={leaving != null}
-          onPick={session.editable ? pick : undefined}
-        />
-      )}
+      <AnswerKeys
+        match={match}
+        question={question}
+        picked={picked}
+        votes={votes[question.id]}
+        // The reveal has one thing to say, so how everyone went is left out of it.
+        crowd={!reveal && (picked != null || phase !== "play")}
+        told={told}
+        waiting={leaving != null}
+        onPick={session.editable ? pick : undefined}
+      />
     </>
   ) : null;
 
@@ -364,7 +349,7 @@ export function MatchQuiz({ match, quiz }: { match: SportMatch; quiz: Prediction
       const label = shortAnswer(asked, answer);
       const team = teamForOption(match, label);
       // As short as on the keys, so every medal keeps to one line.
-      return { ...entry, answer: team ? sideName(match, team) : isScoreQuestion(asked) ? label : tight(label), mark: phase === "play" ? "in" as const : entry.mark };
+      return { ...entry, answer: team ? sideName(match, team) : tight(label), mark: phase === "play" ? "in" as const : entry.mark };
     });
   }
 }

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 
 import type { SportMatch } from "@/domain/matches";
+import { isScoreline } from "@/domain/predictions";
 import { RivalAvatar } from "@/features/leaderboard/components/rank-parts";
 import type { LeaderboardEntry } from "@/features/leaderboard/types";
 import { usePlayerStanding } from "@/features/profile/state/player-standing";
@@ -34,9 +35,12 @@ function useBoard(match: SportMatch, detail: MatchDetailData, entry: YourQuiz | 
   return [...board.slice(0, place.rank - 1), you, ...board.slice(place.rank - 1)].map((row, index) => ({ ...row, rank: index + 1 }));
 }
 
+/** The quizzes ranked on the match itself. Scoreline adds up every match, so its board is on the Leaderboard. */
+const rankedHere = ({ quizzes }: YourMatch) => quizzes.filter(({ quiz }) => !isScoreline(quiz));
+
 /** The quiz whose board a match leads with, if anyone is on it. */
 export function boardQuiz(detail: MatchDetailData, yours: YourMatch): YourQuiz | undefined {
-  const entry = yours.ranked ?? yours.quizzes[0];
+  const entry = yours.ranked ?? rankedHere(yours)[0];
   return entry && detail.leaderboard[entry.quiz.id]?.length ? entry : undefined;
 }
 
@@ -69,19 +73,20 @@ const outOfBoard: Partial<Record<YourQuiz["state"], string>> = {
 };
 
 export function FullBoard({ match, detail, yours }: { match: SportMatch; detail: MatchDetailData; yours: YourMatch }) {
-  const [quizId, setQuizId] = useState((yours.ranked ?? yours.quizzes[0])?.quiz.id);
+  const quizzes = rankedHere(yours);
+  const [quizId, setQuizId] = useState((yours.ranked ?? quizzes[0])?.quiz.id);
   const [rival, setRival] = useState<LeaderboardEntry | null>(null);
   const { avatarSrc } = usePlayerStanding();
-  const entry = yours.quizzes.find((item) => item.quiz.id === quizId);
+  const entry = quizzes.find((item) => item.quiz.id === quizId);
   const board = useBoard(match, detail, entry);
   const you = board.find((row) => row.isUser);
   if (!entry) return <p className={s.quiet}>No board yet</p>;
   const missing = outOfBoard[entry.state];
   return (
     <div className={s.board}>
-      {yours.quizzes.length > 1 ? (
+      {quizzes.length > 1 ? (
         <div className={s.switch} role="group" aria-label="Quiz">
-          {yours.quizzes.map(({ quiz }) => <button key={quiz.id} type="button" aria-pressed={quiz.id === quizId} onClick={() => setQuizId(quiz.id)}>{quiz.title.replace(/ Quiz$/, "")}</button>)}
+          {quizzes.map(({ quiz }) => <button key={quiz.id} type="button" aria-pressed={quiz.id === quizId} onClick={() => setQuizId(quiz.id)}>{quiz.title.replace(/ Quiz$/, "")}</button>)}
         </div>
       ) : null}
       <ol className={s.top}>

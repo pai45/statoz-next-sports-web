@@ -12,7 +12,7 @@ import { useProfileIdentity } from "@/features/profile/state/profile-identity";
 import { Face, Key, Modal, SmallKey } from "@/shared/ui";
 import { normaliseTag } from "@/shared/utils";
 
-import { addFriend, isFriend, useFriends } from "../state/friends-store";
+import { askFriend, friendshipWith, useFriends } from "../state/friends-store";
 import { inviteCoins, inviteLink, noteInviteSent, welcomeFriend } from "../state/referral-store";
 import s from "./friends.module.css";
 
@@ -30,13 +30,11 @@ function useCopy(text: string): [copied: boolean, copy: () => void] {
 export function AddSheet({ onClose }: { onClose: () => void }) {
   const field = useId(), friends = useFriends(), code = useProfileIdentity().playerTag ?? "";
   const [typed, setTyped] = useState("");
-  /** Somebody added just now, rather than long ago. */
-  const [added, setAdded] = useState<string | null>(null);
   const [copied, copy] = useCopy(code), input = useRef<HTMLInputElement>(null);
   // With a mouse you type at once. On a phone the keyboard waits until it is asked for.
   useEffect(() => { if (window.matchMedia("(pointer: fine)").matches) input.current?.focus(); }, []);
   const query = typed.trim(), own = code !== "" && normaliseTag(query) === normaliseTag(code);
-  const found = query.length > 1 && !own ? resolveRival(query) : undefined;
+  const found = query.length > 1 && !own ? resolveRival(query) : undefined, stands = found && friendshipWith(friends, found.name);
   return (
     <Modal title="Add a friend" onClose={onClose}>
       <div className={s.adding}>
@@ -44,7 +42,7 @@ export function AddSheet({ onClose }: { onClose: () => void }) {
         <span className={s.field} data-found={found ? true : undefined}><input ref={input} id={field} type="text" value={typed} onChange={(event) => setTyped(event.target.value)} autoComplete="off" autoCapitalize="none" spellCheck={false} /></span>
         <div className={s.found} role="status">
           {found ? (
-            <div><Face src={friendFace(found.name)} size={48} level={friendLevel(found.name)} /><b>{found.name}</b>{isFriend(friends, found.name) ? <em>{added === found.name ? "Added" : "Your friend"}</em> : <SmallKey onPress={() => { addFriend(found.name); setAdded(found.name); }} label={`Add ${found.name}`}>Add</SmallKey>}</div>
+            <div><Face src={friendFace(found.name)} size={48} level={friendLevel(found.name)} /><b>{found.name}</b>{stands === "friends" ? <em>Your friend</em> : stands === "sent" ? <em>Request sent</em> : <SmallKey onPress={() => askFriend(found.name)} label={stands === "asked" ? `Accept ${found.name}` : `Send ${found.name} a friend request`}>{stands === "asked" ? "Accept" : "Add"}</SmallKey>}</div>
           ) : own ? <p>That’s your own code</p> : query.length > 2 ? <p>No one by that name</p> : null}
         </div>
         <div className={s.code}><span><small>Your code</small><b>{code}</b></span><SmallKey onPress={copy} label="Copy your code">{copied ? "Copied" : "Copy"}</SmallKey></div>

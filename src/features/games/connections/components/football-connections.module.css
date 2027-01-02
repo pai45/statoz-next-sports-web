@@ -1,136 +1,141 @@
-/*
- * Connections on the quiz round system. Four levels, four accents: gold is the
- * easiest club, then lime, cyan and violet. Tokens only.
- */
+/* Connections: the detective's wall. The clubs hang on a string, the players are pinned under them, and a
+   string ties the ones you pick. The tokens, buttons and plate are the stage's. */
 
-.board {
-  width: min(100%, 40rem);
-  margin-inline: auto;
-  display: grid;
-  gap: var(--ds-space-12);
-  padding: clamp(1rem, 4vh, 2.25rem) var(--quiz-gutter) max(var(--ds-space-24), env(safe-area-inset-bottom));
+.lives { display: flex; flex: none; justify-content: center; min-height: 20px; }
+.help { font: var(--ds-weight-black) var(--ds-size-p22)/1 var(--ds-font-display); }
+.skip { font-size: var(--ds-size-p15); font-weight: var(--ds-weight-bold); }
+
+/* ---- The clubs ---- */
+
+.clubs { --hang: clamp(40px, 6.8dvh, 54px); position: relative; display: grid; flex: none; grid-template-columns: repeat(var(--clubs), minmax(0, 1fr)); width: min(100%, 31rem); padding-bottom: 5px; }
+.clubs > svg { position: absolute; inset: 0 0 auto; width: 100%; height: var(--hang); overflow: visible; }
+.clubs > svg path { fill: none; stroke: color-mix(in srgb, var(--tone) 72%, #fff); stroke-width: 2.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 2px 2px #000); }
+/* The two in the middle hang where the string sags. */
+.clubs li:not(:first-of-type, :last-of-type) { translate: 0 5px; }
+.clubs li > * { position: relative; display: grid; align-content: start; justify-items: center; gap: 6px; width: 100%; padding: 0; }
+.clubs li > * > span { --edge: color-mix(in srgb, var(--cyan) 42%, var(--ds-color-border-default)); --face: var(--panel); position: relative; isolation: isolate; display: grid; place-items: center; width: var(--hang); height: var(--hang); transition: scale .2s var(--pop); }
+.clubs li > * > span::before, .clubs li > * > span::after { position: absolute; z-index: -1; inset: 0; clip-path: var(--octagon); background: var(--edge); transition: background .2s; content: ""; }
+.clubs li > * > span::after { inset: 2px; background: var(--face); }
+.clubs img { width: 64%; }
+.clubs small { max-width: 100%; color: var(--ds-color-text-subtle); font-size: var(--ds-size-p12); font-weight: var(--ds-weight-semibold); line-height: 1.1; text-shadow: 0 1px 4px var(--page); }
+.clubs button:hover > span { --edge: var(--cyan); }
+/* The one being looked for. */
+.clubs li[data-aim] > * > span { --edge: color-mix(in srgb, var(--tone) 72%, #fff); --face: color-mix(in srgb, var(--tone) 30%, var(--page)); scale: 1.12; }
+.clubs li[data-aim] > * > span::after { inset: 3px; }
+.clubs li[data-aim] small { color: var(--gold); font-weight: var(--ds-weight-bold); }
+.clubs li[data-state="found"] > * > span { --edge: var(--hit); --face: color-mix(in srgb, var(--hit) 20%, var(--page)); }
+.clubs li[data-state="revealed"] > * > span { --edge: var(--ds-color-border-strong); }
+.clubs li[data-state="revealed"] img { opacity: .6; }
+.mark { position: absolute; top: calc(var(--hang) - 15px); left: calc(50% + var(--hang) * .5 - 13px); display: grid; place-items: center; width: 19px; height: 19px; background: var(--hit); clip-path: var(--octagon); color: var(--ds-color-text-inverse); }
+.mark[data-revealed] { background: #b9c6dd; }
+
+/* The question is what the screen is about. */
+.ask { display: grid; flex: none; width: 100%; }
+.ask > div { font-size: clamp(1.0625rem, 2.75dvh, 1.375rem); }
+
+/* ---- The board ---- */
+
+/* It takes the height that is left, up to its own natural size, so the rest of the screen is laid out first. */
+.hold { flex: 1 1 0; width: min(100%, 31rem); min-height: calc(var(--lines) * 38px); max-height: calc(var(--lines) * 5.1rem); }
+/* Shapes at the bottom, the string over them, names and pins over that: one layer of its own for all three. */
+.board { position: relative; isolation: isolate; display: grid; grid-template: repeat(var(--lines), minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); gap: 6px; height: 100%; }
+.string { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.string path { fill: none; stroke: color-mix(in srgb, var(--tone) 78%, #fff); stroke-width: 2.5; stroke-linecap: round; opacity: .55; filter: drop-shadow(0 2px 1px rgb(0 0 0 / 70%)); }
+[data-string="tied"] .string path { opacity: 1; stroke: #fff6cf; stroke-width: 4; filter: drop-shadow(0 0 5px var(--tone)); }
+
+.tile { --edge: color-mix(in srgb, var(--cyan) 42%, var(--ds-color-border-default)); --high: color-mix(in srgb, var(--raised) 92%, transparent); --low: color-mix(in srgb, var(--panel) 94%, transparent); position: relative; min-width: 0; min-height: 0; padding: 0; }
+.tile::before, .tile::after { position: absolute; z-index: 0; inset: 0; clip-path: var(--cut-tile); background: var(--edge); transition: background .16s; content: ""; }
+.tile::after { inset: 1.5px; background: linear-gradient(var(--high), var(--low)); }
+.tile:not(:disabled, [aria-pressed="true"]):hover { --edge: var(--cyan); }
+.tile[aria-pressed="true"] { --edge: color-mix(in srgb, var(--cyan) 70%, #fff); --high: color-mix(in srgb, var(--cyan) 52%, var(--page)); --low: color-mix(in srgb, var(--cyan) 34%, var(--page)); }
+.board:not([data-string="loose"]) .tile[aria-pressed="true"] { --edge: color-mix(in srgb, var(--tone) 50%, #fff); --high: var(--tone); --low: color-mix(in srgb, var(--tone) 78%, #000); color: var(--ds-color-text-inverse); }
+.board .tile:focus-visible { z-index: 4; }
+.face { position: relative; z-index: 2; display: grid; place-items: center; width: 100%; height: 100%; padding: 4px 6px 2px; container-type: size; transition: scale 90ms; }
+.tile:not(:disabled):active .face { scale: .94; }
+.pin { position: absolute; z-index: 3; top: 2px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #fff 0 16%, var(--tone) 32% 62%, color-mix(in srgb, var(--tone) 60%, #000)); box-shadow: 0 2px 3px rgb(0 0 0 / 60%); }
+
+/* Four that belong together: the club's shirt and crest, and the string that tied them still running through their pins. */
+.found { --edge: color-mix(in srgb, var(--glow) 62%, #fff); --thread: color-mix(in srgb, var(--tone) 78%, #fff); --pin: var(--tone); position: relative; isolation: isolate; grid-column: 1 / -1; display: grid; grid-template: auto auto / clamp(3.5rem, 19%, 5.5rem) minmax(0, 1fr); align-content: center; row-gap: 2px; container-type: size; }
+.found::before, .found::after { position: absolute; z-index: -3; inset: 0; clip-path: var(--cut-chip); background: linear-gradient(100deg, var(--edge), color-mix(in srgb, var(--glow) 70%, var(--page)) 60%, var(--edge)); content: ""; }
+.found::after { inset: 1.5px; background: radial-gradient(90% 160% at 12% 0, color-mix(in srgb, var(--glow) 62%, var(--page)), transparent), linear-gradient(100deg, color-mix(in srgb, var(--glow) 42%, var(--page)), color-mix(in srgb, var(--glow) 18%, var(--page))); }
+.badge { position: absolute; z-index: -1; inset: 1.5px auto 1.5px 1.5px; display: grid; place-items: center; width: clamp(3.5rem, 19%, 5.5rem); padding-right: 9px; }
+.badge::before, .badge::after { position: absolute; z-index: -1; inset: 0; clip-path: polygon(9px 0, 100% 0, calc(100% - 14px) 100%, 3px 100%, 0 calc(100% - 3px), 0 9px); background: var(--sleeves); content: ""; }
+.badge::after { right: 5px; background: linear-gradient(160deg, rgb(255 255 255 / 30%), transparent 46%, rgb(0 0 0 / 26%)), var(--shirt); }
+.badge img { width: auto; height: min(78cqh, 52px); }
+.found p { grid-column: 2; margin-bottom: 2cqh; display: flex; align-items: center; gap: 6px; min-width: 0; padding-left: 8px; }
+.found strong { color: #fff; font: var(--ds-weight-black) clamp(var(--ds-size-p11), 17cqh, var(--ds-size-p15))/1 var(--ds-font-display); text-transform: uppercase; text-shadow: 0 1px 3px var(--page); }
+.found ul { grid-column: 2; display: flex; padding-right: 4px; }
+.found li { position: relative; flex: 1 1 auto; display: grid; }
+/* It hangs from pin to pin, each player holding up half of both its sides. */
+.found li > svg { position: absolute; z-index: -1; top: 5px; left: 0; width: 100%; height: 6px; overflow: visible; }
+.found li > svg path { fill: none; stroke: var(--thread); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 60%)); }
+.found li::after { position: absolute; top: 0; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #fff 0 16%, var(--pin) 32% 62%, color-mix(in srgb, var(--pin) 60%, #000)); box-shadow: 0 1px 3px rgb(0 0 0 / 70%); content: ""; pointer-events: none; }
+.found li > :is(button, span) { display: grid; align-content: center; justify-items: center; min-width: 0; padding: 13px 4px 0; color: #fff; font-size: clamp(var(--ds-size-p10), min((100cqw - 7.75rem) / (var(--letters) * .58), 20cqh), var(--ds-size-p16)); font-weight: var(--ds-weight-bold); line-height: 1.1; white-space: nowrap; text-shadow: 0 1px 2px var(--page); }
+.found li small { color: color-mix(in srgb, #fff 78%, var(--glow)); font-size: max(.78em, var(--ds-size-p10)); font-weight: var(--ds-weight-medium); }
+/* On the shortest phones the crest says the club. */
+@container (height < 55px) {
+  .found p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .found li > :is(button, span) { font-size: clamp(var(--ds-size-p10), min((100cqw - 8rem) / (var(--letters) * .58), 24cqh), var(--ds-size-p16)); }
 }
+.found .mark { position: static; margin-block: -4px; }
+/* You were shown these: the string is not yours. */
+.found[data-state="revealed"] { --thread: rgb(214 224 242 / 45%); --pin: #b9c6dd; }
+/* Nobody tied these. */
+.found[data-state="missed"] { --edge: var(--ds-color-border-strong); }
+.found[data-state="missed"] li > svg { display: none; }
+.found[data-state="missed"] li::after { background: color-mix(in srgb, var(--glow) 60%, var(--page)); }
+.found[data-state="missed"] .badge img { filter: grayscale(1) drop-shadow(0 0 1px #fff); }
+.found[data-state="missed"] li > :is(button, span) { color: var(--ds-color-text-subtle); }
+.found button:hover { color: var(--cyan); }
+.found button[aria-pressed="true"], .found button[data-marked] { color: var(--gold); }
+.found button[data-dim] { opacity: .45; }
 
-/* ---- Groups found ------------------------------------------------------------- */
+/* ---- What is pressed ---- */
 
-.groups { display: grid; gap: var(--ds-space-8); margin: 0; padding: 0; list-style: none; }
-.group {
-  --level: var(--ds-color-accent-gold);
-  display: grid;
-  gap: 3px;
-  padding: var(--ds-space-12) var(--ds-space-14);
-  text-align: center;
-  background: var(--level);
-  color: var(--ds-color-text-inverse);
-  clip-path: var(--ds-clip-hud);
-}
-.group[data-level="1"] { --level: var(--ds-color-accent-lime); }
-.group[data-level="2"] { --level: var(--ds-color-accent-cyan); }
-.group[data-level="3"] { --level: var(--ds-color-accent-violet); }
-.group[data-missed] { background: color-mix(in srgb, var(--level) 32%, var(--ds-color-background-secondary)); color: var(--ds-color-text-default); }
-.group strong { font: var(--ds-weight-bold) var(--ds-size-p14)/1.2 var(--ds-font-display); letter-spacing: var(--ds-tracking-label); text-transform: uppercase; }
-.group span { font-size: var(--ds-size-p13); font-weight: var(--ds-weight-semibold); line-height: 1.35; }
+.connect { display: grid; flex: none; justify-items: center; width: 100%; }
+.connect[data-gone] { visibility: hidden; }
+/* Not ready yet, it says what is missing: an instruction, not a dead button. */
+.connect button:disabled { color: var(--ds-color-text-subtle) !important; }
+.connect button:disabled::before { filter: none; background: color-mix(in srgb, var(--panel) 55%, var(--page)); }
+.connect button:disabled::after { filter: none; background: linear-gradient(var(--ds-color-border-default) 0 2px, var(--raised) 2px, var(--panel)); }
+.reveal { display: inline-flex; }
+.reveal small { color: var(--gold); font-size: var(--ds-size-p12); font-variant-numeric: tabular-nums; }
 
-/* ---- The sixteen ----------------------------------------------------------------- */
+.told { display: grid; place-items: center; width: 100%; }
+.told > * { grid-area: 1 / 1; min-width: 0; }
+.told > div { display: grid; justify-items: center; gap: clamp(6px, 1.4dvh, 14px); }
+.told > [data-gone] { visibility: hidden; }
+.recalled { display: grid; gap: 4px; align-content: center; font-size: clamp(1.0625rem, 2.6dvh, 1.375rem); font-weight: var(--ds-weight-bold); line-height: 1.15; }
+.recalled small { color: var(--ds-color-text-subtle); font-size: var(--ds-size-p14); font-weight: var(--ds-weight-semibold); }
 
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-6); margin: 0; padding: 0; list-style: none; }
-.tile {
-  --tile-edge: var(--ds-color-border-strong);
-  --tile-fill: var(--ds-color-background-secondary);
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: clamp(3.6rem, 15vw, 4.75rem);
-  padding: var(--ds-space-6) var(--ds-space-4);
-  border: 0;
-  background: transparent;
-  color: var(--ds-color-text-default);
-  text-align: center;
-  overflow-wrap: break-word;
-  hyphens: auto;
-}
-/* Two classes deep: the arena resets every button's font to inherit. */
-.grid .tile { font: var(--ds-weight-bold) clamp(.68rem, 2.9vw, .92rem)/1.2 var(--ds-font-body); letter-spacing: -.01em; }
-.tile::before, .tile::after { position: absolute; inset: 0; z-index: -1; content: ""; clip-path: var(--ds-clip-field); }
-.tile::before { background: var(--tile-edge); }
-.tile::after { inset: 1px; background: var(--tile-fill); }
-.tile:not(:disabled):hover { --tile-edge: color-mix(in srgb, var(--arena-accent) 60%, var(--ds-color-border-strong)); }
-.tile[aria-pressed="true"] {
-  --tile-edge: var(--arena-accent);
-  --tile-fill: color-mix(in srgb, var(--arena-accent) 26%, var(--ds-color-background-primary));
-}
-.tile:disabled { opacity: .6; cursor: default; }
-
-/* ---- Dock: message, mistakes, actions ------------------------------------------------ */
-
-.dock { display: grid; gap: var(--ds-space-12); }
-.status { min-height: 1.75rem; display: grid; place-items: center; }
-.message {
-  margin: 0;
-  font: var(--ds-weight-bold) var(--ds-size-p13)/1.2 var(--ds-font-display);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
-  color: var(--ds-color-danger);
-}
-.message[data-kind="correct"] { color: var(--ds-color-success); }
-.message[data-kind="away"], .message[data-kind="repeat"] { color: var(--ds-color-accent-gold); }
-
-.mistakes {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ds-space-6);
-  justify-self: center;
-  padding: var(--ds-space-8) var(--ds-space-14);
-  background: color-mix(in srgb, var(--ds-color-background-primary) 82%, transparent);
-  clip-path: var(--ds-clip-hud);
-  color: var(--ds-color-text-subtle);
-  font: var(--ds-weight-bold) var(--ds-size-p11)/1 var(--ds-font-display);
-  letter-spacing: var(--ds-tracking-label);
-  text-transform: uppercase;
-}
-.mistakes span { margin-inline-end: var(--ds-space-4); }
-.mistakes i { width: 14px; height: 14px; background: var(--arena-accent); clip-path: var(--ds-clip-octagon); }
-.mistakes i[data-spent] { background: var(--ds-color-border-default); }
-
-.actions { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--ds-space-8); align-items: center; }
-.iconAction, .textAction {
-  display: grid;
-  place-items: center;
-  min-width: 48px;
-  height: 48px;
-  padding-inline: var(--ds-space-14);
-  border: 1px solid var(--ds-color-border-strong);
-  background: var(--ds-color-background-secondary);
-  color: var(--ds-color-text-subtle);
-}
-.actions .textAction { font: var(--ds-weight-bold) var(--ds-size-p14)/1 var(--ds-font-body); }
-.iconAction { padding-inline: 0; color: var(--arena-accent); }
-.iconAction:hover, .textAction:not(:disabled):hover { border-color: var(--arena-accent); color: var(--ds-color-text-default); }
-.textAction:disabled { border-color: var(--ds-color-border-default); color: var(--ds-color-text-muted); cursor: default; }
-
-/* ---- Result recap ----------------------------------------------------------------------- */
-
-.recap { display: grid; gap: 4px; justify-content: start; margin-top: var(--ds-space-16); }
-.recap > span { display: flex; gap: 4px; }
-.recap i { width: 18px; height: 18px; background: var(--ds-color-accent-gold); clip-path: var(--ds-clip-octagon); }
-.recap i[data-level="1"] { background: var(--ds-color-accent-lime); }
-.recap i[data-level="2"] { background: var(--ds-color-accent-cyan); }
-.recap i[data-level="3"] { background: var(--ds-color-accent-violet); }
+/* ---- Movement ---- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .tile { transition: transform 140ms var(--quiz-ease); }
-  .tile[aria-pressed="true"] { transform: translateY(-2px); }
-  .tile:not(:disabled):active { transform: scale(.97); }
-  .tile[data-shake] { animation: shake 380ms var(--quiz-ease); }
-  .group { animation: group-in 320ms var(--quiz-ease) both; }
-  .message { animation: message-in 200ms var(--quiz-ease) both; }
+  /* The players are pinned up from the top corner. */
+  .board:not([data-dealt]) .tile { animation: deal 320ms calc(var(--step) * 45ms) var(--ease) backwards; }
+  .pin { animation: pin 220ms var(--pop) backwards; }
+  .string path { stroke-dasharray: 1; animation: draw 260ms var(--ease) backwards; transition: stroke .2s, stroke-width .2s; }
+  .face[data-shake] { animation: shake 420ms; }
+  /* The shirt slams in, then the string runs out from the crest and pins them one by one. */
+  .found[data-fresh] { animation: land 420ms var(--pop); }
+  .found[data-fresh]::after { animation: flash 700ms ease-out; }
+  .found[data-fresh] .badge { animation: slam 380ms var(--ease); }
+  .found[data-fresh] .badge img { animation: stamp 420ms 120ms var(--pop) backwards; }
+  .found[data-fresh] p { animation: slide 320ms 200ms var(--ease) backwards; }
+  .found[data-fresh] li > svg { animation: run 130ms calc(240ms + var(--step) * 130ms) linear backwards; }
+  .found[data-fresh] li::after { animation: pin 240ms calc(300ms + var(--step) * 130ms) var(--pop) backwards; }
+  .found[data-fresh] li > span { animation: slide 260ms calc(320ms + var(--step) * 130ms) var(--ease) backwards; }
+  .mark { animation: pin 320ms var(--pop); }
+  .clubs li[data-aim] > * > span::before { animation: ask 1.8s infinite; }
 }
-@keyframes shake {
-  20%, 60% { transform: translateX(-5px); }
-  40%, 80% { transform: translateX(5px); }
-}
-@keyframes group-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
-@keyframes message-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes deal { from { opacity: 0; transform: translateY(10px) scale(.94); } }
+@keyframes pin { from { opacity: 0; transform: translateY(-10px) scale(1.7); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+@keyframes land { from { transform: scale(1.06); } }
+@keyframes flash { from { background: color-mix(in srgb, var(--glow) 70%, #fff); } }
+@keyframes slam { from { transform: translateX(-60%); opacity: 0; } }
+@keyframes stamp { from { transform: scale(1.9); opacity: 0; } }
+@keyframes slide { from { transform: translateX(-10px); opacity: 0; } }
+@keyframes run { from { clip-path: inset(-6px 100% -6px 0); } to { clip-path: inset(-6px 0); } }
+@keyframes ask { 50% { background: #fff; } }

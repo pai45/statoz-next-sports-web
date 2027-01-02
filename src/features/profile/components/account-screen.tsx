@@ -32,12 +32,12 @@ export function AccountScreen() {
   return (
     <ProfileTabPage tab="account">
       {!ready || status === "hydrating" ? <Two stage={<Stage label="Loading"><Thing top={34}><span className={s.nopass} /></Thing><Plinth id="pass-wait" /></Stage>}><div className={s.waiting} aria-busy="true"><Ghost height={18} width={80} /><Ghost height={62} /><Ghost height={62} /></div></Two>
-        : status === "guest" ? <Account /> : <Account email={email} />}
+        : status === "guest" ? <Account key="guest" /> : <Account key={email} email={email} />}
     </ProfileTabPage>
   );
 }
 
-/** Without an email they are a guest, who can still set how the site behaves. */
+/** Without an email they are a guest, who can still set how the site behaves. Each player gets their own: a pop-up one of them opened goes when they do. */
 function Account({ email }: { email?: string | null }) {
   const [open, setOpen] = useState<"name" | "out" | null>(null), member = email !== undefined;
   const { displayName, clubs } = useProfileIdentity(), mine = clubs.flatMap((key) => clubByKey(key) ?? []);

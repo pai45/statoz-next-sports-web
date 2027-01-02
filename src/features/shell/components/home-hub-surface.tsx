@@ -8,10 +8,10 @@ import { Lights } from "@/shared/ui";
 import styles from "./home-hub-surface.module.css";
 
 /**
- * Home and All Picks share one ground, painted over the whole page. The QUIZ
+ * Home, All Picks and Scoreline share one ground, painted over the whole page. The QUIZ
  * tab stands its podiums in front of its own arena, so it paints that itself.
  */
-const lit = /^\/(?:picks\/?)?$/;
+const lit = /^\/(?:(?:picks|scoreline)\/?)?$/;
 
 export function HomeHubSurface({ children }: { children: ReactNode }) {
   return (

@@ -19,7 +19,7 @@ import { publicAsset } from "@/shared/config";
 
 import { boardIn, neighbours, openBoard } from "../boards";
 import { leaderboardCountdown, leaderboardWindow, shortCountdown, type LeaderboardWindow } from "../periods";
-import { amountIn, searchEntries } from "../scoring";
+import { addsUpMatches, amountIn, searchEntries } from "../scoring";
 import { leaderboardHref, normalizeSelection, parseLeaderboardSelection, searchBoardSelection, type LeaderboardSelection } from "../selection";
 import { useBoardEntries } from "../state/use-board-entries";
 import { useDemoMinute, useLeaderboardClock } from "../state/use-leaderboard-clock";
@@ -36,6 +36,7 @@ import styles from "./board.module.css";
 const RivalDossierOverlay = dynamic(() => import("@/features/profile/components/rival-dossier").then((file) => file.RivalDossierOverlay));
 
 const ranked: readonly (readonly [MatchesBoard, string])[] = [["players", "Players"], ["teams", "Teams"]];
+const among: readonly (readonly [MatchesBoard, string])[] = [["players", "All"], ["friends", "Friends"]];
 const scopes: readonly (readonly [TournamentScope, string])[] = [["weekly", "Week"], ["season", "Season"], ["allTime", "All time"]];
 
 type Props = { fantasyRounds: readonly FantasyRound[]; searching?: boolean };
@@ -93,8 +94,8 @@ function Leaderboard({ player = null, authenticated = false, fantasyRounds, sear
     if (window.location.search !== `?${href.split("?")[1]}`) window.history.replaceState(null, "", `${window.location.pathname}?${href.split("?")[1]}`);
   }, [href, params]);
 
-  // Fantasy adds up the demo's fixtures, so its weeks run on the demo's calendar.
-  const now = selection.type === "fantasy" ? demoNow : realNow;
+  // Scoreline and fantasy add up the demo's fixtures, so their weeks run on the demo's calendar.
+  const now = addsUpMatches(selection.type) ? demoNow : realNow;
   const { entries, meta, user, isTeamBoard } = useBoardEntries({
     type: selection.type, board: selection.board, scope: selection.scope, mode: selection.mode, leagueId: selection.league, player, fantasyRounds, now,
   });
@@ -147,7 +148,7 @@ function Leaderboard({ player = null, authenticated = false, fantasyRounds, sear
     window.setTimeout(() => place.removeAttribute("data-flash"), 1500);
   }
 
-  const play = selection.type === "games" ? { label: "Play", href: gameRegistry[selection.mode].href } : { label: selection.type === "fantasy" ? "Play" : "Predict", href: `/?sport=${selection.sport}` };
+  const play = selection.type === "games" ? { label: "Play", href: gameRegistry[selection.mode].href } : selection.type === "scoreline" ? { label: "Play", href: "/scoreline" } : { label: selection.type === "fantasy" ? "Play" : "Predict", href: `/?sport=${selection.sport}` };
 
   return (
     <div className={styles.page} style={{ "--tone": accentVar(sportModuleFor(selection.sport).accent) } as CSSProperties} data-leaderboard-workspace>
@@ -173,7 +174,8 @@ function Leaderboard({ player = null, authenticated = false, fantasyRounds, sear
               <BoardPicker selection={selection} onOpen={(board) => update(openBoard(board))} />
               <div className={styles.switches}>
                 {selection.type === "matches" ? <Switch label="Ranked" options={ranked} value={selection.board} onChange={(board) => update({ board })} /> : null}
-                <Switch label="Time" options={selection.type === "fantasy" ? scopes.slice(0, 2) : scopes} value={selection.scope} onChange={(scope) => update({ scope })} />
+                {selection.type === "scoreline" && authenticated ? <Switch label="Players" options={among} value={selection.board} onChange={(board) => update({ board })} /> : null}
+                <Switch label="Time" options={addsUpMatches(selection.type) ? scopes.slice(0, 2) : scopes} value={selection.scope} onChange={(scope) => update({ scope })} />
               </div>
             </>
           )}
@@ -195,6 +197,7 @@ function Leaderboard({ player = null, authenticated = false, fantasyRounds, sear
                   <Link className={styles.key} href={play.href}>{selection.type === "games" ? play.label : "Find a match"}</Link>
                 </div>
               ) : null}
+              {selection.board === "friends" && entries.length === 1 ? <div className={styles.empty}><Link className={styles.key} href="/friends">Add friends</Link></div> : null}
             </>
           )}
         </section>

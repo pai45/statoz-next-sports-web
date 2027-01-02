@@ -113,7 +113,7 @@ export function breadcrumbsForPath(pathname: string, name?: string | null): Brea
 }
 
 /** The top bar says it already on the pages it leads to. */
-const topLevel = /^\/(quiz|shop|leaderboard)\/?$/;
+const topLevel = /^\/(quiz|shop|leaderboard|scoreline)\/?$/;
 
 /** Desktop-only route context. Fullscreen and onboarding routes use other shells. */
 export function PlatformBreadcrumbs() {

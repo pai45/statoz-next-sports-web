@@ -10,15 +10,6 @@
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .14; }
 .world { object-fit: cover; object-position: 65% 50%; opacity: .8; }
 .artVeil { position: absolute; inset: 0; background: linear-gradient(90deg, var(--ds-color-background-primary) 3%, color-mix(in srgb, var(--ds-color-background-primary) 94%, transparent) 26%, color-mix(in srgb, var(--ds-color-background-primary) 40%, transparent) 65%, transparent), linear-gradient(0deg, var(--ds-color-background-primary), transparent 40%); }
-/* A quiz's own room. The drawing is lit low down and at the sides, where the
-   game is not, so it shows at full strength and stays anchored to its floor. */
-.backdrop[data-room] { opacity: 1; }
-.backdrop[data-room] .world { object-position: 50% 100%; opacity: 1; }
-.backdrop[data-room] .artVeil { background: linear-gradient(0deg, var(--ds-color-background-primary), transparent 9%); }
-/* A result or an archive has words all the way down the page (data-quiet), so
-   the room dims behind them. With space either side, the sides stay lit. */
-:has(> .backdrop[data-room]):has([data-quiet]) > .backdrop::after { position: absolute; inset: 0; background: color-mix(in srgb, var(--ds-color-background-primary) 84%, transparent); content: ""; }
-@media (min-width: 78rem) { :has(> .backdrop[data-room]):has([data-quiet]) > .backdrop::after { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ds-color-background-primary) 84%, transparent) 14% 86%, transparent); } }
 .secondary {
   --secondary-edge: var(--ds-color-border-strong);
   --secondary-fill: color-mix(in srgb, var(--ds-color-background-secondary) 80%, transparent);

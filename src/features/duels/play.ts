@@ -1,5 +1,6 @@
 import type { SportMatch } from "@/domain/matches";
-import { ScoreAnswer, isScoreQuestion, type PredictionQuiz, type QuizMarker, type UserPrediction } from "@/domain/predictions";
+import { ScoreAnswer, isScoreQuestion, rewardFor, type PredictionQuiz, type QuizMarker, type UserPrediction } from "@/domain/predictions";
+import { foundAlone } from "@/features/games/connections/engine/connections";
 import { connectionsDayFor } from "@/features/games/connections/state/connections-store";
 import { dailyQuizDayFor } from "@/features/games/daily-quiz/state/daily-quiz-store";
 import { dailyStatusOn, type DailyRecords } from "@/features/games/daily/daily-status";
@@ -18,6 +19,7 @@ import { questionKey, questionLabel, shortAnswer } from "@/features/matches/matc
 import type { CoinMark } from "@/features/matches/match-page/your-match";
 import { shortTeamName } from "@/features/matches/short-names";
 import { rivalDossier } from "@/features/profile/data/rival-dossier";
+import { rivalCall } from "@/features/scoreline/field";
 import { gameRegistry, sportForGame } from "@/mocks/games";
 import { rivalSeedByName } from "@/mocks/leaderboard";
 
@@ -58,7 +60,7 @@ export function yourScore(records: DailyRecords, game: GameId, day: string): Sco
     }
     case "connections": {
       const played = connectionsDayFor(records.connections, day)!;
-      return counted(played.solved.length, played.mistakes);
+      return counted(foundAlone(played).length, played.mistakes);
     }
     case "grid":
       return counted(Object.keys(gridDayFor(records.grid, day)!.cells).length);
@@ -98,12 +100,9 @@ export const friendPlayedAt = (duel: { id: string; startedAt: number }) => duel.
 
 /* ---- A match ---- */
 
-/** Goals as they usually come. */
-const goals = [0, 0, 1, 1, 1, 2, 2, 3];
-
 export function friendAnswers(name: string, match: SportMatch, quiz: PredictionQuiz): Record<string, number> {
-  const random = seededRandom(`duel:v2:${name}:${match.id}:${quiz.id}`), one = <Item,>(items: readonly Item[]) => items[Math.floor(random() * items.length)];
-  return Object.fromEntries(quiz.questions.map((question) => [question.id, isScoreQuestion(question) ? ScoreAnswer.encode(one(goals), one(goals)) : Math.floor(random() * question.options.length)]));
+  const random = seededRandom(`duel:v2:${name}:${match.id}:${quiz.id}`);
+  return Object.fromEntries(quiz.questions.map((question) => [question.id, isScoreQuestion(question) ? rivalCall(name, match.id) : Math.floor(random() * question.options.length)]));
 }
 
 export type DuelAnswer = { said: string; /** A score is set as figures. */ score?: [number, number]; mark: CoinMark; points: number };
@@ -112,7 +111,8 @@ export type MatchDuelSides = { asks: DuelAsk[]; mine: number; theirs: number };
 
 /**
  * The same questions, yours and theirs. A right answer is worth what the
- * question is; your boosts are for your own XP and do not count against a friend.
+ * question is, and the exact score more than the right result; your boosts are
+ * for your own XP and do not count against a friend.
  */
 export function matchSides(name: string, match: SportMatch, quiz: PredictionQuiz, entry: UserPrediction | undefined, marker: QuizMarker | null): MatchDuelSides {
   const friend = friendAnswers(name, match, quiz), told = match.status !== "scheduled";
@@ -120,7 +120,7 @@ export function matchSides(name: string, match: SportMatch, quiz: PredictionQuiz
     if (picked == null) return null;
     const { mark } = told && marker && !question.forcedVoid ? marker.track(quiz.id, question, picked) : { mark: told ? "unknown" as const : "in" as const };
     const answer = shortAnswer(question, picked), team = [match.home, match.away].find(({ name }) => name === answer);
-    return { said: team ? shortTeamName(match.sport, team) : answer, score: isScoreQuestion(question) ? [ScoreAnswer.decode(picked).home, ScoreAnswer.decode(picked).away] : undefined, mark, points: mark === "right" || mark === "on" ? question.reward : 0 };
+    return { said: team ? shortTeamName(match.sport, team) : answer, score: isScoreQuestion(question) ? [ScoreAnswer.decode(picked).home, ScoreAnswer.decode(picked).away] : undefined, mark, points: mark === "right" || mark === "on" ? rewardFor(question, picked, marker!.answer(quiz.id, question)) : 0 };
   };
   const asks = quiz.questions.map((question): DuelAsk => ({
     id: question.id, glyph: questionKey(match, quiz.id, question.id), label: questionLabel(question, match, quiz.id).replace("Who wins?", "Winner"),

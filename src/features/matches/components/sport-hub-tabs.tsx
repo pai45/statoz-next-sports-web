@@ -37,7 +37,8 @@ export function useStuck(bar: RefObject<HTMLElement | null>) {
     // The header is not as high on every width, so the line is taken again when a window or a turned tablet changes it.
     const sizes = new ResizeObserver(() => {
       const now = Math.ceil(parseFloat(getComputedStyle(node).top)) + 1;
-      if (now === line) return;
+      // Leaving the page takes the bar away, and that reports one last size, with no place to read.
+      if (Number.isNaN(now) || now === line) return;
       line = now;
       watch?.disconnect();
       watch = new IntersectionObserver(([entry]) => setStuck(entry.intersectionRatio < 1), { rootMargin: `-${line}px 0px 0px`, threshold: 1 });

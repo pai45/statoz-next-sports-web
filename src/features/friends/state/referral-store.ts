@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 
 import { settleCoinReward } from "@/features/economy";
 
-import { addFriend } from "./friends-store";
+import { becomeFriends } from "./friends-store";
 
 /**
  * The invite you sent, and who came in on it. There is no server to say that
@@ -80,7 +80,7 @@ export function welcomeFriend(name: string): void {
   const invites = getSnapshot();
   if (invites.joined !== undefined) return;
   write({ ...invites, joined: name });
-  addFriend(name);
+  becomeFriends(name);
   settleCoinReward({ id: "friend-joined", coins: inviteCoins, title: "FRIEND JOINED", subtitle: name });
 }
 

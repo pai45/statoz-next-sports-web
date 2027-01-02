@@ -155,8 +155,11 @@ test("a refund and a loss are one figure, a win is two", () => {
   assert.match(renderToStaticMarkup(<Swap stake={112} back={200} />), /aria-label="112 Oz in, 200 Oz to win"/);
 });
 
+/** Only a player has picks. */
+const loggedIn: [string, string][] = [["statoz.next.sports-web.auth.v2", JSON.stringify({ version: 2, authenticated: true, email: "maya@example.test" })]];
+
 test("repeat bets keep separate stakes, share buttons and locked returns", () => {
-  const saved = new Map<string, string>();
+  const saved = new Map(loggedIn);
   Object.assign(globalThis, { window: { localStorage: { getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => void saved.set(key, value) }, addEventListener() {}, removeEventListener() {} } });
   try {
     const start = readEconomy().coins;
@@ -181,7 +184,7 @@ test("repeat bets keep separate stakes, share buttons and locked returns", () =>
 });
 
 test("claiming everything at once pays once, and a refund is neither won nor lost", () => {
-  const saved = new Map<string, string>();
+  const saved = new Map(loggedIn);
   Object.assign(globalThis, { window: { localStorage: { getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => void saved.set(key, value) }, addEventListener() {}, removeEventListener() {} } });
   try {
     const before = readEconomy().coins, waiting = readPicks().positions.filter(({ status }) => status === "settleable");

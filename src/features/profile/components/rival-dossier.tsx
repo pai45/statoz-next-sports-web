@@ -1,9 +1,10 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useState } from "react";
 
-import { accentVar, CheckIcon, FlameIcon, PlusIcon } from "@statoz/design-system/web";
-import { isFriend, toggleFriend, useFriends } from "@/features/friends/state/friends-store";
+import { accentVar, CheckIcon, FlameIcon, PlusIcon, TimerIcon } from "@statoz/design-system/web";
+import { useRequireAuth } from "@/features/auth";
+import { askFriend, cancelRequest, friendshipWith, removeFriend, useFriends, type Friendship } from "@/features/friends/state/friends-store";
 import { useQuizHistory } from "@/features/games/history/use-quiz-history";
 import { css, Section } from "@/features/matches/match-page/parts";
 import match from "@/features/matches/match-page/match-page.module.css";
@@ -24,6 +25,7 @@ import { rivalDossier } from "../data/rival-dossier";
 import { pickCounts, predictionCounts } from "../history/record";
 import { usePlayerStanding } from "../state/player-standing";
 
+import { Dial, Dials } from "./dials";
 import { MedalArt } from "./medal-art";
 import { Pull } from "./pull";
 import s from "./rival-dossier.module.css";
@@ -79,11 +81,11 @@ export function RivalDossierOverlay({ name, rank, board, score, userRank, onClos
         <div className={`${match.body} ${s.body}`}>
           <TheirMedals counts={them.medals} />
           <Section title="Career" end={<span className={s.streak}><FlameIcon size={20} aria-hidden />Best streak <b>{them.bestStreak}</b></span>}>
-            <ul className={s.dials}>
+            <Dials className={s.dials}>
               <Dial label="Predictions" tone={accentVar("cyan")} percent={them.predictionAccuracy} good={them.correctPredictions} of={them.predictionsMade} />
               <Dial label="Picks" tone={accentVar("lime")} percent={them.pickWinRate} good={them.picksWon} of={them.picksPlaced} />
               <Dial label="Quizzes" tone={accentVar("orange")} percent={them.winRate} good={them.matchWins} of={them.matchesPlayed} />
-            </ul>
+            </Dials>
           </Section>
           <HeadToHead name={name} face={face} them={them} rank={rank} userRank={userRank} />
         </div>
@@ -94,15 +96,42 @@ export function RivalDossierOverlay({ name, rank, board, score, userRank, onClos
 
 /** A duel is the main thing to do here. Its link takes the place of this screen in the history, so Back returns to the board. */
 function Actions({ name }: { name: string }) {
-  const friend = isFriend(useFriends(), name);
   return (
     <div className={s.actions}>
       <Key href={`/challenge?friend=${encodeURIComponent(name)}`} replace>Challenge</Key>
-      <button type="button" className={s.add} aria-pressed={friend} onClick={() => toggleFriend(name)}>
-        {friend ? <CheckIcon size={18} aria-hidden /> : <PlusIcon size={18} aria-hidden />}{friend ? "Friends" : "Add friend"}
-      </button>
+      <FriendButton name={name} />
     </div>
   );
+}
+
+/** What the button says, and for the two that can be undone, what it says before it does. */
+const friendWords: Record<Friendship, { says: string; Icon: typeof PlusIcon; undo?: string }> = {
+  none: { says: "Add friend", Icon: PlusIcon },
+  sent: { says: "Requested", Icon: TimerIcon, undo: "Cancel request?" },
+  asked: { says: "Accept request", Icon: CheckIcon },
+  friends: { says: "Friends", Icon: CheckIcon, undo: "Remove friend?" },
+};
+
+/** You ask and they answer, or they have asked and this is your yes. Undoing either takes a second press. */
+function FriendButton({ name }: { name: string }) {
+  const requireAuth = useRequireAuth(), stands = friendshipWith(useFriends(), name), { says, Icon, undo } = friendWords[stands];
+  /** What is about to be undone. Their answer can come in between, and then it is not this any more. */
+  const [undoing, setUndoing] = useState<Friendship | null>(null), sure = undoing === stands;
+  useEffect(() => {
+    if (!undoing) return;
+    const timer = window.setTimeout(() => setUndoing(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [undoing]);
+
+  function press() {
+    if (!requireAuth({ intent: "add friends" })) return;
+    if (!undo) askFriend(name);
+    else if (!sure) return setUndoing(stands);
+    else if (stands === "sent") cancelRequest(name);
+    else removeFriend(name);
+    setUndoing(null);
+  }
+  return <button type="button" className={s.add} data-stands={stands} onClick={press}>{sure ? null : <Icon size={18} aria-hidden />}<span aria-live="polite">{sure ? undo : says}</span></button>;
 }
 
 /** What they have won, the finest first. */
@@ -113,21 +142,6 @@ function TheirMedals({ counts }: { counts: MedalCounts }) {
       <ul className={s.medals}>{won.slice(0, 8).map((medal) => <li key={medal.id}><MedalArt medal={medal} share={0} size={58} /><b>{medal.name}</b><small>{metalName(medal.tier)}</small></li>)}</ul>
     </Section>
   ) : null;
-}
-
-/** How often they are right, round the same octagon as every face and medal. */
-function Dial({ label, tone, percent, good, of }: { label: string; tone: string; percent: number; good: number; of: number }) {
-  const ring = "M50 4H69L96 31V69L69 96H31L4 69V31L31 4Z";
-  return (
-    <li style={{ "--tone": tone } as CSSProperties}>
-      <span className={s.dial}>
-        <svg viewBox="0 0 100 100" aria-hidden><path d={ring} /><path d={ring} pathLength={100} strokeDasharray={`${percent} 100`} /></svg>
-        <b>{percent}<small>%</small></b>
-      </span>
-      <strong>{label}</strong>
-      <small>{good} of {of}</small>
-    </li>
-  );
 }
 
 function HeadToHead({ name, face, them, rank, userRank }: { name: string; face: string; them: ReturnType<typeof rivalDossier>; rank: number; userRank?: number }) {

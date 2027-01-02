@@ -1,5 +1,7 @@
 "use client";
 import { Children, isValidElement, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useLateEntrance } from "@/shared/hooks";
+import { dealt } from "./feed-parts";
 import styles from "./home-feed.module.css";
 
 const slideKey = (id: string) => `statoz.next.sports-web.rail-slide.${id}`;
@@ -37,6 +39,7 @@ function visibleSlides(rail: HTMLElement) {
 export function Rail({ id, title, noun, heading, children }: { /** Under what its place is kept. */ id: string; title: string; /** What one card is. */ noun: string; heading: ReactNode; children: ReactNode }) {
     const cards = Children.toArray(children).filter(isValidElement);
     const rail = useRef<HTMLDivElement>(null);
+    const entrance = useLateEntrance(`rail:${id}`);
     const drag = useRef<{ pointer: number; x: number; left: number; moved: boolean } | null>(null);
     const swallowClick = useRef(false);
     const release = useRef(0);
@@ -118,7 +121,7 @@ export function Rail({ id, title, noun, heading, children }: { /** Under what it
         show(target);
     }
 
-    return <section aria-label={title} aria-roledescription="carousel">
+    return <section ref={entrance} aria-label={title} aria-roledescription="carousel">
     {heading}
     <div className={styles.rail} ref={rail} tabIndex={0}
       role="group" aria-label={`${title} cards`}
@@ -137,7 +140,7 @@ export function Rail({ id, title, noun, heading, children }: { /** Under what it
         e.stopPropagation();
         swallowClick.current = false;
       } }}>
-      {cards.map(card => <div className={styles.slide} key={card.key}>{card}</div>)}
+      {cards.map((card, index) => <div className={styles.slide} key={card.key} style={dealt(index)}>{card}</div>)}
     </div>{stops > 1 && <div className={styles.stops}>{Array.from({ length: stops }, (_, i) => <button type="button" key={i} aria-label={`Show ${noun} ${i + 1}`} aria-current={i === current ? "true" : undefined} onClick={() => show(i)}/>)}</div>}
   </section>;
 }

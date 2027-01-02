@@ -288,28 +288,6 @@
   & .board { margin-bottom: 0; }
 }
 
-/* ---- The practice round's coach ----------------------------------------------------------------- */
-
-/* The board goes dark but for one thing. The dark is cut open there, so only that can be pressed. */
-.coach { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; }
-.dark { position: absolute; inset: 0; background: rgb(3 7 15 / 66%); pointer-events: auto; clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--l) + 8px) var(--t), var(--r) var(--t), var(--r) calc(var(--b) - 8px), calc(var(--r) - 8px) var(--b), var(--l) var(--b), var(--l) calc(var(--t) + 8px), calc(var(--l) + 8px) var(--t)); }
-.coach[data-idle] .dark { background: none; clip-path: none; }
-.coach[data-lost] > * { display: none; }
-.screen .next { position: absolute; inset: 0; width: 100%; outline: none; pointer-events: auto; }
-.bubble { position: absolute; top: var(--y); left: var(--x); display: grid; width: max-content; max-width: min(calc(100% - 16px), 22rem); padding: var(--ds-space-12) var(--ds-space-16) !important; background: var(--ds-color-text-default); clip-path: var(--cut-chip); color: var(--ds-color-text-inverse); font-size: var(--ds-size-p17); font-weight: var(--ds-weight-bold); line-height: 1.25; text-wrap: balance; }
-.bubble:empty { display: none; }
-.bubble > span { display: flex; align-items: center; justify-content: center; gap: var(--ds-space-10); }
-.next:focus-visible ~ .bubble { box-shadow: inset 0 0 0 3px var(--ds-color-accent-blue); }
-.bubble .chase { position: static; flex: none; width: 28px; height: 14px; }
-/* Its point sits outside the bubble, which is cut to shape. */
-.coach::after { position: absolute; top: calc(var(--t) - 15px); left: calc(var(--x) + var(--tail) - 9px); width: 18px; height: 10px; background: var(--ds-color-text-default); clip-path: polygon(0 0, 100% 0, 50% 100%); content: ""; }
-.coach[data-below]::after { top: calc(var(--b) + 5px); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-/* Hidden, not gone: it is still measured, to know when it fits again. */
-.coach[data-quiet] .bubble { visibility: hidden; }
-.coach:is([data-idle], [data-lost], [data-quiet])::after { display: none; }
-.hand { position: absolute; top: calc(var(--b) - 26px); left: calc((var(--l) + var(--r)) / 2 + 6px); width: 58px; height: 58px; overflow: visible; fill: var(--ds-color-text-default); stroke: var(--page); stroke-width: 1.1; paint-order: stroke; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 50%)); }
-.hand circle { fill: none; stroke: var(--ds-color-text-default); stroke-width: 1.4; opacity: 0; transform-origin: 11.5px 7.5px; }
-
 /* ---- The win ------------------------------------------------------------------------------------ */
 
 .confetti { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
@@ -327,7 +305,6 @@
   .cta strong { font-size: var(--ds-size-p16); }
   .chase { right: 12px; width: 32px; }
   .guess small { font-size: var(--ds-size-p10); }
-  .bubble { padding-inline: var(--ds-space-12) !important; font-size: var(--ds-size-p15); }
 }
 
 /* ---- Short phones ---- */
@@ -431,10 +408,6 @@
   .chase path:nth-child(1) { animation-delay: -.4s; }
   .chase path:nth-child(2) { animation-delay: -.2s; }
   .coin[data-state="used"], .coin[data-state="solved"] { animation: coin 420ms var(--pop); }
-  .dark { transition: background .25s; }
-  .bubble > span, .coach:not([data-idle])::after { animation: line-in 240ms var(--ease) both; }
-  .hand { animation: tap 1.3s infinite; transform-origin: 40% 10%; }
-  .hand circle { animation: ring 1.3s infinite; }
   [data-phase="won"] .card { animation: win 900ms var(--ease); }
   .confetti i { animation: fall 1700ms calc(var(--at) * 37ms) cubic-bezier(.3, .1, .6, 1) both; }
   .confetti i:nth-child(even) { animation-duration: 2100ms; }
@@ -444,8 +417,6 @@
 @keyframes line-in { from { opacity: 0; transform: translateY(4px); } }
 @keyframes pop { from { opacity: 0; transform: scale(1.8); } }
 @keyframes flip { from { opacity: 0; transform: perspective(400px) rotateX(-90deg); } }
-@keyframes tap { 0%, 55%, 100% { transform: translateY(6px); } 25% { transform: translateY(0) scale(.92); } }
-@keyframes ring { 0%, 20% { opacity: 0; transform: scale(.4); } 32% { opacity: .9; } 70%, 100% { opacity: 0; transform: scale(2.1); } }
 @keyframes chase { 0%, 60%, 100% { opacity: .35; } 25% { opacity: 1; } }
 @keyframes coin { from { transform: translate(-50%, -50%) scale(1.5); } }
 @keyframes win { 0% { transform: perspective(900px) rotateY(180deg) scale(.86); } 60% { transform: perspective(900px) rotateY(-8deg) scale(1.05); } 100% { transform: none; } }

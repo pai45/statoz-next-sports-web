@@ -12,7 +12,8 @@
 .day[aria-current]::before, .day[aria-current]::after { content: ""; position: absolute; z-index: -2; inset: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); background: linear-gradient(110deg, var(--cyan), #3f5f8f 55%, #2f4467); transition: background .18s; }
 .day[aria-current]::after { z-index: -1; inset: 1.5px; background: linear-gradient(180deg, #1b3a58, #13233b); }
 .day[aria-current] svg { color: var(--cyan); }
-.day[data-live] > span::after { content: ""; position: absolute; top: 9px; width: 7px; height: 7px; margin-left: 52px; border-radius: 50%; background: #ff4d4d; }
+.day:is([data-live], [data-waiting]) > span::after { content: ""; position: absolute; top: 9px; width: 7px; height: 7px; margin-left: 52px; border-radius: 50%; background: #ff4d4d; }
+.day[data-waiting] > span::after { background: var(--ds-color-accent-gold); }
 .day[aria-current][data-live] > span::after { right: 10px; margin: 0; }
 .strip .arrow, .calendar .arrow { display: grid; place-items: center; width: 48px; color: var(--cyan); }
 .arrow svg { transition: translate .18s; }
@@ -29,7 +30,7 @@
   .strip .day { flex: 1 1 0; width: auto; min-width: 0; gap: 9px; } .strip .day[aria-current] { flex: none; } .strip .day b { font-size: 17px; }
   .strip .day[data-far="3"] { display: none; } .strip .arrow { width: 44px; }
   /* No room beside the word here, so the light goes under the date. */
-  .day[data-live] > span::after { top: auto; bottom: 0; width: 5px; height: 5px; margin: 0; } .day[aria-current][data-live] > span::after { inset: 7px 7px auto auto; width: 6px; height: 6px; }
+  .day:is([data-live], [data-waiting]) > span::after { top: auto; bottom: 0; width: 5px; height: 5px; margin: 0; } .day[aria-current][data-live] > span::after { inset: 7px 7px auto auto; width: 6px; height: 6px; }
 }
 @media (max-width: 349px) { .strip .day[data-far] { display: none; } }
 

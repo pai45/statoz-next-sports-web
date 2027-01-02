@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Glyph, StarIcon } from "@statoz/design-system/web";
 import { useAuthSession, useRequireAuth } from "@/features/auth";
@@ -8,8 +8,10 @@ import { spendCoins, useEconomy } from "@/features/economy";
 import { useFullScreenMoment, usePrefersReducedMotion } from "@/shared/hooks";
 
 import { After } from "../../shared/stage/after";
-import { ClubBoard, SquareName, clubName, type BoardCell } from "../../shared/stage/club-board";
+import { Career } from "../../shared/stage/career";
+import { ClubBoard, SquareName, type BoardCell } from "../../shared/stage/club-board";
 import { buzz, fly } from "../../shared/stage/effects";
+import { Lives } from "../../shared/stage/lives";
 import { Confetti, Cta, Oz, Plate, Quiet, Say, Score, Trail, Ways, type Tone, type TrailCoin } from "../../shared/stage/stage";
 import type { GameId } from "../../types";
 import { gridSize, lifelineCost, startingLifelines } from "../constants";
@@ -156,7 +158,6 @@ export function BingoDay({ game, dayKey, progress, now, playing, today, fresh, b
     else place(cell, square);
   };
   const looked = squares.find((cell) => cell.id === recall);
-  const names = new Map([...puzzle.rows, ...puzzle.columns].map((club) => [club.id, clubName(club)]));
   const board = <ClubBoard rows={puzzle.rows} cols={puzzle.columns} cells={cells} label="Bingo grid" onPress={press} />;
   const coins9 = Array.from({ length: total }, (_, at): TrailCoin => {
     const id = progress.solvedCellIds[at];
@@ -169,7 +170,7 @@ export function BingoDay({ game, dayKey, progress, now, playing, today, fresh, b
     return (
       <>
         <p className={styles.standing}>
-          <Lives left={progress.lifelines} />
+          <Lives left={progress.lifelines} of={startingLifelines} />
           <time>{formatTimer(elapsed.seconds)}</time>
         </p>
         <section className={styles.call} aria-live="polite">
@@ -180,7 +181,7 @@ export function BingoDay({ game, dayKey, progress, now, playing, today, fresh, b
         </section>
         {board}
         {looked ? (
-          <Route cell={looked} names={names} />
+          <Career playerId={looked.playerId} clubs={[looked.rowId, looked.columnId]} />
         ) : (
           <Say id={`${solved.size}-${ruled.count}-${word?.text}`} tone={word?.tone} note={word?.note}>
             {finishing ? "" : (word?.text ?? (solved.size === 0 ? "Tap where their two clubs meet" : ""))}
@@ -210,14 +211,14 @@ export function BingoDay({ game, dayKey, progress, now, playing, today, fresh, b
     <>
       {looked ? (
         <Plate compact>
-          <Route cell={looked} names={names} large />
+          <Career playerId={looked.playerId} clubs={[looked.rowId, looked.columnId]} large />
         </Plate>
       ) : (
         <Plate compact gold={newBest || (progress.completed && progress.lifelines === startingLifelines)}>
           {progress.completed ? <Score value={progress.elapsedSeconds} format={formatTimer} label={`All nine placed in ${time}`} /> : <Score value={solved.size} of={total} label={`${solved.size} of ${total} placed`} />}
           <p className={styles.standing}>
             {today ? null : <span>{formatBingoDate(dayKey)}</span>}
-            {progress.completed ? <Lives left={progress.lifelines} /> : null}
+            {progress.completed ? <Lives left={progress.lifelines} of={startingLifelines} /> : null}
             {newBest ? <b>New best</b> : progress.completed && bestTime !== null ? <span>Best {formatTimer(bestTime)}</span> : null}
           </p>
         </Plate>
@@ -268,36 +269,6 @@ function useElapsed(dayKey: string, progress: BingoProgress, now: Date, running:
 function Hold() {
   useFullScreenMoment();
   return null;
-}
-
-function Lives({ left }: { left: number }) {
-  return (
-    <span className={styles.lives} role="img" aria-label={`${left} ${left === 1 ? "life" : "lives"} left`}>
-      {Array.from({ length: startingLifelines }, (_, index) => (
-        <i key={index} data-spent={index >= left || undefined}>
-          <Glyph name="favorite" size={17} aria-hidden />
-        </i>
-      ))}
-    </span>
-  );
-}
-
-/** Every club of a career in order, the square's two picked out. */
-function Route({ cell, names, large = false }: { cell: BingoCell; names: ReadonlyMap<string, string>; large?: boolean }): ReactNode {
-  const career = bingoCareerFor(cell.playerId);
-  if (!career) return null;
-  return (
-    <div className={styles.route} data-large={large || undefined} role="status">
-      <p>{career.name}</p>
-      <ol>
-        {career.clubHistory.map((spell, index) => (
-          <li key={`${spell.clubId}-${index}`} data-match={spell.clubId === cell.rowId || spell.clubId === cell.columnId || undefined}>
-            {names.get(spell.clubId) ?? spell.label}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
 }
 
 function Ball({ small = false }: { small?: boolean }) {

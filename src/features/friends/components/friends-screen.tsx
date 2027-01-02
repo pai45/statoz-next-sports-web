@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
+import { CloseIcon } from "@statoz/design-system/web";
 import { AuthBoundary } from "@/features/auth";
 import { useDuelBook, type DuelView } from "@/features/duels/book";
 import { DuelChooser } from "@/features/duels/components/duel-chooser";
@@ -19,13 +20,13 @@ import { useClock } from "@/shared/hooks";
 import { Face, Head, Key, Page, SmallKey, Title } from "@/shared/ui";
 import { formatInt } from "@/shared/utils";
 
-import { useFriends } from "../state/friends-store";
+import { answerRequest, cancelRequest, friendshipWith, useFriends } from "../state/friends-store";
 import { inviteCoins, isAnswered, useInvites } from "../state/referral-store";
 import { FriendPage } from "./friend-page";
 import { AddSheet, Invite, InviteSheet, JoinedSheet, Seat } from "./friend-sheets";
 import s from "./friends.module.css";
 
-/** Your friends as a table, the duels you have with them, and the way to bring more. `?with=` is one friend's own page. */
+/** Who wants to be your friend, the duels you have with the ones who are, all of them as a table, and the way to bring more. `?with=` is one friend's own page. */
 export function FriendsScreen({ fantasy }: { /** The matches with a fantasy team still to pick. */ fantasy: readonly string[] }) {
   return (
     <AuthBoundary intent="see your friends" message="Log in to duel your friends" returnTo="/friends">
@@ -37,7 +38,7 @@ export function FriendsScreen({ fantasy }: { /** The matches with a fantasy team
 type Over = "add" | "invite" | "joined" | { duel: string } | null;
 
 function Friends({ fantasy }: { fantasy: readonly string[] }) {
-  const { friends } = useFriends(), book = useDuelBook(), invites = useInvites(), now = useClock() ?? 0;
+  const known = useFriends(), { friends } = known, book = useDuelBook(), invites = useInvites(), now = useClock() ?? 0;
   const asked = useSearchParams().get("with"), one = asked !== null && friends.includes(asked) ? asked : null;
   const [over, setOver] = useState<Over>(null);
   // A duel opened here stays to be seen. One that was over before is in that friend's list.
@@ -45,7 +46,7 @@ function Friends({ fantasy }: { fantasy: readonly string[] }) {
   // Your code is on the ticket and in the sheet, so it has to exist by now.
   useEffect(() => void loadOrCreatePlayerTag(), []);
   const active = book.filter(({ id, state }) => state !== "over" || !before.has(id));
-  const newcomer = isAnswered(invites, now) ? rivalRoster.findLast(({ name }) => !friends.includes(name))?.name : undefined;
+  const newcomer = isAnswered(invites, now) ? rivalRoster.findLast(({ name }) => friendshipWith(known, name) === "none")?.name : undefined;
   const shown = over ?? (newcomer && !one ? "joined" : null);
   const duel = (name: string) => setOver({ duel: name }), close = () => setOver(null);
 
@@ -73,6 +74,7 @@ function List({ friends, active, onDuel, onAdd, onInvite }: { friends: readonly 
         <Head title="Friends" back="/profile" backLabel="Back to your profile" end={<button type="button" className={s.add} aria-label="Add a friend" onClick={onAdd}><Plus size={20} />Add</button>} />
         <div className={s.columns}>
           <div>
+            <Requests />
             {active.length > 1 ? <Title>Duels</Title> : null}
             {active.length ? <DuelsNow views={active} /> : null}
             <Table friends={friends} active={active} onDuel={onDuel} />
@@ -85,8 +87,38 @@ function List({ friends, active, onDuel, onAdd, onInvite }: { friends: readonly 
   );
 }
 
+/** Before anybody is a friend, one of you asks and the other says yes. Who asked you comes first; then the ones you wait for. */
+function Requests() {
+  const { received, sent } = useFriends();
+  if (!received.length && !sent.length) return null;
+  return (
+    <section className={s.requests}>
+      <Title>Requests</Title>
+      <ul>
+        {received.map((name) => (
+          <Asking key={name} name={name} says="Wants to be friends" yours>
+            <SmallKey onPress={() => answerRequest(name, true)} label={`Accept ${name}`}>Accept</SmallKey>
+            <button type="button" aria-label={`Turn down ${name}`} onClick={() => answerRequest(name, false)}><CloseIcon size={20} aria-hidden /></button>
+          </Asking>
+        ))}
+        {sent.map(({ name }) => (
+          <Asking key={name} name={name} says="Request sent">
+            <button type="button" aria-label={`Cancel your request to ${name}`} onClick={() => cancelRequest(name)}>Cancel</button>
+          </Asking>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const Asking = ({ name, says, yours, children }: { name: string; says: string; /** It is for you to answer. */ yours?: boolean; children: ReactNode }) => (
+  <li data-yours={yours}><Face src={friendFace(name)} size={48} level={friendLevel(name)} /><span><b>{name}</b><small>{says}</small></span>{children}</li>
+);
+
+const day = 86_400_000;
+
 function Table({ friends, active, onDuel }: { friends: readonly string[]; active: DuelView[]; onDuel: (name: string) => void }) {
-  const you = usePlayerStanding(), past = pastDuels(useDuelRecord());
+  const you = usePlayerStanding(), past = pastDuels(useDuelRecord()), { since } = useFriends(), now = useClock();
   const rows = [...friends.map((name) => ({ name, xp: friendXp(name), you: false })), { name: "You", xp: you.totalXp, you: true }].sort((a, b) => b.xp - a.xp);
   return (
     <section>
@@ -94,7 +126,7 @@ function Table({ friends, active, onDuel }: { friends: readonly string[]; active
       <ol className={s.table}>
         {rows.map((row, index) => {
           const waits = row.you ? undefined : active.find(({ friend, state }) => friend === row.name && (state === "yours" || state === "reveal"));
-          const record = row.you ? null : recordWith(past, row.name);
+          const record = row.you ? null : recordWith(past, row.name, now !== null && now - (since[row.name] ?? -Infinity) < day);
           return (
             <li key={row.name} data-you={row.you || undefined}>
               <i>{index + 1}</i>
@@ -111,11 +143,12 @@ function Table({ friends, active, onDuel }: { friends: readonly string[]; active
 }
 
 /** Your duels with somebody, from your side. */
-function recordWith(past: readonly PastDuel[], name: string): { text: string; tone?: "hit" | "miss" } {
+function recordWith(past: readonly PastDuel[], name: string, isNew: boolean): { text: string; tone?: "hit" | "miss" } {
   const { won, lost, drawn } = tallyWith(past, name);
   if (won > lost) return { text: `${won}–${lost} to you`, tone: "hit" };
   if (lost > won) return { text: `${lost}–${won} to ${name}`, tone: "miss" };
-  return { text: won ? `${won}–${lost}` : drawn ? `${drawn} ${drawn === 1 ? "draw" : "draws"}` : "No duels yet" };
+  if (won || drawn) return { text: won ? `${won}–${lost}` : `${drawn} ${drawn === 1 ? "draw" : "draws"}` };
+  return isNew ? { text: "New friend", tone: "hit" } : { text: "No duels yet" };
 }
 
 /** A guest pass, torn off along its side. A computer has room for the ticket itself. */
@@ -137,6 +170,7 @@ function NoFriends({ onAdd, onInvite }: { onAdd: () => void; onInvite: () => voi
         <div><Face src={avatarSrc} size={124} you /><Vs size={30} /><button type="button" aria-label="Add a friend" onClick={onAdd}><span><Plus size={44} /></span></button></div>
         <p>Five questions. Best score wins.</p>
         <Key onPress={onAdd}>Add a friend</Key>
+        <Requests />
         <BringStrip onOpen={onInvite} />
       </div>
     </Page>

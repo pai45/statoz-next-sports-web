@@ -1,5 +1,5 @@
 import type { MatchDetailScoreboard, SportMatch } from "@/domain/matches";
-import { gameClock, marketCanBuy, pickCardResult, quizMaxReward, scorelineContestPrizes, type PickMarket, type PickPosition, type PredictionQuiz } from "@/domain/predictions";
+import { gameClock, isScoreline, marketCanBuy, pickCardResult, quizMaxReward, scorelineContestPrizes, type PickMarket, type PickPosition, type PredictionQuiz } from "@/domain/predictions";
 import { motorsportWeekendFor } from "@/mocks/matches/motorsport";
 
 import type { Tone } from "./match-page/covers";
@@ -19,7 +19,7 @@ export type TicketWord =
 
 /** Which of them stands for a quiz. */
 export const glyphOf = (match: SportMatch, quiz: PredictionQuiz): TicketGame["glyph"] =>
-  quiz.entryFee > 0 ? "score" : quiz.id === "events" || quiz.id === "bonus" ? quiz.id : match.sport === "motorsport" ? "race" : "basics";
+  isScoreline(quiz) ? "score" : quiz.id === "events" || quiz.id === "bonus" ? quiz.id : match.sport === "motorsport" ? "race" : "basics";
 
 /** The games on a match, and how you stand in them. */
 export function ticketStub({ match, yours, markets, positions }: { match: SportMatch; yours: YourMatch; markets: PickMarket[]; positions: PickPosition[] }): { games: TicketGame[]; word: TicketWord | null } {
@@ -27,7 +27,7 @@ export function ticketStub({ match, yours, markets, positions }: { match: SportM
   const games = yours.quizzes
     // A quiz you missed is locked while the match is on; once it is over its answers are there to read.
     .filter(({ state }) => state !== "missed" || over)
-    .map(({ quiz, state }): TicketGame => ({ glyph: glyphOf(match, quiz), name: quiz.title, tone: quiz.entryFee > 0 ? "gold" : "violet", state: state === "missed" ? "off" : state === "open" ? "todo" : "in" }));
+    .map(({ quiz, state }): TicketGame => ({ glyph: glyphOf(match, quiz), name: quiz.title, tone: isScoreline(quiz) ? "gold" : "violet", state: state === "missed" ? "off" : state === "open" ? "todo" : "in" }));
   // A finished match can carry a pick on the next meeting of the same sides; that is not a call on this one.
   const calls = over ? [] : markets.filter(marketCanBuy);
   if (positions.length || calls.length || (over && markets.length)) {
@@ -45,7 +45,7 @@ function wordOf(yours: YourMatch, markets: PickMarket[], positions: PickPosition
   const staked = results.filter(({ resolved }) => !resolved).reduce((sum, { stake }) => sum + stake, 0);
   if (staked > 0) return { kind: "coins", coins: staked, won: false };
   const toPlay = yours.quizzes.filter(({ state }) => state === "open" || state === "started");
-  if (toPlay.length) return toPlay.some(({ quiz, state }) => quiz.entryFee > 0 && state === "open") ? { kind: "prize", coins: scorelineContestPrizes[0] } : { kind: "prize", xp: toPlay.reduce((sum, { quiz }) => sum + quizMaxReward(quiz), 0) };
+  if (toPlay.length) return toPlay.some(({ quiz }) => isScoreline(quiz)) ? { kind: "prize", coins: scorelineContestPrizes[0] } : { kind: "prize", xp: toPlay.reduce((sum, { quiz }) => sum + quizMaxReward(quiz), 0) };
   if (yours.quizzes.some(({ state }) => state !== "missed")) return { kind: "in" };
   const call = calls.map(pickTitle).find(Boolean);
   return call ? { kind: "call", text: call } : null;

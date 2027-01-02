@@ -5,21 +5,17 @@ import { useMemo, useSyncExternalStore } from "react";
 import { recordStreakActivity } from "@/features/streaks/activity";
 
 import { parseDayKey } from "../../daily/day";
-import { maxMistakes } from "../constants";
+import { maxMistakes, maxReveals, xpPerGroup } from "../constants";
+import { foundAlone, freshProgress, type Progress } from "../engine/connections";
 
 /**
- * Football Connections days: the groups found, in order, and every submitted
- * guess (for the share grid). The day ends with all four found or four misses.
+ * Football Connections days: how each day's puzzle stands. A day ends with all
+ * four clubs on their rows or no lives left.
  */
 
 const storageKey = "statoz.next.sports-web.connections.v1";
 
-export type ConnectionsDay = {
-  dayKey: string;
-  solved: string[];
-  guesses: string[][];
-  mistakes: number;
-};
+export type ConnectionsDay = Progress & { dayKey: string };
 
 export type ConnectionsRecord = { days: Record<string, ConnectionsDay>; settled: string[] };
 
@@ -49,9 +45,12 @@ function coerce(value: unknown): ConnectionsRecord {
     for (const [dayKey, rawDay] of Object.entries(raw.days as Record<string, unknown>)) {
       if (!parseDayKey(dayKey) || typeof rawDay !== "object" || rawDay === null) continue;
       const day = rawDay as Record<string, unknown>;
+      const solved = strings(day.solved).slice(0, 4);
       days[dayKey] = {
         dayKey,
-        solved: strings(day.solved).slice(0, 4),
+        solved,
+        // Days from before clubs could be revealed have none.
+        revealed: strings(day.revealed).filter((clubId) => solved.includes(clubId)).slice(0, maxReveals),
         guesses: Array.isArray(day.guesses) ? day.guesses.map(strings).slice(0, 8) : [],
         mistakes: typeof day.mistakes === "number" ? Math.min(maxMistakes, Math.max(0, Math.floor(day.mistakes))) : 0,
       };
@@ -109,17 +108,15 @@ export function isConnectionsDone(day: ConnectionsDay | null): boolean {
   return Boolean(day && (day.solved.length >= 4 || day.mistakes >= maxMistakes));
 }
 
-/** Records a submitted four: `clubId` when it completes a group, null for a miss. */
-export function submitConnectionsGuess(dayKey: string, picks: string[], clubId: string | null): void {
+/** Plays one move on the day as it stands now, which another tab may have taken further. */
+export function playConnections(dayKey: string, move: (now: Progress) => Progress): void {
   const current = getSnapshot();
-  const day = connectionsDayFor(current, dayKey) ?? { dayKey, solved: [], guesses: [], mistakes: 0 };
+  const day = connectionsDayFor(current, dayKey);
   if (isConnectionsDone(day)) return;
-  const next: ConnectionsDay = {
-    dayKey,
-    solved: clubId && !day.solved.includes(clubId) ? [...day.solved, clubId] : day.solved,
-    guesses: [...day.guesses, picks],
-    mistakes: clubId ? day.mistakes : day.mistakes + 1,
-  };
+  const before: Progress = day ?? freshProgress;
+  const after = move(before);
+  if (after === before) return;
+  const next: ConnectionsDay = { ...after, dayKey };
   const settleId = `connections:${dayKey}`;
   const finished = isConnectionsDone(next) && !current.settled.includes(settleId);
   write({ days: { ...current.days, [dayKey]: next }, settled: finished ? [...current.settled, settleId].slice(-400) : current.settled });
@@ -127,7 +124,7 @@ export function submitConnectionsGuess(dayKey: string, picks: string[], clubId: 
 }
 
 export function connectionsXp(day: ConnectionsDay): number {
-  return day.solved.length * 2 + (day.solved.length === 4 ? Math.max(0, maxMistakes - day.mistakes) : 0);
+  return foundAlone(day).length * xpPerGroup + (day.solved.length === 4 ? Math.max(0, maxMistakes - day.mistakes) : 0);
 }
 
 export function useConnectionsStats(): { played: number; xp: number } {

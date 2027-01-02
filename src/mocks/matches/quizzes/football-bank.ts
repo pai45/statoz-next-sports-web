@@ -1,12 +1,12 @@
-import type { PredictionQuiz, QuizQuestion } from "@/domain/predictions";
+import type { QuizQuestion } from "@/domain/predictions";
 
 /**
  * The shared football prediction-question bank.
  *
- * `buildFootballQuiz` assembles a per-fixture set: an exact-score centrepiece,
- * the compulsory match-winner pick, then one seeded match-level question and
- * one seeded team-level question, so every fixture reads differently while the
- * flow stays four questions long.
+ * `bankQuestionsFor` picks a fixture's set: the compulsory match-winner pick,
+ * then one seeded match-level question and one seeded team-level question, so
+ * every fixture reads differently. They used to follow the score in the paid
+ * Scoreline Quiz. Scoreline is now only the score, so no quiz asks them today.
  *
  * The app keys a full-bleed backdrop off each question id. The web has no
  * prediction backdrop art, so the panels carry the same layout without one —
@@ -149,28 +149,13 @@ function pick(seed: number, salt: number, category: BankCategory): BankQuestion 
   return pool[(seed + salt) % pool.length];
 }
 
-export function buildFootballQuiz(
-  matchId: string,
-  home: string,
-  away: string,
-): Pick<PredictionQuiz, "matchId" | "questions"> {
+export function bankQuestionsFor(matchId: string, home: string, away: string): QuizQuestion[] {
   const seed = quizSeed(matchId);
   const matchCategory: BankCategory = seed % 2 === 0 ? "matchMcq" : "matchBool";
   const teamCategory: BankCategory = seed % 2 === 0 ? "teamBool" : "teamMcq";
-  return {
-    matchId,
-    questions: [
-      {
-        id: "exact_score",
-        text: "Predict the full-time score",
-        options: [],
-        type: "exactScore",
-        reward: 125,
-        backgroundAsset: questionBackground("exact_score"),
-      },
-      toQuestion(matchResult, home, away),
-      toQuestion(pick(seed, 1, matchCategory), home, away),
-      toQuestion(pick(seed, 2, teamCategory), home, away),
-    ],
-  };
+  return [
+    toQuestion(matchResult, home, away),
+    toQuestion(pick(seed, 1, matchCategory), home, away),
+    toQuestion(pick(seed, 2, teamCategory), home, away),
+  ];
 }

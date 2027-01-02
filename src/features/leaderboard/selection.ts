@@ -2,14 +2,14 @@ import { sportOrder, type Sport } from "@/domain/sports";
 import { sportGameDecks } from "@/mocks/games";
 import { fantasyLeagues } from "./fantasy-board";
 import { leaderboardLeagues, type LeaderboardLeague } from "./leagues";
-import { leaderboardTypeOrder, tournamentScopeOrder } from "./scoring";
+import { addsUpMatches, leaderboardTypeOrder, tournamentScopeOrder } from "./scoring";
 import type { GameMode, LeaderboardType, MatchesBoard, TournamentScope } from "./types";
 
 /**
  * Which board is on screen, as the URL spells it.
  *
- * A MATCHES board is a sport's league, a FANTASY board one of football's
- * competitions, and a QUIZ board one of the sport's games. Each remembers the other half (`league` / `mode`) so switching type
+ * A MATCHES board is a sport's league, SCORELINE one board over every football
+ * match, a FANTASY board one of football's competitions, and a QUIZ board one of the sport's games. Each remembers the other half (`league` / `mode`) so switching type
  * lands where the player last was.
  */
 export type LeaderboardSelection = {
@@ -21,20 +21,25 @@ export type LeaderboardSelection = {
   scope: TournamentScope;
 };
 
+/** Every match is on one board. */
+export const scorelineBoards: LeaderboardLeague[] = [{ id: "all", label: "Scoreline" }];
+
 function leaguesFor({ type, sport }: Pick<LeaderboardSelection, "type" | "sport">): LeaderboardLeague[] {
-  return type === "fantasy" ? fantasyLeagues : leaderboardLeagues[sport];
+  return type === "scoreline" ? scorelineBoards : type === "fantasy" ? fantasyLeagues : leaderboardLeagues[sport];
 }
 
-/** Keeps `league`, `mode` and `scope` valid. Fantasy is football only, and a season is as far back as it goes. */
+/** Keeps `league`, `mode`, `board` and `scope` valid. Scoreline and fantasy are football only, and a season is as far back as they go. */
 export function normalizeSelection(selection: LeaderboardSelection): LeaderboardSelection {
-  const fantasy = selection.type === "fantasy";
-  const sport = fantasy ? "football" : selection.sport;
+  const football = addsUpMatches(selection.type);
+  const sport = football ? "football" : selection.sport;
   const leagues = leaguesFor({ type: selection.type, sport });
   const deck = sportGameDecks[sport];
   return {
     ...selection,
     sport,
-    scope: fantasy && selection.scope === "allTime" ? "season" : selection.scope,
+    scope: football && selection.scope === "allTime" ? "season" : selection.scope,
+    // Teams are ranked in a league, and friends on Scoreline.
+    board: selection.board === (selection.type === "scoreline" ? "teams" : "friends") ? "players" : selection.board,
     league: leagues.some((league) => league.id === selection.league) ? selection.league : leagues[0].id,
     mode: deck.includes(selection.mode) ? selection.mode : deck[0],
   };
@@ -47,7 +52,7 @@ export function parseLeaderboardSelection(params: Pick<URLSearchParams, "get">):
     sport: sportOrder.find((sport) => sport === params.get("sport")) ?? "football",
     league: params.get("league") ?? "",
     mode: (params.get("mode") ?? "") as GameMode,
-    board: params.get("board") === "teams" ? "teams" : "players",
+    board: (["teams", "friends"] as const).find((board) => board === params.get("board")) ?? "players",
     scope: tournamentScopeOrder.find((entry) => entry === scope) ?? "weekly",
   });
 }

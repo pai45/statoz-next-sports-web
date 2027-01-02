@@ -1,0 +1,10 @@
+/* A career on one line, the clubs that matter in gold. */
+
+.route { display: grid; flex: none; align-content: center; gap: 3px; min-height: 2.75rem; width: min(100%, 30rem); }
+.route p { font-size: var(--ds-size-p16); font-weight: var(--ds-weight-bold); line-height: 1.15; }
+.route ol { display: flex; flex-wrap: wrap; justify-content: center; color: var(--ds-color-text-subtle); font-size: var(--ds-size-p14); line-height: 1.35; }
+.route li + li::before { margin-inline: 6px; color: var(--ds-color-text-muted); content: "›"; }
+.route li[data-match] { color: var(--gold); font-weight: var(--ds-weight-bold); }
+.route li[data-match]::before { font-weight: var(--ds-weight-regular); }
+.route[data-large] { min-height: clamp(3.4rem, 9.6dvh, 6rem); }
+.route[data-large] p { font-size: clamp(1.125rem, 2.8dvh, 1.5rem); }

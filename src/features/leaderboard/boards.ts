@@ -4,13 +4,13 @@ import { quizName, quizzesFor } from "@/features/games/hub/rows";
 import { fantasyLeagues } from "./fantasy-board";
 import { leaderboardLeagues } from "./leagues";
 import { leaderboardTypeOrder } from "./scoring";
-import type { LeaderboardSelection } from "./selection";
+import { scorelineBoards, type LeaderboardSelection } from "./selection";
 import type { GameMode, LeaderboardType } from "./types";
 
-/** One board of a sport: a league's, a fantasy competition's or a quiz's. */
+/** One board of a sport: a league's, Scoreline's, a fantasy competition's or a quiz's. */
 export type Board = { type: LeaderboardType; id: string; name: string };
 
-export const boardTypeNames: Record<LeaderboardType, string> = { matches: "Matches", fantasy: "Fantasy", games: "Quiz" };
+export const boardTypeNames: Record<LeaderboardType, string> = { matches: "Matches", scoreline: "All matches", fantasy: "Fantasy", games: "Quiz" };
 
 const quizBoardName = (game: GameMode) => (quizName(game) === quizName(game).toUpperCase() ? sentence(quizName(game)) : quizName(game));
 /** "WHO ARE YA?" as "Who Are Ya?". Small words in the middle stay small. */
@@ -20,6 +20,7 @@ const sentence = (name: string) => name.toLowerCase().replace(/(^|\s)(?!(?:the|o
 export function boardsFor(sport: Sport): Board[] {
   const boards: Record<LeaderboardType, Omit<Board, "type">[]> = {
     matches: leaderboardLeagues[sport].map(({ id, label }) => ({ id, name: label })),
+    scoreline: sport === "football" ? scorelineBoards.map(({ id, label }) => ({ id, name: label })) : [],
     fantasy: sport === "football" ? fantasyLeagues.map(({ id, label }) => ({ id, name: label })) : [],
     games: quizzesFor(sport).map((game) => ({ id: game, name: quizBoardName(game) })),
   };

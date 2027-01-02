@@ -1,0 +1,11 @@
+/* Hearts. The one that goes swells and drops. */
+
+.lives { display: inline-flex; gap: 3px; }
+.lives i { display: grid; color: #ff5470; }
+.lives i[data-spent] { color: var(--ds-color-border-strong); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lives i { transition: color .3s; }
+  .lives i[data-spent] { animation: lose 520ms; }
+}
+@keyframes lose { 25% { color: #fff; transform: scale(1.7); } 60% { transform: scale(.6) rotate(-18deg); } }

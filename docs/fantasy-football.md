@@ -69,7 +69,7 @@ Level on points: the team that cost fewer credits ranks higher.
 
 - 24 entrants, 50 Oz each. 1,200 Oz comes in and 1,000 goes out: 500, 300 and 200 to the top three.
 - Every entrant also earns XP equal to the team's points.
-- Staking coins to win coins needs legal advice in India before coins are sold for real money. The Scoreline Quiz has the same question.
+- Staking coins to win coins needs legal advice in India before coins are sold for real money. (Scoreline is free since 2 January 2027, so it no longer has this question.)
 
 ## Data
 

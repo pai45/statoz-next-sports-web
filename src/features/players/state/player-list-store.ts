@@ -38,13 +38,11 @@ function onStorage(event: StorageEvent) {
   listeners.forEach(listener => listener());
 }
 function subscribe(listener: () => void) {
-  if (!listeners.size) window.addEventListener("storage", onStorage);
   listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-    if (!listeners.size) window.removeEventListener("storage", onStorage);
-  };
+  return () => { listeners.delete(listener); };
 }
+// It keeps what it has read, and the player can change while no page shows it, so it always listens.
+if (typeof window !== "undefined") window.addEventListener?.("storage", onStorage);
 export function usePlayerLists() {
   return useSyncExternalStore(subscribe, read, () => empty);
 }

@@ -7,20 +7,21 @@ import { useEffect, useState } from "react";
 import type { FantasyContest, FantasyTeam } from "@/domain/fantasy";
 import { armbandOf, fantasyEntryFee, fantasyPrizes, formationRows, indexPlayers, playerPoints, teamPoints, teamSize, withArmband } from "@/domain/fantasy";
 import type { SportMatch } from "@/domain/matches";
-import { ScoreAnswer, quizMaxReward, scorelineContestPrizes, settledAnswerFor, type PredictionQuiz, type QuizQuestion } from "@/domain/predictions";
+import { isScoreline, quizMaxReward, scorelineContestPrizes, type PredictionQuiz } from "@/domain/predictions";
 import { useAuthSession } from "@/features/auth";
 import { useEconomy } from "@/features/economy";
 import { useFantasy } from "@/features/fantasy/state/fantasy-store";
 import { resolveQuizHubVisual } from "@/features/predictions/hub-visual";
 import { predictionFor, usePredictions } from "@/features/predictions/state/prediction-store";
 import { useOpenQuiz } from "@/features/predictions/state/use-open-quiz";
+import { ScoreCard } from "@/features/scoreline/components/score-card";
 import { matchDemoAnchor } from "@/mocks/matches/anchor";
 import { useDemoNow } from "@/shared/hooks";
 
 import type { MatchView } from "../stats-presentation";
 import type { MatchDetailData } from "../types";
 import { TopThree, boardQuiz } from "./board";
-import { Board, Cover, Go, Medals, Oz, Prize, coverStyles as c } from "./covers";
+import { Cover, Go, Medals, Oz, Prize, coverStyles as c } from "./covers";
 import { picksFor } from "./match-picks";
 import { css } from "./parts";
 import t from "./picks.module.css";
@@ -43,12 +44,14 @@ export function PlayTab({ match, detail, yours, fantasy, toPicks, onShow }: Prop
     return () => window.clearTimeout(timer);
   }, [toPicks]);
   // A quiz you missed is locked while the match is on: nothing to play and nothing to read, so no cover.
-  const quizzes = yours.quizzes.filter((entry) => entry.state !== "missed" || match.status === "finished");
+  // Scoreline is a game of its own, over every match, so it has its own line above them.
+  const quizzes = yours.quizzes.filter((entry) => !isScoreline(entry.quiz) && (entry.state !== "missed" || match.status === "finished"));
   const team = fantasyCover({ match, contest: fantasy });
   const ranked = match.status === "scheduled" ? undefined : boardQuiz(detail, yours);
   const covers = quizzes.length + (team ? 1 : 0) + (ranked ? 1 : 0);
   return (
     <>
+      <ScoreCard match={match} />
       {covers ? (
         <div className={c.covers} data-four={covers === 4 || undefined}>
           {notice ? <p className={s.notice} role="status">{notice}</p> : null}
@@ -62,9 +65,8 @@ export function PlayTab({ match, detail, yours, fantasy, toPicks, onShow }: Prop
   );
 }
 
-/* ---- The two quizzes ------------------------------------------------------------ */
+/* ---- The quizzes ---------------------------------------------------------------- */
 
-const isScore = (question: QuizQuestion) => question.type === "exactScore";
 const nameOf = (quiz: PredictionQuiz) => quiz.title.replace(/ Quiz$/, "");
 
 function QuizCover({ match, entry, onOpen }: { match: SportMatch; entry: YourQuiz; onOpen: () => void }) {
@@ -74,34 +76,17 @@ function QuizCover({ match, entry, onOpen }: { match: SportMatch; entry: YourQui
   const prediction = predictionFor(usePredictions(), match.id, quiz.id);
   const now = useDemoNow(matchDemoAnchor);
   const contest = quiz.entryFee > 0;
-  const score = quiz.questions.find(isScore);
-  const yourScore = score && prediction?.answers[score.id] != null ? ScoreAnswer.decode(prediction.answers[score.id]) : null;
-  const result = score && match.status === "finished" ? settledAnswerFor(score) : null;
-  const medals = score ? null : <Medals answers={answers} />;
+  const medals = <Medals answers={answers} />;
   const base = { sport: match.sport, tone: contest ? "gold" : "violet", title: nameOf(quiz) } as const;
 
-  if (state === "missed") {
-    const final = result == null ? null : ScoreAnswer.decode(result);
-    return (
-      <Cover {...base} kind="shut" tag="Answers" look={{ label: "see the answers", run: onOpen }}>
-        {score ? <Board match={match} look="final" home={final?.home ?? "–"} away={final?.away ?? "–"} label={final ? `Final score: ${final.home} – ${final.away}` : undefined} /> : medals}
-      </Cover>
-    );
-  }
-
-  if (state === "ready") {
-    return (
-      <Cover {...base} kind="ready" foot={<button type="button" className={c.play} onClick={onOpen}><Go>Reveal</Go></button>}>
-        {score ? <Board match={match} look="sealed" home="?" away="?" /> : medals}
-      </Cover>
-    );
-  }
+  if (state === "missed") return <Cover {...base} kind="shut" tag="Answers" look={{ label: "see the answers", run: onOpen }}>{medals}</Cover>;
+  if (state === "ready") return <Cover {...base} kind="ready" foot={<button type="button" className={c.play} onClick={onOpen}><Go>Reveal</Go></button>}>{medals}</Cover>;
 
   if (state === "playing" || state === "settled") {
     const how = state === "playing" ? "on track" : "right";
     return (
       <Cover {...base} kind={state === "playing" ? "live" : good > 0 ? "won" : "shut"} tag={<span role="img" aria-label={`${good} of ${total} ${how}`}>{good}/{total}</span>} look={{ label: "see how everyone answered", run: onOpen }}>
-        {score ? <Board match={match} look="mine" mark={answers.find((answer) => answer.id === score.id)?.mark} home={yourScore?.home ?? "–"} away={yourScore?.away ?? "–"} label={yourScore ? `Your score: ${yourScore.home} – ${yourScore.away}` : undefined} /> : medals}
+        {medals}
       </Cover>
     );
   }
@@ -115,7 +100,7 @@ function QuizCover({ match, entry, onOpen }: { match: SportMatch; entry: YourQui
         <Prize coins={contest ? scorelineContestPrizes[0] : undefined} xp={quizMaxReward(quiz)} />
         {visual.blocked ? <span className={c.blocked}>{visual.blockedMessage}</span> : <button type="button" className={c.play} onClick={onOpen}><Go>{state === "started" ? "Finish" : "Play"}</Go></button>}
       </>}>
-      {score ? <Board match={match} look={yourScore ? "mine" : "empty"} home={yourScore?.home ?? "?"} away={yourScore?.away ?? "?"} label={yourScore ? `Your score: ${yourScore.home} – ${yourScore.away}` : undefined} /> : medals}
+      {medals}
     </Cover>
   );
 }

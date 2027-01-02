@@ -84,16 +84,10 @@ function write(threads: Record<string, MatchCircleThread>): void {
 
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
-  if (listeners.size === 1 && typeof window !== "undefined") {
-    window.addEventListener("storage", onStorage);
-  }
-  return () => {
-    listeners.delete(listener);
-    if (listeners.size === 0 && typeof window !== "undefined") {
-      window.removeEventListener("storage", onStorage);
-    }
-  };
+  return () => { listeners.delete(listener); };
 }
+// It keeps what it has read, and the player can change while no page shows it, so it always listens.
+if (typeof window !== "undefined") window.addEventListener?.("storage", onStorage);
 
 function onStorage(event: StorageEvent): void {
   if (event.key !== storageKey && event.key !== null) return;

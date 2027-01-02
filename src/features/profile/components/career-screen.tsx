@@ -4,17 +4,14 @@ import { useEffect } from "react";
 
 import Link from "next/link";
 
-import { CheckIcon, EditIcon, GroupsIcon, ShareIcon, StyleIcon } from "@statoz/design-system/web";
+import { accentVar, CheckIcon, EditIcon, FlameIcon, GroupsIcon, ShareIcon, StyleIcon } from "@statoz/design-system/web";
 import { AdSlot } from "@/features/ads";
 import { loginHref, useAuthSession } from "@/features/auth";
+import { useFriends } from "@/features/friends/state/friends-store";
 import { pickMarketById } from "@/mocks/picks";
 import { clubByKey } from "@/mocks/onboarding/followable-leagues";
-import { sideColors } from "@/features/matches/match-page/colors";
-import { useKickoff } from "@/features/matches/match-page/hero";
 import { Mark } from "@/features/matches/match-page/picks";
-import { css } from "@/features/matches/match-page/parts";
 import { TeamBadge } from "@/features/matches/components/team-badge";
-import { raceName, shortTeamName } from "@/features/matches/short-names";
 import { ClubCrest } from "@/features/onboarding/components/club-crest";
 import { isExamplePick } from "@/features/picks/state/picks-store";
 import { isExampleCard } from "@/features/predictions/state/prediction-store";
@@ -23,18 +20,18 @@ import { useWorn } from "@/features/shop/hooks/use-worn";
 import { rewardName, rewardStanding, rewardStops } from "@/features/streaks/road";
 import { currentStreak, useStreakSnapshot } from "@/features/streaks/state/streak-store";
 import { outcomeFor } from "@/domain/predictions";
-import { Empty, Key, Row, SmallKey, Title } from "@/shared/ui";
+import { Key, Row, SmallKey, Title } from "@/shared/ui";
 import { formatInt } from "@/shared/utils";
 
 import { finest, hanging, metalName, nearest, stillToDo, titleOf, type MedalStanding } from "../data/medals";
 import { nextReward } from "../data/levels";
-import { answersRun, coinsRun, isRevealed, marksOf, matchName, profitOf, type PlacedPick, type PlayedMatch } from "../history/record";
-import { Lights } from "../history/ticket";
+import { answersRun, coinsRun, isRevealed, matchName, profitOf, type PlacedPick, type PlayedMatch } from "../history/record";
 import { usePlayed, type Played } from "../state/medals";
 import { useNextMatch } from "../state/next-up";
 import { usePlayerProgress } from "../state/player-progress";
 import { loadOrCreatePlayerTag, useIsHydrated, useProfileIdentity } from "../state/profile-identity";
 import { playerDisplayName } from "../state/player-standing";
+import { Dial, Dials } from "./dials";
 import { MedalArt } from "./medal-art";
 import { Acts, Coins, Ghost, Lamps, More, signedCoins, Stub, Xp } from "./parts";
 import { ProfileTabPage, Two } from "./profile-page";
@@ -79,7 +76,7 @@ function Career({ guest }: { guest: boolean }) {
 /* ---- You ---- */
 
 function Me({ guest, medals, level, share, toGo }: { guest: boolean; medals: MedalStanding[]; level: number; share: number; toGo: number }) {
-  const { displayName, clubs, title, pins } = useProfileIdentity(), worn = useWorn();
+  const { displayName, clubs, title, pins } = useProfileIdentity(), worn = useWorn(), asking = useFriends().received.length;
   const club = clubs[0] ? clubByKey(clubs[0]) : undefined, hung = hanging(medals, pins);
   return (
     <Stage label="You" bannerId={worn.banner}>
@@ -95,7 +92,7 @@ function Me({ guest, medals, level, share, toGo }: { guest: boolean; medals: Med
       ) : (
         <>
           <Link href="/profile/xp" className={s.xp}>{formatInt(toGo)} XP to level {level + 1}</Link>
-          <Acts items={[{ label: "Your look", icon: <StyleIcon size={19} />, href: "/profile/look" }, { label: "Your pass", icon: <ShareIcon size={19} />, href: "/profile/pass" }, { label: "Friends", icon: <GroupsIcon size={19} />, href: "/friends" }]} />
+          <Acts items={[{ label: "Your look", icon: <StyleIcon size={19} />, href: "/profile/look" }, { label: "Your pass", icon: <ShareIcon size={19} />, href: "/profile/pass" }, { label: "Friends", icon: <GroupsIcon size={19} />, href: "/friends", waiting: { count: asking, name: asking === 1 ? "request" : "requests" } }]} />
         </>
       )}
     </Stage>
@@ -128,37 +125,13 @@ function NextUp({ all, level, toGo, share }: { all: Played; level: number; toGo:
   const sealed = all.played.filter((one) => one.sealed.length > 0);
   return (
     <section>
-      <Title>{nearest(all.medals)[0]?.share >= 0.5 ? "Almost yours" : "Next up"}</Title>
+      <Title>Next up</Title>
       {sealed.length ? (
         <ul className={s.waits}><Row gold mark={<span className={s.sealed}><TeamBadge team={sealed[0].match.home} size={32} />{sealed[0].match.sport === "motorsport" ? null : <TeamBadge team={sealed[0].match.away} size={32} />}</span>}
           title={sealed.length === 1 ? "1 result to open" : `${sealed.length} results to open`} end={<SmallKey gold href="/profile/history/predict">Open</SmallKey>} /></ul>
       ) : null}
-      <NextMatch medals={all.medals} />
       <div className={s.duo}><StreakBox /><LevelBox level={level} toGo={toGo} share={share} /></div>
     </section>
-  );
-}
-
-/** The next match to predict, and the two medals it could take furthest. */
-function NextMatch({ medals }: { medals: MedalStanding[] }) {
-  const next = useNextMatch();
-  if (!next) return <Empty icon={<CheckIcon size={34} />} action={<Key href="/quiz">Play a quiz</Key>}>You have predicted every match there is</Empty>;
-  return <MatchTicket {...next} medals={medals} />;
-}
-
-function MatchTicket({ match, quiz, medals }: NonNullable<ReturnType<typeof useNextMatch>> & { medals: MedalStanding[] }) {
-  const { time, day } = useKickoff(match), race = match.sport === "motorsport", wash = sideColors({ match });
-  const wins = medals.filter(({ group, next }) => group === "Predictions" && next !== null).sort((a, b) => b.share - a.share).slice(0, 2);
-  return (
-    <div className={s.next} role="group" aria-label={matchName(match)} style={css({ "--a": wash.home, "--b": race ? wash.home : wash.away })}>
-      <div className={s.meet}>
-        <span><TeamBadge team={match.home} size={52} /><small>{race ? raceName(match.home.name) : shortTeamName(match.sport, match.home)}</small></span>
-        <span className={s.when}><time dateTime={match.kickoff}>{time}</time><small>{day}</small></span>
-        {race ? null : <span><TeamBadge team={match.away} size={52} /><small>{shortTeamName(match.sport, match.away)}</small></span>}
-      </div>
-      {wins.length ? <ul>{wins.map((medal) => <li key={medal.id}><MedalArt medal={medal} size={46} /><span><b>{medal.name}</b>{stillToDo(medal)}</span></li>)}</ul> : null}
-      <Key href={`/matches/${match.id}/predict/${quiz.id}`}>Predict</Key>
-    </div>
   );
 }
 
@@ -188,47 +161,49 @@ function LevelBox({ level, toGo, share }: { level: number; toGo: number; share: 
 
 /* ---- What you have ---- */
 
+/** Four of them on a shelf, the finest first. The two closest to their next metal always have a place, and say what is still to do. */
 function Shelf({ medals }: { medals: MedalStanding[] }) {
-  const won = finest(medals), shown = [...won, ...nearest(medals).filter((one) => !won.includes(one)), ...medals.filter(({ have }) => have === 0)].slice(0, 4);
+  const won = finest(medals), begun = nearest(medals), close = begun.slice(0, 2);
+  const all = [...won, ...begun.filter((one) => !won.includes(one)), ...medals.filter(({ have }) => have === 0)];
+  const others = all.filter((one) => !close.includes(one)).slice(0, 4 - close.length), shown = all.filter((one) => close.includes(one) || others.includes(one));
   return (
     <section>
       <Title end={<More href="/profile/medals" label={`All medals, ${won.length} of ${medals.length} won`}>{won.length} of {medals.length}</More>}>Medals</Title>
-      <ul className={s.shelf}>{shown.map((medal) => <li key={medal.id}><Link href={`/profile/medals/${medal.id}`} aria-label={`${medal.name}, ${medal.tier ? metalName(medal.tier) : "not won yet"}`}><MedalArt medal={medal} size={76} /></Link></li>)}</ul>
+      <ul className={s.shelf}>
+        {shown.map((medal) => {
+          const todo = close.includes(medal) ? stillToDo(medal) : "";
+          return <li key={medal.id}><Link href={`/profile/medals/${medal.id}`} aria-label={`${medal.name}, ${medal.tier ? metalName(medal.tier) : "not won yet"}${todo ? `, ${todo}` : ""}`}><MedalArt medal={medal} size={76} />{todo ? <small>{todo}</small> : null}</Link></li>;
+        })}
+      </ul>
     </section>
   );
 }
 
-/** The last few of something as lights, the latest on the right. */
-const lastFew = (marks: readonly ("right" | "wrong")[]) => marks.slice(0, 5).toReversed();
-
-function Record({ played, placed, plays }: Played) {
-  const revealed = played.filter(isRevealed), answers = lastFew(revealed.flatMap((one) => marksOf(one).toReversed()).flatMap((mark) => (mark === "right" || mark === "wrong" ? [mark] : [])));
-  const over = placed.filter(({ position }) => position.status === "won" || position.status === "lost"), picks = lastFew(over.map(({ position }) => (position.status === "won" ? "right" : "wrong")));
-  const profit = coinsRun(placed).steps.at(-1)?.value ?? 0, { right, of } = answersRun(played), quizzes = plays.filter(({ game }) => game !== "duel");
-  const lights = (marks: ("right" | "wrong")[], word: string) => (marks.length ? <Lights marks={marks} label={`The last ${marks.length}: ${marks.filter((mark) => mark === "right").length} ${word}`} /> : <small>Not yet</small>);
+/** How often you are right, in the same card as on every other player's profile. Each dial opens all of it. */
+function Record({ played, placed, plays, streak }: Played) {
+  const answers = answersRun(played), picks = coinsRun(placed), quizzes = plays.filter(({ game }) => game !== "duel");
   return (
-    <section>
-      <Title>Your record</Title>
-      <div className={s.record}>
-        <Link href="/profile/history/predict"><span>Predictions</span><b>{of ? `${Math.round((100 * right) / of)}%` : "–"}</b>{lights(answers, "right")}</Link>
-        <Link href="/profile/history/pick"><span>Picks</span><b data-gold={profit > 0 || undefined}>{over.length ? signedCoins(profit) : "–"}</b>{lights(picks, "won")}</Link>
-        <Link href="/profile/history/quizzes"><span>Quizzes</span><b>{quizzes.length ? quizzes.filter(({ tone }) => tone === "hit").length : "–"}</b><small>{quizzes.length ? `solved of ${quizzes.length}` : "Not yet"}</small></Link>
-      </div>
+    <section className={s.record}>
+      <header><h2><i aria-hidden />Your record</h2>{streak ? <span><FlameIcon size={20} aria-hidden />Best streak <b>{streak}</b></span> : null}</header>
+      <Dials>
+        <Dial label="Predictions" tone={accentVar("cyan")} good={answers.right} of={answers.of} word="right" href="/profile/history/predict" />
+        <Dial label="Picks" tone={accentVar("lime")} good={picks.won} of={picks.of} word="won" href="/profile/history/pick" />
+        <Dial label="Quizzes" tone={accentVar("orange")} good={quizzes.filter(({ tone }) => tone === "hit").length} of={quizzes.length} word="solved" href="/profile/history/quizzes" />
+      </Dials>
     </section>
   );
 }
 
-/** Your best night of each kind, as the stub of its ticket. */
-function Best({ played, placed, streak }: Played) {
+/** Your best night of each kind, as the stub of its ticket. The longest streak is on your record. */
+function Best({ played, placed }: Played) {
   const night = bestMatch(played), pick = bestPick(placed);
-  if (!night && !pick && streak < 2) return null;
+  if (!night && !pick) return null;
   return (
     <section>
       <Title>Your best</Title>
       <ul className={s.stubs}>
         {night ? <Stub href={`/matches/${night.match.id}`} mark={<span>{[night.match.home, ...(night.match.sport === "motorsport" ? [] : [night.match.away])].map((team, i) => <TeamBadge key={i} team={team} size={34} />)}</span>} value={night.xp ? <Xp>+{night.xp} XP</Xp> : null} title={night.good === night.total ? `All ${night.total} right` : `${night.good} of ${night.total} right`} note={matchName(night.match)} /> : null}
         {pick ? <PickStub {...pick} /> : null}
-        {streak > 1 ? <Stub href="/streaks" mark={<span className={s.flame}><StreakIcon /></span>} title={`${streak} days in a row`} note="Your longest streak" /> : null}
       </ul>
     </section>
   );

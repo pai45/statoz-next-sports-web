@@ -18,7 +18,7 @@ export const signedCoins = (value: number) => `${value > 0 ? "+" : value < 0 ? "
 export const More = ({ href, label, children }: { href: string; label?: string; children: ReactNode }) => <Link href={href} className={s.more} aria-label={label}>{children}<ChevronRightIcon size={18} aria-hidden /></Link>;
 
 /** What can be done with what is on the stage. */
-export const Acts = ({ items }: { items: readonly { label: string; icon: ReactNode; href: string }[] }) => <nav className={s.acts} aria-label="More of you">{items.map(({ label, icon, href }) => <Link key={href} href={href}>{icon}{label}</Link>)}</nav>;
+export const Acts = ({ items }: { items: readonly { label: string; icon: ReactNode; href: string; /** How many things wait for you there, and what they are called. */ waiting?: { count: number; name: string } }[] }) => <nav className={s.acts} aria-label="More of you">{items.map(({ label, icon, href, waiting }) => <Link key={href} href={href}>{icon}{label}{waiting?.count ? <em>{waiting.count}<span className="sr-only"> {waiting.name}</span></em> : null}</Link>)}</nav>;
 
 /** `lit` of `of` small lamps. */
 export const Lamps = ({ lit, of, tone }: { lit: number; of: number; tone: "fire" | "xp" }) => <span className={s.lamps} data-tone={tone} aria-hidden>{Array.from({ length: of }, (_, i) => <i key={i} data-on={i < lit || undefined} />)}</span>;

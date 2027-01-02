@@ -1,9 +1,9 @@
 /* Account and the pages inside it. */
 .nopass { display: block; width: 236px; height: 148px; margin-bottom: 24px; background: #1b2747; clip-path: var(--cut); }
 .pass { position: relative; z-index: 1; margin-bottom: 20px; } .pass:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
-.mail { overflow: hidden; margin-top: 4px; color: #dbe5f7; font-size: 15px; font-weight: 600; text-align: center; text-overflow: ellipsis; }
+.mail { zoom: calc(1 / var(--big, 1)); overflow: hidden; margin-top: 4px; color: #dbe5f7; font-size: 15px; font-weight: 600; text-align: center; text-overflow: ellipsis; }
 .guest { width: 150px; margin-bottom: 4px; }
-.login { display: grid; justify-items: center; margin-top: 10px; } .login > * { width: 300px; max-width: 100%; }
+.login { display: grid; justify-items: center; margin-top: 10px; zoom: calc(1 / var(--big, 1)); } .login > * { width: 300px; max-width: 100%; }
 .waiting { display: grid; gap: 10px; padding-top: 30px; }
 .rows { display: grid; gap: 6px; margin-top: 12px; }
 .law { display: flex !important; gap: 2px !important; margin-right: -8px; } .law a { display: grid; place-items: center; min-height: 44px; padding: 0 8px; color: var(--cyan); font-size: 15px; font-weight: 600; } .law a:hover { color: #fff; }

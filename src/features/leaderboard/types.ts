@@ -2,10 +2,10 @@ import type { SportTeam } from "@/domain/matches";
 import type { GameId } from "@/features/games/types";
 
 /** Which board is on screen. Drives the score unit and the filter row. */
-export type LeaderboardType = "matches" | "fantasy" | "games";
+export type LeaderboardType = "matches" | "scoreline" | "fantasy" | "games";
 
-/** The tournament board ranks either players or the teams they back. */
-export type MatchesBoard = "teams" | "players";
+/** A league's board ranks either players or the teams they back, and Scoreline's everybody or only your friends. */
+export type MatchesBoard = "teams" | "players" | "friends";
 
 /** How far back the tournament board counts. */
 export type TournamentScope = "weekly" | "season" | "allTime";

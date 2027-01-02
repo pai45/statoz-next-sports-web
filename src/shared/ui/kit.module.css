@@ -48,6 +48,8 @@
 .page :where(button), .dialog :where(button) { cursor: pointer; touch-action: manipulation; }
 .width { display: flex; flex: 1; flex-direction: column; width: min(46rem, 100% - 24px); margin-inline: auto; padding: 14px 0 44px; }
 .width[data-wide] { width: min(72rem, 100% - 24px); }
+/* The margins of Matches, Quiz and the Shop. */
+@media (min-width: 600px) { .width[data-wide] { width: min(72rem, 100% - 2 * var(--ds-dashboard-gutter)); } }
 /* One message and its button, a little above the middle. */
 .page[data-center] .width { align-items: center; justify-content: center; gap: 18px; width: min(26rem, 100% - 40px); padding-bottom: 14vh; text-align: center; }
 

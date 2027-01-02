@@ -9,8 +9,6 @@ import {
   pointOptions,
   quizMaxReward,
   raceMarker,
-  scorelineContestPrizes,
-  scorelineQuizEntryFee,
   type FootballRecord,
   type MatchPredictionLeaderboardEntry,
   type PredictionQuiz,
@@ -22,7 +20,7 @@ import {
 import { matchDetailRivals } from "../detail-rivals";
 import { f1RaceReports } from "../details/f1";
 import { espnScoreboardFor } from "../espn";
-import { buildFootballQuiz, questionBackground, quizSeed } from "./football-bank";
+import { questionBackground, quizSeed } from "./football-bank";
 
 /**
  * The prediction quiz sets behind every fixture's PREDICT tab.
@@ -40,22 +38,19 @@ import { buildFootballQuiz, questionBackground, quizSeed } from "./football-bank
 
 function withMeta(
   base: Pick<PredictionQuiz, "matchId" | "questions">,
-  meta: { id?: string; title: string; subtitle: string; entryFee?: number },
+  meta: { id?: string; title: string; subtitle: string },
 ): PredictionQuiz {
-  const entryFee = meta.entryFee ?? 0;
   const quiz: PredictionQuiz = {
     id: meta.id ?? "main",
     matchId: base.matchId,
     title: meta.title,
     subtitle: meta.subtitle,
     questions: base.questions,
-    entryFee,
+    entryFee: 0,
   };
   return {
     ...quiz,
-    prizeLabel: entryFee > 0
-      ? `${scorelineContestPrizes.join(" / ")} Oz prize pool`
-      : `${quizMaxReward(quiz)} XP available`,
+    prizeLabel: `${quizMaxReward(quiz)} XP available`,
   };
 }
 
@@ -63,15 +58,16 @@ function mcq(id: string, text: string, options: string[], reward: number): QuizQ
   return { id, text, options, type: "multipleChoice", reward, backgroundAsset: questionBackground(id) };
 }
 
+/** Scoreline's one question. 50 XP a point: 150 for the exact score, 100 for the right result. */
+const fullTimeScore: QuizQuestion = {
+  id: "exact_score", text: "Predict the full-time score", options: [], type: "exactScore", reward: 150, backgroundAsset: questionBackground("exact_score"),
+};
+
 function footballQuizzes(match: SportMatch): PredictionQuiz[] {
   const home = match.home.name;
   const away = match.away.name;
   return [
-    withMeta(buildFootballQuiz(match.id, home, away), {
-      title: "Scoreline Quiz",
-      subtitle: "Final score and scoring market",
-      entryFee: scorelineQuizEntryFee,
-    }),
+    withMeta({ matchId: match.id, questions: [fullTimeScore] }, { title: "Scoreline", subtitle: "Call the full-time score" }),
     withMeta(
       {
         matchId: match.id,
@@ -287,10 +283,15 @@ function resolveTennis(question: QuizQuestion, match: SportMatch): number | null
 
 /* ---- The crowd ------------------------------------------------------------- */
 
+/** How a hundred players spread over the scores, the home side first. What nobody is listed for, hardly anybody calls. */
+const usualScores: [home: number, away: number, share: number][] = [
+  [2, 1, 18], [1, 1, 16], [1, 0, 14], [2, 0, 11], [1, 2, 9], [3, 1, 8], [0, 1, 8], [0, 0, 7], [0, 2, 5], [3, 0, 5], [2, 2, 4], [3, 2, 2], [1, 3, 2], [0, 3, 1], [2, 3, 1],
+];
+
 /**
  * Aggregate votes for one question, seeded so the same question always shows
- * the same crowd. An exact-score question polls the settled scoreline plus the
- * four scorelines a crowd always backs.
+ * the same crowd. It never looks at the result: a score asked about before the
+ * match must not stand out because it will come true.
  */
 export function votesForQuestion(
   matchId: string,
@@ -301,18 +302,8 @@ export function votesForQuestion(
   const totals: Record<number, number> = {};
 
   if (question.type === "exactScore") {
-    const correct = question.settledHomeScore != null && question.settledAwayScore != null
-      ? ScoreAnswer.encode(question.settledHomeScore, question.settledAwayScore)
-      : null;
-    const scores = [
-      ...(correct == null ? [] : [correct]),
-      ScoreAnswer.encode(1, 0),
-      ScoreAnswer.encode(1, 1),
-      ScoreAnswer.encode(2, 1),
-      ScoreAnswer.encode(0, 0),
-    ];
-    scores.forEach((score, index) => {
-      if (totals[score] == null) totals[score] = 28 + ((seed + index * 23) % 72);
+    usualScores.forEach(([home, away, share], index) => {
+      totals[ScoreAnswer.encode(home, away)] = share * 10 + ((seed + index * 23) % (share * 3));
     });
     return { questionId: question.id, totals };
   }
@@ -332,9 +323,8 @@ export function votesForQuestion(
  * The app's roster carries the player as a permanent seed at index 0, which the
  * cubit then overwrites with their real result. The web has a real profile
  * instead, so this returns the rivals alone and the store splices the player in
- * once their card is settled — but the points curve is the app's, untouched,
- * because the Scoreline contest ranks the player against these numbers for
- * real coin prizes.
+ * once their card is settled — but the points curve is the app's, untouched.
+ * Scoreline has a field of its own (src/features/scoreline/field.ts).
  */
 export function matchBoardRivals(
   matchId: string,

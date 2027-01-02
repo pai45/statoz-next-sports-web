@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 
 import { Chase } from "./stage";
-import styles from "./who-are-ya.module.css";
+import styles from "./coach.module.css";
 
 /**
- * The practice round's coach, as games do it: the real board goes dark except
+ * The coach of a practice round, as games do it: the real board goes dark except
  * for the one thing to look at, with a line about it.
  */
 export type Spot = {
@@ -17,6 +17,8 @@ export type Spot = {
   way: "press" | "next" | "free";
   /** Has close neighbours, which must stay dark. */
   tight?: boolean;
+  /** Say it underneath, for something so high up that the line would cover the way out. */
+  below?: boolean;
 };
 
 /** Room between the lit thing and the dark. Tiles and faces stand closer together than that. */
@@ -28,6 +30,7 @@ export function Coach({ spot, onNext }: { spot: Spot | null; onNext: () => void 
   const bubble = useRef<HTMLParagraphElement>(null);
   const target = spot?.target;
   const room = spot?.tight ? tightMargin : margin;
+  const under = spot?.below ?? false;
 
   // Followed frame by frame: the board moves under the light when the keyboard opens or the plate grows.
   useEffect(() => {
@@ -54,7 +57,7 @@ export function Coach({ spot, onNext }: { spot: Spot | null; onNext: () => void 
       const middle = (left + right) / 2;
       const start = Math.max(8, Math.min(middle - width / 2, frameBox.width - width - 8));
       // Above, else below. With the keyboard up there may only be the strip at the top, or no room at all.
-      const above = top - height - 14 >= 4 || bottom + height + 14 > frameBox.height;
+      const above = (!under && top - height - 14 >= 4) || bottom + height + 14 > frameBox.height;
       element.toggleAttribute("data-quiet", above && top < height + 4);
       const set = (name: string, value: number) => element.style.setProperty(name, `${Math.round(value)}px`);
       set("--l", left);
@@ -68,7 +71,7 @@ export function Coach({ spot, onNext }: { spot: Spot | null; onNext: () => void 
     };
     follow();
     return () => cancelAnimationFrame(frame);
-  }, [target, room]);
+  }, [target, room, under]);
 
   return (
     <div ref={layer} className={styles.coach} data-idle={spot === null || undefined}>

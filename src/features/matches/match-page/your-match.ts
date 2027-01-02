@@ -1,7 +1,8 @@
 import type { SportMatch } from "@/domain/matches";
 import {
   applyMultiplier,
-  isContestQuiz,
+  isScoreline,
+  rewardFor,
   type AnswerMark,
   type PredictionQuiz,
   type QuizMarker,
@@ -50,7 +51,7 @@ export function yourQuiz(match: SportMatch, quiz: PredictionQuiz, prediction: Us
     if (!told) return { ...base, mark: state === "ready" ? "sealed" : "in" };
     // A result is only ever shown here once the player has revealed it, or while the match is still on.
     const track = marker && !question.forcedVoid ? marker.track(quiz.id, question, picked) : { mark: "unknown" as const };
-    if (track.mark === "right" || track.mark === "on") xp += applyMultiplier(question.reward, prediction?.multipliersByQuestion[question.id]);
+    if (track.mark === "right" || track.mark === "on") xp += applyMultiplier(rewardFor(question, picked, marker!.answer(quiz.id, question)), prediction?.multipliersByQuestion[question.id]);
     return { ...base, ...track };
   });
   const marked = answers.filter((answer) => answer.mark !== "unknown");
@@ -72,7 +73,7 @@ export type YourMatch = {
   good: number;
   total: number;
   xp: number;
-  /** The quiz whose board the player is ranked on: the contest when it was entered. */
+  /** The quiz whose board the player is ranked on. Scoreline has its own, over every match. */
   ranked?: YourQuiz;
   ready?: YourQuiz;
 };
@@ -89,7 +90,7 @@ export function yourMatch(quizzes: YourQuiz[]): YourMatch {
     good: sum((entry) => entry.good),
     total: sum((entry) => entry.total),
     xp: sum((entry) => entry.xp),
-    ranked: told.find((entry) => isContestQuiz(entry.quiz)) ?? told[0],
+    ranked: told.find((entry) => !isScoreline(entry.quiz)),
     ready: has("ready"),
   };
 }

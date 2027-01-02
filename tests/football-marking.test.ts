@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { ScoreAnswer, answerLabel, footballAnswer, settledAnswerFor, trackFootballAnswer, type FootballRecord } from "../src/domain/predictions";
+import { ScoreAnswer, answerLabel, footballAnswer, rewardFor, settledAnswerFor, trackFootballAnswer, type FootballRecord } from "../src/domain/predictions";
 import { allMockMatchIds, footballRecordFor, matchById, quizzesForMatch } from "../src/mocks/matches";
 
 const football = allMockMatchIds.map((id) => matchById(id)!).filter((match) => match.sport === "football");
@@ -44,12 +44,12 @@ test("a match not finished yet carries no answers", () => {
 });
 
 test("Chelsea 3-0 Liverpool marks from its goals and cards", () => {
-  assert.deepEqual(answers("401879213", "main"), ["3 - 0", "Chelsea", "16 - 30 min", "True"]);
+  assert.deepEqual(answers("401879213", "main"), ["3 - 0"]);
   assert.deepEqual(answers("401879213", "events"), ["Chelsea", "Chelsea", "Yes"]);
 });
 
 test("a goalless draw has no first scorer", () => {
-  assert.deepEqual(answers("mls_ne_tor", "main"), ["0 - 0", "Draw", "False", "10 - 14"]);
+  assert.deepEqual(answers("mls_ne_tor", "main"), ["0 - 0"]);
   assert.deepEqual(answers("mls_ne_tor", "events"), ["Draw", "No goal", "No"]);
 });
 
@@ -79,7 +79,9 @@ test("an answer is decided at the event that decided it", () => {
   assert.deepEqual(track("first_goal_window_mcq", 1), { mark: "wrong", at: "31'" });
   assert.deepEqual(track("q3", 1), { mark: "wrong", at: "60'" });
   assert.deepEqual(track("halftime_leader_mcq", 0), { mark: "wrong", at: "HT" });
-  assert.deepEqual(track("exact_score", ScoreAnswer.encode(2, 0)), { mark: "wrong", at: "31'" });
+  // A score is right with the right result, so nothing but full time decides it.
+  assert.deepEqual(track("exact_score", ScoreAnswer.encode(2, 0)), { mark: "right", at: "FT" });
+  assert.deepEqual(track("exact_score", ScoreAnswer.encode(1, 1)), { mark: "wrong", at: "FT" });
   assert.deepEqual(track("match_result_mcq", 0), { mark: "right", at: "FT" });
 });
 
@@ -88,6 +90,7 @@ test("a live answer is on or off until something settles it", () => {
   assert.equal(track("match_result_mcq", 2, live).mark, "on");
   assert.equal(track("match_result_mcq", 0, live).mark, "off");
   assert.equal(track("exact_score", 201, live).mark, "off");
+  assert.equal(track("exact_score", 0, live).mark, "on");
   assert.deepEqual(track("both_teams_to_score", 0, live), { mark: "right", at: "45'+2'" });
   assert.equal(track("match_three_or_more_goals", 0, live).mark, "off");
   assert.equal(track("q2", 0, { ...live, log: null }).mark, "unknown");
@@ -107,6 +110,6 @@ test("following a finished match agrees with settling it, for every option", () 
   for (const match of football.filter((entry) => entry.status === "finished")) for (const quiz of quizzesForMatch(match)) for (const question of quiz.questions) {
     const right = settledAnswerFor(question)!;
     const picks = question.options.length ? question.options.map((_, index) => index) : [right, 0, 101, 909];
-    for (const picked of picks) assert.equal(trackFootballAnswer(footballRecordFor(match)!, quiz.id, question, picked).mark, picked === right ? "right" : "wrong", `${match.id} ${question.id} ${picked}`);
+    for (const picked of picks) assert.equal(trackFootballAnswer(footballRecordFor(match)!, quiz.id, question, picked).mark, rewardFor(question, picked, right) > 0 ? "right" : "wrong", `${match.id} ${question.id} ${picked}`);
   }
 });

@@ -1,0 +1,12 @@
+/* The size comes from the card they stand in, not from the screen: on a tablet that card is narrow. */
+.dials { container-type: inline-size; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 12px; }
+.dials li { --size: min(29cqi, 132px); min-width: 0; }
+.one { display: grid; align-content: start; justify-items: center; gap: 4px; text-align: center; }
+.dial { position: relative; display: grid; place-items: center; width: var(--size); aspect-ratio: 1; margin-bottom: 8px; }
+.dial svg { position: absolute; inset: 0; overflow: visible; fill: none; stroke: #33415f; stroke-width: 7; stroke-linejoin: round; }
+.dial path + path { stroke: var(--tone); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tone) 60%, transparent)); }
+.dial b { font: 800 calc(var(--size) * .24)/1 var(--ds-font-display); } .dial small { font-size: .55em; }
+.one strong { font-size: 16px; font-weight: 700; line-height: 1.2; } .one > small { color: #b6c2d4; font-size: 14px; line-height: 1.25; }
+a.one { transition: filter .18s; } a.one:hover { filter: brightness(1.22); } a.one:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+a.one:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+@container (max-width: 380px) { .one strong { font-size: 15px; } }

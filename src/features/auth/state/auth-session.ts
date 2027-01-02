@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 import type { AuthSessionSnapshot, AuthStatus } from "../types";
+import { withGuestPlays } from "./guest-plays";
 
 const storageKey = "statoz.next.sports-web.auth.v2";
 const accountDirectoryKey = "statoz.next.sports-web.accounts.v1";
@@ -21,9 +22,10 @@ const quizKeys = [
   "statoz.next.sports-web.duels.v1",
 ] as const;
 
-/* Every browser-local record that belongs to a player. Keeping this list here
- * lets the lightweight local auth shim switch accounts without forcing each
- * feature store to know about authentication. */
+/* Every browser-local record that belongs to a player: a new store goes on this
+ * list, or a guest sees it after the player has logged out. Keeping it here lets the
+ * lightweight local auth shim switch accounts without forcing each feature
+ * store to know about authentication. */
 const playerStorageKeys = [
   "statoz.next.sports-web.profile.v1",
   "statoz.next.sports-web.economy.v1",
@@ -52,9 +54,14 @@ const playerStorageKeys = [
   "statoz.next.sports-web.referrals.v1",
   "statoz.next.sports-web.invites.v1",
   "statoz.next.sports-web.friend-duels.v1",
+  "statoz.next.sports-web.grandprix.v1",
+  "statoz.next.sports-web.matchcircle.v1",
+  "statoz.next.sports-web.shop-day.v1",
   ...quizKeys,
 ] as const;
-/** What a guest has when they first log in moves in with them: the days of their streak, and the quizzes behind them. */
+/** What the visit holds because of who the player is: Trending picks its cards by their clubs. */
+const visitKeys = ["statoz.next.sports-web.trending.v1"];
+/** What a guest has when they log in moves in with them: the days of their streak, and the quizzes behind them. */
 const guestKeys: readonly string[] = [streakKey, ...quizKeys];
 
 const snapshots: Record<Exclude<AuthStatus, "authenticated">, AuthSessionSnapshot> = {
@@ -123,6 +130,24 @@ function readActiveDataOwner(): string | null {
   }
 }
 
+/** Puts every record away under the name of its owner, and leaves the browser as a first visit finds it. A guest's have no owner and are gone. */
+function putAway(owner: string | null): void {
+  for (const key of playerStorageKeys) {
+    const raw = window.localStorage.getItem(key);
+    // Taken out before it is put away, so a full browser has the room.
+    window.localStorage.removeItem(key);
+    if (!owner) continue;
+    if (raw === null) window.localStorage.removeItem(accountBackupKey(owner, key));
+    else window.localStorage.setItem(accountBackupKey(owner, key), raw);
+  }
+  window.localStorage.removeItem(activeDataOwnerKey);
+  try {
+    for (const key of visitKeys) window.sessionStorage.removeItem(key);
+  } catch {
+    // Nothing was kept for the visit.
+  }
+}
+
 function switchPlayerData(nextEmail: string): void {
   const previousEmail = readActiveDataOwner();
   if (previousEmail === nextEmail) return;
@@ -131,19 +156,10 @@ function switchPlayerData(nextEmail: string): void {
     // Without an owner the records are a guest's, who is told that logging in keeps the streak.
     // Nothing that holds coins or cards moves in, so none can be paid out twice.
     const fromGuest = new Map(previousEmail ? [] : guestKeys.map((key) => [key, window.localStorage.getItem(key)]));
-    if (previousEmail) {
-      for (const key of playerStorageKeys) {
-        const raw = window.localStorage.getItem(key);
-        const backupKey = accountBackupKey(previousEmail, key);
-        if (raw === null) window.localStorage.removeItem(backupKey);
-        else window.localStorage.setItem(backupKey, raw);
-      }
-    }
-
+    putAway(previousEmail);
     for (const key of playerStorageKeys) {
-      const raw = window.localStorage.getItem(accountBackupKey(nextEmail, key)) ?? fromGuest.get(key) ?? null;
-      if (raw === null) window.localStorage.removeItem(key);
-      else window.localStorage.setItem(key, raw);
+      const raw = withGuestPlays(window.localStorage.getItem(accountBackupKey(nextEmail, key)), fromGuest.get(key) ?? null);
+      if (raw !== null) window.localStorage.setItem(key, raw);
     }
     window.localStorage.setItem(activeDataOwnerKey, nextEmail);
   } catch {
@@ -210,6 +226,11 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
+/** Who is playing, for a store that starts a player with something a guest does not get. */
+export function readAuthSession(): AuthSessionSnapshot {
+  return typeof window === "undefined" ? snapshots.hydrating : getSnapshot();
+}
+
 export function useAuthSession(): AuthSessionSnapshot {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
@@ -259,29 +280,41 @@ export function copyPlayerData(): Record<string, unknown> {
 export function deletePlayer(): void {
   const { email } = getSnapshot();
   if (!email) return;
+  signOut();
   try {
-    for (const key of playerStorageKeys) {
-      window.localStorage.removeItem(key);
-      window.localStorage.removeItem(accountBackupKey(email, key));
-    }
-    window.localStorage.removeItem(activeDataOwnerKey);
+    for (const key of playerStorageKeys) window.localStorage.removeItem(accountBackupKey(email, key));
   } catch {
     // Nothing was kept where nothing can be kept.
   }
   const accounts = readDirectory();
   delete accounts[email];
   writeDirectory(accounts);
-  signOut();
 }
 
+/** Logs the player out. Their records wait for them under their own name; whoever uses the browser next finds none. */
 export function signOut(): void {
+  const owner = readActiveDataOwner() ?? getSnapshot().email;
   memoryRaw = null;
   try {
+    // First the login: another open tab would take a player without records for a new one, and write some.
     window.localStorage.removeItem(storageKey);
+    if (owner) putAway(owner);
   } catch {
     // The in-memory fallback is already cleared.
   }
   cachedRaw = undefined;
   notifyPlayerStores();
   notify();
+}
+
+if (typeof window !== "undefined") {
+  // Logging out used to leave the records lying open. A browser that still has them like that puts them away now.
+  try {
+    const owner = readActiveDataOwner();
+    if (owner && !getSnapshot().isAuthenticated) putAway(owner);
+  } catch {
+    // Nothing is kept where nothing can be kept.
+  }
+  // Another tab logged in or out: a store may hold something that was never written down, so all of them look again.
+  window.addEventListener?.("storage", (event) => { if (event.key === storageKey) notifyPlayerStores(); });
 }

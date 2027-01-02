@@ -1,5 +1,5 @@
 import { positionMaxPayout, positionIsFinal, type PickMarket, type PickPosition } from "./market";
-import { settledAnswerFor, type PredictionQuiz, type UserPrediction } from "./quiz";
+import { rewardFor, settledAnswerFor, type PredictionQuiz, type UserPrediction } from "./quiz";
 
 /** Display a known result before claim without crediting coins or mutating a ticket. */
 export function pickCardResult(market: PickMarket, position: PickPosition) {
@@ -20,6 +20,6 @@ export function predictionCardVerdicts(quiz: PredictionQuiz, prediction: UserPre
     const answer = prediction.answers[question.id];
     if (answer == null) return "unanswered";
     if (prediction.status !== "settled" || settledAnswerFor(question) == null) return "pending";
-    return answer === settledAnswerFor(question) ? "correct" : "wrong";
+    return rewardFor(question, answer, settledAnswerFor(question)) > 0 ? "correct" : "wrong";
   });
 }

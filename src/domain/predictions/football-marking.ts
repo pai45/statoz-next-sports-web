@@ -1,7 +1,7 @@
 import type { MatchDetailScoreboard, MatchDetailStat, SportMatch } from "@/domain/matches";
 
 import { atLeast, atTheEnd, buckets, leader, markerFrom, none, sum, yes, type AnswerTrack, type Pair, type QuizMarker, type Rule as AnyRule, type Side } from "./marking";
-import { ScoreAnswer, type QuizQuestion } from "./quiz";
+import { ScoreAnswer, scorelinePoints, type QuizQuestion } from "./quiz";
 
 /** Marks football quiz answers from the goals, the cards and the published figures. */
 
@@ -138,10 +138,8 @@ const bankRules: Record<string, Rule> = {
   exact_score: {
     stands: (moment) => ScoreAnswer.encode(moment.goals.home, moment.goals.away),
     fixed: (moment) => moment.over,
-    open: (moment, answer) => {
-      const called = ScoreAnswer.decode(answer);
-      return called.home >= moment.goals.home && called.away >= moment.goals.away;
-    },
+    // The right result earns too, and that can come back until the last minute.
+    right: (stands, answer) => scorelinePoints(answer, stands) > 0,
   },
   match_result_mcq: result(["home", "away", null]),
   match_ends_in_draw: atTheEnd((moment) => yes(leader(moment.goals) === null)),

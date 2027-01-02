@@ -4,6 +4,7 @@
  *   faces     /assets/shop/portraits/<sport>/<name>.*  ->  /assets/shop/faces/<sport>/<name>.webp    320 wide
  *   banners   /assets/shop/banners/<name>.*            ->  /assets/shop/banners/<stage|card>/<name>.webp
  *   coins     /assets/shop/coins/<name>.png            ->  /assets/shop/coins/<name>.webp
+ *   the coin  /assets/onboarding/coin.webp             ->  /assets/oz-coins/on-gold.webp             on the gold button
  *
  * It also paints the banners that have no artwork of their own: three from the
  * sport grounds, two drawn here.
@@ -44,7 +45,11 @@ ${Array.from({ length: 70 }, (_, i) => { const x = (i * 733) % W, y = (i * 397) 
 
 /** [what to read, where it goes, what to do to it] */
 const jobs = [];
-const add = (from, to, make) => { if (force || !fs.existsSync(to)) jobs.push(async () => { fs.mkdirSync(path.dirname(to), { recursive: true }); await make(sharp(from, { density: 120 })).toFile(to); }); };
+const add = (from, to, make) => { if (force || !fs.existsSync(to)) jobs.push(async () => { fs.mkdirSync(path.dirname(to), { recursive: true }); await (await make(sharp(from, { density: 120 }))).toFile(to); }); };
+
+/* Gold on gold: brighter than the button, with a dark edge and its shadow under it, so it lies on top without a box round it. */
+add(path.join(shop, "../onboarding/coin.webp"), path.join(shop, "../oz-coins/on-gold.webp"), (image) => image.resize(112, 112).modulate({ brightness: 1.1, saturation: 1.12 }).linear(1.16, -10).toBuffer().then((coin) =>
+  sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter><circle cx="64" cy="67" r="57" fill="#5a2c00" opacity=".75" filter="url(#soft)"/><circle cx="64" cy="62" r="59.500" fill="#5f2f00"/></svg>`)).composite([{ input: coin, left: 8, top: 6 }]).webp({ quality: 88 })));
 
 for (const sport of fs.readdirSync(path.join(shop, "portraits"))) {
   for (const name of files(path.join(shop, "portraits", sport))) add(path.join(shop, "portraits", sport, name), path.join(shop, "faces", sport, `${bare(name)}.webp`), (image) => image.resize({ width: 320, withoutEnlargement: true }).webp({ quality: 78 }));

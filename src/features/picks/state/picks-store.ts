@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 
 import { outcomeFor, positionMaxPayout, isValidStake, stakeLimit, type PickMarket, type PickMarketStatus, type PickMarketType, type PickPosition } from "@/domain/predictions";
 import type { Sport } from "@/domain/sports";
+import { readAuthSession } from "@/features/auth/state/auth-session";
 import { readEconomy, settleCoinReward, spendCoins } from "@/features/economy";
 import { recordStreakActivity } from "@/features/streaks/activity";
 
@@ -25,7 +26,9 @@ const listeners = new Set<() => void>();
 const serverSnapshot: PicksSnapshot = Object.freeze({ version: 1, hydrated: false, positions: [], typeFilter: "all", sportFilter: "all", leagueFilter: "all", statusFilter: "open", sort: "start" });
 let current: PicksSnapshot | null = null;
 
+/** What a new player starts with. A guest has no picks, so they get none of these. */
 function seededPositions(): PickPosition[] {
+  if (!readAuthSession().isAuthenticated) return [];
   return [
     seed("demo-live", "ipl_pjk_rcb_winner", "rcb", 112, 2, "live"),
     seed("demo-unresolved", "ipl_opener_50", "yes", 124, 2, "unresolved"),
@@ -80,9 +83,10 @@ function write(next: PicksSnapshot): PicksSnapshot {
 function setFilters(patch: Partial<Pick<PicksSnapshot, "typeFilter" | "sportFilter" | "leagueFilter" | "statusFilter" | "sort">>): void { current = { ...getSnapshot(), ...patch }; notify(); }
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
-  if (listeners.size === 1 && typeof window !== "undefined") window.addEventListener("storage", onStorage);
-  return () => { listeners.delete(listener); if (!listeners.size && typeof window !== "undefined") window.removeEventListener("storage", onStorage); };
+  return () => { listeners.delete(listener); };
 }
+// It keeps what it has read, and the player can change while no page shows it, so it always listens.
+if (typeof window !== "undefined") window.addEventListener?.("storage", onStorage);
 function onStorage(event: StorageEvent): void { if (event.key === storageKey || event.key === null) { current = load(); notify(); } }
 
 export function usePicks(): PicksSnapshot { return useSyncExternalStore(subscribe, getSnapshot, () => serverSnapshot); }

@@ -69,9 +69,7 @@ refuses to run, because it would put the old art back.
 ## Text over a room
 
 A room shows at full strength, so text must not sit straight on it. Give a line
-its own plate, as the Grid hint and the Connections "Mistakes" row have. A screen
-with words all the way down, such as a result or an archive, sets `data-quiet` on
-its root and the room dims behind it.
+its own plate, as the Grid hint and the Connections tiles have.
 
 ## Adding a quiz
 

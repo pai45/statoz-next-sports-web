@@ -10,6 +10,7 @@ import { AdSlot } from "@/features/ads";
 import { labelFor, SportHubTabs } from "@/features/matches/components/sport-hub-tabs";
 import { gameRegistry, sportForGame } from "@/mocks/games";
 import { publicAsset } from "@/shared/config";
+import { useEntrance, useLateEntrance } from "@/shared/hooks";
 
 import { useDailyBoard } from "../daily/daily-status";
 import { useDailyCountdown, useDayKey } from "../daily/use-countdown";
@@ -48,7 +49,7 @@ export function QuizHub({ sport }: { sport: Sport | null }) {
   };
 
   return (
-    <div className={styles.hub} data-quiz-hub>
+    <div className={styles.hub} data-quiz-hub data-enter={useEntrance()}>
       <div className={styles.hall} data-trending={sport === null || undefined} style={{ "--world": `url("${publicAsset(`/assets/backgrounds/hub/${sport ?? "trending"}-wide.svg`)}")` } as CSSProperties} aria-hidden />
       <h1 className="sr-only">{sport ? `${labelFor(sport)} quizzes` : "Quizzes"}</h1>
       <SportHubTabs selected={sport} sports={sportOrder} onSelect={(next) => router.push(hubHref(next), { scroll: false })} aside={<NewGamesIn />} />
@@ -77,10 +78,10 @@ export function QuizHub({ sport }: { sport: Sport | null }) {
 function Stage({ title, accent, games, across, children }: { title?: string; accent?: string; games: GameId[]; across: number; children: (game: GameId) => ReactNode }) {
   const id = useId();
   return (
-    <section className={styles.stage} aria-labelledby={title ? id : undefined} style={{ "--game": accent, "--across": across } as CSSProperties}>
+    <section ref={useLateEntrance(`quiz:${title ?? games[0]}`)} className={styles.stage} aria-labelledby={title ? id : undefined} style={{ "--game": accent, "--across": across } as CSSProperties}>
       {title ? <h2 id={id}>{title}</h2> : null}
       <ul data-row={title ? (games.length > 2 ? "long" : "short") : undefined}>
-        {games.map((game) => <li key={game}>{children(game)}</li>)}
+        {games.map((game, index) => <li key={game} style={{ "--i": Math.min(index, 7) } as CSSProperties}>{children(game)}</li>)}
       </ul>
     </section>
   );

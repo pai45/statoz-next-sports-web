@@ -271,8 +271,7 @@ test("reveal cards keep matchup identity and expose a single reveal action", () 
 });
 
 test("quiz launch cards omit the question, entry and prize tags while retaining their action and identity", () => {
-  const quiz = quizzesForMatch(cardFixture).find(quiz => quiz.entryFee > 0)!;
-  assert.ok(quiz);
+  const quiz = { ...quizzesForMatch(cardFixture)[0], title: "Scoreline Quiz", entryFee: 25 };
   const now = Date.parse(cardFixture.kickoff) - 60_000;
   const html = renderToStaticMarkup(<QuizHubCard match={cardFixture} quiz={quiz} index={1} prediction={undefined} coins={1000} now={now} onOpen={() => {}} onBlocked={() => {}}/>);
   const text = html.replace(/<[^>]*>/g, "");

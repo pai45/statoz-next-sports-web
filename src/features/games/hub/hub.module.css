@@ -95,4 +95,31 @@
   .name { font-size: 15px; }
   .ad { width: auto; margin-inline: 12px; }
 }
+
+/*
+ * Coming in (shared/hooks/use-entrance.ts): the house lights come up on the
+ * arena, a row's name flickers on, and its podiums are lit one after another.
+ * On each the light falls, the game rises into it, and the coin flips over at
+ * its foot. Nothing waits to be pressed.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .stage:nth-of-type(2) { --late: 140ms; } .stage:nth-of-type(3) { --late: 220ms; }
+  .stage li { --at: calc(var(--late, 0ms) + var(--i, 0) * 65ms); }
+  .hub[data-enter] .hall::before { animation: show .7s ease-out backwards; }
+  .hub[data-enter] .stage h2 { animation: flicker .42s var(--late, 0ms) linear backwards; }
+  .hub[data-enter] .spot::before { transform-origin: 50% 0; animation: fall .3s var(--at) cubic-bezier(.3, .7, .3, 1) backwards; }
+  .hub[data-enter] .spot::after { animation: pool .4s calc(var(--at) + 160ms) ease-out backwards; }
+  .hub[data-enter] .art { animation: rise .5s calc(var(--at) + 90ms) cubic-bezier(.2, 1.35, .4, 1) backwards; }
+  .hub[data-enter] .coin { animation: flip .46s calc(var(--at) + 260ms) cubic-bezier(.2, 1.3, .4, 1) backwards; }
+  .hub[data-enter] .podium > :is(.name, .logo, .sub) { animation: show .3s calc(var(--at) + 240ms) ease-out backwards; }
+  /* Not scrolled to yet: the stage is dark. */
+  .hub[data-enter] [data-wait] :is(h2, .podium) { opacity: 0; }
+  .hub[data-enter] [data-wait] :is(h2, .art, .coin, .name, .logo, .sub), .hub[data-enter] [data-wait] .spot::before, .hub[data-enter] [data-wait] .spot::after { animation: none; }
+}
+@keyframes show { from { opacity: 0; } }
+@keyframes flicker { 0% { opacity: 0; } 22% { opacity: .9; } 40% { opacity: .35; } 62%, 100% { opacity: 1; } }
+@keyframes fall { from { opacity: 0; transform: scaleY(.25); } }
+@keyframes pool { from { opacity: 0; transform: scale(.35); } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.92); } }
+@keyframes flip { from { opacity: 0; transform: perspective(240px) rotateY(-180deg) scale(.5); } }
 @media (prefers-reduced-motion: reduce) { .art, .coin i { transition: none; } .podium:hover .art { translate: none; } }

@@ -8,6 +8,7 @@ import {
   defaultPredictionQuizId,
   isContestQuiz,
   isQuizSettleable,
+  isScoreline,
   predictionStorageKey,
   scorableCount,
   scorelineContestPrizeFor,
@@ -20,6 +21,7 @@ import {
   type UserPrediction,
 } from "@/domain/predictions";
 import type { SportMatch } from "@/domain/matches";
+import { readAuthSession } from "@/features/auth/state/auth-session";
 import { readEconomy, settleCoinReward, spendCoins } from "@/features/economy";
 import { recordStreakActivity } from "@/features/streaks/activity";
 import { matchById, matchBoardRivals, quizzesForMatch } from "@/mocks/matches";
@@ -69,22 +71,26 @@ const listeners = new Set<() => void>();
  * settled positions.
  */
 const finishedMatchIds = ["fifa_fra_eng_result", "401909452"];
+/** The day before, so Scoreline has a second result to reveal: 2-0 called, 3-0 in the end. */
+const finishedCalls: Record<string, number> = { "401879213": ScoreAnswer.encode(2, 0) };
 const liveMatchId = "401878753";
 const liveCards: Record<string, Pick<UserPrediction, "answers" | "multipliersByQuestion">> = {
   main: {
-    answers: { exact_score: ScoreAnswer.encode(1, 2), match_result_mcq: 1, first_goal_window_mcq: 1, team_yellow_card_b: 0 },
-    multipliersByQuestion: { match_result_mcq: "x2" },
+    answers: { exact_score: ScoreAnswer.encode(1, 2) },
+    multipliersByQuestion: {},
   },
   events: { answers: { q1: 1, q2: 1, q3: 1 }, multipliersByQuestion: { q2: "x2" } },
 };
 /** Raised when a demo card is added, so a browser that already has entries gets it too. */
-const seedVersion = 3;
+const seedVersion = 4;
 
 /** A match every new player starts with a card on, not one they predicted themselves. */
-export const isExampleCard = (matchId: string) => matchId === liveMatchId || finishedMatchIds.includes(matchId);
+export const isExampleCard = (matchId: string) => matchId === liveMatchId || finishedMatchIds.includes(matchId) || matchId in finishedCalls;
 
+/** What a new player starts with. A guest has entered nothing, so they get none of these. */
 function seededPredictions(): Record<string, UserPrediction> {
-  return Object.assign(liveSeeds(), ...finishedMatchIds.map(finishedSeed));
+  if (!readAuthSession().isAuthenticated) return {};
+  return Object.assign(liveSeeds(), ...[...finishedMatchIds, ...Object.keys(finishedCalls)].map(finishedSeed));
 }
 
 function liveSeeds(): Record<string, UserPrediction> {
@@ -104,6 +110,10 @@ function finishedSeed(matchId: string): Record<string, UserPrediction> {
   const answers: Record<string, number> = {};
   quiz.questions.forEach((question, index) => {
     const actual = settledAnswerFor(question);
+    if (matchId in finishedCalls) {
+      answers[question.id] = finishedCalls[matchId];
+      return;
+    }
     // The first two are called right, the rest are near misses — a card worth
     // revealing rather than a perfect one.
     if (actual != null && index < 2) {
@@ -124,7 +134,7 @@ function finishedSeed(matchId: string): Record<string, UserPrediction> {
       matchId: match.id,
       quizId: quiz.id,
       answers,
-      multipliersByQuestion: { [quiz.questions[0]?.id ?? "q1"]: "x2" },
+      multipliersByQuestion: isScoreline(quiz) ? {} : { [quiz.questions[0]?.id ?? "q1"]: "x2" },
       submittedAt: match.kickoff,
       status: "locked",
       rewardEarned: 0,
@@ -209,16 +219,10 @@ function onStorage(event: StorageEvent): void {
 
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
-  if (listeners.size === 1 && typeof window !== "undefined") {
-    window.addEventListener("storage", onStorage);
-  }
-  return () => {
-    listeners.delete(listener);
-    if (listeners.size === 0 && typeof window !== "undefined") {
-      window.removeEventListener("storage", onStorage);
-    }
-  };
+  return () => { listeners.delete(listener); };
 }
+// It keeps what it has read, and the player can change while no page shows it, so it always listens.
+if (typeof window !== "undefined") window.addEventListener?.("storage", onStorage);
 
 export function usePredictions(): PredictionsSnapshot {
   return useSyncExternalStore(subscribe, getSnapshot, () => serverSnapshot);

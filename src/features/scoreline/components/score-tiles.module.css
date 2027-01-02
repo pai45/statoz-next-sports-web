@@ -1,0 +1,38 @@
+/*
+ * The scoreboard's flip tiles, with an arrow over and under each to set it.
+ * Whoever shows them gives the size: --w and --h for the tile, --f for its
+ * figure, --reach for the arrow's room and --air for how far out it stands.
+ */
+.step { position: relative; display: grid; justify-items: center; padding: var(--reach, 27px) 0; }
+.step button { position: absolute; z-index: 2; left: -4px; right: -4px; height: 50%; padding: 0; border: 0; background: none; color: var(--ds-color-accent-cyan); cursor: pointer; touch-action: manipulation; }
+.step button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.step button svg { position: absolute; left: 50%; width: var(--arrow, 22px); margin-left: calc(var(--arrow, 22px) / -2); fill: none; stroke: currentColor; stroke-width: 3.4; transition: translate .12s; }
+.step .up { top: 0; } .up svg { top: var(--air, 7px); }
+.step .down { bottom: 0; } .down svg { bottom: var(--air, 7px); }
+.step button:disabled { color: #3d4a63; cursor: default; }
+@media (hover: hover) { .up:hover:not(:disabled) svg { translate: 0 -2px; } .down:hover:not(:disabled) svg { translate: 0 2px; } }
+.up:active:not(:disabled) svg { translate: 0 -4px; } .down:active:not(:disabled) svg { translate: 0 4px; }
+
+.tile { --cut: calc(var(--w, 58px) * .11 + 2px); --g1: #2b3a5d; --g2: #1f2a45; --g3: #141d32; position: relative; display: block; width: var(--w, 58px); height: var(--h, 68px); perspective: 900px; clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); background: #05080f; color: #8fa0bf; }
+.tile:is([data-tone="set"], [data-tone="plain"]) { color: #fff; }
+.tile[data-tone="gold"] { --g1: #77683a; --g2: #4d4630; --g3: #352f22; color: var(--ds-color-accent-gold); text-shadow: 0 0 18px rgb(253 199 0 / 55%); }
+.tile[data-tone="sealed"] { color: #0b111f; }
+.top, .low { position: absolute; left: 0; right: 0; height: calc(50% - .5px); overflow: hidden; backface-visibility: hidden; background: linear-gradient(var(--g1), var(--g2)); }
+.top { top: 0; } .low { bottom: 0; background: var(--g3); }
+.tile[data-tone="sealed"] :is(.top, .low) { background: repeating-linear-gradient(115deg, var(--ds-color-accent-gold) 0 9px, #b68f00 9px 18px); }
+.tile b { position: absolute; left: 0; right: 0; top: 0; height: var(--h, 68px); font: 900 var(--f, 36px)/var(--h, 68px) var(--ds-font-display); text-align: center; }
+.tile[data-long] b { font-size: calc(var(--f, 36px) * .66); }
+.low b { top: auto; bottom: 0; }
+.tile::after { content: ""; position: absolute; z-index: 1; inset: 0; background: repeating-linear-gradient(0deg, rgb(0 0 0 / 18%) 0 1px, transparent 1px 3px); pointer-events: none; }
+
+/* The old upper half falls, and the new lower half lands under it. */
+.falls { transform: rotateX(-90deg); transform-origin: 50% 100%; }
+.lands { transform-origin: 50% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .falls { animation: falls .11s var(--late, 0ms) linear backwards; }
+  .lands { animation: lands .18s calc(.11s + var(--late, 0ms)) cubic-bezier(.3, 1.6, .5, 1) backwards; }
+  .tile[data-late] { --late: 90ms; }
+}
+@keyframes falls { from { transform: rotateX(0); } }
+@keyframes lands { from { transform: rotateX(90deg); } }
+@media (prefers-reduced-motion: reduce) { .step button svg { transition: none; } }

@@ -299,7 +299,9 @@ test("grid tic-tac-toe: wins are detected and the computer wins or blocks first"
 
 import { chainFromSeed, dailyChain, isRightCall, poolFor as ratingPool } from "../src/features/games/higher-lower/engine/chain";
 import { dailyRounds } from "../src/features/games/higher-lower/constants";
-import { connectionsFromSeed, dailyConnections, judge } from "../src/features/games/connections/engine/connections";
+import { alreadyTried, closest, connect, connectionsFromSeed, dailyConnections, foundAlone, freshProgress, isOver, judge, practicePuzzle, reveal } from "../src/features/games/connections/engine/connections";
+import { alsoAt, knownFor } from "../src/features/games/connections/data/known-for";
+import { connectionsXp } from "../src/features/games/connections/state/connections-store";
 import { bingoCareers } from "../src/features/games/football-bingo/data/careers";
 import { bingoPuzzles } from "../src/features/games/football-bingo/data/puzzles";
 import { applySelection, currentCell, fitsCell, newProgressForDay, puzzleFor, safeProgress } from "../src/features/games/football-bingo/engine/archive";
@@ -330,11 +332,15 @@ test("connections: a year of puzzles, four groups of four, each player in exactl
     assert.equal(puzzle.groups.length, 4);
     assert.equal(new Set(puzzle.tiles).size, 16);
     assert.deepEqual(puzzle.groups.map((group) => group.level), [0, 1, 2, 3]);
-    for (const group of puzzle.groups) assert.equal(judge(puzzle, group.playerIds).group?.clubId, group.clubId);
+    for (const group of puzzle.groups) assert.equal(judge(puzzle, group.playerIds)?.clubId, group.clubId);
   }
   const puzzle = dailyConnections("2026-11-11")!;
   const [first, second] = puzzle.groups;
-  assert.deepEqual(judge(puzzle, [...first.playerIds.slice(0, 3), second.playerIds[0]]), { group: null, bestOverlap: 3 });
+  const near = [...first.playerIds.slice(0, 3), second.playerIds[0]], split = [...first.playerIds.slice(0, 2), ...second.playerIds.slice(0, 2)];
+  assert.equal(judge(puzzle, near), null);
+  assert.deepEqual(closest(puzzle, near, second.clubId), { group: first, count: 3 });
+  // Two and two: told about the club the player was going for.
+  for (const group of [first, second]) assert.deepEqual(closest(puzzle, split, group.clubId), { group, count: 2 });
 });
 
 test("connections: any four players who share a club on record are one of the groups", () => {
@@ -350,7 +356,7 @@ test("connections: any four players who share a club on record are one of the gr
     }
     const shared = [...byClub].filter(([, ids]) => ids.length >= 4);
     assert.deepEqual(shared.map(([clubId]) => clubId).sort(), puzzle.groups.map((group) => group.clubId).sort(), `puzzle ${index}`);
-    for (const [clubId, ids] of shared) assert.equal(judge(puzzle, ids).group?.clubId, clubId);
+    for (const [clubId, ids] of shared) assert.equal(judge(puzzle, ids)?.clubId, clubId);
   }
 });
 
@@ -364,6 +370,73 @@ test("connections: a day begun on the earlier deal keeps its board", () => {
   assert.deepEqual(dailyConnections("2026-12-28", [fresh.groups[0].playerIds])!.tiles, fresh.tiles);
   // Guesses from neither board fall back to the day's own puzzle.
   assert.deepEqual(dailyConnections("2026-12-28", [["nobody"]])!.tiles, fresh.tiles);
+});
+
+test("connections: a player only stands for a club they are known for, and never beside another of their clubs", () => {
+  const record = new Map(bingoCareers.map((career) => [career.playerId, new Set(career.clubHistory.map((spell) => spell.clubId))]));
+  for (const [id, clubs] of knownFor) for (const clubId of clubs) assert.ok(record.get(id)?.has(clubId), `${id} is not on record at ${clubId}`);
+  for (const [id, clubs] of alsoAt) for (const clubId of clubs) assert.ok(record.has(id) && !record.get(id)!.has(clubId), `${id} at ${clubId} is on the record already`);
+  const fours = new Map<string, number>();
+  for (let index = 0; index < 1000; index += 1) {
+    const puzzle = connectionsFromSeed(`connections:v1:football:${index}`)!;
+    for (const group of puzzle.groups) {
+      const key = [...group.playerIds].sort().join();
+      fours.set(key, (fours.get(key) ?? 0) + 1);
+      for (const id of group.playerIds) {
+        assert.ok(knownFor.get(id)?.includes(group.clubId), `puzzle ${index}: ${id} is not known for ${group.clubId}`);
+        for (const other of puzzle.groups) if (other !== group) assert.ok(!record.get(id)!.has(other.clubId) && !alsoAt.get(id)?.includes(other.clubId), `puzzle ${index}: ${id} was at ${other.clubId} too`);
+      }
+    }
+  }
+  // No four comes round often enough to be learnt by heart.
+  assert.ok(Math.max(...fours.values()) <= 40, `${Math.max(...fours.values())} times in 1,000 days`);
+});
+
+test("connections: a wrong four costs a life, the same four again does not", () => {
+  const puzzle = dailyConnections("2027-01-02")!;
+  const [first, second] = puzzle.groups;
+  const near = [...first.playerIds.slice(0, 3), second.playerIds[0]];
+  const missed = connect(puzzle, freshProgress, near);
+  assert.deepEqual(missed, { solved: [], revealed: [], guesses: [near], mistakes: 1 });
+  assert.ok(alreadyTried(missed, [...near].reverse()));
+  assert.equal(connect(puzzle, missed, [...near].reverse()), missed);
+  const found = connect(puzzle, missed, second.playerIds);
+  assert.deepEqual([found.solved, found.mistakes], [[second.clubId], 1]);
+
+  const out = { ...found, mistakes: 3 };
+  const lost = connect(puzzle, out, puzzle.groups.map((group) => group.playerIds[1]));
+  assert.ok(isOver(puzzle, lost));
+  assert.equal(connect(puzzle, lost, first.playerIds), lost, "a day that is over stays as it is");
+  assert.equal(reveal(puzzle, lost, first.clubId), lost);
+});
+
+test("connections: up to two clubs can be revealed, for no life and no XP", () => {
+  const puzzle = dailyConnections("2027-01-02")!;
+  const [first, second, third, fourth] = puzzle.groups;
+  const once = reveal(puzzle, freshProgress, third.clubId);
+  assert.deepEqual(once, { solved: [third.clubId], revealed: [third.clubId], guesses: [], mistakes: 0 });
+  assert.equal(reveal(puzzle, once, third.clubId), once, "the same club twice is not a second one");
+  assert.equal(reveal(puzzle, once, "nobody"), once);
+  const twice = reveal(puzzle, connect(puzzle, once, first.playerIds), second.clubId);
+  assert.equal(reveal(puzzle, twice, fourth.clubId), twice, "two is the most");
+  const done = connect(puzzle, twice, fourth.playerIds);
+  assert.ok(isOver(puzzle, done));
+  assert.deepEqual(foundAlone(done), [first.clubId, fourth.clubId]);
+  // Two found at 2 XP each and four lives left.
+  assert.equal(connectionsXp({ ...done, dayKey: "2027-01-02" }), 8);
+});
+
+test("connections: the practice round has one answer", () => {
+  const own = new Set(practicePuzzle.groups.map((group) => group.clubId));
+  const counts = new Map<string, number>();
+  for (const group of practicePuzzle.groups) {
+    for (const id of group.playerIds) {
+      const clubs = new Set([...bingoCareers.find((career) => career.playerId === id)!.clubHistory.map((spell) => spell.clubId), ...(alsoAt.get(id) ?? [])]);
+      assert.deepEqual([...clubs].filter((clubId) => own.has(clubId)), [group.clubId], id);
+      for (const clubId of clubs) counts.set(clubId, (counts.get(clubId) ?? 0) + 1);
+    }
+  }
+  assert.deepEqual([...counts].filter(([, count]) => count >= 4).map(([clubId]) => clubId).sort(), [...own].sort());
 });
 
 /* ---- Football Bingo --------------------------------------------------------- */

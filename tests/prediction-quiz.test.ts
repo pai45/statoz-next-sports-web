@@ -1,23 +1,38 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { quizMaxReward, rankedBoard, scorableCount, type PredictionQuiz, type UserPrediction } from "../src/domain/predictions";
+import type { SportMatch } from "../src/domain/matches";
+import { footballAnswer, quizMaxReward, rankedBoard, scorableCount, type PredictionQuiz, type UserPrediction } from "../src/domain/predictions";
 import { moveBoost, suggestBoosts } from "../src/features/predictions/boosts";
 import { resolveQuizHubVisual } from "../src/features/predictions/hub-visual";
 import { lockCountdown } from "../src/features/predictions/lock-countdown";
 import { boardPlaceFor, settlementFor } from "../src/features/predictions/state/prediction-store";
-import { matchBoardRivals, matchById, quizForMatch, votesForQuestion } from "../src/mocks/matches";
+import { footballRecordFor, matchBoardRivals, matchById, quizForMatch, votesForQuestion } from "../src/mocks/matches";
+import { bankQuestionsFor } from "../src/mocks/matches/quizzes/football-bank";
 
 function card(matchId: string, quizId: string, answers: Record<string, number>, over: Partial<UserPrediction> = {}) {
   const match = matchById(matchId);
   assert.ok(match);
   const quiz = quizForMatch(match, quizId);
   assert.ok(quiz);
+  return entry(match, quiz, answers, over);
+}
+
+function entry(match: SportMatch, quiz: PredictionQuiz, answers: Record<string, number>, over: Partial<UserPrediction> = {}) {
+  const matchId = match.id, quizId = quiz.id;
   const prediction: UserPrediction = {
     matchId, quizId, answers, multipliersByQuestion: {}, submittedAt: match.kickoff,
     status: "locked", rewardEarned: 0, contestPrizeOz: 0, ...over,
   };
   return { match, quiz, prediction };
+}
+
+/** No quiz charges to enter today, but the rules for one that does are still there: the score and three questions from the bank. */
+function contest(answers: Record<string, number>, over: Partial<UserPrediction> = {}, matchId = "401879213") {
+  const { match, quiz: score } = card(matchId, "main", {});
+  const record = footballRecordFor(match);
+  const asked = bankQuestionsFor(match.id, match.home.name, match.away.name).map((question) => ({ ...question, settledOptionIndex: match.status === "finished" ? footballAnswer(record!, "main", question) ?? undefined : undefined }));
+  return entry(match, { ...score, entryFee: 25, questions: [{ ...score.questions[0], reward: 125 }, ...asked] }, answers, over);
 }
 
 // CHE 3-0 LIV, first goal on 17 minutes: every answer here is right.
@@ -30,7 +45,7 @@ const withVoid = (quiz: PredictionQuiz): PredictionQuiz => ({
 });
 
 test("a score is out of the questions that could be marked, never the void ones", () => {
-  const { match, quiz, prediction } = card("401879213", "main", chelsea);
+  const { match, quiz, prediction } = contest(chelsea);
   for (const [entry, scorable] of [[quiz, 4], [withVoid(quiz), 3]] as const) {
     assert.equal(entry.questions.length, 4);
     assert.equal(scorableCount(entry), scorable);
@@ -42,7 +57,7 @@ test("a score is out of the questions that could be marked, never the void ones"
 });
 
 test("a contest finish is the place the leaderboard shows", () => {
-  const { match, quiz, prediction } = card("401879213", "main", { ...chelsea, exact_score: 200, team_wins_match: 1 });
+  const { match, quiz, prediction } = contest({ ...chelsea, exact_score: 101, team_wins_match: 1 });
   const outcome = settlementFor(match, quiz, prediction);
   const place = boardPlaceFor(match, quiz, outcome.correctCount, 4);
   const board = rankedBoard([...matchBoardRivals(match.id, quiz.id, quiz.questions.length), { rank: 0, name: "You", points: place.points, correct: 2, movement: 0, isUser: true, isNew: false }]);
@@ -51,7 +66,7 @@ test("a contest finish is the place the leaderboard shows", () => {
 });
 
 test("boosts pay only on right answers, and a void answer pays nothing", () => {
-  const { match, quiz: full, prediction } = card("401879213", "main", { ...chelsea, exact_score: 200 }, {
+  const { match, quiz: full, prediction } = contest({ ...chelsea, exact_score: 101 }, {
     multipliersByQuestion: { match_result_mcq: "x2", exact_score: "x15" },
   });
   const quiz = withVoid(full);
@@ -62,7 +77,7 @@ test("boosts pay only on right answers, and a void answer pays nothing", () => {
 });
 
 test("the hub card shows the same score as the result", () => {
-  const { match, quiz, prediction } = card("401879213", "main", chelsea, { status: "settled", correctCount: 4, rewardEarned: 365 });
+  const { match, quiz, prediction } = contest(chelsea, { status: "settled", correctCount: 4, rewardEarned: 365 });
   const visual = resolveQuizHubVisual(match, quiz, prediction);
   assert.equal(visual.ctaText, "4 / 4 CORRECT");
   assert.equal(visual.progress, 1);
@@ -85,7 +100,7 @@ test("the lock countdown is a clock on the day and days before that", () => {
 });
 
 test("the boosts place themselves on the answers worth most, the bigger one first", () => {
-  const { match, quiz } = card("epl_liv_mci", "main", {});
+  const { match, quiz } = contest({}, {}, "epl_liv_mci");
   const votes = Object.fromEntries(quiz.questions.map((question) => [question.id, votesForQuestion(match.id, quiz.id, question)]));
   const all = Object.fromEntries(quiz.questions.map((question) => [question.id, 0]));
   assert.deepEqual(suggestBoosts(quiz.questions, {}, votes), {});
@@ -106,7 +121,7 @@ test("moving a boost leaves its old question, and two boosts swap", () => {
 });
 
 test("an entered card reads as in, and can change until kickoff", () => {
-  const { match, quiz, prediction } = card("epl_liv_mci", "main", { exact_score: 201, match_result_mcq: 0, first_goal_window_mcq: 1, team_clean_sheet: 1 }, { status: "open" });
+  const { match, quiz, prediction } = card("epl_liv_mci", "main", { exact_score: 201 }, { status: "open" });
   const visual = resolveQuizHubVisual(match, quiz, prediction);
   assert.deepEqual([visual.tag, visual.ctaText, visual.blocked], ["YOU’RE IN", "SEE YOUR CARD", false]);
 });

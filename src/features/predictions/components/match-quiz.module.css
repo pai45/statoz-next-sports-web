@@ -60,19 +60,6 @@
 .face { position: absolute; top: 50%; left: 18px; display: grid; place-items: center; width: 30px; translate: 0 -50%; }
 .face > svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
 
-.room .call { align-content: start; }
-/* A side to a row, with its goals between a minus and a plus. */
-.steps { display: grid; gap: var(--key-gap); width: min(100%, 26rem); margin-bottom: 4px; }
-.steps > div { position: relative; isolation: isolate; display: grid; grid-template-columns: 30px minmax(0, 1fr) 54px 46px 54px; align-items: center; gap: 8px; padding-left: 18px; font-size: clamp(.9375rem, 1.95dvh, 1.125rem); font-weight: var(--ds-weight-bold); line-height: 1.15; text-align: left; }
-.steps > div::before { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut-chip); background: color-mix(in srgb, var(--ds-color-background-secondary) 88%, transparent); }
-.steps > div > span { display: grid; }
-.steps output { font: var(--ds-weight-black) 1.625rem/1 var(--ds-font-display); font-variant-numeric: tabular-nums; text-align: center; }
-.steps output b { display: block; font-weight: inherit; }
-.room .steps button { min-height: var(--key); padding: 0; }
-.steps button > i { width: 16px; height: 3px; background: currentColor; }
-.steps button > i[data-plus] { height: 16px; background: linear-gradient(currentColor, currentColor) 50% / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) 50% / 3px 100% no-repeat; }
-.steps button:disabled { color: var(--ds-color-text-muted); --edge: var(--ds-color-border-default); --lip: var(--page); }
-
 /* ---- The card --------------------------------------------------------------------------- */
 
 /* The match page's medals: gold is yours, green and red say how it is going. */
@@ -106,7 +93,7 @@
 
 /* While an answer waits it can still be changed, and a coin still pressed, so those stand in front. */
 .room .hurry { z-index: 1; }
-.room .keys, .room .trail, .room .call { position: relative; z-index: 2; }
+.room .keys, .room .trail { position: relative; z-index: 2; }
 .room .skip { position: absolute; z-index: 3; top: calc(env(safe-area-inset-top) + 8px); right: calc(env(safe-area-inset-right) + 2px); }
 
 /* ---- The trail -------------------------------------------------------------------------------- */
@@ -127,7 +114,6 @@
   .keys .share { right: 13px; }
   .face { left: 13px; }
   .room .keys [data-share] > svg { right: 48px; }
-  .steps > div { padding-left: 13px; }
   .middle strong { font-size: var(--ds-size-p18); }
 }
 @media (width >= 48rem) and (height >= 32rem) {
@@ -167,13 +153,11 @@
   .ground img { transition: filter .7s; }
   .room .keys [data-share]::after { animation: fill 620ms var(--ease) backwards; }
   .share { animation: land 300ms 260ms var(--ease) backwards; }
-  .steps output b { animation: tick 220ms var(--ease); }
   .medals li { animation: medal 460ms calc(.12s + var(--i) * 90ms) var(--pop) backwards; }
   .medals em { animation: medal 380ms .5s var(--pop) backwards; }
   .medals[data-placing] .medal { animation: call 900ms ease-in-out infinite alternate; }
 }
 @keyframes fill { from { background-size: 0 100%, auto; } }
 @keyframes land { from { opacity: 0; } }
-@keyframes tick { from { opacity: .3; transform: translateY(10px); } }
 @keyframes medal { from { opacity: 0; transform: scale(.4); } }
 @keyframes call { to { transform: translateY(-3px); } }

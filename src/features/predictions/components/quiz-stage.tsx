@@ -7,12 +7,9 @@ import type { CSSProperties, ReactNode, Ref } from "react";
 import { BoltIcon, CheckIcon, ChevronLeftIcon, CloseIcon, StarIcon } from "@statoz/design-system/web";
 import type { SportMatch, SportTeam } from "@/domain/matches";
 import {
-  ScoreAnswer,
   answerLabel,
-  isScoreQuestion,
   settledAnswerFor,
   voteShare,
-  votesFor,
   type PredictionVoteBreakdown,
   type QuizQuestion,
 } from "@/domain/predictions";
@@ -140,27 +137,6 @@ export function Question({ text, headingRef }: { text: string; headingRef: Ref<H
   return <h2 key={text} ref={headingRef} tabIndex={-1} className={arena.question} data-long={text.length > 48 || undefined}>{text}</h2>;
 }
 
-const maxGoals = 15;
-
-/** A scoreline is called a side at a time: its goals between a minus and a plus. */
-export function ScoreKeys({ match, score, onChange }: { match: SportMatch; score: { home: number; away: number }; onChange: (answer: number) => void }) {
-  const side = (team: SportTeam, goals: number, set: (goals: number) => void) => (
-    <div role="group" aria-label={`${team.name} goals`}>
-      <span aria-hidden="true"><TeamBadge team={team} size={28} /></span>
-      <span aria-hidden="true">{sideName(match, team)}</span>
-      <button type="button" className={arena.key} disabled={goals <= 0} aria-label={`Remove a goal from ${team.name}`} onClick={() => set(goals - 1)}><i aria-hidden="true" /></button>
-      <output aria-label={`${team.name} goals`}><b key={goals}>{goals}</b></output>
-      <button type="button" className={arena.key} disabled={goals >= maxGoals} aria-label={`Add a goal for ${team.name}`} onClick={() => set(goals + 1)}><i data-plus aria-hidden="true" /></button>
-    </div>
-  );
-  return (
-    <div className={styles.steps}>
-      {side(match.home, score.home, (home) => onChange(ScoreAnswer.encode(home, score.away)))}
-      {side(match.away, score.away, (away) => onChange(ScoreAnswer.encode(score.home, away)))}
-    </div>
-  );
-}
-
 /* ---- The keys ---------------------------------------------------------------------- */
 
 /** "16 - 30 min" stays on one line as "16–30 min". */
@@ -172,8 +148,8 @@ export function teamForOption(match: SportMatch, option: string): SportTeam | un
   return [match.home, match.away].find((team) => team.name === option || team.shortName === option);
 }
 
-/** A row to an answer. A scoreline takes a row for each side and one for the button. */
-export const rowsFor = (question: QuizQuestion) => (isScoreQuestion(question) ? 3 : question.options.length);
+/** A row to an answer. */
+export const rowsFor = (question: QuizQuestion) => question.options.length;
 
 /**
  * The answers to a question, one below the other. Once one is picked the others step back and every
@@ -193,7 +169,7 @@ export function AnswerKeys({ match, question, picked, votes, crowd, told, waitin
   onPick?: (answer: number) => void;
 }) {
   const correct = told ? settledAnswerFor(question) : null;
-  const answers = shownAnswers(question, votes, picked, correct, crowd);
+  const answers = question.options.map((_, index) => index);
   const sides = question.options.some((option) => teamForOption(match, option));
   return (
     <div key={question.id} className={`${arena.keys} ${styles.keys}`} role="group" aria-label="Answers" data-many={answers.length > 5 || undefined}>
@@ -217,7 +193,7 @@ export function AnswerKeys({ match, question, picked, votes, crowd, told, waitin
             onClick={() => onPick?.(answer)}
           >
             {sides ? <span className={styles.face} aria-hidden="true">{team ? <TeamBadge team={team} size={28} /> : <AskGlyph name={/goal/i.test(label) ? "clean_sheet" : "draw"} />}</span> : null}
-            <span className={styles.label}>{team ? sideName(match, team) : isScoreQuestion(question) ? label.replace(" - ", " – ") : tight(label)}</span>
+            <span className={styles.label}>{team ? sideName(match, team) : tight(label)}</span>
             {mine && !onPick ? <span className="sr-only">, your answer</span> : null}
             {share == null ? null : <small className={styles.share}>{share}%</small>}
             {state === "hit" ? <CheckIcon size={24} aria-label="Right answer" /> : state === "miss" ? <CloseIcon size={24} aria-label="Wrong" /> : null}
@@ -226,25 +202,6 @@ export function AnswerKeys({ match, question, picked, votes, crowd, told, waitin
       })}
     </div>
   );
-}
-
-/**
- * A choice shows every option. A scoreline has no list of its own, so it shows
- * the ones most players went for, always with the player's and the real one; in
- * the reveal it shows only those two.
- */
-function shownAnswers(question: QuizQuestion, votes: PredictionVoteBreakdown | undefined, picked: number | undefined, correct: number | null, crowd: boolean): number[] {
-  if (!isScoreQuestion(question)) return question.options.map((_, index) => index);
-  const shown = new Set<number>();
-  if (picked != null) shown.add(picked);
-  if (correct != null) shown.add(correct);
-  if (!crowd) return [...shown];
-  const byVotes = (a: number, b: number) => votesFor(votes, b) - votesFor(votes, a) || a - b;
-  for (const answer of Object.keys(votes?.totals ?? {}).map(Number).sort(byVotes)) {
-    if (shown.size >= 4) break;
-    shown.add(answer);
-  }
-  return [...shown].sort(byVotes);
 }
 
 /* ---- The trail ------------------------------------------------------------------------ */

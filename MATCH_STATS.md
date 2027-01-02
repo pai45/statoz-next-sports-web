@@ -121,12 +121,15 @@ first tab's name, a slim score for the sticky bar and its two colours.
 | Play (`play-tab.tsx`) | The quizzes, the picks and the top three. Football adds fantasy |
 | Stats | Tables and figures, one team or one group at a time |
 
-There are four kinds of card:
+There are five kinds of card:
 
-- Game covers (`covers.tsx`) for anything you can play: gold is the Scoreline
-  quiz, violet the free quizzes, lime fantasy, steel the board. They follow the
-  Quiz tab's box art, with art made from this match. A cover never lists the
-  quiz's questions: Scoreline shows a scoreboard, the others their medals. A
+- The Scoreline card (`src/features/scoreline`), gold, one line above the
+  covers on a football match. It shows your score and opens the full screen
+  where it is set. It is free and not part of a quiz.
+- Game covers (`covers.tsx`) for anything else you can play: violet the free
+  quizzes, lime fantasy, steel the board. They follow the Quiz tab's box art,
+  with art made from this match. A cover shows medals and never lists the
+  quiz's questions. A
   game still to play has one button; one already played is tapped anywhere and
   has no footer.
 - Pick tickets (`picks.tsx`), on their own line under the covers and the same on

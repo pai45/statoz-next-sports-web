@@ -13,7 +13,7 @@
 
 /* ---- One of them ---- */
 .waiting { display: grid; justify-items: center; gap: 18px; padding-top: 40px; }
-.metal { margin-top: 2px; color: #dbe6f8; font-size: 16px; font-weight: 600; text-align: center; }
+.metal { margin-top: 2px; zoom: calc(1 / var(--big, 1)); color: #dbe6f8; font-size: 16px; font-weight: 600; text-align: center; }
 .left { margin-top: 14px; font-size: 21px; font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; } .for { margin-top: 4px; color: #cdd9ee; font-size: 16px; text-align: center; }
 .steps { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; max-width: 380px; margin: 24px auto 0; }
 .steps::before, .steps::after { content: ""; position: absolute; z-index: -1; top: 33px; left: 12.5%; width: 75%; height: 5px; background: #26345a; } .steps::after { width: calc(75% * var(--way)); background: linear-gradient(90deg, #e0954f, #dfe7f4); }
